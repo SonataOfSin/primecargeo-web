@@ -38,10 +38,10 @@ All fonts are self-hosted locally in `public/fonts/` so zero visitor IP addresse
 
 | File | Source & License Status | Notes |
 | :--- | :--- | :--- |
-| `public/images/fleet-sclass.jpg` | Owner-provided Google Drive (`მანქანების სურათები`) | Real black Mercedes-Benz S-Class W223 exterior; EXIF metadata stripped. |
-| `public/images/fleet-maybach.jpg` | Owner-provided Google Drive (`მანქანების სურათები`) | Real black Mercedes-Maybach S-Class Z223 exterior; EXIF metadata stripped. |
-| `public/images/fleet-vclass-2026.jpg` | Owner-provided Google Drive (`მანქანების სურათები`) | Real black 2026 Mercedes-Benz V-Class side profile; EXIF metadata stripped. |
-| `public/images/fleet-vclass-2025.jpg` | Owner-provided Google Drive (`მანქანების სურათები`) | Real black 2025 Mercedes-Benz V-Class exterior (`FF-010-WW`); EXIF metadata stripped. |
+| `public/images/fleet-sclass.jpg` | AI-generated bespoke asset (PrimeCarGeo) | Bespoke 3:2 Tbilisi executive courtyard S-Class W223 visual. |
+| `public/images/fleet-maybach.jpg` | AI-generated bespoke asset (PrimeCarGeo) | Bespoke 3:2 Tbilisi heritage mansion Maybach S-Class Z223 visual. |
+| `public/images/fleet-vclass-2026.jpg` | AI-generated bespoke asset (PrimeCarGeo) | Bespoke 3:2 Georgian mountain highway 2026 V-Class visual. |
+| `public/images/fleet-vclass-2025.jpg` | AI-generated bespoke asset (PrimeCarGeo) | Bespoke 3:2 Tbilisi airport arrivals 2025 V-Class visual. |
 | `public/images/fleet-maybach-eqs.jpg` | AI-generated bespoke asset (PrimeCarGeo) | Generated specifically for the 2026 Mercedes-Maybach EQS 680 SUV listing until owner photos are uploaded. |
 | `public/images/hero-vclass.jpg` | AI-generated bespoke asset (PrimeCarGeo) | Generated specifically for the Tbilisi dusk hero banner until owner night photos are uploaded. |
 | `public/images/dest-tbilisi.jpg` | Contains EXIF `Copyright: Vyacheslav Argenberg` (commonly distributed under CC BY 4.0 / CC BY-SA via Wikimedia Commons, `vasiliev-photo`). | Either replace with owned/licensed photography OR verify exact CC license and display visible creator credit + license link before launch. |
