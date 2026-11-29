@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MessageCircle } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/config";
+import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
 import { formatPaymentMethods, getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
 import { getRouteGuide, ROUTE_GUIDES } from "@/lib/routes-content";
@@ -80,7 +80,7 @@ export default async function RouteGuidePage({
     provider: {
       "@type": "LimousineService",
       name: SITE_CONFIG.brandName,
-      telephone: settings.phone_display,
+      telephone: parsePhoneNumbers(settings.phone_display)[0]?.display || settings.phone_display,
       email: settings.contact_email,
     },
     areaServed: "Georgia",

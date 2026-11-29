@@ -101,7 +101,7 @@ export function renderBrandedEmailHtml(opts: {
 
 export async function sendNotificationEmail({ to, subject, text, html }: EmailPayload): Promise<void> {
   const settings = getSiteSettings();
-  const recipient = to || process.env.EMAIL_TO || settings.contact_email || "booking@primecargeo.com";
+  const recipient = to || process.env.EMAIL_TO || settings.contact_email || "n.chigladze112@gmail.com";
   const from = process.env.EMAIL_FROM || "PrimeCarGeo Concierge <noreply@primecargeo.com>";
   const resendKey = process.env.RESEND_API_KEY;
 

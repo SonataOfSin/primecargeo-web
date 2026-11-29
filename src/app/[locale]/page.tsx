@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PrimeCarSite } from "@/components/PrimeCarSite";
-import { SITE_CONFIG } from "@/lib/config";
+import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
 import { getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
 
@@ -69,7 +69,7 @@ export default async function LocalePage({
     name: SITE_CONFIG.brandName,
     description: dict.meta.description,
     url: `${SITE_CONFIG.siteUrl}/${locale}`,
-    telephone: settings.phone_display,
+    telephone: parsePhoneNumbers(settings.phone_display)[0]?.display || settings.phone_display,
     email: settings.contact_email,
     priceRange: "$$$",
     image: `${SITE_CONFIG.siteUrl}/images/hero-vclass.jpg`,

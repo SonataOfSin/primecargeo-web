@@ -2,8 +2,8 @@ export const SITE_CONFIG = {
   brandName: process.env.NEXT_PUBLIC_BRAND_NAME || "PrimeCarGeo",
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://primecargeo.com").replace(/\/$/, ""),
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "995595140106",
-  phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+995 595 14 01 06",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "booking@primecargeo.com",
+  phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+995 595 14 01 06 / +995 595 01 01 51",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "n.chigladze112@gmail.com",
   socials: {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
     tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || "",
@@ -47,3 +47,16 @@ export const LOCATION_SUGGESTIONS = [
   "Okatse Canyon",
   "Prometheus Cave",
 ] as const;
+
+export function parsePhoneNumbers(
+  phoneDisplay: string,
+): Array<{ display: string; href: string }> {
+  return phoneDisplay
+    .split(/[\/,|·]+/)
+    .map((entry) => entry.trim())
+    .filter(Boolean)
+    .map((display) => ({
+      display,
+      href: `tel:${display.replace(/[^\d+]/g, "")}`,
+    }));
+}

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/config";
+import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import type { SiteSettings } from "@/lib/db";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
@@ -326,12 +326,23 @@ export function ContactSection({
                 <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink-muted-dark)]">
                   {dict.contact.label247}
                 </p>
-                <a
-                  href={`tel:${settings.phone_display.replace(/\s+/g, "")}`}
-                  className="font-mono-tabular mt-1 block text-xl text-[var(--color-ink-light)] transition-colors duration-200 hover:text-[var(--color-gold)]"
-                >
-                  {settings.phone_display}
-                </a>
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                  {parsePhoneNumbers(settings.phone_display).map((phoneItem, idx) => (
+                    <span key={phoneItem.href} className="inline-flex items-baseline gap-3">
+                      {idx > 0 && (
+                        <span className="text-[var(--color-ink-dim-dark)]" aria-hidden="true">
+                          /
+                        </span>
+                      )}
+                      <a
+                        href={phoneItem.href}
+                        className="font-mono-tabular whitespace-nowrap text-lg text-[var(--color-ink-light)] transition-colors duration-200 hover:text-[var(--color-gold)] sm:text-xl"
+                      >
+                        {phoneItem.display}
+                      </a>
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
 
@@ -575,13 +586,22 @@ export function Footer({
               {dict.footer.contact}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-ink-secondary-dark)]">
-              <li>
-                <a
-                  href={`tel:${settings.phone_display.replace(/\s+/g, "")}`}
-                  className="font-mono-tabular transition-colors duration-200 hover:text-[var(--color-gold)]"
-                >
-                  {settings.phone_display}
-                </a>
+              <li className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                {parsePhoneNumbers(settings.phone_display).map((phoneItem, idx) => (
+                  <span key={phoneItem.href} className="inline-flex items-center gap-2.5">
+                    {idx > 0 && (
+                      <span className="text-[var(--color-ink-dim-dark)]" aria-hidden="true">
+                        /
+                      </span>
+                    )}
+                    <a
+                      href={phoneItem.href}
+                      className="font-mono-tabular whitespace-nowrap transition-colors duration-200 hover:text-[var(--color-gold)]"
+                    >
+                      {phoneItem.display}
+                    </a>
+                  </span>
+                ))}
               </li>
               <li>
                 <a

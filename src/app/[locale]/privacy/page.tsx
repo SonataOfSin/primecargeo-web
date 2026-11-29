@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SITE_CONFIG } from "@/lib/config";
+import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
 import { getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
 
@@ -135,9 +135,20 @@ export default async function PrivacyPage({
             </li>
             <li>
               {extra.phoneLabel}:{" "}
-              <a href={`tel:${settings.phone_display.replace(/\s+/g, "")}`} className="font-mono-tabular text-[var(--color-gold)] hover:underline">
-                {settings.phone_display}
-              </a>
+              <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1">
+                {parsePhoneNumbers(settings.phone_display).map((phoneItem, idx) => (
+                  <span key={phoneItem.href} className="inline-flex items-center gap-2">
+                    {idx > 0 && (
+                      <span className="text-[var(--color-ink-dim-dark)]" aria-hidden="true">
+                        ·
+                      </span>
+                    )}
+                    <a href={phoneItem.href} className="font-mono-tabular whitespace-nowrap text-[var(--color-gold)] hover:underline">
+                      {phoneItem.display}
+                    </a>
+                  </span>
+                ))}
+              </span>
             </li>
           </ul>
         </div>
