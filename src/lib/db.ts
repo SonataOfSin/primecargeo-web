@@ -627,7 +627,7 @@ export function updateContactStatus(id: number, status: RequestStatus): boolean 
 const DEFAULT_SETTINGS: SiteSettings = {
   phone_display: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+995 595 14 01 06",
   whatsapp_number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "995595140106",
-  contact_email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "booking@primecargeo.ge",
+  contact_email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "booking@primecargeo.com",
   instagram_url: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
   tiktok_url: process.env.NEXT_PUBLIC_TIKTOK_URL || "",
   facebook_url: process.env.NEXT_PUBLIC_FACEBOOK_URL || "",

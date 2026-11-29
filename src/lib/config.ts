@@ -1,9 +1,9 @@
 export const SITE_CONFIG = {
   brandName: process.env.NEXT_PUBLIC_BRAND_NAME || "PrimeCarGeo",
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://primecargeo.ge").replace(/\/$/, ""),
+  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://primecargeo.com").replace(/\/$/, ""),
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "995595140106",
   phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+995 595 14 01 06",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "booking@primecargeo.ge",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "booking@primecargeo.com",
   socials: {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
     tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || "",

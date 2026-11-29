@@ -945,7 +945,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 type="email"
                 value={settingsForm.contact_email}
                 onChange={(e) => setSettingsForm({ ...settingsForm, contact_email: e.target.value })}
-                placeholder="booking@primecargeo.ge"
+                placeholder="booking@primecargeo.com"
                 className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
               />
             </div>
