@@ -1,0 +1,648 @@
+import fs from "node:fs";
+import path from "node:path";
+import { DatabaseSync } from "node:sqlite";
+
+export type RequestStatus = "new" | "contacted" | "confirmed" | "completed" | "cancelled";
+
+export interface FleetVehicle {
+  id: number;
+  slug: string;
+  name: string;
+  year: number;
+  category_en: string;
+  category_ru: string;
+  category_ka: string;
+  passengers: number;
+  luggage: number;
+  airport_gel: number;
+  hourly_gel: number;
+  day_gel: number;
+  extra_hour_gel: number;
+  image_url: string;
+  description_en: string;
+  description_ru: string;
+  description_ka: string;
+  highlights_en: string[];
+  highlights_ru: string[];
+  highlights_ka: string[];
+  is_active: boolean;
+  sort_order: number;
+  created_at: string;
+}
+
+export interface BookingRecord {
+  id: number;
+  service_type: string;
+  pickup: string;
+  dropoff: string;
+  pickup_datetime: string;
+  vehicle_id: number | null;
+  vehicle_name: string;
+  passengers: number;
+  luggage: number;
+  flight_number: string;
+  meet_and_greet: boolean;
+  full_name: string;
+  phone: string;
+  email: string;
+  notes: string;
+  locale: string;
+  currency: string;
+  status: RequestStatus;
+  created_at: string;
+}
+
+export interface CorporateEnquiryRecord {
+  id: number;
+  company: string;
+  contact_name: string;
+  work_email: string;
+  phone: string;
+  monthly_rides: string;
+  requirements: string;
+  locale: string;
+  status: RequestStatus;
+  created_at: string;
+}
+
+export interface ContactMessageRecord {
+  id: number;
+  full_name: string;
+  email: string;
+  phone: string;
+  journey: string;
+  locale: string;
+  status: RequestStatus;
+  created_at: string;
+}
+
+export interface SiteSettings {
+  phone_display: string;
+  whatsapp_number: string;
+  contact_email: string;
+  instagram_url: string;
+  tiktok_url: string;
+  facebook_url: string;
+  cancellation_hours: string;
+  payment_methods: string;
+  announcement_enabled: boolean;
+  announcement_text: string;
+}
+
+let dbInstance: DatabaseSync | null = null;
+
+function getDatabasePath(): string {
+  const configured = process.env.DATABASE_PATH;
+  if (configured && path.isAbsolute(configured)) return configured;
+  const fileName = configured ? path.basename(configured) : "primecargeo.db";
+  return path.join(/*turbopackIgnore: true*/ process.cwd(), "data", fileName);
+}
+
+export function getDb(): DatabaseSync {
+  if (dbInstance) return dbInstance;
+
+  const dbPath = getDatabasePath();
+  fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+
+  const db = new DatabaseSync(dbPath);
+  db.exec("PRAGMA journal_mode = WAL;");
+  db.exec("PRAGMA foreign_keys = ON;");
+
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS fleet (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      slug TEXT NOT NULL UNIQUE,
+      name TEXT NOT NULL,
+      year INTEGER NOT NULL,
+      category_en TEXT NOT NULL,
+      category_ru TEXT NOT NULL,
+      category_ka TEXT NOT NULL,
+      passengers INTEGER NOT NULL DEFAULT 3,
+      luggage INTEGER NOT NULL DEFAULT 3,
+      airport_gel INTEGER NOT NULL,
+      hourly_gel INTEGER NOT NULL,
+      day_gel INTEGER NOT NULL,
+      extra_hour_gel INTEGER NOT NULL,
+      image_url TEXT NOT NULL,
+      description_en TEXT NOT NULL,
+      description_ru TEXT NOT NULL,
+      description_ka TEXT NOT NULL,
+      highlights_en TEXT NOT NULL DEFAULT '[]',
+      highlights_ru TEXT NOT NULL DEFAULT '[]',
+      highlights_ka TEXT NOT NULL DEFAULT '[]',
+      is_active INTEGER NOT NULL DEFAULT 1,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS bookings (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      service_type TEXT NOT NULL,
+      pickup TEXT NOT NULL,
+      dropoff TEXT NOT NULL,
+      pickup_datetime TEXT NOT NULL,
+      vehicle_id INTEGER,
+      vehicle_name TEXT NOT NULL,
+      passengers INTEGER NOT NULL DEFAULT 2,
+      luggage INTEGER NOT NULL DEFAULT 2,
+      flight_number TEXT NOT NULL DEFAULT '',
+      meet_and_greet INTEGER NOT NULL DEFAULT 1,
+      full_name TEXT NOT NULL,
+      phone TEXT NOT NULL,
+      email TEXT NOT NULL DEFAULT '',
+      notes TEXT NOT NULL DEFAULT '',
+      locale TEXT NOT NULL DEFAULT 'en',
+      currency TEXT NOT NULL DEFAULT 'GEL',
+      status TEXT NOT NULL DEFAULT 'new',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS corporate_enquiries (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      company TEXT NOT NULL,
+      contact_name TEXT NOT NULL,
+      work_email TEXT NOT NULL,
+      phone TEXT NOT NULL DEFAULT '',
+      monthly_rides TEXT NOT NULL DEFAULT '',
+      requirements TEXT NOT NULL DEFAULT '',
+      locale TEXT NOT NULL DEFAULT 'en',
+      status TEXT NOT NULL DEFAULT 'new',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS contact_messages (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      full_name TEXT NOT NULL,
+      email TEXT NOT NULL,
+      phone TEXT NOT NULL DEFAULT '',
+      journey TEXT NOT NULL,
+      locale TEXT NOT NULL DEFAULT 'en',
+      status TEXT NOT NULL DEFAULT 'new',
+      created_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+
+    CREATE TABLE IF NOT EXISTS site_settings (
+      key TEXT PRIMARY KEY,
+      value TEXT NOT NULL
+    );
+  `);
+
+  seedFleetIfEmpty(db);
+  dbInstance = db;
+  return db;
+}
+
+function seedFleetIfEmpty(db: DatabaseSync) {
+  const row = db.prepare("SELECT COUNT(*) as count FROM fleet").get() as { count: number };
+  if (row.count > 0) return;
+
+  const initialFleet = [
+    {
+      slug: "mercedes-benz-s-class-2026",
+      name: "Mercedes-Benz S-Class",
+      year: 2026,
+      category_en: "Executive",
+      category_ru: "Представительский",
+      category_ka: "აღმასრულებელი",
+      passengers: 3,
+      luggage: 3,
+      airport_gel: 500,
+      hourly_gel: 200,
+      day_gel: 1500,
+      extra_hour_gel: 150,
+      image_url: "/images/fleet-sclass.jpg",
+      description_en:
+        "A chairman's office on wheels in obsidian black. Designed for boardrooms, diplomats, and discreet arrivals across Tbilisi.",
+      description_ru:
+        "Кабинет руководителя на колёсах в глубоком чёрном цвете. Для деловых встреч, дипломатических визитов и сдержанных прибытий по Тбилиси.",
+      description_ka:
+        "მშვიდი და დახვეწილი ბიზნეს-კლასის სალონი შავ ფერში — საქმიანი შეხვედრებისთვის, დიპლომატიური ვიზიტებისა და თბილისში კომფორტული გადაადგილებისთვის.",
+      highlights_en: ["Executive rear cabin", "Discreet city arrivals", "Boardroom-ready silence"],
+      highlights_ru: ["Задний салон бизнес-класса", "Сдержанные деловые подачи", "Акустический комфорт"],
+      highlights_ka: ["ბიზნეს-კლასის უკანა სალონი", "თავშეკავებული და პრესტიჟული სერვისი", "სრული აკუსტიკური სიმშვიდე"],
+      sort_order: 1,
+    },
+    {
+      slug: "mercedes-maybach-s-class-2026",
+      name: "Mercedes-Maybach S-Class",
+      year: 2026,
+      category_en: "Maybach",
+      category_ru: "Майбах",
+      category_ka: "მაიბახი",
+      passengers: 3,
+      luggage: 3,
+      airport_gel: 750,
+      hourly_gel: 300,
+      day_gel: 2500,
+      extra_hour_gel: 250,
+      image_url: "/images/fleet-maybach.jpg",
+      description_en:
+        "The pinnacle of Mercedes-Benz chauffeur luxury — extended rear legroom, executive lounge seating, and whisper-quiet composure.",
+      description_ru:
+        "Вершина роскоши Mercedes-Benz — удлинённый задний салон первого класса, кресла с оттоманками и абсолютная тишина в движении.",
+      description_ka:
+        "Mercedes-Benz-ის ფუფუნების მწვერვალი — პირველი კლასის გაფართოებული უკანა სალონი, ლაუნჯ-სავარძლები და სრული სიჩუმე მოძრაობისას.",
+      highlights_en: ["First-class rear suite", "Executive footrests", "Whisper-quiet composure"],
+      highlights_ru: ["Задний салон первого класса", "Выдвижные подножки", "Безупречная плавность хода"],
+      highlights_ka: ["პირველი კლასის უკანა სალონი", "სავარძლები ფეხის საყრდენით", "უმაღლესი სიმშვიდე და კომფორტი"],
+      sort_order: 2,
+    },
+    {
+      slug: "mercedes-benz-v-class-2026",
+      name: "Mercedes-Benz V-Class",
+      year: 2026,
+      category_en: "Signature",
+      category_ru: "Флагман",
+      category_ka: "ფლაგმანი",
+      passengers: 7,
+      luggage: 7,
+      airport_gel: 350,
+      hourly_gel: 200,
+      day_gel: 1350,
+      extra_hour_gel: 135,
+      image_url: "/images/fleet-vclass.jpg",
+      description_en:
+        "Our newest-generation black V-Class with spacious seating and luggage room — built for families, delegations, and mountain tours across Georgia.",
+      description_ru:
+        "Чёрный V-Class нового поколения с просторным салоном и большим багажником — идеален для семей, делегаций и туров по всей Грузии.",
+      description_ka:
+        "ახალი თაობის შავი V-Class ფართო სალონითა და ტევადი საბარგულით — იდეალურია ოჯახებისთვის, დელეგაციებისა და საქართველოს ტურებისთვის.",
+      highlights_en: ["Up to 7 passengers", "Generous luggage bay", "Ideal for Caucasus routes"],
+      highlights_ru: ["До 7 пассажиров", "Вместительный багажный отсек", "Комфорт на горных маршрутах"],
+      highlights_ka: ["7 მგზავრამდე ტევადობა", "ფართო საბარგო სივრცე", "საუკეთესო კავკასიონის მარშრუტებზე"],
+      sort_order: 3,
+    },
+    {
+      slug: "mercedes-benz-v-class-2025",
+      name: "Mercedes-Benz V-Class",
+      year: 2025,
+      category_en: "Signature",
+      category_ru: "Флагман",
+      category_ka: "ფლაგმანი",
+      passengers: 7,
+      luggage: 7,
+      airport_gel: 350,
+      hourly_gel: 200,
+      day_gel: 1350,
+      extra_hour_gel: 135,
+      image_url: "/images/hero-vclass.jpg",
+      description_en:
+        "Immaculate 2025 black Mercedes-Benz V-Class offering the same fixed tariff, bottled water, onboard Wi-Fi, and full airport meet & greet.",
+      description_ru:
+        "Безупречный чёрный Mercedes-Benz V-Class 2025 года с единым фиксированным тарифом, водой, Wi-Fi и встречей в аэропорту с табличкой.",
+      description_ka:
+        "დახვეწილი 2025 წლის შავი Mercedes-Benz V-Class იმავე ფიქსირებული ტარიფით, წყლით, Wi-Fi-თ და აეროპორტში დახვედრის სერვისით.",
+      highlights_en: ["Up to 7 passengers", "Wi-Fi & bottled water", "Fixed Tbilisi airport tariff"],
+      highlights_ru: ["До 7 пассажиров", "Wi-Fi и вода в салоне", "Фиксированный тариф в Тбилиси"],
+      highlights_ka: ["7 მგზავრამდე ტევადობა", "Wi-Fi და წყალი სალონში", "თბილისის აეროპორტის ფიქსირებული ტარიფი"],
+      sort_order: 4,
+    },
+    {
+      slug: "mercedes-maybach-eqs-680-suv-2026",
+      name: "Mercedes-Maybach EQS 680 SUV",
+      year: 2026,
+      category_en: "Electric Flagship",
+      category_ru: "Электрический флагман",
+      category_ka: "ელექტრო ფლაგმანი",
+      passengers: 3,
+      luggage: 3,
+      airport_gel: 750,
+      hourly_gel: 300,
+      day_gel: 2500,
+      extra_hour_gel: 250,
+      image_url: "/images/fleet-maybach.jpg",
+      description_en:
+        "All-electric Maybach flagship SUV in black — commanding ride height, zero-emission cabin silence, and flagship chauffeur service.",
+      description_ru:
+        "Полностью электрический флагманский внедорожник Maybach в чёрном цвете — высокая посадка, нулевой шум и привилегированный сервис.",
+      description_ka:
+        "სრულად ელექტრო ფლაგმანური Maybach SUV შავ ფერში — მაღალი ხილვადობა, უხმო სვლა და უმაღლესი კლასის მომსახურება.",
+      highlights_en: ["Zero-emission silence", "Elevated SUV commanding view", "Maybach lounge interior"],
+      highlights_ru: ["Бесшумный электропривод", "Преимущество высокой посадки", "Отделка салона Maybach"],
+      highlights_ka: ["სრულიად უხმო ელექტრო სვლა", "მაღალი SUV კომფორტი", "Maybach-ის ლაუნჯ-ინტერიერი"],
+      sort_order: 5,
+    },
+  ];
+
+  const stmt = db.prepare(`
+    INSERT INTO fleet (
+      slug, name, year, category_en, category_ru, category_ka,
+      passengers, luggage, airport_gel, hourly_gel, day_gel, extra_hour_gel,
+      image_url, description_en, description_ru, description_ka,
+      highlights_en, highlights_ru, highlights_ka, is_active, sort_order
+    ) VALUES (
+      @slug, @name, @year, @category_en, @category_ru, @category_ka,
+      @passengers, @luggage, @airport_gel, @hourly_gel, @day_gel, @extra_hour_gel,
+      @image_url, @description_en, @description_ru, @description_ka,
+      @highlights_en, @highlights_ru, @highlights_ka, 1, @sort_order
+    )
+  `);
+
+  for (const item of initialFleet) {
+    stmt.run({
+      ...item,
+      highlights_en: JSON.stringify(item.highlights_en),
+      highlights_ru: JSON.stringify(item.highlights_ru),
+      highlights_ka: JSON.stringify(item.highlights_ka),
+    });
+  }
+}
+
+function parseJsonArray(raw: unknown): string[] {
+  if (typeof raw !== "string") return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  } catch {
+    return [];
+  }
+}
+
+function mapFleetRow(row: Record<string, unknown>): FleetVehicle {
+  return {
+    id: Number(row.id),
+    slug: String(row.slug),
+    name: String(row.name),
+    year: Number(row.year),
+    category_en: String(row.category_en),
+    category_ru: String(row.category_ru),
+    category_ka: String(row.category_ka),
+    passengers: Number(row.passengers),
+    luggage: Number(row.luggage),
+    airport_gel: Number(row.airport_gel),
+    hourly_gel: Number(row.hourly_gel),
+    day_gel: Number(row.day_gel),
+    extra_hour_gel: Number(row.extra_hour_gel),
+    image_url: String(row.image_url),
+    description_en: String(row.description_en),
+    description_ru: String(row.description_ru),
+    description_ka: String(row.description_ka),
+    highlights_en: parseJsonArray(row.highlights_en),
+    highlights_ru: parseJsonArray(row.highlights_ru),
+    highlights_ka: parseJsonArray(row.highlights_ka),
+    is_active: Boolean(row.is_active),
+    sort_order: Number(row.sort_order),
+    created_at: String(row.created_at),
+  };
+}
+
+export function listFleet(includeInactive = false): FleetVehicle[] {
+  const db = getDb();
+  const query = includeInactive
+    ? "SELECT * FROM fleet ORDER BY sort_order ASC, id ASC"
+    : "SELECT * FROM fleet WHERE is_active = 1 ORDER BY sort_order ASC, id ASC";
+  const rows = db.prepare(query).all() as Record<string, unknown>[];
+  return rows.map(mapFleetRow);
+}
+
+export function getFleetById(id: number): FleetVehicle | null {
+  const db = getDb();
+  const row = db.prepare("SELECT * FROM fleet WHERE id = ?").get(id) as Record<string, unknown> | undefined;
+  return row ? mapFleetRow(row) : null;
+}
+
+export function createFleetVehicle(input: Omit<FleetVehicle, "id" | "created_at">): FleetVehicle {
+  const db = getDb();
+  const info = db
+    .prepare(`
+      INSERT INTO fleet (
+        slug, name, year, category_en, category_ru, category_ka,
+        passengers, luggage, airport_gel, hourly_gel, day_gel, extra_hour_gel,
+        image_url, description_en, description_ru, description_ka,
+        highlights_en, highlights_ru, highlights_ka, is_active, sort_order
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `)
+    .run(
+      input.slug,
+      input.name,
+      input.year,
+      input.category_en,
+      input.category_ru,
+      input.category_ka,
+      input.passengers,
+      input.luggage,
+      input.airport_gel,
+      input.hourly_gel,
+      input.day_gel,
+      input.extra_hour_gel,
+      input.image_url,
+      input.description_en,
+      input.description_ru,
+      input.description_ka,
+      JSON.stringify(input.highlights_en),
+      JSON.stringify(input.highlights_ru),
+      JSON.stringify(input.highlights_ka),
+      input.is_active ? 1 : 0,
+      input.sort_order,
+    );
+  return getFleetById(Number(info.lastInsertRowid))!;
+}
+
+export function updateFleetVehicle(id: number, patch: Partial<Omit<FleetVehicle, "id" | "created_at">>): FleetVehicle | null {
+  const existing = getFleetById(id);
+  if (!existing) return null;
+
+  const merged = { ...existing, ...patch };
+  const db = getDb();
+  db.prepare(`
+    UPDATE fleet SET
+      slug = ?, name = ?, year = ?, category_en = ?, category_ru = ?, category_ka = ?,
+      passengers = ?, luggage = ?, airport_gel = ?, hourly_gel = ?, day_gel = ?, extra_hour_gel = ?,
+      image_url = ?, description_en = ?, description_ru = ?, description_ka = ?,
+      highlights_en = ?, highlights_ru = ?, highlights_ka = ?, is_active = ?, sort_order = ?
+    WHERE id = ?
+  `).run(
+    merged.slug,
+    merged.name,
+    merged.year,
+    merged.category_en,
+    merged.category_ru,
+    merged.category_ka,
+    merged.passengers,
+    merged.luggage,
+    merged.airport_gel,
+    merged.hourly_gel,
+    merged.day_gel,
+    merged.extra_hour_gel,
+    merged.image_url,
+    merged.description_en,
+    merged.description_ru,
+    merged.description_ka,
+    JSON.stringify(merged.highlights_en),
+    JSON.stringify(merged.highlights_ru),
+    JSON.stringify(merged.highlights_ka),
+    merged.is_active ? 1 : 0,
+    merged.sort_order,
+    id,
+  );
+  return getFleetById(id);
+}
+
+export function deleteFleetVehicle(id: number): boolean {
+  const db = getDb();
+  const info = db.prepare("DELETE FROM fleet WHERE id = ?").run(id);
+  return info.changes > 0;
+}
+
+export function createBooking(input: Omit<BookingRecord, "id" | "status" | "created_at">): BookingRecord {
+  const db = getDb();
+  const info = db
+    .prepare(`
+      INSERT INTO bookings (
+        service_type, pickup, dropoff, pickup_datetime, vehicle_id, vehicle_name,
+        passengers, luggage, flight_number, meet_and_greet, full_name, phone, email,
+        notes, locale, currency, status
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'new')
+    `)
+    .run(
+      input.service_type,
+      input.pickup,
+      input.dropoff,
+      input.pickup_datetime,
+      input.vehicle_id,
+      input.vehicle_name,
+      input.passengers,
+      input.luggage,
+      input.flight_number,
+      input.meet_and_greet ? 1 : 0,
+      input.full_name,
+      input.phone,
+      input.email,
+      input.notes,
+      input.locale,
+      input.currency,
+    );
+  const row = db.prepare("SELECT * FROM bookings WHERE id = ?").get(Number(info.lastInsertRowid)) as Record<string, unknown>;
+  return { ...row, meet_and_greet: Boolean(row.meet_and_greet) } as unknown as BookingRecord;
+}
+
+export function listBookings(): BookingRecord[] {
+  const db = getDb();
+  const rows = db.prepare("SELECT * FROM bookings ORDER BY id DESC").all() as Record<string, unknown>[];
+  return rows.map((r) => ({ ...r, meet_and_greet: Boolean(r.meet_and_greet) }) as unknown as BookingRecord);
+}
+
+export function updateBookingStatus(id: number, status: RequestStatus): boolean {
+  const db = getDb();
+  const info = db.prepare("UPDATE bookings SET status = ? WHERE id = ?").run(status, id);
+  return info.changes > 0;
+}
+
+export function deleteBooking(id: number): boolean {
+  const db = getDb();
+  const info = db.prepare("DELETE FROM bookings WHERE id = ?").run(id);
+  return info.changes > 0;
+}
+
+export function createCorporateEnquiry(input: Omit<CorporateEnquiryRecord, "id" | "status" | "created_at">): CorporateEnquiryRecord {
+  const db = getDb();
+  const info = db
+    .prepare(`
+      INSERT INTO corporate_enquiries (company, contact_name, work_email, phone, monthly_rides, requirements, locale, status)
+      VALUES (?, ?, ?, ?, ?, ?, ?, 'new')
+    `)
+    .run(input.company, input.contact_name, input.work_email, input.phone, input.monthly_rides, input.requirements, input.locale);
+  return db.prepare("SELECT * FROM corporate_enquiries WHERE id = ?").get(Number(info.lastInsertRowid)) as unknown as CorporateEnquiryRecord;
+}
+
+export function listCorporateEnquiries(): CorporateEnquiryRecord[] {
+  const db = getDb();
+  return db.prepare("SELECT * FROM corporate_enquiries ORDER BY id DESC").all() as unknown as CorporateEnquiryRecord[];
+}
+
+export function updateCorporateStatus(id: number, status: RequestStatus): boolean {
+  const db = getDb();
+  const info = db.prepare("UPDATE corporate_enquiries SET status = ? WHERE id = ?").run(status, id);
+  return info.changes > 0;
+}
+
+export function createContactMessage(input: Omit<ContactMessageRecord, "id" | "status" | "created_at">): ContactMessageRecord {
+  const db = getDb();
+  const info = db
+    .prepare(`
+      INSERT INTO contact_messages (full_name, email, phone, journey, locale, status)
+      VALUES (?, ?, ?, ?, ?, 'new')
+    `)
+    .run(input.full_name, input.email, input.phone, input.journey, input.locale);
+  return db.prepare("SELECT * FROM contact_messages WHERE id = ?").get(Number(info.lastInsertRowid)) as unknown as ContactMessageRecord;
+}
+
+export function listContactMessages(): ContactMessageRecord[] {
+  const db = getDb();
+  return db.prepare("SELECT * FROM contact_messages ORDER BY id DESC").all() as unknown as ContactMessageRecord[];
+}
+
+export function updateContactStatus(id: number, status: RequestStatus): boolean {
+  const db = getDb();
+  const info = db.prepare("UPDATE contact_messages SET status = ? WHERE id = ?").run(status, id);
+  return info.changes > 0;
+}
+
+const DEFAULT_SETTINGS: SiteSettings = {
+  phone_display: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+995 595 14 01 06",
+  whatsapp_number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "995595140106",
+  contact_email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "chigladze.a@gmail.com",
+  instagram_url: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
+  tiktok_url: process.env.NEXT_PUBLIC_TIKTOK_URL || "",
+  facebook_url: process.env.NEXT_PUBLIC_FACEBOOK_URL || "",
+  cancellation_hours: "24",
+  payment_methods: "Cash (GEL / USD / EUR), Card, Corporate Invoice",
+  announcement_enabled: false,
+  announcement_text: "",
+};
+
+export function getSiteSettings(): SiteSettings {
+  const db = getDb();
+  const rows = db.prepare("SELECT key, value FROM site_settings").all() as Array<{
+    key: string;
+    value: string;
+  }>;
+  const map = new Map(rows.map((r) => [r.key, r.value]));
+  return {
+    phone_display: map.get("phone_display") ?? DEFAULT_SETTINGS.phone_display,
+    whatsapp_number: map.get("whatsapp_number") ?? DEFAULT_SETTINGS.whatsapp_number,
+    contact_email: map.get("contact_email") ?? DEFAULT_SETTINGS.contact_email,
+    instagram_url: map.get("instagram_url") ?? DEFAULT_SETTINGS.instagram_url,
+    tiktok_url: map.get("tiktok_url") ?? DEFAULT_SETTINGS.tiktok_url,
+    facebook_url: map.get("facebook_url") ?? DEFAULT_SETTINGS.facebook_url,
+    cancellation_hours: map.get("cancellation_hours") ?? DEFAULT_SETTINGS.cancellation_hours,
+    payment_methods: map.get("payment_methods") ?? DEFAULT_SETTINGS.payment_methods,
+    announcement_enabled:
+      map.has("announcement_enabled")
+        ? map.get("announcement_enabled") === "1"
+        : DEFAULT_SETTINGS.announcement_enabled,
+    announcement_text: map.get("announcement_text") ?? DEFAULT_SETTINGS.announcement_text,
+  };
+}
+
+export function updateSiteSettings(patch: Partial<SiteSettings>): SiteSettings {
+  const db = getDb();
+  const upsert = db.prepare(
+    "INSERT INTO site_settings (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+  );
+  const entries: Array<[string, string]> = [];
+  if (patch.phone_display !== undefined) entries.push(["phone_display", patch.phone_display.trim()]);
+  if (patch.whatsapp_number !== undefined) {
+    entries.push(["whatsapp_number", patch.whatsapp_number.replace(/[^\d]/g, "")]);
+  }
+  if (patch.contact_email !== undefined) entries.push(["contact_email", patch.contact_email.trim()]);
+  if (patch.instagram_url !== undefined) entries.push(["instagram_url", patch.instagram_url.trim()]);
+  if (patch.tiktok_url !== undefined) entries.push(["tiktok_url", patch.tiktok_url.trim()]);
+  if (patch.facebook_url !== undefined) entries.push(["facebook_url", patch.facebook_url.trim()]);
+  if (patch.cancellation_hours !== undefined) {
+    entries.push(["cancellation_hours", String(patch.cancellation_hours).trim()]);
+  }
+  if (patch.payment_methods !== undefined) {
+    entries.push(["payment_methods", patch.payment_methods.trim()]);
+  }
+  if (patch.announcement_enabled !== undefined) {
+    entries.push(["announcement_enabled", patch.announcement_enabled ? "1" : "0"]);
+  }
+  if (patch.announcement_text !== undefined) {
+    entries.push(["announcement_text", patch.announcement_text.trim()]);
+  }
+  for (const [k, v] of entries) {
+    upsert.run(k, v);
+  }
+  return getSiteSettings();
+}

@@ -1,0 +1,29 @@
+import type { Metadata, Viewport } from "next";
+import { SITE_CONFIG } from "@/lib/config";
+import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: "#0D0C0A",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_CONFIG.siteUrl),
+  title: "PrimeCarGeo | Luxury Mercedes-Benz Chauffeur & Airport Transfers in Georgia",
+  description:
+    "Private black Mercedes-Benz chauffeur service in Tbilisi and across Georgia. Fixed-rate TBS airport transfers, hourly hire, and private tours.",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <head>
+        <link rel="stylesheet" href="/fonts/fonts.css" />
+      </head>
+      <body className="bg-[var(--color-onyx)] text-[var(--color-ink-light)] antialiased">
+        {children}
+      </body>
+    </html>
+  );
+}

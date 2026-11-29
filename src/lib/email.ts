@@ -1,0 +1,146 @@
+import nodemailer from "nodemailer";
+import { getSiteSettings } from "./db";
+
+interface EmailPayload {
+  to?: string;
+  subject: string;
+  text: string;
+  html?: string;
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+export function renderBrandedEmailHtml(opts: {
+  eyebrow: string;
+  heading: string;
+  intro?: string;
+  rows: Array<{ label: string; value: string }>;
+  cta?: { label: string; href: string };
+  footerNote?: string;
+}): string {
+  const rowsHtml = opts.rows
+    .filter((r) => r.value && r.value !== "-")
+    .map(
+      (r) => `
+      <tr>
+        <td style="padding:12px 0;border-bottom:1px solid #26221c;color:#a8a095;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;width:36%;vertical-align:top;">
+          ${escapeHtml(r.label)}
+        </td>
+        <td style="padding:12px 0;border-bottom:1px solid #26221c;color:#f6f2eb;font-size:14px;line-height:1.5;vertical-align:top;">
+          ${escapeHtml(r.value)}
+        </td>
+      </tr>`,
+    )
+    .join("");
+
+  const ctaHtml = opts.cta
+    ? `<div style="margin-top:28px;">
+        <a href="${escapeHtml(opts.cta.href)}" style="display:inline-block;background:#bf9850;color:#0d0c0a;text-decoration:none;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;padding:14px 26px;">
+          ${escapeHtml(opts.cta.label)}
+        </a>
+      </div>`
+    : "";
+
+  return `<!doctype html>
+<html lang="en">
+<body style="margin:0;padding:0;background:#0d0c0a;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f6f2eb;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0d0c0a;padding:36px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#161410;border:1px solid #2c261d;">
+          <tr>
+            <td style="padding:28px 32px;border-bottom:1px solid #2c261d;">
+              <span style="font-family:Georgia,'Times New Roman',serif;font-size:24px;letter-spacing:0.04em;color:#f6f2eb;">
+                PrimeCar<span style="color:#bf9850;">Geo</span>
+              </span>
+              <span style="float:right;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#a8a095;padding-top:8px;">
+                Tbilisi · Georgia
+              </span>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:32px;">
+              <p style="margin:0 0 8px 0;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#bf9850;">
+                ${escapeHtml(opts.eyebrow)}
+              </p>
+              <h1 style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:400;line-height:1.2;color:#f6f2eb;">
+                ${escapeHtml(opts.heading)}
+              </h1>
+              ${
+                opts.intro
+                  ? `<p style="margin:0 0 24px 0;font-size:14px;line-height:1.65;color:#c7c0b5;">${escapeHtml(opts.intro)}</p>`
+                  : ""
+              }
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-top:1px solid #26221c;">
+                ${rowsHtml}
+              </table>
+              ${ctaHtml}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:20px 32px;border-top:1px solid #2c261d;background:#0d0c0a;font-size:12px;color:#7a7368;line-height:1.5;">
+              ${escapeHtml(
+                opts.footerNote ||
+                  "PrimeCarGeo Private Chauffeur · Confirmed in writing prior to dispatch · 24/7 Concierge",
+              )}
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`;
+}
+
+export async function sendNotificationEmail({ to, subject, text, html }: EmailPayload): Promise<void> {
+  const settings = getSiteSettings();
+  const recipient = to || process.env.EMAIL_TO || settings.contact_email || "chigladze.a@gmail.com";
+  const from = process.env.EMAIL_FROM || "PrimeCarGeo Concierge <noreply@primecargeo.ge>";
+  const resendKey = process.env.RESEND_API_KEY;
+
+  if (resendKey) {
+    try {
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${resendKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ from, to: [recipient], subject, text, ...(html ? { html } : {}) }),
+      });
+      if (!res.ok) {
+        console.warn("[email] Resend returned status", res.status);
+      }
+      return;
+    } catch (err) {
+      console.warn("[email] Resend failed:", err);
+    }
+  }
+
+  const smtpHost = process.env.SMTP_HOST;
+  if (smtpHost) {
+    try {
+      const transporter = nodemailer.createTransport({
+        host: smtpHost,
+        port: Number(process.env.SMTP_PORT || 587),
+        secure: Number(process.env.SMTP_PORT || 587) === 465,
+        auth: process.env.SMTP_USER
+          ? { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS || "" }
+          : undefined,
+      });
+      await transporter.sendMail({ from, to: recipient, subject, text, ...(html ? { html } : {}) });
+      return;
+    } catch (err) {
+      console.warn("[email] SMTP failed:", err);
+    }
+  }
+
+  console.info(`[notification -> ${recipient}] ${subject}\n${text}`);
+}
