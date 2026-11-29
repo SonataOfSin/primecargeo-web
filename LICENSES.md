@@ -34,18 +34,18 @@ All fonts are self-hosted locally in `public/fonts/` so zero visitor IP addresse
 
 ---
 
-## 3. Photography & Media Assets (`public/images/`) — ACTION REQUIRED BEFORE LAUNCH
+## 3. Photography & Media Assets (`public/images/`)
 
-Per `PrimeCarGeo Wix Website Brief.docx`, the bundled starter photographs in `public/images/` were carried over from the prototype archive without recorded commercial licenses and **must be replaced or licensed prior to public launch**:
-
-| File | Audit Finding | Pre-Launch Action |
+| File | Source & License Status | Notes |
 | :--- | :--- | :--- |
-| `public/images/dest-tbilisi.jpg` | Contains EXIF `Copyright: Vyacheslav Argenberg` (commonly distributed under CC BY 4.0 / CC BY-SA via Wikimedia Commons, `vasiliev-photo`). | Either replace with owned/licensed photography OR verify exact CC license and display visible creator credit + license link. |
-| `public/images/fleet-maybach.jpg` | Unrecorded license; foreign street signage; camera GPS/EXIF metadata stripped during audit; currently reused as placeholder for Maybach EQS 680 SUV. | Replace via `/admin` → **Fleet Manager** with owned photography of your black Maybach S-Class & EQS 680 SUV. |
-| `public/images/fleet-sclass.jpg` | Unrecorded license; foreign street signage. | Replace via `/admin` → **Fleet Manager** with owned photography of your black S-Class. |
-| `public/images/fleet-vclass.jpg` | Unrecorded license; dark grey vehicle with German plate. | Replace via `/admin` → **Fleet Manager** with owned photography of your black 2026 V-Class. |
-| `public/images/hero-vclass.jpg` | Flagged in brief as possibly AI-generated / older generation; reused on 2025 V-Class. | Replace with real Tbilisi night photography of your black V-Class. |
-| `public/images/dest-kazbegi.jpg`, `dest-kakheti.jpg`, `dest-borjomi.jpg`, `dest-batumi.jpg` | Unrecorded source/license. | Replace with owned Georgia photography or licensed Unsplash/Pexels/stock imagery with recorded URLs here. |
+| `public/images/fleet-sclass.jpg` | Owner-provided Google Drive (`მანქანების სურათები`) | Real black Mercedes-Benz S-Class W223 exterior; EXIF metadata stripped. |
+| `public/images/fleet-maybach.jpg` | Owner-provided Google Drive (`მანქანების სურათები`) | Real black Mercedes-Maybach S-Class Z223 exterior; EXIF metadata stripped. |
+| `public/images/fleet-vclass-2026.jpg` | Owner-provided Google Drive (`მანქანების სურათები`) | Real black 2026 Mercedes-Benz V-Class side profile; EXIF metadata stripped. |
+| `public/images/fleet-vclass-2025.jpg` | Owner-provided Google Drive (`მანქანების სურათები`) | Real black 2025 Mercedes-Benz V-Class exterior (`FF-010-WW`); EXIF metadata stripped. |
+| `public/images/fleet-maybach-eqs.jpg` | AI-generated bespoke asset (PrimeCarGeo) | Generated specifically for the 2026 Mercedes-Maybach EQS 680 SUV listing until owner photos are uploaded. |
+| `public/images/hero-vclass.jpg` | AI-generated bespoke asset (PrimeCarGeo) | Generated specifically for the Tbilisi dusk hero banner until owner night photos are uploaded. |
+| `public/images/dest-tbilisi.jpg` | Contains EXIF `Copyright: Vyacheslav Argenberg` (commonly distributed under CC BY 4.0 / CC BY-SA via Wikimedia Commons, `vasiliev-photo`). | Either replace with owned/licensed photography OR verify exact CC license and display visible creator credit + license link before launch. |
+| `public/images/dest-kazbegi.jpg`, `dest-kakheti.jpg`, `dest-borjomi.jpg`, `dest-batumi.jpg` | Unrecorded source/license from initial brief archive. | Replace with owned Georgia photography or licensed Unsplash/Pexels/stock imagery with recorded URLs here before launch. |
 
 ---
 

@@ -260,7 +260,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 200,
       day_gel: 1350,
       extra_hour_gel: 135,
-      image_url: "/images/fleet-vclass.jpg",
+      image_url: "/images/fleet-vclass-2026.jpg",
       description_en:
         "Our newest-generation black V-Class with spacious seating and luggage room — built for families, delegations, and mountain tours across Georgia.",
       description_ru:
@@ -285,7 +285,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 200,
       day_gel: 1350,
       extra_hour_gel: 135,
-      image_url: "/images/hero-vclass.jpg",
+      image_url: "/images/fleet-vclass-2025.jpg",
       description_en:
         "Immaculate 2025 black Mercedes-Benz V-Class offering the same fixed tariff, bottled water, onboard Wi-Fi, and full airport meet & greet.",
       description_ru:
@@ -310,7 +310,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 300,
       day_gel: 2500,
       extra_hour_gel: 250,
-      image_url: "/images/fleet-maybach.jpg",
+      image_url: "/images/fleet-maybach-eqs.jpg",
       description_en:
         "All-electric Maybach flagship SUV in black — commanding ride height, zero-emission cabin silence, and flagship chauffeur service.",
       description_ru:
