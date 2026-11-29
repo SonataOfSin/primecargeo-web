@@ -3,7 +3,7 @@ export const SITE_CONFIG = {
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://primecargeo.ge").replace(/\/$/, ""),
   whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "995595140106",
   phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+995 595 14 01 06",
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "chigladze.a@gmail.com",
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "booking@primecargeo.ge",
   socials: {
     instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
     tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || "",

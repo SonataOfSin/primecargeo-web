@@ -188,8 +188,42 @@ export function getDb(): DatabaseSync {
   `);
 
   seedFleetIfEmpty(db);
+  migrateDefaultVClassDifferentiation(db);
   dbInstance = db;
   return db;
+}
+
+function migrateDefaultVClassDifferentiation(db: DatabaseSync) {
+  // Only updates untouched legacy seed copy; leaves any admin-edited descriptions intact.
+  db.prepare(
+    `UPDATE fleet SET
+      category_en = '2026 Facelift',
+      category_ru = 'Рестайлинг 2026',
+      category_ka = '2026 რესტაილინგი',
+      description_en = 'Our newest 2026 facelift black V-Class with refreshed MBUX cockpit, ambient cabin lighting, and generous luggage bay — built for families, delegations, and mountain tours.',
+      description_ru = 'Обновлённый чёрный V-Class 2026 года с новым салоном MBUX, атмосферной подсветкой и вместительным багажником — для семей, делегаций и горных маршрутов.',
+      description_ka = 'განახლებული 2026 წლის შავი V-Class ახალი MBUX სალონით, ატმოსფერული განათებითა და ტევადი საბარგულით — იდეალურია ოჯახებისა და დელეგაციებისთვის.',
+      highlights_en = '["2026 facelift cabin & MBUX","Up to 7 guests · 7 large bags","Ideal for Caucasus & wine routes"]',
+      highlights_ru = '["Обновлённый салон 2026 и MBUX","До 7 гостей · 7 чемоданов","Комфорт на горных маршрутах"]',
+      highlights_ka = '["2026 წლის განახლებული MBUX სალონი","7 სტუმრამდე · 7 ჩემოდანი","საუკეთესო კავკასიონის მარშრუტებზე"]'
+    WHERE slug = 'mercedes-benz-v-class-2026'
+      AND category_en = 'Signature'`,
+  ).run();
+
+  db.prepare(
+    `UPDATE fleet SET
+      category_en = '2025 Classic · 2nd Unit',
+      category_ru = 'Классика 2025 · 2-й борт',
+      category_ka = '2025 კლასიკა · მე-2 ერთეული',
+      description_en = 'Our second black 7-seat V-Class (2025 model year) offered at the exact same tariff — giving groups higher availability and allowing two-van convoys for delegations up to 14 guests.',
+      description_ru = 'Второй чёрный 7-местный V-Class (2025 модельного года) по тому же тарифу — обеспечивает высокую доступность и позволяет подавать два минивэна для групп до 14 гостей.',
+      description_ka = 'მეორე შავი 7-ადგილიანი V-Class (2025 წლის მოდელი) იმავე ტარიფით — მეტი ხელმისაწვდომობისა და 14 სტუმრამდე დელეგაციების ორი ავტომობილით მომსახურებისთვის.',
+      highlights_en = '["Second 7-seat unit · same fixed tariff","Pair with 2026 V-Class for up to 14 guests","Wi-Fi, chilled water & airport meet-and-greet"]',
+      highlights_ru = '["Второй 7-местный борт · единый тариф","В паре с V-Class 2026 — до 14 гостей","Wi-Fi, вода и встреча в аэропорту"]',
+      highlights_ka = '["მეორე 7-ადგილიანი ერთეული · იგივე ტარიფი","2026 V-Class-თან ერთად — 14 სტუმრამდე","Wi-Fi, წყალი და აეროპორტში დახვედრა"]'
+    WHERE slug = 'mercedes-benz-v-class-2025'
+      AND category_en = 'Signature'`,
+  ).run();
 }
 
 function seedFleetIfEmpty(db: DatabaseSync) {
@@ -251,9 +285,9 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       slug: "mercedes-benz-v-class-2026",
       name: "Mercedes-Benz V-Class",
       year: 2026,
-      category_en: "Signature",
-      category_ru: "Флагман",
-      category_ka: "ფლაგმანი",
+      category_en: "2026 Facelift",
+      category_ru: "Рестайлинг 2026",
+      category_ka: "2026 რესტაილინგი",
       passengers: 7,
       luggage: 7,
       airport_gel: 350,
@@ -262,23 +296,23 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       extra_hour_gel: 135,
       image_url: "/images/fleet-vclass-2026.jpg",
       description_en:
-        "Our newest-generation black V-Class with spacious seating and luggage room — built for families, delegations, and mountain tours across Georgia.",
+        "Our newest 2026 facelift black V-Class with refreshed MBUX cockpit, ambient cabin lighting, and generous luggage bay — built for families, delegations, and mountain tours.",
       description_ru:
-        "Чёрный V-Class нового поколения с просторным салоном и большим багажником — идеален для семей, делегаций и туров по всей Грузии.",
+        "Обновлённый чёрный V-Class 2026 года с новым салоном MBUX, атмосферной подсветкой и вместительным багажником — для семей, делегаций и горных маршрутов.",
       description_ka:
-        "ახალი თაობის შავი V-Class ფართო სალონითა და ტევადი საბარგულით — იდეალურია ოჯახებისთვის, დელეგაციებისა და საქართველოს ტურებისთვის.",
-      highlights_en: ["Up to 7 passengers", "Generous luggage bay", "Ideal for Caucasus routes"],
-      highlights_ru: ["До 7 пассажиров", "Вместительный багажный отсек", "Комфорт на горных маршрутах"],
-      highlights_ka: ["7 მგზავრამდე ტევადობა", "ფართო საბარგო სივრცე", "საუკეთესო კავკასიონის მარშრუტებზე"],
+        "განახლებული 2026 წლის შავი V-Class ახალი MBUX სალონით, ატმოსფერული განათებითა და ტევადი საბარგულით — იდეალურია ოჯახებისა და დელეგაციებისთვის.",
+      highlights_en: ["2026 facelift cabin & MBUX", "Up to 7 guests · 7 large bags", "Ideal for Caucasus & wine routes"],
+      highlights_ru: ["Обновлённый салон 2026 и MBUX", "До 7 гостей · 7 чемоданов", "Комфорт на горных маршрутах"],
+      highlights_ka: ["2026 წლის განახლებული MBUX სალონი", "7 სტუმრამდე · 7 ჩემოდანი", "საუკეთესო კავკასიონის მარშრუტებზე"],
       sort_order: 3,
     },
     {
       slug: "mercedes-benz-v-class-2025",
       name: "Mercedes-Benz V-Class",
       year: 2025,
-      category_en: "Signature",
-      category_ru: "Флагман",
-      category_ka: "ფლაგმანი",
+      category_en: "2025 Classic · 2nd Unit",
+      category_ru: "Классика 2025 · 2-й борт",
+      category_ka: "2025 კლასიკა · მე-2 ერთეული",
       passengers: 7,
       luggage: 7,
       airport_gel: 350,
@@ -287,14 +321,26 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       extra_hour_gel: 135,
       image_url: "/images/fleet-vclass-2025.jpg",
       description_en:
-        "Immaculate 2025 black Mercedes-Benz V-Class offering the same fixed tariff, bottled water, onboard Wi-Fi, and full airport meet & greet.",
+        "Our second black 7-seat V-Class (2025 model year) offered at the exact same tariff — giving groups higher availability and allowing two-van convoys for delegations up to 14 guests.",
       description_ru:
-        "Безупречный чёрный Mercedes-Benz V-Class 2025 года с единым фиксированным тарифом, водой, Wi-Fi и встречей в аэропорту с табличкой.",
+        "Второй чёрный 7-местный V-Class (2025 модельного года) по тому же тарифу — обеспечивает высокую доступность и позволяет подавать два минивэна для групп до 14 гостей.",
       description_ka:
-        "დახვეწილი 2025 წლის შავი Mercedes-Benz V-Class იმავე ფიქსირებული ტარიფით, წყლით, Wi-Fi-თ და აეროპორტში დახვედრის სერვისით.",
-      highlights_en: ["Up to 7 passengers", "Wi-Fi & bottled water", "Fixed Tbilisi airport tariff"],
-      highlights_ru: ["До 7 пассажиров", "Wi-Fi и вода в салоне", "Фиксированный тариф в Тбилиси"],
-      highlights_ka: ["7 მგზავრამდე ტევადობა", "Wi-Fi და წყალი სალონში", "თბილისის აეროპორტის ფიქსირებული ტარიფი"],
+        "მეორე შავი 7-ადგილიანი V-Class (2025 წლის მოდელი) იმავე ტარიფით — მეტი ხელმისაწვდომობისა და 14 სტუმრამდე დელეგაციების ორი ავტომობილით მომსახურებისთვის.",
+      highlights_en: [
+        "Second 7-seat unit · same fixed tariff",
+        "Pair with 2026 V-Class for up to 14 guests",
+        "Wi-Fi, chilled water & airport meet-and-greet",
+      ],
+      highlights_ru: [
+        "Второй 7-местный борт · единый тариф",
+        "В паре с V-Class 2026 — до 14 гостей",
+        "Wi-Fi, вода и встреча в аэропорту",
+      ],
+      highlights_ka: [
+        "მეორე 7-ადგილიანი ერთეული · იგივე ტარიფი",
+        "2026 V-Class-თან ერთად — 14 სტუმრამდე",
+        "Wi-Fi, წყალი და აეროპორტში დახვედრა",
+      ],
       sort_order: 4,
     },
     {
@@ -581,7 +627,7 @@ export function updateContactStatus(id: number, status: RequestStatus): boolean 
 const DEFAULT_SETTINGS: SiteSettings = {
   phone_display: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+995 595 14 01 06",
   whatsapp_number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "995595140106",
-  contact_email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "chigladze.a@gmail.com",
+  contact_email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "booking@primecargeo.ge",
   instagram_url: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
   tiktok_url: process.env.NEXT_PUBLIC_TIKTOK_URL || "",
   facebook_url: process.env.NEXT_PUBLIC_FACEBOOK_URL || "",

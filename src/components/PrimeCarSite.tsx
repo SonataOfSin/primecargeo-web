@@ -123,9 +123,12 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
           <DestinationsSection
             locale={locale}
             dict={dict}
-            onSelectRoute={(from, to) =>
+            onSelectRoute={(from, to, destId) =>
               jumpToBooking({
-                serviceType: dict.booking.services.tour,
+                serviceType:
+                  destId === "tbilisi"
+                    ? dict.booking.services.airport
+                    : dict.booking.services.tour,
                 pickup: from,
                 dropoff: to,
               })

@@ -52,6 +52,7 @@ export function BookingSection({
   const [dropoff, setDropoff] = useState(dict.booking.fields.toDefault);
   const [pickupDatetime, setPickupDatetime] = useState("");
   const [vehicleId, setVehicleId] = useState<number>(vehicles[0]?.id ?? 0);
+  const [hasChosenVehicle, setHasChosenVehicle] = useState(false);
   const [passengers, setPassengers] = useState(2);
   const [luggage, setLuggage] = useState(2);
   const [hours, setHours] = useState(3);
@@ -87,6 +88,7 @@ export function BookingSection({
     if (prefill.dropoff) setDropoff(prefill.dropoff);
     if (prefill.vehicleId) {
       setVehicleId(prefill.vehicleId);
+      setHasChosenVehicle(true);
     }
     setStep(1);
   }, [prefill]);
@@ -96,26 +98,74 @@ export function BookingSection({
     [vehicles, vehicleId],
   );
 
+  const hourUnit = locale === "ru" ? "ч" : locale === "ka" ? "სთ" : "h";
+
+  const eaLabel =
+    locale === "ru"
+      ? "Бронирую для гостя / руководителя (ассистент или отель)"
+      : locale === "ka"
+        ? "ვჯავშნი სტუმრის ან ხელმძღვანელის სახელით (ასისტენტი / სასტუმრო)"
+        : "Booking on behalf of a guest or executive (EA / hotel concierge)";
+
+  const guestNameLabel =
+    locale === "ru"
+      ? "Имя и фамилия пассажира"
+      : locale === "ka"
+        ? "მგზავრის სახელი და გვარი"
+        : "Passenger / Guest full name";
+
+  const durationLabel =
+    locale === "ru"
+      ? "Длительность (часов)"
+      : locale === "ka"
+        ? "ხანგრძლივობა (საათი)"
+        : "Duration (hours)";
+
+  const perVehicleBadge =
+    locale === "ru"
+      ? "Цена за автомобиль, не за место · Подтверждается письменно"
+      : locale === "ka"
+        ? "ფასი მთელ ავტომობილზე და არა ადგილზე · დასტურდება წერილობით"
+        : "Priced per vehicle, never per seat · Confirmed in writing";
+
   const vehicleDisplayName = selectedVehicle
     ? `${selectedVehicle.year} ${selectedVehicle.name}`
     : "Mercedes-Benz";
 
   function buildWhatsAppUrl(): string {
     const t = dict.booking.whatsappTemplate;
+    const chosenVehicleText =
+      hasChosenVehicle || step >= 2 ? vehicleDisplayName : t.vehicleNotChosen;
+    const serviceSummary =
+      serviceType === dict.booking.services.hourly
+        ? `${serviceType} (${hours} ${hourUnit})`
+        : serviceType;
     const message = [
       t.intro,
-      `• ${t.vehicle}: ${vehicleDisplayName}`,
-      `• ${t.pickup}: ${pickup || "-"}`,
-      `• ${t.dropoff}: ${dropoff || "-"}`,
-      `• ${t.when}: ${pickupDatetime || "-"}`,
+      `• ${t.service}: ${serviceSummary}`,
+      `• ${t.vehicle}: ${chosenVehicleText}`,
+      `• ${t.pickup}: ${pickup.trim()}`,
+      `• ${t.dropoff}: ${dropoff.trim()}`,
+      `• ${t.when}: ${pickupDatetime.replace("T", " ")}`,
       `• ${t.passengers}: ${passengers}`,
-      flightNumber ? `• ${dict.booking.fields.flight}: ${flightNumber}` : "",
-      fullName ? `• ${dict.booking.fields.fullName}: ${fullName}` : "",
+      `• ${t.luggage}: ${luggage}`,
+      flightNumber.trim() ? `• ${dict.booking.fields.flight}: ${flightNumber.trim()}` : "",
+      fullName.trim() ? `• ${dict.booking.fields.fullName}: ${fullName.trim()}` : "",
+      bookingForGuest && guestName.trim() ? `• ${guestNameLabel}: ${guestName.trim()}` : "",
+      notes.trim() ? `• ${dict.booking.fields.notes}: ${notes.trim()}` : "",
       t.closing,
     ]
       .filter(Boolean)
       .join("\n");
     return `https://wa.me/${settings.whatsapp_number || SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  }
+
+  function handleWhatsAppBooking() {
+    if (!validateStep1()) {
+      setStep(1);
+      return;
+    }
+    window.open(buildWhatsAppUrl(), "_blank", "noopener,noreferrer");
   }
 
   function validateStep1(): boolean {
@@ -150,6 +200,7 @@ export function BookingSection({
       return;
     }
     if (step === 2) {
+      setHasChosenVehicle(true);
       setError("");
       setErrorField("");
       setStep(3);
@@ -231,53 +282,58 @@ export function BookingSection({
   }
 
   const isHourlySelected = serviceType === dict.booking.services.hourly;
+  const isAirportSelected = serviceType === dict.booking.services.airport;
+  const isCitySelected = serviceType === dict.booking.services.city;
+  const routeText = `${pickup} ${dropoff}`;
+  const isNonTbsAirport = /\b(kut|bus)\b|kutaisi|кутаис|ქუთაის|batumi|батум|ბათუმ/i.test(routeText);
+  const isBatumiRoute = /batumi|батум|ბათუმ/i.test(routeText);
 
   const referenceTariffText = useMemo(() => {
     if (!selectedVehicle) return dict.booking.summary.onRequest;
-    const isAirport = serviceType === dict.booking.services.airport;
-    if (isAirport) {
-      return `${formatMoney(selectedVehicle.airport_gel, currency, rates)} (${dict.airport.oneWay})`;
+    if (isAirportSelected) {
+      if (isNonTbsAirport) return dict.booking.summary.onRequest;
+      return `${formatMoney(selectedVehicle.airport_gel, currency, rates)} (TBS · ${dict.airport.oneWay})`;
     }
     if (isHourlySelected) {
-      const totalGel =
-        hours >= 8
-          ? selectedVehicle.day_gel + Math.max(0, hours - 9) * selectedVehicle.extra_hour_gel
-          : selectedVehicle.hourly_gel * hours;
-      return `${formatMoney(totalGel, currency, rates)} (${hours} h)`;
+      const hourlyTotal = selectedVehicle.hourly_gel * hours;
+      const dayTotal =
+        selectedVehicle.day_gel + Math.max(0, hours - 9) * selectedVehicle.extra_hour_gel;
+      const totalGel = hours <= 9 ? Math.min(hourlyTotal, dayTotal) : dayTotal;
+      return `${formatMoney(totalGel, currency, rates)} (${hours} ${hourUnit})`;
+    }
+    if (isCitySelected || isBatumiRoute) {
+      return dict.booking.summary.onRequest;
     }
     return `${formatMoney(selectedVehicle.day_gel, currency, rates)} (${dict.fleet.dayHours}) · ${dict.booking.summary.onRequest}`;
-  }, [selectedVehicle, serviceType, isHourlySelected, hours, dict, currency, rates]);
+  }, [
+    selectedVehicle,
+    isAirportSelected,
+    isNonTbsAirport,
+    isHourlySelected,
+    isCitySelected,
+    isBatumiRoute,
+    hours,
+    hourUnit,
+    dict,
+    currency,
+    rates,
+  ]);
 
-  const eaLabel =
-    locale === "ru"
-      ? "Бронирую для гостя / руководителя (ассистент или отель)"
-      : locale === "ka"
-        ? "ვჯავშნი სტუმრის ან ხელმძღვანელის სახელით (ასისტენტი / სასტუმრო)"
-        : "Booking on behalf of a guest or executive (EA / hotel concierge)";
-
-  const guestNameLabel =
-    locale === "ru"
-      ? "Имя и фамилия пассажира"
-      : locale === "ka"
-        ? "მგზავრის სახელი და გვარი"
-        : "Passenger / Guest full name";
-
-  const durationLabel =
-    locale === "ru"
-      ? "Длительность (часов)"
-      : locale === "ka"
-        ? "ხანგრძლივობა (საათი)"
-        : "Duration (hours)";
-
-  const perVehicleBadge =
-    locale === "ru"
-      ? "Цена за автомобиль, не за место · Подтверждается письменно"
-      : locale === "ka"
-        ? "ფასი მთელ ავტომობილზე და არა ადგილზე · დასტურდება წერილობით"
-        : "Priced per vehicle, never per seat · Confirmed in writing";
+  function formatVehicleOptionRate(v: FleetVehicle): string {
+    if (isAirportSelected && !isNonTbsAirport) {
+      return `${formatMoney(v.airport_gel, currency, rates)} TBS`;
+    }
+    if (isHourlySelected) {
+      return `${formatMoney(v.hourly_gel, currency, rates)}/${hourUnit}`;
+    }
+    if (isCitySelected || isNonTbsAirport || isBatumiRoute) {
+      return `${formatMoney(v.day_gel, currency, rates)} ${dict.pricing.perDaySuffix}`;
+    }
+    return `${formatMoney(v.day_gel, currency, rates)} (${dict.fleet.dayHours})`;
+  }
 
   return (
-    <section id="book" className="border-t border-white/10 bg-[var(--color-onyx)] py-24 sm:py-32">
+    <section id="book" className="border-t border-white/10 bg-[var(--color-onyx)] py-16 sm:py-24">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="mb-12 grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -369,6 +425,7 @@ export function BookingSection({
                   onClick={() => {
                     setSubmittedName(null);
                     setStep(1);
+                    setHasChosenVehicle(false);
                     setNotes("");
                     setToast("");
                   }}
@@ -381,7 +438,19 @@ export function BookingSection({
           ) : (
             <form onSubmit={handleSubmit} noValidate className="p-5 sm:p-10">
               {step === 1 && (
-                <div className="fade-in-soft grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+                <div className="fade-in-soft space-y-5">
+                  {hasChosenVehicle && selectedVehicle && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 border border-[#BF9850]/35 bg-[var(--color-onyx)] px-4 py-2.5 text-xs">
+                      <span className="text-[var(--color-ink-muted-dark)]">
+                        {dict.booking.summary.vehicle}:{" "}
+                        <strong className="font-medium text-[var(--color-gold)]">{vehicleDisplayName}</strong>
+                      </span>
+                      <span className="font-mono-tabular text-[var(--color-ink-secondary-dark)]">
+                        {selectedVehicle.passengers} {dict.fleet.pax} · {selectedVehicle.luggage} {dict.fleet.bags}
+                      </span>
+                    </div>
+                  )}
+                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                   <div>
                     <label
                       htmlFor="book-service"
@@ -475,6 +544,7 @@ export function BookingSection({
                       id="book-datetime"
                       name="pickupDatetime"
                       type="datetime-local"
+                      required
                       aria-invalid={errorField === "date"}
                       aria-describedby={errorField === "date" ? "booking-form-error" : undefined}
                       value={pickupDatetime}
@@ -489,6 +559,7 @@ export function BookingSection({
                         errorField === "date" ? "border-[var(--color-error)]" : "border-white/15"
                       }`}
                     />
+                  </div>
                   </div>
                 </div>
               )}
@@ -508,12 +579,15 @@ export function BookingSection({
                           id="book-vehicle"
                           name="vehicleId"
                           value={vehicleId}
-                          onChange={(e) => setVehicleId(Number(e.target.value))}
+                          onChange={(e) => {
+                            setVehicleId(Number(e.target.value));
+                            setHasChosenVehicle(true);
+                          }}
                           className="custom-select h-12 w-full appearance-none border border-white/15 bg-[var(--color-onyx)] pr-10 pl-3.5 text-sm leading-normal text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
                         >
                           {vehicles.map((v) => (
                             <option key={v.id} value={v.id}>
-                              {v.year} {v.name} — {formatMoney(v.airport_gel, currency, rates)} ({v.passengers} pax)
+                              {v.year} {v.name} — {formatVehicleOptionRate(v)} ({v.passengers} {dict.fleet.pax} · {v.luggage} {dict.fleet.bags})
                             </option>
                           ))}
                         </select>
@@ -600,7 +674,7 @@ export function BookingSection({
                           >
                             {[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((h) => (
                               <option key={h} value={h}>
-                                {h} h
+                                {h} {hourUnit}
                               </option>
                             ))}
                           </select>
@@ -905,15 +979,14 @@ export function BookingSection({
               )}
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={handleWhatsAppBooking}
                   className="inline-flex h-12 items-center gap-2.5 border border-white/20 px-5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] sm:px-6"
                 >
                   <MessageCircle className="h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
                   {dict.booking.buttons.whatsapp}
-                </a>
+                </button>
 
                 <div className="flex items-center gap-3">
                   {step > 1 && (

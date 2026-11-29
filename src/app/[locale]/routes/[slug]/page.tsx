@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
-import { getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
+import { formatPaymentMethods, getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
 import { getRouteGuide, ROUTE_GUIDES } from "@/lib/routes-content";
 
 export const dynamic = "force-dynamic";
@@ -67,9 +67,10 @@ export default async function RouteGuidePage({
   const vehicles = listFleet(false);
   const settings = getSiteSettings();
 
-  const waHref = `https://wa.me/${settings.whatsapp_number}?text=${encodeURIComponent(
+  const waHref = `https://wa.me/${settings.whatsapp_number || SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
     `${dict.booking.whatsappTemplate.quickAsk} (${copy.title})`,
   )}`;
+  const hourUnit = locale === "ru" ? "ч" : locale === "ka" ? "სთ" : "h";
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -194,25 +195,32 @@ export default async function RouteGuidePage({
                 {dict.pricing.eyebrow}
               </p>
               <div className="mt-5 divide-y divide-white/10 border-t border-white/10">
-                {vehicles.map((v) => (
-                  <div key={v.id} className="py-4">
-                    <div className="flex items-baseline justify-between gap-2">
-                      <p className="font-display text-xl text-[#F6F2EB]">
-                        {v.year} {v.name}
+                {vehicles.map((v) => {
+                  const category =
+                    locale === "ru" ? v.category_ru : locale === "ka" ? v.category_ka : v.category_en;
+                  return (
+                    <div key={v.id} className="py-4">
+                      <div className="flex items-baseline justify-between gap-2">
+                        <div>
+                          <p className="font-display text-xl text-[#F6F2EB]">
+                            {v.year} {v.name}
+                          </p>
+                          <p className="text-[11px] text-[#A8A095]">{category}</p>
+                        </div>
+                        <span className="font-mono-tabular shrink-0 text-xs text-[#A8A095]">
+                          {v.passengers} {dict.fleet.pax} · {v.luggage} {dict.fleet.bags}
+                        </span>
+                      </div>
+                      <p className="font-mono-tabular mt-1.5 text-xs text-[#C7C0B5]">
+                        TBS: <span className="text-[#BF9850]">{v.airport_gel} ₾</span> · {dict.fleet.dayLabel}:{" "}
+                        {v.day_gel.toLocaleString("en-US")} ₾ · +{v.extra_hour_gel} ₾/{hourUnit}
                       </p>
-                      <span className="text-xs text-[#A8A095]">
-                        {v.passengers} {dict.fleet.pax}
-                      </span>
                     </div>
-                    <p className="mt-1 text-xs text-[#C7C0B5]">
-                      TBS: <span className="text-[#BF9850]">{v.airport_gel} ₾</span> · {dict.fleet.dayLabel}:{" "}
-                      {v.day_gel.toLocaleString("en-US")} ₾
-                    </p>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
               <p className="mt-4 text-xs text-[#7A7368]">
-                {settings.payment_methods} · {settings.phone_display}
+                {formatPaymentMethods(settings.payment_methods, locale)} · {settings.phone_display}
               </p>
             </div>
           </aside>

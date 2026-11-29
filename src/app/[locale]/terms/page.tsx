@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
-import { getDictionary, isValidLocale } from "@/lib/i18n";
+import { formatPaymentMethods, getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -19,7 +20,34 @@ export async function generateMetadata({
       : locale === "ka"
         ? "მომსახურების პირობები | PrimeCarGeo"
         : "Terms of Service | PrimeCarGeo";
-  return { title };
+  const description =
+    locale === "ru"
+      ? "Условия бронирования, ожидания, отмены и оплаты частного автосервиса с водителем PrimeCarGeo в Грузии."
+      : locale === "ka"
+        ? "PrimeCarGeo-ს პერსონალური მძღოლის სერვისის დაჯავშნის, ლოდინის, გაუქმებისა და ანგარიშსწორების პირობები."
+        : "Booking confirmation, waiting time, cancellation, payment, and transport terms for PrimeCarGeo private chauffeur service in Georgia.";
+  const url = `${SITE_CONFIG.siteUrl}/${locale}/terms`;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${SITE_CONFIG.siteUrl}/en/terms`,
+        ru: `${SITE_CONFIG.siteUrl}/ru/terms`,
+        ka: `${SITE_CONFIG.siteUrl}/ka/terms`,
+        "x-default": `${SITE_CONFIG.siteUrl}/en/terms`,
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: LOCALE_META[locale].ogLocale,
+      url,
+      title,
+      description,
+    },
+  };
 }
 
 export default async function TermsPage({
@@ -32,91 +60,188 @@ export default async function TermsPage({
 
   const dict = getDictionary(locale);
   const settings = getSiteSettings();
+  const paymentMethods = formatPaymentMethods(settings.payment_methods, locale);
+  const cancelHours = settings.cancellation_hours || "24";
 
-  const heading =
+  const copy =
     locale === "ru"
-      ? "Условия обслуживания"
+      ? {
+          heading: "Условия обслуживания",
+          updated: "Обновлено: 29 ноября 2026",
+          operatorTitle: "Оператор и реквизиты обслуживания",
+          serviceLabel: "Оператор",
+          serviceValue: "PrimeCarGeo — частный автосервис с водителем",
+          baseLabel: "Базирование",
+          baseValue: "Тбилиси, Грузия (работаем по всей стране)",
+          contactLabel: "Диспетчерская 24/7",
+          lawLabel: "Применимое право",
+          lawValue: "Законодательство Грузии",
+          sections: [
+            {
+              heading: "1. Заявки и письменное подтверждение",
+              body: "Отправка формы бронирования, корпоративного запроса или сообщения в WhatsApp является заявкой на услугу. Бронирование считается подтверждённым после того, как координатор PrimeCarGeo письменно (в WhatsApp или по email) подтвердит доступность автомобиля, год выпуска, маршрут и итоговую стоимость до подачи машины. Автоматическое списание средств с карты на сайте не производится.",
+            },
+            {
+              heading: "2. Тарифы, валюта, полный день и оплата",
+              body: `Все тарифы указаны за автомобиль целиком (не за место) в грузинских лари (GEL) с учётом работы водителя и топлива. Отображение в USD и EUR носит справочный характер. Почасовая аренда требует минимум 3 часа; тариф «Полный день» включает до 9 часов обслуживания, а каждый последующий час сверх 9-го оплачивается по ставке «Доп. час» (135 ₾ V-Class, 150 ₾ S-Class, 250 ₾ Maybach). Способы оплаты: ${paymentMethods}, согласовываются в письменном подтверждении.`,
+            },
+            {
+              heading: "3. Ожидание, изменения и отмена",
+              body: `При встрече в аэропорту (TBS, KUT, BUS) включено 60 минут бесплатного ожидания после фактической посадки рейса; при подаче по городскому адресу или к отелю — 15 минут бесплатного ожидания от назначенного времени (дополнительное ожидание рассчитывается пропорционально ставке доп. часа по согласованию с диспетчером). Отмена или перенос не позднее чем за ${cancelHours} ч до подачи бесплатны. При отмене менее чем за ${cancelHours} ч может применяться сбор до 50% подтверждённого тарифа; при отмене менее чем за 3 часа или неявке пассажира после бесплатного окна ожидания — до 100%. Особые условия для многодневных туров и корпоративных договоров фиксируются в письменном подтверждении.`,
+            },
+            {
+              heading: "4. Безопасность, страхование и границы ответственности",
+              body: "PrimeCarGeo оказывает услуги частной автомобильной перевозки с водителем и не является туроператором или страховой компанией. Все автомобили автопарка содержатся в исправном техническом состоянии и застрахованы в соответствии с требованиями законодательства Грузии; личную туристическую и медицинскую страховку пассажиры оформляют самостоятельно. Пассажиры обязаны соблюдать ПДД Грузии (ремни безопасности и детские кресла). Мы не несём ответственности за опоздания на рейсы или косвенные убытки, вызванные форс-мажором, сложными погодными условиями в горах, закрытием Крестового перевала или задержками на границе.",
+            },
+            {
+              heading: "5. Независимый оператор и товарные знаки",
+              body: "PrimeCarGeo — независимый оператор частных перевозок в Грузии, не аффилированный с Mercedes-Benz Group AG или Meta Platforms, Inc. Наименования Mercedes-Benz®, Mercedes-Maybach®, S-Class®, V-Class® и EQS® используются исключительно для описания моделей нашего автопарка. Конкретная модель и год выпуска (например, V-Class 2025 или 2026) подтверждаются письменно перед подачей.",
+            },
+          ],
+          seeAlso: "Смотрите также:",
+          privacyLink: "Политика конфиденциальности",
+          contactLink: "Контакты",
+        }
       : locale === "ka"
-        ? "მომსახურების პირობები"
-        : "Terms of Service";
+        ? {
+            heading: "მომსახურების პირობები",
+            updated: "განახლებულია: 29 ნოემბერი, 2026",
+            operatorTitle: "ოპერატორი და მომსახურების დეტალები",
+            serviceLabel: "ოპერატორი",
+            serviceValue: "PrimeCarGeo — პერსონალური მძღოლის სერვისი",
+            baseLabel: "მდებარეობა",
+            baseValue: "თბილისი, საქართველო (მომსახურება მთელ ქვეყანაში)",
+            contactLabel: "დისპეტჩერი 24/7",
+            lawLabel: "მოქმედი სამართალი",
+            lawValue: "საქართველოს კანონმდებლობა",
+            sections: [
+              {
+                heading: "1. ჯავშნის მოთხოვნა და წერილობითი დადასტურება",
+                body: "ვებსაიტზე ფორმის შევსება, კორპორაციული განაცხადი ან WhatsApp შეტყობინება წარმოადგენს ჯავშნის მოთხოვნას. მომსახურება დადასტურებულად ითვლება მას შემდეგ, რაც PrimeCarGeo-ს კოორდინატორი წერილობით (WhatsApp-ით ან ელ. ფოსტით) დაგიდასტურებთ ავტომობილის მოდელს, წელს, განრიგსა და საბოლოო ტარიფს. ვებსაიტზე საბანკო ბარათიდან ავტომატური ჩამოჭრა არ ხდება.",
+              },
+              {
+                heading: "2. ტარიფები, ვალუტა, სრული დღე და გადახდა",
+                body: `ყველა ტარიფი მოცემულია მთლიან ავტომობილზე (და არა მგზავრის ადგილზე) ლარში (GEL), მძღოლისა და საწვავის ჩათვლით. USD და EUR მაჩვენებლები საორიენტაციოა. საათობრივი დაქირავების მინიმუმია 3 საათი; «სრული დღე» მოიცავს 9 საათამდე მომსახურებას, ხოლო მე-9 საათის შემდეგ ყოველი საათი ანგარიშდება დამატებითი საათის ტარიფით (135 ₾ V-Class, 150 ₾ S-Class, 250 ₾ Maybach). გადახდის მეთოდები: ${paymentMethods}, ზუსტდება წერილობით დადასტურებაში.`,
+              },
+              {
+                heading: "3. ლოდინის დრო, ცვლილებები და გაუქმება",
+                body: `აეროპორტში დახვედრისას (TBS, KUT, BUS) შედის 60 წუთი უფასო ლოდინი რეისის რეალური ჩამოფრენის შემდეგ; ქალაქის მისამართზე ან სასტუმროსთან — 15 წუთი უფასო ლოდინი დაგეგმილი დროიდან (დამატებითი ლოდინი ანგარიშდება დამატებითი საათის ტარიფის პროპორციულად, დისპეტჩერთან შეთანხმებით). გაუქმება ან დროის შეცვლა ჩასხდომამდე მინიმუმ ${cancelHours} საათით ადრე უფასოა. ${cancelHours} საათზე ნაკლებ დროში გაუქმებისას შესაძლოა დაერიცხოს დადასტურებული ტარიფის 50%-მდე, ხოლო 3 საათზე ნაკლებ დროში ან გამოუცხადებლობისას — 100%-მდე. მრავალდღიანი ტურებისა და კორპორაციული ანგარიშების ინდივიდუალური პირობები აისახება წერილობით დადასტურებაში.`,
+              },
+              {
+                heading: "4. უსაფრთხოება, დაზღვევა და პასუხისმგებლობის ფარგლები",
+                body: "PrimeCarGeo წარმოადგენს კერძო სატრანსპორტო და მძღოლის მომსახურების ოპერატორს და არა ტურისტულ სააგენტოს ან სადაზღვევო კომპანიას. ავტოპარკის ყველა ავტომობილი მოვლილია ტექნიკური სტანდარტების მიხედვით და დაზღვეულია საქართველოს კანონმდებლობის შესაბამისად; პირადი სამგზავრო და სამედიცინო დაზღვევის უზრუნველყოფა მგზავრის პასუხისმგებლობაა. მგზავრები ვალდებულნი არიან დაიცვან საქართველოს საგზაო უსაფრთხოების წესები (ღვედები და საბავშვო სავარძლები). PrimeCarGeo არ არის პასუხისმგებელი ფორს-მაჟორით, მთის უამინდობით, ჯვრის უღელტეხილის ჩაკეტვით ან სასაზღვრო შეფერხებებით გამოწვეულ დაგვიანებებზე.",
+              },
+              {
+                heading: "5. დამოუკიდებელი ოპერატორი და სავაჭრო ნიშნები",
+                body: "PrimeCarGeo არის დამოუკიდებელი კერძო ოპერატორი საქართველოში და არ არის აფილირებული Mercedes-Benz Group AG-თან ან Meta Platforms, Inc.-თან. Mercedes-Benz®, Mercedes-Maybach®, S-Class®, V-Class® და EQS® გამოიყენება მხოლოდ ავტოპარკის მოდელების აღწერისთვის. კონკრეტული მოდელი და გამოშვების წელი (მაგ. 2025 ან 2026 V-Class) დასტურდება წერილობით გამგზავრებამდე.",
+              },
+            ],
+            seeAlso: "იხილეთ ასევე:",
+            privacyLink: "კონფიდენციალურობის პოლიტიკა",
+            contactLink: "კონტაქტი",
+          }
+        : {
+            heading: "Terms of Service",
+            updated: "Last updated: November 29, 2026",
+            operatorTitle: "Service Operator & Dispatch Scope",
+            serviceLabel: "Service",
+            serviceValue: "PrimeCarGeo — Private Chauffeur Service",
+            baseLabel: "Operating Base",
+            baseValue: "Tbilisi, Georgia (operating nationwide)",
+            contactLabel: "24/7 Dispatch",
+            lawLabel: "Governing Law",
+            lawValue: "Laws of Georgia",
+            sections: [
+              {
+                heading: "1. Reservation Requests & Written Confirmation",
+                body: "Submitting the booking form, corporate enquiry, or WhatsApp message creates a reservation request. A booking becomes confirmed once a PrimeCarGeo coordinator confirms vehicle availability, model year, pickup schedule, and final fare in writing (via WhatsApp or email) before dispatch. No automatic online card charge is taken on this website.",
+              },
+              {
+                heading: "2. Tariffs, Currency, Full-Day Charter & Payment",
+                body: `All tariffs are quoted per vehicle (never per passenger seat) in Georgian Lari (GEL), with chauffeur and fuel included. USD and EUR figures shown on the website are indicative reference conversions. Hourly hire carries a 3-hour minimum; Full Day covers up to 9 hours, and any overtime beyond the 9th hour is billed at the published extra-hour rate (135 ₾ V-Class, 150 ₾ S-Class, 250 ₾ Maybach). Accepted payment methods: ${paymentMethods}, settled as agreed in your written confirmation.`,
+              },
+              {
+                heading: "3. Waiting Time, Changes & Cancellations",
+                body: `Airport arrivals (TBS, KUT, BUS) include 60 minutes of complimentary waiting time after actual flight landing. City and hotel pickups include 15 minutes of complimentary waiting from the scheduled pickup time; additional waiting is billed proportionally at the vehicle's extra-hour rate as agreed with dispatch. Cancellations or schedule changes made at least ${cancelHours} hours before pickup are free of charge. Cancellations made within ${cancelHours} hours of pickup may incur up to 50% of the confirmed fare; cancellations within 3 hours of pickup or a no-show (after the complimentary wait window without contact) may incur up to 100% of the confirmed fare. Any specific terms for multi-day charters or corporate accounts are stated in the written booking confirmation.`,
+              },
+              {
+                heading: "4. Passenger Safety, Insurance & Service Scope",
+                body: "PrimeCarGeo operates as a private chauffeur and ground transportation provider (not a travel agency, tour operator, or insurance underwriter). Every vehicle in our fleet is maintained to manufacturer standards and insured in accordance with Georgian law; passengers are responsible for their own personal travel and medical insurance. Passengers must comply with Georgian road safety laws, including seatbelt and child-restraint rules. PrimeCarGeo is not liable for missed flights or consequential losses caused by force majeure, severe mountain weather, road closures (such as Cross Pass winter closures), or border delays.",
+              },
+              {
+                heading: "5. Independent Operator & Trademark Notice",
+                body: "PrimeCarGeo is an independent private chauffeur operator in Georgia and is not affiliated with, endorsed by, or sponsored by Mercedes-Benz Group AG or Meta Platforms, Inc. Mercedes-Benz®, Mercedes-Maybach®, S-Class®, V-Class®, and EQS® are used solely to describe the vehicle models we operate. Specific model year and trim (such as 2025 vs. 2026 V-Class) are confirmed in your written dispatch confirmation.",
+              },
+            ],
+            seeAlso: "See also:",
+            privacyLink: "Privacy Policy",
+            contactLink: "Contact & Dispatch",
+          };
 
   return (
-    <main className="min-h-screen bg-[var(--color-onyx)] px-4 py-20 text-[var(--color-ink-light)] sm:px-8">
+    <main className="min-h-screen bg-[var(--color-onyx)] px-4 py-16 text-[var(--color-ink-light)] sm:px-8 sm:py-20">
       <div className="mx-auto max-w-3xl">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <Link
-            href={`/${locale}`}
-            className="inline-flex min-h-[44px] items-center border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)] transition-colors duration-200 hover:border-[var(--color-gold)]"
-          >
-            ← {dict.privacy.backHome}
-          </Link>
-          <span className="border border-[#BF9850]/40 bg-[var(--color-onyx-elevated)] px-3 py-1.5 font-mono-tabular text-[11px] uppercase tracking-[0.12em] text-[var(--color-gold)]">
-            Draft for Legal Review
-          </span>
-        </div>
+        <Link
+          href={`/${locale}`}
+          className="inline-flex min-h-[44px] items-center border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)] transition-colors duration-200 hover:border-[var(--color-gold)]"
+        >
+          ← {dict.privacy.backHome}
+        </Link>
 
         <h1 className="mt-10 font-display text-4xl font-normal text-[var(--color-ink-light)] sm:text-6xl">
-          {heading}
+          {copy.heading}
         </h1>
         <p className="mt-3 font-mono-tabular text-xs uppercase tracking-[0.14em] text-[var(--color-ink-muted-dark)]">
-          Last updated: November 29, 2026
+          {copy.updated}
         </p>
 
         <div className="mt-8 border border-[#BF9850]/35 bg-[var(--color-onyx-elevated)] p-5 text-sm leading-relaxed text-[var(--color-ink-secondary-dark)]">
           <p className="font-mono-tabular text-xs uppercase tracking-[0.14em] text-[var(--color-gold)]">
-            Operator & Jurisdiction Placeholders (Complete Before Publishing)
+            {copy.operatorTitle}
           </p>
           <ul className="mt-3 space-y-1.5 text-xs sm:text-sm">
-            <li>Service Operator: <strong>[FILL IN: Legal Entity Name & Registration ID]</strong></li>
-            <li>Registered Office: <strong>[FILL IN: Registered Address, Tbilisi, Georgia]</strong></li>
-            <li>Support Email: <strong>[FILL IN: Support Email, currently {settings.contact_email}]</strong></li>
-            <li>Governing Law & Courts: <strong>[FILL IN: Laws of Georgia; Courts of Tbilisi, Georgia]</strong></li>
+            <li>
+              {copy.serviceLabel}: <strong className="text-[var(--color-ink-light)]">{copy.serviceValue}</strong>
+            </li>
+            <li>
+              {copy.baseLabel}: <strong className="text-[var(--color-ink-light)]">{copy.baseValue}</strong>
+            </li>
+            <li>
+              {copy.contactLabel}:{" "}
+              <a href={`tel:${settings.phone_display.replace(/\s+/g, "")}`} className="font-mono-tabular text-[var(--color-gold)] hover:underline">
+                {settings.phone_display}
+              </a>{" "}
+              ·{" "}
+              <a href={`mailto:${settings.contact_email}`} className="text-[var(--color-gold)] hover:underline">
+                {settings.contact_email}
+              </a>
+            </li>
+            <li>
+              {copy.lawLabel}: <strong className="text-[var(--color-ink-light)]">{copy.lawValue}</strong>
+            </li>
           </ul>
         </div>
 
         <div className="mt-12 space-y-8 border-t border-white/15 pt-10">
-          <section>
-            <h2 className="font-display text-2xl text-[var(--color-gold)]">
-              1. Reservation Requests & Written Confirmation
-            </h2>
-            <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
-              Submitting a booking form, corporate enquiry, or WhatsApp message constitutes a reservation request and does not create a binding transport contract until vehicle availability, schedule, and final fare are confirmed in writing by PrimeCarGeo dispatch. No online card payment is collected automatically through this website.
-            </p>
-          </section>
+          {copy.sections.map((section) => (
+            <section key={section.heading}>
+              <h2 className="font-display text-2xl text-[var(--color-gold)]">{section.heading}</h2>
+              <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
+                {section.body}
+              </p>
+            </section>
+          ))}
 
-          <section>
-            <h2 className="font-display text-2xl text-[var(--color-gold)]">
-              2. Tariffs, Currency & Payment
-            </h2>
-            <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
-              All rates are quoted per vehicle (never per passenger seat) in Georgian Lari (GEL) with chauffeur service included. USD and EUR figures shown on the website are indicative conversions for convenience only. Accepted payment methods: {settings.payment_methods} ([FILL IN: Confirm exact invoicing/card settlement terms]).
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl text-[var(--color-gold)]">
-              3. Airport Waiting Time, Changes & Cancellations
-            </h2>
-            <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
-              Airport arrivals include up to 60 minutes of complimentary waiting time after actual flight landing. Standard city pickups include [FILL IN: e.g., 15 minutes] of complimentary waiting. Cancellations made at least {settings.cancellation_hours} hours prior to scheduled pickup are free of charge; late cancellations or no-shows may incur [FILL IN: Late cancellation / no-show fee policy].
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl text-[var(--color-gold)]">
-              4. Passenger Safety, Insurance & Liability
-            </h2>
-            <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
-              Passengers must comply with Georgian road safety regulations, including seatbelt use and child-restraint requirements. Vehicle insurance and carrier liability are governed by [FILL IN: Insurance Policy Provider & Statutory Liability Limits]. PrimeCarGeo is not liable for missed flights or consequential losses caused by force majeure, severe mountain weather, road closures (such as Cross Pass winter closures), or border delays.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="font-display text-2xl text-[var(--color-gold)]">
-              5. Independent Operator & Trademark Notice
-            </h2>
-            <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
-              PrimeCarGeo is an independent private chauffeur operator in Georgia and is not affiliated with, endorsed by, or sponsored by Mercedes-Benz Group AG or Meta Platforms, Inc. Mercedes-Benz®, Mercedes-Maybach®, S-Class®, V-Class®, and EQS® are descriptive references to vehicle models in our fleet. Vehicle photographs shown prior to final fleet photography updates may be illustrative model representations.
+          <section className="border-t border-white/10 pt-8 text-xs text-[var(--color-ink-dim-dark)]">
+            <p>
+              {copy.seeAlso}{" "}
+              <Link href={`/${locale}/privacy`} className="text-[var(--color-gold)] underline underline-offset-4">
+                {copy.privacyLink}
+              </Link>{" "}
+              ·{" "}
+              <Link href={`/${locale}/contact`} className="text-[var(--color-gold)] underline underline-offset-4">
+                {copy.contactLink}
+              </Link>
             </p>
           </section>
         </div>

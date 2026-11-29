@@ -19,7 +19,7 @@ import {
 } from "lucide-react";
 import { formatMoney, type CurrencyCode, type ExchangeRates } from "@/lib/currency";
 import type { FleetVehicle, SiteSettings } from "@/lib/db";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import { formatPaymentMethods, type Dictionary, type Locale } from "@/lib/i18n";
 
 const SERVICE_ICONS = {
   airport: Plane,
@@ -44,7 +44,7 @@ export function ServicesSection({ dict }: { dict: Dictionary }) {
   return (
     <section
       id="services"
-      className="bg-[var(--color-bone)] py-24 text-[var(--color-ink-dark)] sm:py-32"
+      className="bg-[var(--color-bone)] py-16 text-[var(--color-ink-dark)] sm:py-24"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
@@ -109,15 +109,17 @@ export function AirportSection({
   rates: ExchangeRates;
   onReserveAirport: () => void;
 }) {
-  const summaryCars = vehicles.filter((v, idx, arr) => {
-    const key = `${v.name}-${v.airport_gel}`;
-    return arr.findIndex((x) => `${x.name}-${x.airport_gel}` === key) === idx;
-  });
+  const lowestAirportGel = vehicles.length
+    ? Math.min(...vehicles.map((v) => v.airport_gel))
+    : 350;
+  const highestAirportGel = vehicles.length
+    ? Math.max(...vehicles.map((v) => v.airport_gel))
+    : 750;
 
   return (
     <section
       id="airport"
-      className="border-t border-[#0D0C0A]/15 bg-[var(--color-bone)] py-24 text-[var(--color-ink-dark)] sm:py-32"
+      className="border-t border-[#0D0C0A]/15 bg-[var(--color-bone)] py-16 text-[var(--color-ink-dark)] sm:py-24"
     >
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-6">
@@ -145,35 +147,58 @@ export function AirportSection({
             ))}
           </ul>
 
-          <button
-            type="button"
-            onClick={onReserveAirport}
-            className="btn-gold mt-9 inline-flex h-12 items-center px-8 text-[11px] font-semibold uppercase tracking-[0.2em]"
-          >
-            {dict.airport.cta}
-          </button>
+          <div className="mt-9 flex flex-wrap items-center gap-5">
+            <button
+              type="button"
+              onClick={onReserveAirport}
+              className="btn-gold inline-flex h-12 items-center px-8 text-[11px] font-semibold uppercase tracking-[0.2em]"
+            >
+              {dict.airport.cta}
+            </button>
+            <a
+              href="#pricing"
+              className="inline-flex min-h-[44px] items-center text-xs font-medium text-[var(--color-gold-on-light)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-75"
+            >
+              {dict.airport.seeTariffsCta}
+            </a>
+          </div>
         </div>
 
         <div className="border border-[#0D0C0A]/15 bg-[var(--color-onyx)] p-6 text-[var(--color-ink-light)] sm:p-10 lg:col-span-6">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--color-gold)]">
-            {dict.airport.rateCardTitle}
-          </p>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--color-gold)]">
+              {dict.airport.rateCardTitle}
+            </p>
+            <span className="font-mono-tabular text-xs text-[var(--color-gold)]">
+              {dict.airport.tbsStartingFrom.replace(
+                "{price}",
+                formatMoney(lowestAirportGel, currency, rates),
+              )}
+            </span>
+          </div>
           <p className="mt-2 text-sm text-[var(--color-ink-muted-dark)]">
             {dict.airport.rateCardSubtitle}
           </p>
 
           <div className="mt-6 divide-y divide-white/10 border-t border-white/10">
-            {summaryCars.map((car) => (
-              <div key={car.id} className="flex items-center justify-between gap-4 py-4">
-                <div className="min-w-0">
-                  <p className="font-display text-xl text-[var(--color-ink-light)]">{car.name}</p>
-                  <p className="text-xs text-[var(--color-ink-muted-dark)]">
-                    {dict.airport.upToGuests.replace("{n}", String(car.passengers))} · {dict.airport.oneWay}
-                  </p>
+            {dict.airport.airportsList.map((ap) => (
+              <div key={ap.code} className="py-5 first:pt-5 last:pb-1">
+                <div className="flex flex-wrap items-baseline justify-between gap-2">
+                  <div className="flex items-baseline gap-3">
+                    <span className="font-mono-tabular border border-[#BF9850]/45 px-2 py-0.5 text-[11px] font-semibold tracking-[0.14em] text-[var(--color-gold)]">
+                      {ap.code}
+                    </span>
+                    <p className="font-display text-xl text-[var(--color-ink-light)]">{ap.name}</p>
+                  </div>
+                  <span className="font-mono-tabular text-xs text-[var(--color-ink-muted-dark)]">
+                    {ap.transferTime}
+                  </span>
                 </div>
-                <div className="font-mono-tabular shrink-0 text-right text-xl font-medium text-[var(--color-gold)]">
-                  {formatMoney(car.airport_gel, currency, rates)}
-                </div>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)]">
+                  {ap.pricingSummary
+                    .replace("{min}", formatMoney(lowestAirportGel, currency, rates))
+                    .replace("{max}", formatMoney(highestAirportGel, currency, rates))}
+                </p>
               </div>
             ))}
           </div>
@@ -190,18 +215,19 @@ export function DestinationsSection({
 }: {
   locale: Locale;
   dict: Dictionary;
-  onSelectRoute: (from: string, to: string) => void;
+  onSelectRoute: (from: string, to: string, destId: string) => void;
 }) {
   const routeSlugMap: Record<string, string> = {
     tbilisi: "tbilisi-airport-transfer",
     kazbegi: "kazbegi-gudauri-chauffeur",
     kakheti: "kakheti-wine-tour-chauffeur",
+    borjomi: "borjomi-bakuriani-chauffeur",
     batumi: "batumi-multi-day-tours",
   };
   const guideLabel = locale === "ru" ? "Гид по маршруту" : locale === "ka" ? "მარშრუტის გიდი" : "Route guide";
 
   return (
-    <section id="destinations" className="bg-[var(--color-onyx)] py-24 text-[var(--color-ink-light)] sm:py-32">
+    <section id="destinations" className="bg-[var(--color-onyx)] py-16 text-[var(--color-ink-light)] sm:py-24">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="mb-14 max-w-2xl">
           <div className="mb-4 flex items-center gap-3">
@@ -254,7 +280,7 @@ export function DestinationsSection({
                 <div className="mt-5 flex flex-wrap items-center gap-4">
                   <button
                     type="button"
-                    onClick={() => onSelectRoute(dest.routeFrom, dest.routeTo)}
+                    onClick={() => onSelectRoute(dest.routeFrom, dest.routeTo, dest.id)}
                     className="min-h-[44px] border border-white/35 bg-[var(--color-onyx)]/75 px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-ink-light)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-[var(--color-onyx)]"
                   >
                     {dict.destinations.cta}
@@ -298,41 +324,79 @@ export function PricingSection({
   onReserveVehicle: (vehicle: FleetVehicle) => void;
   onRequestRouteQuote: (from: string, to: string) => void;
 }) {
+  const localizedPaymentMethods = formatPaymentMethods(settings.payment_methods, locale);
+  const getVehicleCategory = (v: FleetVehicle) =>
+    locale === "ru" ? v.category_ru : locale === "ka" ? v.category_ka : v.category_en;
+
+  const formatFromFare = (gel: number, perDay?: boolean) => {
+    const money = formatMoney(gel, currency, rates);
+    const suffix = perDay ? ` ${dict.pricing.perDaySuffix}` : "";
+    if (locale === "ka") return `${money}-${dict.pricing.fromPrefix}${suffix}`;
+    return `${dict.pricing.fromPrefix} ${money}${suffix}`;
+  };
+
   const policyItems =
     locale === "ru"
       ? [
-          { title: "Цена за автомобиль", body: "Все тарифы указаны за машину целиком, а не за пассажира." },
-          { title: "Фиксация письменно", body: "Итоговая стоимость подтверждается в WhatsApp или по email до подачи." },
-          { title: "Способы оплаты", body: settings.payment_methods },
           {
-            title: "Бесплатная отмена",
-            body: `Без штрафов при отмене за ${settings.cancellation_hours} ч до подачи.`,
+            title: "Цена за автомобиль",
+            body: "Все тарифы указаны за машину с водителем и подтверждаются письменно до подачи.",
+          },
+          {
+            title: "Бесплатное ожидание",
+            body: "60 минут после посадки рейса в аэропорту и 15 минут на городских подачах.",
+          },
+          {
+            title: "Способы оплаты",
+            body: localizedPaymentMethods,
+          },
+          {
+            title: "Условия отмены",
+            body: `Бесплатно за ${settings.cancellation_hours} ч до подачи. Менее ${settings.cancellation_hours} ч — до 50%, менее 3 ч или неявка — до 100%.`,
           },
         ]
       : locale === "ka"
         ? [
-            { title: "ფასი ავტომობილზე", body: "ყველა ტარიფი მოცემულია მთლიან ავტომობილზე და არა ადგილზე." },
-            { title: "წერილობითი დადასტურება", body: "საბოლოო ტარიფი დასტურდება წერილობით გამგზავრებამდე." },
-            { title: "გადახდის მეთოდები", body: settings.payment_methods },
             {
-              title: "უფასო გაუქმება",
-              body: `უფასო გაუქმება ჩასხდომამდე ${settings.cancellation_hours} საათით ადრე.`,
+              title: "ფასი ავტომობილზე",
+              body: "ყველა ტარიფი მოცემულია მთლიან ავტომობილზე მძღოლით და წერილობით დასტურდება გამგზავრებამდე.",
+            },
+            {
+              title: "უფასო ლოდინი",
+              body: "60 წუთი რეისის ჩამოფრენის შემდეგ აეროპორტში და 15 წუთი ქალაქის მისამართებზე.",
+            },
+            {
+              title: "გადახდის მეთოდები",
+              body: localizedPaymentMethods,
+            },
+            {
+              title: "გაუქმების წესი",
+              body: `უფასოა ${settings.cancellation_hours} სთ-ით ადრე. ${settings.cancellation_hours} სთ-ზე ნაკლებ დროში — 50%-მდე, 3 სთ-ზე ნაკლებ დროში ან გამოუცხადებლობისას — 100%-მდე.`,
             },
           ]
         : [
-            { title: "Per vehicle, never per seat", body: "Every published rate covers the entire private car and chauffeur." },
-            { title: "Confirmed in writing", body: "Final fare is confirmed via WhatsApp or email before dispatch." },
-            { title: "Payment methods", body: settings.payment_methods },
             {
-              title: "Free cancellation",
-              body: `Complimentary cancellation up to ${settings.cancellation_hours} hours before pickup.`,
+              title: "Per vehicle, confirmed in writing",
+              body: "Every rate covers the entire private car and chauffeur, confirmed via WhatsApp or email before dispatch.",
+            },
+            {
+              title: "Complimentary waiting",
+              body: "60 minutes free after actual flight landing at airports; 15 minutes free for city and hotel pickups.",
+            },
+            {
+              title: "Payment methods",
+              body: localizedPaymentMethods,
+            },
+            {
+              title: "Cancellation policy",
+              body: `Free up to ${settings.cancellation_hours} h before pickup. Within ${settings.cancellation_hours} h up to 50%; within 3 h or no-show up to 100%.`,
             },
           ];
 
   return (
-    <section id="pricing" className="border-t border-white/10 bg-[var(--color-onyx)] py-24 text-[var(--color-ink-light)] sm:py-32">
+    <section id="pricing" className="border-t border-white/10 bg-[var(--color-onyx)] py-16 text-[var(--color-ink-light)] sm:py-24">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
             <div className="mb-4 flex items-center gap-3">
               <span className="inline-block h-px w-8 bg-[var(--color-gold)]" aria-hidden="true" />
@@ -376,11 +440,12 @@ export function PricingSection({
 
         {/* Confirmed tariff matrix */}
         <div className="overflow-x-auto border border-white/15 bg-[var(--color-onyx-elevated)]">
-          <table className="w-full min-w-[700px] border-collapse text-left text-sm">
+          <table className="w-full min-w-[780px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-gold)]">
+              <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-gold)]">
                 <th scope="col" className="px-5 py-4">{dict.pricing.columns.vehicle}</th>
-                <th scope="col" className="px-4 py-4">{dict.pricing.columns.guests}</th>
+                <th scope="col" className="px-3.5 py-4">{dict.pricing.columns.guests}</th>
+                <th scope="col" className="px-3.5 py-4">{dict.pricing.columns.luggage}</th>
                 <th scope="col" className="px-4 py-4">{dict.pricing.columns.airport}</th>
                 <th scope="col" className="px-4 py-4">{dict.pricing.columns.hourly}</th>
                 <th scope="col" className="px-4 py-4">{dict.pricing.columns.fullDay}</th>
@@ -392,11 +457,15 @@ export function PricingSection({
               {vehicles.map((v) => (
                 <tr key={v.id} className="transition-colors duration-200 hover:bg-white/[0.03]">
                   <td className="px-5 py-5">
-                    <span className="font-display text-xl text-[var(--color-ink-light)]">
+                    <span className="block font-display text-xl text-[var(--color-ink-light)]">
                       {v.year} {v.name}
                     </span>
+                    <span className="mt-0.5 block text-[11px] tracking-[0.04em] text-[var(--color-ink-muted-dark)]">
+                      {getVehicleCategory(v)}
+                    </span>
                   </td>
-                  <td className="font-mono-tabular px-4 py-5 text-[var(--color-ink-muted-dark)]">{v.passengers}</td>
+                  <td className="font-mono-tabular px-3.5 py-5 text-[var(--color-ink-muted-dark)]">{v.passengers}</td>
+                  <td className="font-mono-tabular px-3.5 py-5 text-[var(--color-ink-muted-dark)]">{v.luggage}</td>
                   <td className="font-mono-tabular px-4 py-5 font-medium text-[var(--color-gold)]">
                     {formatMoney(v.airport_gel, currency, rates)}
                   </td>
@@ -424,7 +493,17 @@ export function PricingSection({
           </table>
         </div>
 
-        <p className="mt-4 text-xs text-[var(--color-ink-dim-dark)]">{dict.pricing.note}</p>
+        {/* Tariff & overtime rules explainer */}
+        <div className="mt-4 grid gap-3 border border-white/10 bg-[var(--color-onyx-elevated)]/60 p-4 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)] md:grid-cols-2 md:gap-6 md:p-5">
+          {dict.pricing.tariffExplainer.map((line) => (
+            <p key={line} className="flex items-start gap-2.5">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--color-gold)]" aria-hidden="true" />
+              <span>{line}</span>
+            </p>
+          ))}
+        </div>
+
+        <p className="mt-3 text-xs text-[var(--color-ink-dim-dark)]">{dict.pricing.note}</p>
 
         {/* Transparent Terms & Policy Strip */}
         <div className="mt-8 grid border border-white/15 bg-[var(--color-onyx-elevated)] sm:grid-cols-2 lg:grid-cols-4">
@@ -443,18 +522,18 @@ export function PricingSection({
           ))}
         </div>
 
-        {/* Intercity & multi-day custom quote cards */}
-        <div className="mt-14">
+        {/* Intercity & multi-day cards with transparent starting rates */}
+        <div className="mt-12">
           <h3 className="font-display text-2xl text-[var(--color-ink-light)] sm:text-3xl">
             {dict.pricing.intercityTitle}
           </h3>
           <p className="mt-2 text-sm text-[var(--color-ink-muted-dark)]">{dict.pricing.intercitySubtitle}</p>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
             {dict.pricing.intercityRoutes.map((route) => (
               <div
                 key={`${route.from}-${route.to}`}
-                className="flex flex-col justify-between border border-white/15 bg-[var(--color-onyx-elevated)] p-6"
+                className="flex flex-col justify-between border border-white/15 bg-[var(--color-onyx-elevated)] p-5"
               >
                 <div>
                   <p className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[var(--color-gold)]">
@@ -463,17 +542,17 @@ export function PricingSection({
                   <p className="mt-2 font-display text-2xl text-[var(--color-ink-light)]">
                     {route.from} → {route.to}
                   </p>
-                  <p className="mt-2 text-xs text-[var(--color-ink-muted-dark)]">{route.note}</p>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-muted-dark)]">{route.note}</p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-white/10 pt-4">
-                  <span className="text-xs font-medium text-[var(--color-ink-secondary-dark)]">
-                    {dict.pricing.customQuoteLabel}
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4">
+                  <span className="font-mono-tabular text-sm font-medium text-[var(--color-gold)]">
+                    {formatFromFare(route.fromGel, route.perDay)}
                   </span>
                   <button
                     type="button"
                     onClick={() => onRequestRouteQuote(route.from, route.to)}
-                    className="min-h-[40px] border border-white/25 px-3.5 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                    className="min-h-[38px] border border-white/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
                   >
                     {dict.pricing.requestQuote}
                   </button>
@@ -490,45 +569,63 @@ export function PricingSection({
 const WHY_ICONS = [Clock3, ShieldCheck, Receipt, Languages, Route, HeartHandshake];
 
 export function WhySection({ dict }: { dict: Dictionary }) {
-  // 2-column Swiss specification ledger (replaces uniform 3x2 icon card grid)
+  // 2-column Swiss specification ledger + 4-step Dispatch Protocol
   return (
-    <section id="why" className="bg-[var(--color-bone)] py-24 text-[var(--color-ink-dark)] sm:py-32">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12 lg:items-start">
-        <div className="lg:sticky lg:top-28 lg:col-span-4">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="inline-block h-px w-8 bg-[var(--color-gold-on-light)]" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold-on-light)]">
-              {dict.why.eyebrow}
-            </span>
+    <section id="why" className="bg-[var(--color-bone)] py-16 text-[var(--color-ink-dark)] sm:py-24">
+      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
+          <div className="lg:sticky lg:top-28 lg:col-span-4">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="inline-block h-px w-8 bg-[var(--color-gold-on-light)]" aria-hidden="true" />
+              <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold-on-light)]">
+                {dict.why.eyebrow}
+              </span>
+            </div>
+            <h2 className="font-display text-4xl font-normal text-[var(--color-ink-dark)] sm:text-5xl">
+              {dict.why.title}
+            </h2>
           </div>
-          <h2 className="font-display text-4xl font-normal text-[var(--color-ink-dark)] sm:text-5xl">
-            {dict.why.title}
-          </h2>
+
+          <div className="divide-y divide-[#0D0C0A]/15 border-t border-b border-[#0D0C0A]/15 lg:col-span-8">
+            {dict.why.items.map((item, idx) => {
+              const Icon = WHY_ICONS[idx % WHY_ICONS.length];
+              return (
+                <div
+                  key={item.title}
+                  className="grid gap-4 py-6 transition-colors duration-200 hover:bg-[var(--color-bone-muted)]/45 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-4"
+                >
+                  <div className="flex items-center gap-3 sm:col-span-5">
+                    <span className="font-mono-tabular text-xs text-[var(--color-gold-on-light)]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                    <Icon className="h-4 w-4 shrink-0 text-[var(--color-gold-on-light)]" strokeWidth={1.5} aria-hidden="true" />
+                    <h3 className="font-display text-2xl font-normal text-[var(--color-ink-dark)]">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="max-w-[62ch] text-sm leading-relaxed text-[var(--color-ink-muted-light)] sm:col-span-7">
+                    {item.description}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
-        <div className="divide-y divide-[#0D0C0A]/15 border-t border-b border-[#0D0C0A]/15 lg:col-span-8">
-          {dict.why.items.map((item, idx) => {
-            const Icon = WHY_ICONS[idx % WHY_ICONS.length];
-            return (
-              <div
-                key={item.title}
-                className="grid gap-4 py-7 transition-colors duration-200 hover:bg-[var(--color-bone-muted)]/45 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-4"
-              >
-                <div className="flex items-center gap-3 sm:col-span-5">
-                  <span className="font-mono-tabular text-xs text-[var(--color-gold-on-light)]">
-                    {String(idx + 1).padStart(2, "0")}
-                  </span>
-                  <Icon className="h-4 w-4 shrink-0 text-[var(--color-gold-on-light)]" strokeWidth={1.5} aria-hidden="true" />
-                  <h3 className="font-display text-2xl font-normal text-[var(--color-ink-dark)]">
-                    {item.title}
-                  </h3>
-                </div>
-                <p className="max-w-[62ch] text-sm leading-relaxed text-[var(--color-ink-muted-light)] sm:col-span-7">
-                  {item.description}
-                </p>
+        {/* Operational Dispatch Protocol */}
+        <div className="mt-14 border border-[#0D0C0A]/15 bg-[var(--color-onyx)] p-6 text-[var(--color-ink-light)] sm:p-8">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--color-gold)]">
+            {dict.why.protocolEyebrow}
+          </p>
+          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {dict.why.protocolSteps.map((s) => (
+              <div key={s.step} className="border-t border-white/15 pt-4">
+                <span className="font-mono-tabular text-xs text-[var(--color-gold)]">{s.step}</span>
+                <h3 className="mt-2 font-display text-xl text-[var(--color-ink-light)]">{s.title}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)]">{s.detail}</p>
               </div>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -539,7 +636,7 @@ export function FaqSection({ dict }: { dict: Dictionary }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="border-t border-[#0D0C0A]/15 bg-[var(--color-bone)] py-24 text-[var(--color-ink-dark)] sm:py-32">
+    <section id="faq" className="border-t border-[#0D0C0A]/15 bg-[var(--color-bone)] py-16 text-[var(--color-ink-dark)] sm:py-24">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="mb-4 flex items-center gap-3">

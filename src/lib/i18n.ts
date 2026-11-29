@@ -119,11 +119,14 @@ export interface Dictionary {
     };
     whatsappTemplate: {
       intro: string;
+      service: string;
       vehicle: string;
+      vehicleNotChosen: string;
       pickup: string;
       dropoff: string;
       when: string;
       passengers: string;
+      luggage: string;
       closing: string;
       quickAsk: string;
     };
@@ -141,6 +144,7 @@ export interface Dictionary {
     dayHours: string;
     extraHourLabel: string;
     requestVehicle: string;
+    seeAllRates: string;
     indicativeNote: string;
     selectModel: string;
   };
@@ -159,6 +163,14 @@ export interface Dictionary {
     rateCardSubtitle: string;
     oneWay: string;
     upToGuests: string;
+    tbsStartingFrom: string;
+    seeTariffsCta: string;
+    airportsList: Array<{
+      code: string;
+      name: string;
+      transferTime: string;
+      pricingSummary: string;
+    }>;
   };
   destinations: {
     eyebrow: string;
@@ -185,12 +197,14 @@ export interface Dictionary {
     columns: {
       vehicle: string;
       guests: string;
+      luggage: string;
       airport: string;
       hourly: string;
       fullDay: string;
       extraHour: string;
       action: string;
     };
+    tariffExplainer: string[];
     intercityTitle: string;
     intercitySubtitle: string;
     intercityRoutes: Array<{
@@ -198,7 +212,11 @@ export interface Dictionary {
       to: string;
       duration: string;
       note: string;
+      fromGel: number;
+      perDay?: boolean;
     }>;
+    fromPrefix: string;
+    perDaySuffix: string;
     requestQuote: string;
     customQuoteLabel: string;
   };
@@ -206,6 +224,8 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     items: Array<{ title: string; description: string }>;
+    protocolEyebrow: string;
+    protocolSteps: Array<{ step: string; title: string; detail: string }>;
   };
   corporate: {
     eyebrow: string;
@@ -382,11 +402,14 @@ const en: Dictionary = {
     },
     whatsappTemplate: {
       intro: "Hello PrimeCarGeo, I'd like to book a chauffeur:",
+      service: "Service",
       vehicle: "Vehicle",
+      vehicleNotChosen: "Not selected yet (please advise)",
       pickup: "Pickup",
       dropoff: "Drop-off",
       when: "When",
       passengers: "Passengers",
+      luggage: "Luggage",
       closing: "Please confirm availability and rate. Thank you.",
       quickAsk: "Hello PrimeCarGeo, I'd like to ask about a chauffeur booking.",
     },
@@ -394,16 +417,17 @@ const en: Dictionary = {
   fleet: {
     eyebrow: "The Fleet",
     title: "A black garage curated for arrival",
-    lede: "Five all-black Mercedes-Benz vehicles — recent model years, maintained for executive comfort, and driven by English-speaking chauffeurs in tailored attire.",
+    lede: "Five all-black 2025–2026 Mercedes-Benz vehicles — maintained to manufacturer standards, insured in accordance with Georgian law, and driven by English-, Russian-, and Georgian-speaking chauffeurs in tailored attire.",
     pax: "guests",
     bags: "bags",
     airportLabel: "TBS Airport (one-way)",
     hourlyLabel: "Hourly hire",
     hourlyMin: "min. 3 h",
     dayLabel: "Full day",
-    dayHours: "8–9 h",
-    extraHourLabel: "Extra hour",
+    dayHours: "up to 9 h",
+    extraHourLabel: "Extra hour (after 9 h)",
     requestVehicle: "Request this vehicle",
+    seeAllRates: "View full tariff table ↓",
     indicativeNote: "Confirmed in writing prior to dispatch. No surge or night surcharge.",
     selectModel: "Select vehicle",
   },
@@ -414,7 +438,7 @@ const en: Dictionary = {
       {
         id: "airport",
         title: "Airport transfers",
-        description: "Door-to-door arrivals and departures at TBS, KUT, and BUS with live flight tracking and fixed rates.",
+        description: "Published fixed fares for Tbilisi Airport (TBS) plus pre-confirmed written fixed rates for Kutaisi (KUT) and Batumi (BUS) with live flight tracking.",
       },
       {
         id: "executive",
@@ -448,16 +472,38 @@ const en: Dictionary = {
     title: "Fixed rates. Flights tracked. Nothing to chase.",
     lede: "Your chauffeur monitors your flight in real time, waits up to 60 minutes after landing at no extra charge, and meets you in arrivals with a personalised sign.",
     features: [
-      "60 min complimentary waiting after landing",
+      "60 min complimentary waiting after actual landing",
       "Meet & greet in arrivals with name sign",
       "Child seats available on request",
       "Chilled bottled water & onboard Wi-Fi",
     ],
     cta: "Reserve airport transfer",
-    rateCardTitle: "Tbilisi Airport (TBS) Fixed Fares",
-    rateCardSubtitle: "One-way transfer between TBS and any Tbilisi address",
+    rateCardTitle: "Georgia Airport Coverage",
+    rateCardSubtitle: "Every airport pickup includes flight tracking and 60 minutes free wait time",
     oneWay: "each way",
     upToGuests: "up to {n} guests",
+    tbsStartingFrom: "Published fixed fares from {price}",
+    seeTariffsCta: "See all TBS vehicle fares ↓",
+    airportsList: [
+      {
+        code: "TBS",
+        name: "Tbilisi International Airport",
+        transferTime: "25–35 min to central Tbilisi",
+        pricingSummary: "Published fixed fares per vehicle ({min}–{max}) — see full tariff matrix below.",
+      },
+      {
+        code: "KUT",
+        name: "Kutaisi International Airport",
+        transferTime: "≈ 3.5 h to Tbilisi · ≈ 2 h to Batumi",
+        pricingSummary: "Fixed per-vehicle intercity fare confirmed in writing prior to your flight.",
+      },
+      {
+        code: "BUS",
+        name: "Batumi International Airport",
+        transferTime: "15–25 min to Batumi · ≈ 5 h to Tbilisi",
+        pricingSummary: "Coastal pickups and cross-country transfers quoted at a fixed fare before landing.",
+      },
+    ],
   },
   destinations: {
     eyebrow: "Destinations",
@@ -520,28 +566,36 @@ const en: Dictionary = {
     eyebrow: "Tariffs & Routes",
     title: "Transparent rates. Confirmed before dispatch.",
     lede: "All tariffs are published in Georgian Lari (GEL) per vehicle with chauffeur included. Switch currency for live reference equivalents.",
-    note: "Intercity transfers (Batumi, Kazbegi, Kakheti) and multi-day itineraries are quoted individually prior to confirmation.",
+    note: "All day trips within 8–9 hours follow the published Full Day tariff above. One-way intercity drop-offs (e.g. Batumi, Kutaisi) and multi-day itineraries are confirmed in writing before dispatch.",
     liveRatePrefix: "Live reference rate via Frankfurter",
     fallbackRateNote: "Indicative currency conversion — billed or confirmed in GEL",
     columns: {
       vehicle: "Vehicle",
       guests: "Guests",
+      luggage: "Bags",
       airport: "Airport (TBS)",
       hourly: "Hour (min. 3)",
-      fullDay: "Day (8–9 h)",
-      extraHour: "Extra hour",
+      fullDay: "Day (up to 9 h)",
+      extraHour: "Extra h (after 9 h)",
       action: "Reserve",
     },
-    intercityTitle: "Intercity & Multi-Day Journeys",
-    intercitySubtitle: "Door-to-door across Georgia — tailored to your schedule and confirmed in writing.",
-    intercityRoutes: [
-      { from: "Tbilisi", to: "Kazbegi", duration: "≈ 2.5 h", note: "Day charter or one-way" },
-      { from: "Tbilisi", to: "Kakheti Wine Region", duration: "≈ 2.5 h", note: "Private cellar circuit" },
-      { from: "Tbilisi", to: "Batumi", duration: "≈ 5 h", note: "Cross-country transfer" },
-      { from: "Multi-day", to: "Private Georgia Tour", duration: "Custom", note: "Dedicated chauffeur" },
+    tariffExplainer: [
+      "Extra-hour rate applies to overtime beyond a 9-hour full-day charter. Bookings under a full day are billed at the hourly rate (3-hour minimum).",
+      "Full Day covers up to 9 hours — on Maybach models, 9 hourly hours would be 2,700 ₾ vs. 2,500 ₾ for the full day (and overtime drops to 250 ₾/h). For 7–8 hour hires, you always pay the lower of hourly or full-day pricing.",
     ],
-    requestQuote: "Request quote",
-    customQuoteLabel: "Custom quote",
+    intercityTitle: "Intercity & Multi-Day Journeys",
+    intercitySubtitle: "Starting fares in V-Class (up to 7 guests) — S-Class and Maybach available on every route, confirmed in writing.",
+    intercityRoutes: [
+      { from: "Tbilisi", to: "Kazbegi", duration: "≈ 2.5 h each way", note: "Full-day return (8–9 h) · extra h +135–250 ₾", fromGel: 1350 },
+      { from: "Tbilisi", to: "Kakheti", duration: "≈ 2.5 h each way", note: "Full-day wine circuit (8–9 h)", fromGel: 1350 },
+      { from: "Tbilisi", to: "Borjomi", duration: "≈ 2 h each way", note: "Full-day return or Bakuriani transfer", fromGel: 1350 },
+      { from: "Tbilisi", to: "Batumi", duration: "≈ 5 h one-way", note: "Cross-country one-way incl. driver return", fromGel: 1500 },
+      { from: "Multi-day", to: "Georgia Tour", duration: "2–10 days", note: "Dedicated chauffeur (+ driver lodging outside Tbilisi)", fromGel: 1350, perDay: true },
+    ],
+    fromPrefix: "From",
+    perDaySuffix: "/ day",
+    requestQuote: "Reserve route",
+    customQuoteLabel: "Confirmed in writing",
   },
   why: {
     eyebrow: "Why PrimeCarGeo",
@@ -549,28 +603,35 @@ const en: Dictionary = {
     items: [
       {
         title: "Punctual by design",
-        description: "Flights tracked in real time, 60 minutes of complimentary waiting, and a chauffeur on site before you land.",
+        description: "Flights tracked in real time, 60 minutes of complimentary airport waiting (15 min for city pickups), and a chauffeur on site before you land.",
       },
       {
         title: "Experienced chauffeurs",
-        description: "Professional chauffeurs in tailored attire — never an ordinary app-based ride-share.",
+        description: "Vetted, experienced professional chauffeurs in tailored attire — never an ordinary ride-hailing app.",
       },
       {
         title: "Fixed, clear pricing",
         description: "The rate confirmed in writing at booking is the rate you pay. No surge, no night surcharge, no detour billing.",
       },
       {
-        title: "English & Russian spoken",
-        description: "Clear communication from first WhatsApp message to final drop-off, 24 hours a day.",
+        title: "English, Russian & Georgian",
+        description: "Clear communication in English, Russian, and Georgian from first WhatsApp message to final drop-off, 24 hours a day.",
       },
       {
         title: "Georgia end to end",
-        description: "Tbilisi, Kutaisi, Batumi, Kazbegi, Kakheti, and Svaneti — one trusted operator for the whole itinerary.",
+        description: "Tbilisi, Kutaisi, Batumi, Kazbegi, Kakheti, Borjomi, and Svaneti — one trusted operator for the whole itinerary.",
       },
       {
         title: "One point of contact",
         description: "A dedicated coordinator who knows your flight, preferences, and schedule directly on WhatsApp.",
       },
+    ],
+    protocolEyebrow: "How every dispatch works",
+    protocolSteps: [
+      { step: "01", title: "Written confirmation", detail: "Personal reply typically within 15 minutes with confirmed vehicle model year and final GEL fare." },
+      { step: "02", title: "Chauffeur details in advance", detail: "Driver name, direct phone number, and license plate sent to you ahead of pickup." },
+      { step: "03", title: "Live flight & arrival care", detail: "Flight tracked live; arrivals sign waiting inside the terminal with 60 min free wait." },
+      { step: "04", title: "Clean settlement", detail: "Pay directly as agreed — cash, card, or corporate bank invoice with receipt on request." },
     ],
   },
   corporate: {
@@ -603,28 +664,28 @@ const en: Dictionary = {
     title: "Everything you might want to know.",
     items: [
       {
-        q: "How do I book a ride?",
-        a: "Submit the 3-step booking request above, message us on WhatsApp, or use the concierge contact form. Our coordinator confirms vehicle availability and final fare personally, 24/7.",
+        q: "How do I book a ride and how fast do you confirm?",
+        a: "Submit the 3-step booking request above, message us on WhatsApp, or use the concierge form. Our coordinator responds 24/7 — typically within 15 minutes — to confirm vehicle availability and your final fare in writing.",
       },
       {
         q: "Are prices really fixed?",
-        a: "Yes. Airport transfers in Tbilisi, hourly hire, and full-day charters follow our published tariffs, and intercity quotes are confirmed in writing before dispatch — no surge or night surcharges.",
+        a: "Yes. Tbilisi Airport (TBS) transfers, hourly hire (3-hour minimum), and full-day charters (up to 9 hours) follow our published tariffs, and intercity or KUT/BUS airport quotes are confirmed in writing before dispatch — with no surge or night surcharges.",
       },
       {
-        q: "Do you track my flight?",
-        a: "Every airport transfer is monitored in real time. If your flight lands early or late, your chauffeur adjusts automatically — 60 minutes of complimentary wait time are included.",
+        q: "What are your waiting time and cancellation rules?",
+        a: "Airport arrivals include 60 minutes of complimentary wait time after actual landing; city and hotel pickups include 15 minutes free wait. Cancellations made at least 24 hours before pickup are free. Cancellations within 24 hours may incur up to 50% of the confirmed fare, and within 3 hours or no-show up to 100%.",
       },
       {
         q: "Which vehicles do you operate?",
-        a: "An all-black, recent-model Mercedes-Benz fleet: 2026 & 2025 V-Class, 2026 S-Class, 2026 Maybach S-Class, and 2026 Maybach EQS 680 SUV. Every vehicle is fully insured and immaculately prepared.",
+        a: "Five all-black 2025–2026 Mercedes-Benz vehicles: two V-Classes (2026 facelift and 2025 second unit), 2026 S-Class, 2026 Maybach S-Class, and 2026 Maybach EQS 680 SUV. Every vehicle is maintained to manufacturer standards and insured in accordance with Georgian law.",
       },
       {
-        q: "Do your chauffeurs speak English?",
-        a: "Yes — all PrimeCarGeo chauffeurs speak English, and Russian- or Georgian-speaking chauffeurs are available across every route.",
+        q: "Which languages do your chauffeurs speak?",
+        a: "All PrimeCarGeo chauffeurs and dispatch coordinators communicate in English, Russian, and Georgian across every route.",
       },
       {
         q: "Can you handle multi-day itineraries across Georgia?",
-        a: "Yes — we coordinate multi-day private tours across Kazbegi, Kakheti, Borjomi, Batumi, and Svaneti with hotel and restaurant alignment and a dedicated chauffeur.",
+        a: "Yes — we coordinate multi-day private tours across Kazbegi, Kakheti, Borjomi, Batumi, and Svaneti with a dedicated chauffeur and written itinerary pricing.",
       },
     ],
   },
@@ -659,7 +720,7 @@ const en: Dictionary = {
   },
   privacy: {
     title: "Privacy Policy",
-    updated: "Last updated: November 28, 2026",
+    updated: "Last updated: November 29, 2026",
     backHome: "Return to Home",
     sections: [
       {
@@ -795,11 +856,14 @@ const ru: Dictionary = {
     },
     whatsappTemplate: {
       intro: "Здравствуйте, PrimeCarGeo! Хочу заказать автомобиль с водителем:",
+      service: "Формат",
       vehicle: "Автомобиль",
+      vehicleNotChosen: "Пока не выбран (подскажите вариант)",
       pickup: "Подача",
       dropoff: "Назначение",
       when: "Дата и время",
       passengers: "Пассажиры",
+      luggage: "Багаж",
       closing: "Прошу подтвердить наличие и стоимость. Спасибо.",
       quickAsk: "Здравствуйте, PrimeCarGeo! Хочу уточнить бронирование автомобиля с водителем.",
     },
@@ -807,16 +871,17 @@ const ru: Dictionary = {
   fleet: {
     eyebrow: "Автопарк",
     title: "Чёрный автопарк, созданный для безупречного прибытия",
-    lede: "Пять чёрных автомобилей Mercedes-Benz последних поколений — полная страховка и профессиональные водители в костюмах со знанием английского и русского языков.",
+    lede: "Пять чёрных Mercedes-Benz 2025–2026 годов — обслуживание по стандартам марки, страхование по законодательству Грузии и водители в костюмах, говорящие на английском, русском и грузинском языках.",
     pax: "пасс.",
     bags: "багажа",
     airportLabel: "Аэропорт TBS (в одну сторону)",
     hourlyLabel: "Почасовая аренда",
     hourlyMin: "мин. 3 ч",
     dayLabel: "Полный день",
-    dayHours: "8–9 ч",
-    extraHourLabel: "Доп. час",
+    dayHours: "до 9 ч",
+    extraHourLabel: "Доп. час (после 9 ч)",
     requestVehicle: "Выбрать этот автомобиль",
+    seeAllRates: "Смотреть полную таблицу тарифов ↓",
     indicativeNote: "Стоимость подтверждается письменно до подачи. Без ночных и пиковых наценок.",
     selectModel: "Выберите модель",
   },
@@ -827,7 +892,7 @@ const ru: Dictionary = {
       {
         id: "airport",
         title: "Трансферы из аэропорта",
-        description: "Подача от двери до двери в аэропортах Тбилиси (TBS), Кутаиси (KUT) и Батуми (BUS) с контролем рейса.",
+        description: "Фиксированные опубликованные тарифы из аэропорта Тбилиси (TBS) и письменное подтверждение фиксированной цены для Кутаиси (KUT) и Батуми (BUS) с отслеживанием рейса.",
       },
       {
         id: "executive",
@@ -859,7 +924,7 @@ const ru: Dictionary = {
   airport: {
     eyebrow: "Трансферы из аэропорта",
     title: "Фиксированные тарифы. Контроль рейса. Никакой суеты.",
-    lede: "Водитель отслеживает ваш рейс в реальном времени, бесплатно ожидает до 60 минут после посадки и встречает в зоне прилёта с именной табличкой.",
+    lede: "Водитель отслеживает ваш рейс в реальном времени, бесплатно ожидает до 60 минут после фактической посадки и встречает в зоне прилёта с именной табличкой.",
     features: [
       "60 минут бесплатного ожидания после посадки",
       "Встреча в зале прилёта с именной табличкой",
@@ -867,10 +932,32 @@ const ru: Dictionary = {
       "Охлаждённая вода и Wi-Fi в салоне",
     ],
     cta: "Заказать трансфер в аэропорт",
-    rateCardTitle: "Фиксированные тарифы · Аэропорт Тбилиси (TBS)",
-    rateCardSubtitle: "Поездка в одну сторону между TBS и любым адресом в Тбилиси",
+    rateCardTitle: "Аэропорты Грузии · Покрытие",
+    rateCardSubtitle: "Каждая встреча в аэропорту включает контроль рейса и 60 минут бесплатного ожидания",
     oneWay: "в одну сторону",
     upToGuests: "до {n} гостей",
+    tbsStartingFrom: "Опубликованные тарифы от {price}",
+    seeTariffsCta: "Все тарифы TBS по моделям ↓",
+    airportsList: [
+      {
+        code: "TBS",
+        name: "Международный аэропорт Тбилиси",
+        transferTime: "25–35 мин до центра Тбилиси",
+        pricingSummary: "Фиксированные тарифы за автомобиль ({min}–{max}) — см. таблицу тарифов ниже.",
+      },
+      {
+        code: "KUT",
+        name: "Международный аэропорт Кутаиси",
+        transferTime: "≈ 3,5 ч до Тбилиси · ≈ 2 ч до Батуми",
+        pricingSummary: "Фиксированный междугородний тариф за машину подтверждается письменно до вылета.",
+      },
+      {
+        code: "BUS",
+        name: "Международный аэропорт Батуми",
+        transferTime: "15–25 мин до Батуми · ≈ 5 ч до Тбилиси",
+        pricingSummary: "Трансферы по побережью и в Тбилиси по фиксированной цене, подтверждённой заранее.",
+      },
+    ],
   },
   destinations: {
     eyebrow: "Направления",
@@ -933,28 +1020,36 @@ const ru: Dictionary = {
     eyebrow: "Тарифы и маршруты",
     title: "Прозрачные цены, подтверждённые до подачи.",
     lede: "Все тарифы указаны в грузинских лари (GEL) за автомобиль с водителем. Переключайте валюту для актуального ориентира по курсу.",
-    note: "Междугородние переезды (Батуми, Казбеги, Кахетия) и многодневные туры рассчитываются индивидуально до подтверждения.",
+    note: "Все однодневные выезды в пределах 8–9 часов идут по опубликованному тарифу «Полный день». Односторонние междугородние переезды (Батуми, Кутаиси) и многодневные туры фиксируются письменно до подачи.",
     liveRatePrefix: "Актуальный курс Frankfurter",
     fallbackRateNote: "Ориентировочный пересчёт — расчёт фиксируется в GEL",
     columns: {
       vehicle: "Автомобиль",
       guests: "Гости",
+      luggage: "Багаж",
       airport: "Аэропорт (TBS)",
       hourly: "Час (мин. 3)",
-      fullDay: "День (8–9 ч)",
-      extraHour: "Доп. час",
+      fullDay: "День (до 9 ч)",
+      extraHour: "Доп. час (после 9 ч)",
       action: "Заказ",
     },
-    intercityTitle: "Междугородние и многодневные поездки",
-    intercitySubtitle: "От двери до двери по всей Грузии — точная цена фиксируется письменно до выезда.",
-    intercityRoutes: [
-      { from: "Тбилиси", to: "Казбеги", duration: "≈ 2,5 ч", note: "Дневной выезд или трансфер" },
-      { from: "Тбилиси", to: "Кахетия", duration: "≈ 2,5 ч", note: "Индивидуальный винный тур" },
-      { from: "Тбилиси", to: "Батуми", duration: "≈ 5 ч", note: "Междугородний трансфер" },
-      { from: "Многодневный", to: "Тур по Грузии", duration: "По графику", note: "Персональный водитель" },
+    tariffExplainer: [
+      "Ставка «Доп. час» применяется сверх 9-часового полного дня. Поездки короче полного дня рассчитываются по почасовому тарифу (минимум 3 часа).",
+      "«Полный день» включает до 9 часов работы — для Maybach 9 часов по почасовой ставке составили бы 2 700 ₾ против 2 500 ₾ за день (а каждый час сверх 9-го снижается до 250 ₾/ч). Для заказов на 7–8 часов всегда применяется меньшая из двух сумм.",
     ],
-    requestQuote: "Запросить расчёт",
-    customQuoteLabel: "По запросу",
+    intercityTitle: "Междугородние и многодневные поездки",
+    intercitySubtitle: "Стартовые цены указаны за V-Class (до 7 гостей) — S-Class и Maybach доступны на любом маршруте с письменным подтверждением.",
+    intercityRoutes: [
+      { from: "Тбилиси", to: "Казбеги", duration: "≈ 2,5 ч в сторону", note: "Дневной выезд (8–9 ч) · доп. час +135–250 ₾", fromGel: 1350 },
+      { from: "Тбилиси", to: "Кахетия", duration: "≈ 2,5 ч в сторону", note: "Винный тур на полный день (8–9 ч)", fromGel: 1350 },
+      { from: "Тбилиси", to: "Боржоми", duration: "≈ 2 ч в сторону", note: "Полный день или трансфер в Бакуриани", fromGel: 1350 },
+      { from: "Тбилиси", to: "Батуми", duration: "≈ 5 ч в сторону", note: "Переезд в одну сторону с возвратом авто", fromGel: 1500 },
+      { from: "Многодневный", to: "Тур по Грузии", duration: "2–10 дней", note: "Личный водитель (+ ночёвка вне Тбилиси)", fromGel: 1350, perDay: true },
+    ],
+    fromPrefix: "От",
+    perDaySuffix: "/ день",
+    requestQuote: "Выбрать маршрут",
+    customQuoteLabel: "Фиксируется письменно",
   },
   why: {
     eyebrow: "Почему PrimeCarGeo",
@@ -962,28 +1057,35 @@ const ru: Dictionary = {
     items: [
       {
         title: "Пунктуальность по стандарту",
-        description: "Контроль рейса в реальном времени, 60 минут бесплатного ожидания и подача заранее.",
+        description: "Контроль рейса в реальном времени, 60 минут бесплатного ожидания в аэропорту (15 минут по городу) и подача заранее.",
       },
       {
-        title: "Проверенные водители",
-        description: "Лицензированные профессионалы в деловом костюме — никакой случайности уровня агрегаторов.",
+        title: "Опытные водители",
+        description: "Проверенные профессиональные водители в деловом костюме — не случайный автомобиль из агрегатора.",
       },
       {
         title: "Фиксированный расчёт",
         description: "Подтверждённая сумма не меняется в пути. Без ночных коэффициентов и доплат за пробки.",
       },
       {
-        title: "Свободное общение",
-        description: "Водители и координаторы свободно говорят на английском, русском и грузинском языках 24/7.",
+        title: "Английский, русский и грузинский",
+        description: "Свободное общение на английском, русском и грузинском языках с первого сообщения в WhatsApp до завершения поездки, 24/7.",
       },
       {
         title: "Вся Грузия под ключ",
-        description: "Тбилиси, Кутаиси, Батуми, Казбеги, Кахетия и Сванетия — единый оператор на весь маршрут.",
+        description: "Тбилиси, Кутаиси, Батуми, Казбеги, Кахетия, Боржоми и Сванетия — единый оператор на весь маршрут.",
       },
       {
         title: "Один координатор",
         description: "Персональный менеджер в WhatsApp, который знает ваш рейс, маршрут и предпочтения.",
       },
+    ],
+    protocolEyebrow: "Как проходит каждая подача",
+    protocolSteps: [
+      { step: "01", title: "Письменное подтверждение", detail: "Ответ координатора обычно в течение 15 минут с точным годом авто и итоговой ценой в GEL." },
+      { step: "02", title: "Данные водителя заранее", detail: "Имя водителя, прямой телефон и госномер автомобиля отправляются до подачи." },
+      { step: "03", title: "Контроль рейса и встреча", detail: "Рейс отслеживается в реальном времени; встреча с именной табличкой и 60 мин ожидания." },
+      { step: "04", title: "Прозрачный расчёт", detail: "Оплата по договорённости — наличными, картой или корпоративным счётом с квитанцией." },
     ],
   },
   corporate: {
@@ -1016,28 +1118,28 @@ const ru: Dictionary = {
     title: "Всё, что важно знать перед поездкой.",
     items: [
       {
-        q: "Как оформить заказ?",
-        a: "Заполните 3-шаговую форму наверху страницы, напишите в WhatsApp или отправьте запрос консьержу ниже. Координатор подтвердит автомобиль и стоимость в течение нескольких минут, 24/7.",
+        q: "Как оформить заказ и как быстро вы подтверждаете?",
+        a: "Заполните 3-шаговую форму наверху страницы, напишите в WhatsApp или отправьте запрос консьержу ниже. Координатор отвечает 24/7 — обычно в течение 15 минут — и письменно подтверждает автомобиль и итоговую стоимость.",
       },
       {
         q: "Цены действительно фиксированные?",
-        a: "Да. Тарифы по Тбилиси, почасовой аренде и полному дню строго соответствуют таблице, а междугородние маршруты фиксируются письменно до выезда — без скрытых доплат.",
+        a: "Да. Тарифы из аэропорта Тбилиси (TBS), почасовая аренда (минимум 3 часа) и полный день (до 9 часов) строго соответствуют таблице, а междугородние маршруты и аэропорты KUT/BUS фиксируются письменно до выезда — без ночных и пиковых наценок.",
       },
       {
-        q: "Вы отслеживаете задержки рейсов?",
-        a: "Да, мы отслеживаем каждый прилёт в реальном времени. Если рейс прибудет раньше или позже, водитель скорректирует время подачи автоматически, а 60 минут ожидания включены в стоимость.",
+        q: "Какие правила ожидания и отмены бронирования?",
+        a: "В аэропорту включено 60 минут бесплатного ожидания после фактической посадки, на городских подачах — 15 минут. Отмена за 24 часа и более — бесплатно. При отмене менее чем за 24 часа может удерживаться до 50% подтверждённого тарифа, менее чем за 3 часа или при неявке — до 100%.",
       },
       {
         q: "Какие автомобили входят в автопарк?",
-        a: "Только чёрные Mercedes-Benz свежих модельных годов: V-Class (2025 и 2026), S-Class (2026), Maybach S-Class (2026) и электрический Maybach EQS 680 SUV (2026).",
+        a: "Пять чёрных Mercedes-Benz 2025–2026 годов: два V-Class (рестайлинг 2026 и второй борт 2025), S-Class (2026), Maybach S-Class (2026) и электрический Maybach EQS 680 SUV (2026). Все автомобили обслуживаются по стандартам марки и застрахованы в соответствии с законодательством Грузии.",
       },
       {
         q: "На каких языках говорят водители?",
-        a: "Все водители PrimeCarGeo владеют английским языком, а также доступны русскоязычные и грузиноязычные водители.",
+        a: "Водители и координаторы PrimeCarGeo общаются на английском, русском и грузинском языках на любом маршруте.",
       },
       {
         q: "Организуете ли вы многодневные туры по Грузии?",
-        a: "Да — мы сопровождаем многодневные индивидуальные маршруты по Казбеги, Кахетии, Боржоми, Батуми и Сванетии с координацией отелей и ресторанов.",
+        a: "Да — мы сопровождаем многодневные индивидуальные маршруты по Казбеги, Кахетии, Боржоми, Батуми и Сванетии с выделенным водителем и письменным расчётом.",
       },
     ],
   },
@@ -1072,7 +1174,7 @@ const ru: Dictionary = {
   },
   privacy: {
     title: "Политика конфиденциальности",
-    updated: "Обновлено: 28 ноября 2026",
+    updated: "Обновлено: 29 ноября 2026",
     backHome: "На главную",
     sections: [
       {
@@ -1208,11 +1310,14 @@ const ka: Dictionary = {
     },
     whatsappTemplate: {
       intro: "გამარჯობა, PrimeCarGeo! მსურს პერსონალური მძღოლის დაჯავშნა:",
+      service: "მომსახურება",
       vehicle: "ავტომობილი",
+      vehicleNotChosen: "ჯერ არ არის არჩეული (მირჩიეთ ვარიანტი)",
       pickup: "საიდან",
       dropoff: "საით",
       when: "თარიღი და დრო",
       passengers: "მგზავრები",
+      luggage: "ბარგი",
       closing: "გთხოვთ დამიდასტუროთ თავისუფალი დრო და ტარიფი. გმადლობთ.",
       quickAsk: "გამარჯობა, PrimeCarGeo! მსურს ინფორმაციის მიღება მძღოლის მომსახურებაზე.",
     },
@@ -1220,16 +1325,17 @@ const ka: Dictionary = {
   fleet: {
     eyebrow: "ავტოპარკი",
     title: "შავი Mercedes-Benz ავტოპარკი პრესტიჟული ჩამოსვლისთვის",
-    lede: "ხუთი ახალი თაობის შავი Mercedes-Benz — სრულად დაზღვეული, კლასიკურ კოსტიუმში ჩაცმული, ინგლისურენოვანი და რუსულენოვანი პროფესიონალი მძღოლებით.",
+    lede: "ხუთი 2025–2026 წლის შავი Mercedes-Benz — მწარმოებლის სტანდარტებით მოვლილი, საქართველოს კანონმდებლობით დაზღვეული და ინგლისურ-, რუსულ- და ქართულენოვანი პროფესიონალი მძღოლებით კლასიკურ კოსტიუმში.",
     pax: "მგზავრი",
     bags: "ბარგი",
     airportLabel: "TBS აეროპორტი (ერთი გზა)",
     hourlyLabel: "საათობრივი ტარიფი",
     hourlyMin: "მინ. 3 სთ",
     dayLabel: "სრული დღე",
-    dayHours: "8–9 სთ",
-    extraHourLabel: "დამატებითი საათი",
+    dayHours: "9 სთ-მდე",
+    extraHourLabel: "დამატებითი სთ (9 სთ-ის შემდეგ)",
     requestVehicle: "ამ ავტომობილის არჩევა",
+    seeAllRates: "სრული ტარიფების ცხრილი ↓",
     indicativeNote: "ფასი წინასწარ დასტურდება წერილობით. ღამისა და პიკის დანამატების გარეშე.",
     selectModel: "აირჩიეთ მოდელი",
   },
@@ -1240,7 +1346,7 @@ const ka: Dictionary = {
       {
         id: "airport",
         title: "აეროპორტის ტრანსფერები",
-        description: "კარიდან კარამდე მომსახურება თბილისის (TBS), ქუთაისის (KUT) და ბათუმის (BUS) აეროპორტებში რეისის მონიტორინგით.",
+        description: "გამოქვეყნებული ფიქსირებული ტარიფები თბილისის აეროპორტში (TBS) და წინასწარ წერილობით დადასტურებული ფიქსირებული ფასები ქუთაისის (KUT) და ბათუმის (BUS) აეროპორტებში რეისის მონიტორინგით.",
       },
       {
         id: "executive",
@@ -1274,16 +1380,38 @@ const ka: Dictionary = {
     title: "ფიქსირებული ტარიფი. რეისის კონტროლი. სრული სიმშვიდე.",
     lede: "თქვენი მძღოლი რეალურ დროში აკვირდება რეისს, ჩამოფრენის შემდეგ 60 წუთს უფასოდ გელოდებათ და ჩამოსვლის დარბაზში სახელობითი აბრით გხვდებათ.",
     features: [
-      "60 წუთი უფასო ლოდინი ჩამოფრენის შემდეგ",
+      "60 წუთი უფასო ლოდინი რეალური ჩამოფრენის შემდეგ",
       "დახვედრა ჩამოსვლის ზონაში სახელობითი აბრით",
       "საბავშვო სავარძლები წინასწარი მოთხოვნით",
       "სასმელი წყალი და Wi-Fi სალონში",
     ],
     cta: "აეროპორტის ტრანსფერის დაჯავშნა",
-    rateCardTitle: "თბილისის აეროპორტის (TBS) ფიქსირებული ფასები",
-    rateCardSubtitle: "ერთი გზა TBS აეროპორტიდან თბილისის ნებისმიერ მისამართზე",
+    rateCardTitle: "საქართველოს აეროპორტების დაფარვა",
+    rateCardSubtitle: "ყველა აეროპორტის დახვედრა მოიცავს რეისის კონტროლს და 60 წუთ უფასო ლოდინს",
     oneWay: "ერთი გზა",
     upToGuests: "{n} სტუმრამდე",
+    tbsStartingFrom: "გამოქვეყნებული ფიქსირებული ტარიფები {price}-დან",
+    seeTariffsCta: "TBS ტარიფები ყველა მოდელზე ↓",
+    airportsList: [
+      {
+        code: "TBS",
+        name: "თბილისის საერთაშორისო აეროპორტი",
+        transferTime: "25–35 წთ თბილისის ცენტრამდე",
+        pricingSummary: "გამოქვეყნებული ფიქსირებული ტარიფები ({min}–{max}) — იხილეთ ცხრილი ქვემოთ.",
+      },
+      {
+        code: "KUT",
+        name: "ქუთაისის საერთაშორისო აეროპორტი",
+        transferTime: "≈ 3.5 სთ თბილისამდე · ≈ 2 სთ ბათუმამდე",
+        pricingSummary: "ფიქსირებული საქალაქთაშორისო ტარიფი წერილობით დასტურდება გაფრენამდე.",
+      },
+      {
+        code: "BUS",
+        name: "ბათუმის საერთაშორისო აეროპორტი",
+        transferTime: "15–25 წთ ბათუმამდე · ≈ 5 სთ თბილისამდე",
+        pricingSummary: "სანაპიროსა და თბილისის ტრანსფერები წინასწარ წერილობით დადასტურებული ფასით.",
+      },
+    ],
   },
   destinations: {
     eyebrow: "მიმართულებები",
@@ -1346,28 +1474,36 @@ const ka: Dictionary = {
     eyebrow: "ტარიფები და მარშრუტები",
     title: "გამჭვირვალე ფასები, დადასტურებული გამგზავრებამდე.",
     lede: "ყველა ტარიფი მოცემულია ლარში (GEL) ერთ ავტომობილზე მძღოლის მომსახურებით. შეგიძლიათ გადართოთ ვალუტა მიმდინარე კურსის სანახავად.",
-    note: "საქალაქთაშორისო მიმართულებებისა (ბათუმი, ყაზბეგი, კახეთი) და მრავალდღიანი ტურების ფასი ზუსტდება ინდივიდუალურად.",
+    note: "8–9 საათიანი ერთდღიანი გასვლები მოქმედებს გამოქვეყნებული «სრული დღის» ტარიფით. ცალმხრივი საქალაქთაშორისო ტრანსფერები (ბათუმი, ქუთაისი) და მრავალდღიანი ტურები წერილობით ფიქსირდება გამგზავრებამდე.",
     liveRatePrefix: "ცოცხალი კურსი Frankfurter-ის მიხედვით",
     fallbackRateNote: "სავარაუდო გადაანგარიშება — ანგარიშსწორება ფიქსირდება GEL-ში",
     columns: {
       vehicle: "ავტომობილი",
       guests: "სტუმარი",
+      luggage: "ბარგი",
       airport: "აეროპორტი (TBS)",
       hourly: "საათი (მინ. 3)",
-      fullDay: "დღე (8–9 სთ)",
-      extraHour: "დამ. საათი",
+      fullDay: "დღე (9 სთ-მდე)",
+      extraHour: "დამ. სთ (9 სთ-ის შემდეგ)",
       action: "ჯავშანი",
     },
-    intercityTitle: "საქალაქთაშორისო და მრავალდღიანი ტურები",
-    intercitySubtitle: "კარიდან კარამდე მთელ საქართველოში — ფასი წერილობით ფიქსირდება გამგზავრებამდე.",
-    intercityRoutes: [
-      { from: "თბილისი", to: "ყაზბეგი", duration: "≈ 2.5 სთ", note: "დღიური ტური ან ერთი გზა" },
-      { from: "თბილისი", to: "კახეთი", duration: "≈ 2.5 სთ", note: "კერძო ღვინის მარშრუტი" },
-      { from: "თბილისი", to: "ბათუმი", duration: "≈ 5 სთ", note: "საქალაქთაშორისო ტრანსფერი" },
-      { from: "მრავალდღიანი", to: "ტური საქართველოში", duration: "ინდივიდუალური", note: "პერსონალური მძღოლი" },
+    tariffExplainer: [
+      "დამატებითი საათის ტარიფი მოქმედებს 9-საათიანი სრული დღის გადაჭარბებისას. სრულ დღეზე ნაკლები დაქირავება ანგარიშდება საათობრივი ტარიფით (მინიმუმ 3 საათი).",
+      "«სრული დღე» მოიცავს 9 საათამდე მომსახურებას — Maybach-ზე 9 საათი საათობრივი ტარიფით იქნებოდა 2,700 ₾, ხოლო სრული დღე — 2,500 ₾ (მე-9 საათის შემდეგ კი დამატებითი საათი 250 ₾-ია). 7–8 საათიან ჯავშანზე ყოველთვის მოქმედებს ორი ტარიფიდან უფრო დაბალი.",
     ],
-    requestQuote: "ფასის მოთხოვნა",
-    customQuoteLabel: "მოთხოვნით",
+    intercityTitle: "საქალაქთაშორისო და მრავალდღიანი ტურები",
+    intercitySubtitle: "საწყისი ფასები მოცემულია V-Class-ზე (7 სტუმრამდე) — S-Class და Maybach ხელმისაწვდომია ნებისმიერ მარშრუტზე, წერილობითი დადასტურებით.",
+    intercityRoutes: [
+      { from: "თბილისი", to: "ყაზბეგი", duration: "≈ 2.5 სთ გზა", note: "სრული დღე (8–9 სთ) · დამ. სთ +135–250 ₾", fromGel: 1350 },
+      { from: "თბილისი", to: "კახეთი", duration: "≈ 2.5 სთ გზა", note: "ღვინის ტური სრული დღით (8–9 სთ)", fromGel: 1350 },
+      { from: "თბილისი", to: "ბორჯომი", duration: "≈ 2 სთ გზა", note: "სრული დღე ან ბაკურიანის ტრანსფერი", fromGel: 1350 },
+      { from: "თბილისი", to: "ბათუმი", duration: "≈ 5 სთ ერთი გზა", note: "ერთი გზა მძღოლის დაბრუნების ჩათვლით", fromGel: 1500 },
+      { from: "მრავალდღიანი", to: "ტური საქართველოში", duration: "2–10 დღე", note: "პერსონალური მძღოლი (+ ღამისთევა თბილისს გარეთ)", fromGel: 1350, perDay: true },
+    ],
+    fromPrefix: "დან",
+    perDaySuffix: "/ დღე",
+    requestQuote: "მარშრუტის არჩევა",
+    customQuoteLabel: "წერილობითი დადასტურება",
   },
   why: {
     eyebrow: "რატომ PrimeCarGeo",
@@ -1375,28 +1511,35 @@ const ka: Dictionary = {
     items: [
       {
         title: "პუნქტუალობა სტანდარტად",
-        description: "რეისების მონიტორინგი რეალურ დროში, 60 წუთი უფასო ლოდინი და დროული დახვედრა.",
+        description: "რეისების მონიტორინგი რეალურ დროში, 60 წუთი უფასო ლოდინი აეროპორტში (15 წუთი ქალაქში) და დროული დახვედრა.",
       },
       {
-        title: "სერტიფიცირებული მძღოლები",
-        description: "ლიცენზირებული, კლასიკურ კოსტიუმში ჩაცმული პროფესიონალები — არავითარი შემთხვევითი ტაქსი.",
+        title: "გამოცდილი მძღოლები",
+        description: "გამოცდილი, პროფესიონალი მძღოლები კლასიკურ კოსტიუმში — და არა შემთხვევითი ტაქსი.",
       },
       {
         title: "ფიქსირებული და მკაფიო ფასი",
         description: "დადასტურებული ტარიფი არ იცვლება. არავითარი ღამის დანამატი ან მოულოდნელი გადასახადი.",
       },
       {
-        title: "თავისუფალი კომუნიკაცია",
-        description: "ინგლისურენოვანი, რუსულენოვანი და ქართულენოვანი მომსახურება 24 საათის განმავლობაში.",
+        title: "ინგლისური, რუსული და ქართული",
+        description: "თავისუფალი კომუნიკაცია ინგლისურ, რუსულ და ქართულ ენებზე პირველივე შეტყობინებიდან მგზავრობის დასრულებამდე, 24/7.",
       },
       {
         title: "მთელი საქართველო ერთ ოპერატორთან",
-        description: "თბილისი, ქუთაისი, ბათუმი, ყაზბეგი, კახეთი და სვანეთი — სრული მარშრუტის კოორდინაცია.",
+        description: "თბილისი, ქუთაისი, ბათუმი, ყაზბეგი, კახეთი, ბორჯომი და სვანეთი — სრული მარშრუტის კოორდინაცია.",
       },
       {
         title: "ერთი პერსონალური კონტაქტი",
         description: "პირადი კოორდინატორი WhatsApp-ში, რომელმაც იცის თქვენი რეისი, გრაფიკი და მოთხოვნები.",
       },
+    ],
+    protocolEyebrow: "როგორ მუშაობს თითოეული ჯავშანი",
+    protocolSteps: [
+      { step: "01", title: "წერილობითი დადასტურება", detail: "კოორდინატორის პასუხი დაახლოებით 15 წუთში ავტომობილის წელთან და საბოლოო GEL ტარიფთან ერთად." },
+      { step: "02", title: "მძღოლის მონაცემები წინასწარ", detail: "მძღოლის სახელი, პირადი ნომერი და ავტომობილის სანომრე ნიშანი იგზავნება გამგზავრებამდე." },
+      { step: "03", title: "რეისის კონტროლი და დახვედრა", detail: "რეისის რეალურ დროში მონიტორინგი, სახელობითი აბრა და 60 წუთი უფასო ლოდინი." },
+      { step: "04", title: "გამჭვირვალე ანგარიშსწორება", detail: "გადახდა შეთანხმებული მეთოდით — ნაღდი, ბარათი ან კორპორაციული ინვოისი." },
     ],
   },
   corporate: {
@@ -1429,28 +1572,28 @@ const ka: Dictionary = {
     title: "ყველაფერი, რაც უნდა იცოდეთ.",
     items: [
       {
-        q: "როგორ დავჯავშნო მგზავრობა?",
-        a: "გამოიყენეთ ზემოთ მოცემული 3-ნაბიჯიანი ფორმა, მოგვწერეთ WhatsApp-ში ან შეავსეთ კონსიერჟის ფორმა. კოორდინატორი 24/7 რეჟიმში დაგიდასტურებთ ჯავშანს.",
+        q: "როგორ დავჯავშნო მგზავრობა და რამდენ ხანში ადასტურებთ?",
+        a: "შეავსეთ ზემოთ მოცემული 3-ნაბიჯიანი ფორმა, მოგვწერეთ WhatsApp-ში ან გამოიყენეთ კონსიერჟის ფორმა. კოორდინატორი პასუხობს 24/7 — ჩვეულებრივ 15 წუთში — და წერილობით გიდასტურებთ ავტომობილსა და საბოლოო ფასს.",
       },
       {
         q: "ფასები ნამდვილად ფიქსირებულია?",
-        a: "დიახ. თბილისის აეროპორტის, საათობრივი და დღიური ტარიფები წინასწარ განსაზღვრულია, ხოლო საქალაქთაშორისო ფასი გამგზავრებამდე წერილობით ფიქსირდება.",
+        a: "დიახ. თბილისის აეროპორტის (TBS), საათობრივი (მინ. 3 სთ) და სრული დღის (9 სთ-მდე) ტარიფები გამოქვეყნებულია ცხრილში, ხოლო საქალაქთაშორისო და KUT/BUS აეროპორტის ფასები გამგზავრებამდე წერილობით ფიქსირდება — ღამის დანამატების გარეშე.",
       },
       {
-        q: "თვალყურს ადევნებთ ჩემს რეისს?",
-        a: "დიახ, ყველა აეროპორტის ტრანსფერი კონტროლდება რეალურ დროში. რეისის დაგვიანების ან ადრე ჩამოსვლის შემთხვევაში მძღოლი ავტომატურად მოერგება დროს — 60 წუთი ლოდინი უფასოა.",
+        q: "როგორია ლოდინისა და გაუქმების პირობები?",
+        a: "აეროპორტში ჩამოფრენის შემდეგ შედის 60 წუთი უფასო ლოდინი, ხოლო ქალაქში ჩასხდომაზე — 15 წუთი. გაუქმება ჩასხდომამდე მინიმუმ 24 საათით ადრე უფასოა. 24 საათზე ნაკლებ დროში გაუქმებისას შესაძლოა დაერიცხოს დადასტურებული ტარიფის 50%-მდე, ხოლო 3 საათზე ნაკლებ დროში ან გამოუცხადებლობისას — 100%-მდე.",
       },
       {
         q: "რომელი ავტომობილებია თქვენს ავტოპარკში?",
-        a: "მხოლოდ შავი, ახალი მოდელის Mercedes-Benz ავტომობილები: V-Class (2025 და 2026), S-Class (2026), Maybach S-Class (2026) და ელექტრო Maybach EQS 680 SUV (2026).",
+        a: "ხუთი 2025–2026 წლის შავი Mercedes-Benz: ორი V-Class (2026 წლის რესტაილინგი და 2025 წლის მეორე ერთეული), 2026 S-Class, 2026 Maybach S-Class და 2026 ელექტრო Maybach EQS 680 SUV. ყველა ავტომობილი მოვლილია მწარმოებლის სტანდარტით და დაზღვეულია საქართველოს კანონმდებლობის შესაბამისად.",
       },
       {
         q: "რა ენებზე საუბრობენ მძღოლები?",
-        a: "PrimeCarGeo-ს ყველა მძღოლი საუბრობს ინგლისურად, ასევე ხელმისაწვდომია რუსულენოვანი და ქართულენოვანი მომსახურება.",
+        a: "PrimeCarGeo-ს მძღოლები და კოორდინატორები საუბრობენ ინგლისურ, რუსულ და ქართულ ენებზე ყველა მარშრუტზე.",
       },
       {
         q: "შეგიძლიათ მრავალდღიანი ტურების ორგანიზება?",
-        a: "დიახ — ვგეგმავთ და ვახორციელებთ მრავალდღიან კერძო ტურებს ყაზბეგში, კახეთში, ბორჯომში, ბათუმსა და სვანეთში სასტუმროებისა და რესტორნების კოორდინაციით.",
+        a: "დიახ — ვაორგანიზებთ მრავალდღიან კერძო ტურებს ყაზბეგში, კახეთში, ბორჯომში, ბათუმსა და სვანეთში პერსონალური მძღოლითა და წინასწარ წერილობით დადასტურებული ტარიფით.",
       },
     ],
   },
@@ -1485,7 +1628,7 @@ const ka: Dictionary = {
   },
   privacy: {
     title: "კონფიდენციალურობის პოლიტიკა",
-    updated: "განახლებულია: 28 ნოემბერი, 2026",
+    updated: "განახლებულია: 29 ნოემბერი, 2026",
     backHome: "მთავარ გვერდზე დაბრუნება",
     sections: [
       {
@@ -1517,4 +1660,30 @@ const DICTIONARIES: Record<Locale, Dictionary> = { en, ru, ka };
 
 export function getDictionary(locale: Locale): Dictionary {
   return DICTIONARIES[locale] || en;
+}
+
+const DEFAULT_PAYMENT_METHODS_EN = "Cash (GEL / USD / EUR), Card, Corporate Invoice";
+
+export function formatPaymentMethods(raw: string, locale: Locale): string {
+  const trimmed = (raw || "").trim();
+  if (!trimmed || trimmed.toLowerCase() === DEFAULT_PAYMENT_METHODS_EN.toLowerCase()) {
+    if (locale === "ru") return "Наличные (GEL / USD / EUR), банковская карта, корпоративный счёт";
+    if (locale === "ka") return "ნაღდი (GEL / USD / EUR), ბარათი, კორპორაციული ინვოისი";
+    return DEFAULT_PAYMENT_METHODS_EN;
+  }
+  if (locale === "ru") {
+    return trimmed
+      .replace(/\bCash\b/gi, "Наличные")
+      .replace(/\bCard\b/gi, "Карта")
+      .replace(/\bCorporate Invoice\b/gi, "Корпоративный счёт")
+      .replace(/\bBank Transfer\b/gi, "Банковский перевод");
+  }
+  if (locale === "ka") {
+    return trimmed
+      .replace(/\bCash\b/gi, "ნაღდი")
+      .replace(/\bCard\b/gi, "ბარათი")
+      .replace(/\bCorporate Invoice\b/gi, "კორპორაციული ინვოისი")
+      .replace(/\bBank Transfer\b/gi, "საბანკო გადარიცხვა");
+  }
+  return trimmed;
 }

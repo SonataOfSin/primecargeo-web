@@ -38,7 +38,7 @@ export function FleetShowroom({
     locale === "ru" ? v.highlights_ru : locale === "ka" ? v.highlights_ka : v.highlights_en;
 
   return (
-    <section id="fleet" className="border-t border-white/10 bg-[var(--color-onyx)] py-24 sm:py-32">
+    <section id="fleet" className="border-t border-white/10 bg-[var(--color-onyx)] py-16 sm:py-24">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
@@ -134,16 +134,6 @@ export function FleetShowroom({
 
                 <div className="border border-white/10 bg-[var(--color-onyx)] p-3.5">
                   <p className="text-[10px] uppercase tracking-[0.12em] text-[var(--color-ink-muted-dark)]">
-                    {dict.fleet.hourlyLabel}{" "}
-                    <span className="whitespace-nowrap">({dict.fleet.hourlyMin})</span>
-                  </p>
-                  <p className="font-mono-tabular mt-1.5 text-lg font-medium text-[var(--color-ink-light)] sm:text-xl">
-                    {formatMoney(active.hourly_gel, currency, rates)}
-                  </p>
-                </div>
-
-                <div className="border border-white/10 bg-[var(--color-onyx)] p-3.5">
-                  <p className="text-[10px] uppercase tracking-[0.12em] text-[var(--color-ink-muted-dark)]">
                     {dict.fleet.dayLabel}{" "}
                     <span className="whitespace-nowrap">({dict.fleet.dayHours})</span>
                   </p>
@@ -151,28 +141,25 @@ export function FleetShowroom({
                     {formatMoney(active.day_gel, currency, rates)}
                   </p>
                 </div>
-
-                <div className="border border-white/10 bg-[var(--color-onyx)] p-3.5">
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--color-ink-muted-dark)]">
-                    {dict.fleet.extraHourLabel}
-                  </p>
-                  <p className="font-mono-tabular mt-1.5 text-lg font-medium text-[var(--color-ink-light)] sm:text-xl">
-                    {formatMoney(active.extra_hour_gel, currency, rates)}
-                  </p>
-                </div>
               </div>
 
               <button
                 type="button"
                 onClick={() => onSelectVehicleForBooking(active)}
-                className="btn-gold mt-6 flex h-12 w-full items-center justify-center text-[11px] font-semibold uppercase tracking-[0.2em]"
+                className="btn-gold mt-5 flex h-12 w-full items-center justify-center text-[11px] font-semibold uppercase tracking-[0.2em]"
               >
                 {dict.fleet.requestVehicle}
               </button>
 
-              <p className="mt-3 text-center text-xs text-[var(--color-ink-dim-dark)]">
-                {dict.fleet.indicativeNote}
-              </p>
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-ink-dim-dark)]">
+                <span>{dict.fleet.indicativeNote}</span>
+                <a
+                  href="#pricing"
+                  className="text-[var(--color-gold)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+                >
+                  {dict.fleet.seeAllRates}
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -205,14 +192,14 @@ export function FleetShowroom({
                     {vehicle.year}
                   </span>
                   <span className="text-[11px] text-[var(--color-ink-muted-dark)]">
-                    {vehicle.passengers}&nbsp;{dict.fleet.pax}
+                    {vehicle.passengers}&nbsp;{dict.fleet.pax} · {vehicle.luggage}&nbsp;{dict.fleet.bags}
                   </span>
                 </div>
                 <p className="mt-2 font-display text-base leading-snug text-[var(--color-ink-light)] lg:text-[17px]">
                   {vehicle.name}
                 </p>
-                <p className="font-mono-tabular mt-2 text-xs text-[var(--color-ink-muted-dark)]">
-                  {formatMoney(vehicle.airport_gel, currency, rates)}
+                <p className="mt-1.5 text-[11px] text-[var(--color-ink-muted-dark)]">
+                  {getLocalizedCategory(vehicle)}
                 </p>
               </button>
             );

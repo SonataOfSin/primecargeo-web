@@ -55,7 +55,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
   }
 
   return (
-    <section id="corporate" className="bg-[var(--color-onyx)] py-24 text-[var(--color-ink-light)] sm:py-32">
+    <section id="corporate" className="bg-[var(--color-onyx)] py-16 text-[var(--color-ink-light)] sm:py-24">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="mb-4 flex items-center gap-3">
@@ -256,10 +256,12 @@ export function ContactSection({
   locale,
   dict,
   settings,
+  headingAs = "h2",
 }: {
   locale: Locale;
   dict: Dictionary;
   settings: SiteSettings;
+  headingAs?: "h1" | "h2";
 }) {
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -298,7 +300,7 @@ export function ContactSection({
   }
 
   return (
-    <section id="contact" className="border-t border-white/10 bg-[var(--color-onyx)] py-24 text-[var(--color-ink-light)] sm:py-32">
+    <section id="contact" className="border-t border-white/10 bg-[var(--color-onyx)] py-16 text-[var(--color-ink-light)] sm:py-24">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <div className="mb-4 flex items-center gap-3">
@@ -307,9 +309,15 @@ export function ContactSection({
               {dict.contact.eyebrow}
             </span>
           </div>
-          <h2 className="font-display text-4xl leading-[1.08] font-normal text-[var(--color-ink-light)] sm:text-5xl">
-            {dict.contact.title}
-          </h2>
+          {headingAs === "h1" ? (
+            <h1 className="font-display text-4xl leading-[1.08] font-normal text-[var(--color-ink-light)] sm:text-5xl">
+              {dict.contact.title}
+            </h1>
+          ) : (
+            <h2 className="font-display text-4xl leading-[1.08] font-normal text-[var(--color-ink-light)] sm:text-5xl">
+              {dict.contact.title}
+            </h2>
+          )}
 
           <div className="mt-10 space-y-6 border-t border-white/10 pt-8 text-sm">
             <div className="flex items-start gap-4">
@@ -490,16 +498,16 @@ export function Footer({
 
   const contactPageLabel =
     locale === "ru"
-      ? "Реквизиты и контакты"
+      ? "Контакты и диспетчерская"
       : locale === "ka"
-        ? "საკონტაქტო გვერდი"
-        : "Contact & Legal Info";
+        ? "კონტაქტი და დისპეტჩერი"
+        : "Contact & Dispatch";
 
   return (
     <footer className="border-t border-white/10 bg-[var(--color-onyx)] pt-16 pb-32 text-[var(--color-ink-light)] md:pb-16">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="grid gap-10 border-b border-white/10 pb-12 md:grid-cols-12">
-          <div className="md:col-span-4">
+        <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
+          <div className="sm:col-span-2 lg:col-span-4">
             <span translate="no" className="font-display text-3xl font-semibold tracking-[-0.02em]">
               PrimeCar<span className="text-[var(--color-gold)]">Geo</span>
             </span>
@@ -524,7 +532,7 @@ export function Footer({
             )}
           </div>
 
-          <div className="md:col-span-3">
+          <div className="lg:col-span-2">
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-gold)]">
               {dict.footer.explore}
             </p>
@@ -562,7 +570,7 @@ export function Footer({
             </ul>
           </div>
 
-          <div className="md:col-span-3">
+          <div className="lg:col-span-3">
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-gold)]">
               {dict.footer.contact}
             </p>
@@ -587,7 +595,7 @@ export function Footer({
             </ul>
           </div>
 
-          <div className="md:col-span-2">
+          <div className="sm:col-span-2 lg:col-span-3">
             <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-gold)]">
               {dict.footer.legal}
             </p>

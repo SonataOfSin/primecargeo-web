@@ -21,19 +21,9 @@ export async function generateMetadata({
   return {
     title: dict.meta.title,
     description: dict.meta.description,
-    alternates: {
-      canonical: `${SITE_CONFIG.siteUrl}/${locale}`,
-      languages: {
-        en: `${SITE_CONFIG.siteUrl}/en`,
-        ru: `${SITE_CONFIG.siteUrl}/ru`,
-        ka: `${SITE_CONFIG.siteUrl}/ka`,
-        "x-default": `${SITE_CONFIG.siteUrl}/en`,
-      },
-    },
     openGraph: {
       type: "website",
       locale: meta.ogLocale,
-      url: `${SITE_CONFIG.siteUrl}/${locale}`,
       siteName: SITE_CONFIG.brandName,
       title: dict.meta.title,
       description: dict.meta.description,

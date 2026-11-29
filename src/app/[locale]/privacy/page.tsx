@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
-import { getDictionary, isValidLocale } from "@/lib/i18n";
+import { getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -14,8 +15,34 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   const dict = getDictionary(locale);
+  const title = `${dict.privacy.title} | PrimeCarGeo`;
+  const description =
+    locale === "ru"
+      ? "Политика обработки и защиты персональных данных при бронировании автомобилей с водителем в PrimeCarGeo."
+      : locale === "ka"
+        ? "PrimeCarGeo-ს ვებსაიტზე პერსონალური მონაცემების შეგროვების, გამოყენებისა და დაცვის პოლიტიკა."
+        : "How PrimeCarGeo collects, uses, and protects booking and concierge contact details for private chauffeur services in Georgia.";
+  const url = `${SITE_CONFIG.siteUrl}/${locale}/privacy`;
+
   return {
-    title: `${dict.privacy.title} | PrimeCarGeo`,
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${SITE_CONFIG.siteUrl}/en/privacy`,
+        ru: `${SITE_CONFIG.siteUrl}/ru/privacy`,
+        ka: `${SITE_CONFIG.siteUrl}/ka/privacy`,
+        "x-default": `${SITE_CONFIG.siteUrl}/en/privacy`,
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: LOCALE_META[locale].ogLocale,
+      url,
+      title,
+      description,
+    },
   };
 }
 
@@ -32,20 +59,58 @@ export default async function PrivacyPage({
   const dict = getDictionary(locale);
   const settings = getSiteSettings();
 
+  const extra =
+    locale === "ru"
+      ? {
+          controllerHeading: "Оператор данных и контакты по конфиденциальности",
+          operatorLabel: "Оператор",
+          operatorValue: "PrimeCarGeo · Тбилиси, Грузия",
+          emailLabel: "Email для запросов по данным",
+          phoneLabel: "Телефон диспетчерской",
+          sec5Heading: "5. Сторонние сервисы и локальные ресурсы",
+          sec5Body:
+            "Шрифты размещены локально на нашем сервере, поэтому IP-адреса посетителей не передаются внешним шрифтовым CDN. Справочные курсы валют (GEL, USD, EUR) загружаются сервер-к-серверу без передачи персональных данных посетителя. Данные отправленных форм обрабатываются на сервере хостинга и направляются в нашу службу диспетчерской почты; сообщения в WhatsApp обрабатываются сервисом WhatsApp / Meta только когда вы сами открываете чат.",
+          seeAlso: "Смотрите также:",
+          termsLink: "Условия обслуживания",
+          contactLink: "Контакты",
+        }
+      : locale === "ka"
+        ? {
+            controllerHeading: "მონაცემთა დამმუშავებელი და კონტაქტი",
+            operatorLabel: "ოპერატორი",
+            operatorValue: "PrimeCarGeo · თბილისი, საქართველო",
+            emailLabel: "ელ. ფოსტა მონაცემთა მოთხოვნისთვის",
+            phoneLabel: "დისპეტჩერის ტელეფონი",
+            sec5Heading: "5. მესამე მხარის სერვისები და ლოკალური რესურსები",
+            sec5Body:
+              "ვებ-ფონტები განთავსებულია პირდაპირ ჩვენს სერვერზე, ამიტომ მომხმარებლის IP მისამართი არ გადაეცემა გარე ფონტების CDN-ებს. ვალუტის საორიენტაციო კურსები (GEL, USD, EUR) მოთხოვნილია სერვერიდან სერვერზე პერსონალური მონაცემების გაზიარების გარეშე. ფორმების შევსებისას მონაცემები მუშავდება ჩვენს ჰოსტინგზე და იგზავნება დისპეტჩერის ელ. ფოსტაზე; WhatsApp-ის ჩატი მუშავდება WhatsApp / Meta-ს მიერ მხოლოდ მაშინ, როცა თავად გახსნით მას.",
+            seeAlso: "იხილეთ ასევე:",
+            termsLink: "მომსახურების პირობები",
+            contactLink: "კონტაქტი",
+          }
+        : {
+            controllerHeading: "Data Controller & Privacy Contact",
+            operatorLabel: "Operator",
+            operatorValue: "PrimeCarGeo · Tbilisi, Georgia",
+            emailLabel: "Privacy & Dispatch Email",
+            phoneLabel: "24/7 Dispatch Telephone",
+            sec5Heading: "5. Third-Party Processors & Self-Hosted Assets",
+            sec5Body:
+              "Web fonts are self-hosted directly on our server so visitor IP addresses are not sent to external font CDNs. Live currency reference rates (GEL, USD, EUR) are fetched server-to-server from the European Central Bank / Frankfurter API without transmitting visitor data. Form submissions are stored on our hosting infrastructure and delivered to our dispatch email service; WhatsApp messages are processed by WhatsApp / Meta only when you choose to open a chat.",
+            seeAlso: "See also:",
+            termsLink: "Terms of Service",
+            contactLink: "Contact & Dispatch",
+          };
+
   return (
-    <main className="min-h-screen bg-[var(--color-onyx)] px-4 py-20 text-[var(--color-ink-light)] sm:px-8">
+    <main className="min-h-screen bg-[var(--color-onyx)] px-4 py-16 text-[var(--color-ink-light)] sm:px-8 sm:py-20">
       <div className="mx-auto max-w-3xl">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <Link
-            href={`/${locale}`}
-            className="inline-flex min-h-[44px] items-center border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)] transition-colors duration-200 hover:border-[var(--color-gold)]"
-          >
-            ← {dict.privacy.backHome}
-          </Link>
-          <span className="border border-[#BF9850]/40 bg-[var(--color-onyx-elevated)] px-3 py-1.5 font-mono-tabular text-[11px] uppercase tracking-[0.12em] text-[var(--color-gold)]">
-            Draft for Legal Review
-          </span>
-        </div>
+        <Link
+          href={`/${locale}`}
+          className="inline-flex min-h-[44px] items-center border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)] transition-colors duration-200 hover:border-[var(--color-gold)]"
+        >
+          ← {dict.privacy.backHome}
+        </Link>
 
         <h1 className="mt-10 font-display text-4xl font-normal text-[var(--color-ink-light)] sm:text-6xl">
           {dict.privacy.title}
@@ -56,14 +121,24 @@ export default async function PrivacyPage({
 
         <div className="mt-8 border border-[#BF9850]/35 bg-[var(--color-onyx-elevated)] p-5 text-sm leading-relaxed text-[var(--color-ink-secondary-dark)]">
           <p className="font-mono-tabular text-xs uppercase tracking-[0.14em] text-[var(--color-gold)]">
-            Data Controller Details (Complete Before Publishing)
+            {extra.controllerHeading}
           </p>
           <ul className="mt-3 space-y-1.5 text-xs sm:text-sm">
-            <li>Legal Entity: <strong>[FILL IN: Registered Legal Entity Name, e.g., LLC PrimeCarGeo]</strong></li>
-            <li>Identification / Tax ID: <strong>[FILL IN: Georgian Identification Number]</strong></li>
-            <li>Registered Address: <strong>[FILL IN: Full Physical / Legal Address, Tbilisi, Georgia]</strong></li>
-            <li>Privacy & Support Email: <strong>[FILL IN: Official Domain Email, currently {settings.contact_email}]</strong></li>
-            <li>Dispatch Telephone: <span className="font-mono-tabular">{settings.phone_display}</span></li>
+            <li>
+              {extra.operatorLabel}: <strong className="text-[var(--color-ink-light)]">{extra.operatorValue}</strong>
+            </li>
+            <li>
+              {extra.emailLabel}:{" "}
+              <a href={`mailto:${settings.contact_email}`} className="text-[var(--color-gold)] hover:underline">
+                {settings.contact_email}
+              </a>
+            </li>
+            <li>
+              {extra.phoneLabel}:{" "}
+              <a href={`tel:${settings.phone_display.replace(/\s+/g, "")}`} className="font-mono-tabular text-[var(--color-gold)] hover:underline">
+                {settings.phone_display}
+              </a>
+            </li>
           </ul>
         </div>
 
@@ -78,23 +153,21 @@ export default async function PrivacyPage({
           ))}
 
           <section>
-            <h2 className="font-display text-2xl text-[var(--color-gold)]">
-              5. Third-Party Processors & Self-Hosted Assets
-            </h2>
+            <h2 className="font-display text-2xl text-[var(--color-gold)]">{extra.sec5Heading}</h2>
             <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
-              Web fonts are self-hosted directly on our server so visitor IP addresses are not sent to external font CDNs. Live currency reference rates (GEL, USD, EUR) are fetched server-to-server from the European Central Bank / Frankfurter API without transmitting visitor data. When you submit a form or click a WhatsApp button, data is processed via our hosting database, transactional email provider ([FILL IN: e.g., Resend / SMTP Provider]), or WhatsApp Ireland Limited / Meta Platforms when initiated by you.
+              {extra.sec5Body}
             </p>
           </section>
 
           <section className="border-t border-white/10 pt-8 text-xs text-[var(--color-ink-dim-dark)]">
             <p>
-              See also:{" "}
+              {extra.seeAlso}{" "}
               <Link href={`/${locale}/terms`} className="text-[var(--color-gold)] underline underline-offset-4">
-                Terms of Service
+                {extra.termsLink}
               </Link>{" "}
               ·{" "}
               <Link href={`/${locale}/contact`} className="text-[var(--color-gold)] underline underline-offset-4">
-                Contact & Legal Info
+                {extra.contactLink}
               </Link>
             </p>
           </section>

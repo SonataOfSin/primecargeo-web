@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/FormsAndFooter";
+import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
-import { getDictionary, isValidLocale } from "@/lib/i18n";
+import { getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
 
 export const dynamic = "force-dynamic";
 
@@ -15,8 +16,34 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   const dict = getDictionary(locale);
+  const title = `${dict.nav.contact} | PrimeCarGeo`;
+  const description =
+    locale === "ru"
+      ? "Круглосуточная диспетчерская PrimeCarGeo в Тбилиси — телефон, WhatsApp и email для заказа автомобиля с водителем по всей Грузии."
+      : locale === "ka"
+        ? "PrimeCarGeo-ს 24/7 დისპეტჩერი თბილისში — ტელეფონი, WhatsApp და ელ. ფოსტა პერსონალური მძღოლის დასაჯავშნად."
+        : "24/7 PrimeCarGeo dispatch in Tbilisi, Georgia — phone, WhatsApp, and concierge email for airport transfers and private chauffeur bookings.";
+  const url = `${SITE_CONFIG.siteUrl}/${locale}/contact`;
+
   return {
-    title: `${dict.nav.contact} | PrimeCarGeo`,
+    title,
+    description,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${SITE_CONFIG.siteUrl}/en/contact`,
+        ru: `${SITE_CONFIG.siteUrl}/ru/contact`,
+        ka: `${SITE_CONFIG.siteUrl}/ka/contact`,
+        "x-default": `${SITE_CONFIG.siteUrl}/en/contact`,
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: LOCALE_META[locale].ogLocale,
+      url,
+      title,
+      description,
+    },
   };
 }
 
@@ -31,6 +58,31 @@ export default async function ContactPage({
   const dict = getDictionary(locale);
   const settings = getSiteSettings();
 
+  const notice =
+    locale === "ru"
+      ? {
+          eyebrow: "Диспетчерская и условия работы",
+          summary:
+            "PrimeCarGeo · Частный автосервис с водителем в Тбилиси, работаем по всей Грузии 24/7. Каждый тариф и маршрут подтверждаются письменно до подачи автомобиля.",
+          terms: "Условия обслуживания",
+          privacy: "Политика конфиденциальности",
+        }
+      : locale === "ka"
+        ? {
+            eyebrow: "დისპეტჩერი და მომსახურების წესი",
+            summary:
+              "PrimeCarGeo · პერსონალური მძღოლის სერვისი თბილისში, მომსახურება მთელ საქართველოში 24/7. ყოველი ტარიფი და მარშრუტი წერილობით დასტურდება გამგზავრებამდე.",
+            terms: "მომსახურების პირობები",
+            privacy: "კონფიდენციალურობის პოლიტიკა",
+          }
+        : {
+            eyebrow: "24/7 Dispatch & Booking Terms",
+            summary:
+              "PrimeCarGeo · Private Mercedes-Benz chauffeur service based in Tbilisi, operating nationwide across Georgia 24/7. Every vehicle, route, and fare is confirmed in writing before dispatch.",
+            terms: "Terms of Service",
+            privacy: "Privacy Policy",
+          };
+
   return (
     <main className="min-h-screen bg-[var(--color-onyx)] text-[var(--color-ink-light)]">
       <div className="mx-auto max-w-[1400px] px-4 pt-12 sm:px-8">
@@ -41,18 +93,25 @@ export default async function ContactPage({
           ← {dict.privacy.backHome}
         </Link>
 
-        <div className="mt-8 border border-[#BF9850]/30 bg-[var(--color-onyx-elevated)] p-6 text-sm text-[var(--color-ink-secondary-dark)]">
-          <p className="font-mono-tabular text-xs uppercase tracking-[0.16em] text-[var(--color-gold)]">
-            Company & Legal Notice
-          </p>
-          <p className="mt-2">
-            Operator: <strong>[FILL IN: Legal Entity Name & Identification Code]</strong> · Registered Address:{" "}
-            <strong>[FILL IN: Street Address, Tbilisi, Georgia]</strong>
-          </p>
+        <div className="mt-8 flex flex-col justify-between gap-4 border border-[#BF9850]/30 bg-[var(--color-onyx-elevated)] p-6 text-sm text-[var(--color-ink-secondary-dark)] sm:flex-row sm:items-center">
+          <div>
+            <p className="font-mono-tabular text-xs uppercase tracking-[0.16em] text-[var(--color-gold)]">
+              {notice.eyebrow}
+            </p>
+            <p className="mt-2 max-w-[70ch] leading-relaxed">{notice.summary}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-4 text-xs">
+            <Link href={`/${locale}/terms`} className="text-[var(--color-gold)] underline underline-offset-4">
+              {notice.terms}
+            </Link>
+            <Link href={`/${locale}/privacy`} className="text-[var(--color-gold)] underline underline-offset-4">
+              {notice.privacy}
+            </Link>
+          </div>
         </div>
       </div>
 
-      <ContactSection locale={locale} dict={dict} settings={settings} />
+      <ContactSection locale={locale} dict={dict} settings={settings} headingAs="h1" />
     </main>
   );
 }

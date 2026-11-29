@@ -120,14 +120,14 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         title: "Tbilisi to Kazbegi & Gudauri — chauffeured across the Cross Pass.",
         lede: "Travel north past Zhinvali Reservoir, Ananuri Fortress, and Gudauri (2,200 m) to Stepantsminda in a composed, winter-ready Mercedes-Benz cabin.",
         facts: [
-          { label: "Drive time", value: "2.5–3.5 h each way (weather & stops)" },
-          { label: "Recommended format", value: "Full-day charter (8–9 h) or overnight" },
-          { label: "Best vehicle", value: "V-Class (families/skis) or Maybach EQS SUV" },
+          { label: "Drive time", value: "2.5–3.5 h each way (6–7 h total driving)" },
+          { label: "Full-day tariff (up to 9 h)", value: "1,350 ₾ V-Class · 1,500 ₾ S-Class · 2,500 ₾ Maybach" },
+          { label: "Overtime beyond 9 h", value: "+135 ₾/h V-Class · +150 ₾/h S-Class · +250 ₾/h Maybach" },
         ],
         sections: [
           {
-            heading: "Day charter vs. overnight stay — honest logistics",
-            body: "A same-day return from Tbilisi to Kazbegi entails 6 to 7 hours on mountain roads. For a relaxed itinerary including alpine terrace dining and Gergeti views, many clients book a one-way drop-off with a next-day pickup or a multi-day dedicated chauffeur.",
+            heading: "Full-day pricing, stops & overtime — transparent math",
+            body: "A same-day return from Tbilisi to Kazbegi follows our published Full Day tariff (up to 9 hours total from pickup to drop-off): 1,350 ₾ in V-Class, 1,500 ₾ in S-Class, or 2,500 ₾ in Maybach. Because round-trip mountain driving takes 6–7 hours, a standard 9-hour day leaves 2–3 hours for stops at Zhinvali, Ananuri, Gudauri viewpoint, and lunch in Stepantsminda. If your stops run longer — for example, a leisurely lunch plus Gergeti Trinity Church (typically 10–11 hours total) — each hour beyond the 9th hour is billed simply at the published extra-hour rate (135 ₾/h V-Class, 150 ₾/h S-Class, 250 ₾/h Maybach). For a relaxed mountain stay, many guests choose a one-way drop-off or a 2-day overnight charter confirmed in writing.",
           },
           {
             heading: "Gudauri ski transfers & luggage room",
@@ -148,14 +148,14 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         title: "Тбилиси — Казбеги и Гудаури в комфорте Mercedes-Benz.",
         lede: "Путешествуйте вдоль Жинвальского водохранилища, крепости Ананури и перевала Гудаури (2 200 м) с опытным водителем.",
         facts: [
-          { label: "В пути", value: "2,5–3,5 ч в одну сторону" },
-          { label: "Формат", value: "Полный день (8–9 ч) или с ночёвкой" },
-          { label: "Рекомендация", value: "V-Class (семья/лыжи) или Maybach EQS SUV" },
+          { label: "В пути", value: "2,5–3,5 ч в сторону (6–7 ч в дороге туда-обратно)" },
+          { label: "Полный день (до 9 ч)", value: "1 350 ₾ V-Class · 1 500 ₾ S-Class · 2 500 ₾ Maybach" },
+          { label: "Сверх 9 часов", value: "+135 ₾/ч V-Class · +150 ₾/ч S-Class · +250 ₾/ч Maybach" },
         ],
         sections: [
           {
-            heading: "Один день или поездка с ночёвкой",
-            body: "Поездка туда-обратно за один день занимает 6–7 часов в дороге по горному серпантину. Для спокойного отдыха в горных отелях Степанцминды многие гости выбирают трансфер в одну сторону или сопровождение на 2 дня.",
+            heading: "Стоимость дня, остановки и продление — честно и прозрачно",
+            body: "Однодневный выезд Тбилиси — Казбеги — Тбилиси идёт по тарифу «Полный день» (до 9 часов от подачи до возврата): 1 350 ₾ V-Class, 1 500 ₾ S-Class и 2 500 ₾ Maybach. Поскольку горная дорога туда-обратно занимает 6–7 часов, в рамках 9 часов остаётся 2–3 часа на остановки у Жинвали, Ананури, смотровой Гудаури и обед в Степанцминде. Если день с неспешным обедом и подъёмом к Гергети занимает 10–11 часов, каждый час сверх 9-го оплачивается строго по тарифу доп. часа (135 ₾/ч V-Class, 150 ₾/ч S-Class, 250 ₾/ч Maybach). Для спокойного отдыха в горах многие гости выбирают трансфер в одну сторону или сопровождение на 2 дня с письменным расчётом.",
           },
           {
             heading: "Зимние трансферы в Гудаури",
@@ -176,14 +176,14 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         title: "თბილისი — ყაზბეგი და გუდაური პირველი კლასის კომფორტით.",
         lede: "იმგზავრეთ ჟინვალის წყალსაცავის, ანანურის ციხისა და გუდაურის უღელტეხილის (2 200 მ) გავლით სრული სიმშვიდით.",
         facts: [
-          { label: "მგზავრობის დრო", value: "2.5–3.5 სთ ერთი მიმართულებით" },
-          { label: "რეკომენდებული ფორმატი", value: "სრული დღე (8–9 სთ) ან ღამისთევით" },
-          { label: "ავტომობილი", value: "V-Class (ოჯახებისთვის) ან Maybach EQS SUV" },
+          { label: "მგზავრობის დრო", value: "2.5–3.5 სთ გზა (6–7 სთ ორივე მიმართულებით)" },
+          { label: "სრული დღე (9 სთ-მდე)", value: "1,350 ₾ V-Class · 1,500 ₾ S-Class · 2,500 ₾ Maybach" },
+          { label: "9 საათის შემდეგ", value: "+135 ₾/სთ V-Class · +150 ₾/სთ S-Class · +250 ₾/სთ Maybach" },
         ],
         sections: [
           {
-            heading: "ერთდღიანი ტური თუ ღამისთევით მოგზაურობა",
-            body: "ერთ დღეში თბილისი–ყაზბეგი–თბილისი 6–7 საათს მოითხოვს მთის გზაზე. მაქსიმალური სიამოვნებისთვის ბევრი სტუმარი ირჩევს ერთმხრივ ტრანსფერს ყაზბეგის სასტუმროში ან ორდღიან მომსახურებას.",
+            heading: "დღიური ტარიფი, გაჩერებები და დამატებითი საათები",
+            body: "ერთდღიანი გასვლა თბილისი–ყაზბეგი–თბილისი ანგარიშდება გამოქვეყნებული «სრული დღის» (9 საათამდე) ტარიფით: 1,350 ₾ V-Class, 1,500 ₾ S-Class და 2,500 ₾ Maybach. ვინაიდან მთის გზა ორივე მიმართულებით 6–7 საათს მოითხოვს, 9-საათიან დღეში 2–3 საათი რჩება ჟინვალის, ანანურის, გუდაურის პანორამისა და სადილისთვის. თუ გერგეთისა და მშვიდი სადილის გამო მგზავრობა 10–11 საათამდე გაგრძელდა, მე-9 საათის შემდეგ ყოველი საათი ანგარიშდება დამატებითი საათის ტარიფით (135 ₾/სთ V-Class, 150 ₾/სთ S-Class, 250 ₾/სთ Maybach). სრული სიმშვიდისთვის სტუმრები ხშირად ირჩევენ ერთმხრივ ტრანსფერს ან ორდღიან მომსახურებას.",
           },
           {
             heading: "გუდაურის ზამთრის ტრანსფერები",
@@ -289,20 +289,110 @@ export const ROUTE_GUIDES: RouteGuide[] = [
     },
   },
   {
+    slug: "borjomi-bakuriani-chauffeur",
+    image: "/images/dest-borjomi.jpg",
+    content: {
+      en: {
+        metaTitle: "Tbilisi to Borjomi & Bakuriani Private Chauffeur | Mercedes-Benz | PrimeCarGeo",
+        metaDescription:
+          "Private black Mercedes-Benz chauffeur from Tbilisi to Borjomi mineral springs, Likani resorts, and Bakuriani ski slopes. Full-day from 1,350 ₾.",
+        eyebrow: "Samtskhe-Javakheti · Mineral Springs & Alpine Resort",
+        title: "Tbilisi to Borjomi & Bakuriani — forest resorts and alpine air.",
+        lede: "Door-to-door Mercedes-Benz travel from Tbilisi to Borjomi Central Park, Likani spa retreats, and Bakuriani ski resort — with optional stops at Mtskheta or Uplistsikhe.",
+        facts: [
+          { label: "Drive time", value: "≈ 2 h to Borjomi · ≈ 2.5 h to Bakuriani" },
+          { label: "Full-day tariff (up to 9 h)", value: "1,350 ₾ V-Class · 1,500 ₾ S-Class · 2,500 ₾ Maybach" },
+          { label: "Overtime beyond 9 h", value: "+135 ₾/h V-Class · +150 ₾/h S-Class · +250 ₾/h Maybach" },
+        ],
+        sections: [
+          {
+            heading: "Comfortable full-day return or resort drop-off",
+            body: "At roughly 4 to 5 hours of total round-trip driving from Tbilisi, Borjomi fits comfortably inside a single 9-hour full-day charter (1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach) with generous time for Borjomi Central Park, the cable car, mineral spring tasting, and lunch in Likani. Checking into a spa hotel in Borjomi or ski chalet in Bakuriani? One-way resort drop-offs are confirmed in writing prior to dispatch.",
+          },
+          {
+            heading: "Bakuriani winter transfers with ski & family luggage",
+            body: "Our 2026 & 2025 V-Class units seat up to 7 guests with 7 suitcases plus winter gear, making family transfers to Bakuriani effortless without splitting into multiple cars.",
+          },
+          {
+            heading: "Optional heritage stops along the highway",
+            body: "Pair your drive with a 60–90 minute stop at Uplistsikhe ancient rock-hewn town, Gori, or the Romanov palace grounds in Likani — your chauffeur waits on site and adapts to your pace.",
+          },
+        ],
+        ctaLabel: "Reserve Borjomi / Bakuriani Route",
+      },
+      ru: {
+        metaTitle: "Трансфер Тбилиси — Боржоми и Бакуриани на Mercedes-Benz | PrimeCarGeo",
+        metaDescription:
+          "Частный водитель на чёрном Mercedes-Benz из Тбилиси в Боржоми, Ликани и Бакуриани. Полный день от 1 350 ₾, письменное подтверждение.",
+        eyebrow: "Самцхе-Джавахети · Минеральные источники и горы",
+        title: "Тбилиси — Боржоми и Бакуриани в комфорте Mercedes-Benz.",
+        lede: "Подача от двери до двери из Тбилиси в Центральный парк Боржоми, спа-отели Ликани и горнолыжный Бакуриани — с остановками в Мцхете или Уплисцихе по желанию.",
+        facts: [
+          { label: "В пути", value: "≈ 2 ч до Боржоми · ≈ 2,5 ч до Бакуриани" },
+          { label: "Полный день (до 9 ч)", value: "1 350 ₾ V-Class · 1 500 ₾ S-Class · 2 500 ₾ Maybach" },
+          { label: "Сверх 9 часов", value: "+135 ₾/ч V-Class · +150 ₾/ч S-Class · +250 ₾/ч Maybach" },
+        ],
+        sections: [
+          {
+            heading: "Комфортный однодневный выезд или трансфер в отель",
+            body: "Дорога из Тбилиси в Боржоми и обратно занимает 4–5 часов, поэтому поездка идеально укладывается в тариф «Полный день» (до 9 ч: 1 350 ₾ V-Class, 1 500 ₾ S-Class, 2 500 ₾ Maybach) с запасом времени на прогулку по парку, канатную дорогу, источники и обед. Если вы остаётесь в спа-отеле в Ликани или на курорте Бакуриани, мы подтвердим фиксированный тариф в одну сторону письменно до выезда.",
+          },
+          {
+            heading: "Зимние трансферы в Бакуриани для семей",
+            body: "Наши V-Class 2025 и 2026 годов вмещают до 7 пассажиров и 7 чемоданов вместе с зимним снаряжением — идеальное решение для семейного отдыха в горах.",
+          },
+          {
+            heading: "Исторические остановки по пути",
+            body: "По дороге можно без спешки заехать в древний пещерный город Уплисцихе, Гори или парк дворца Романовых в Ликани — водитель ожидает вас на месте.",
+          },
+        ],
+        ctaLabel: "Заказать поездку в Боржоми / Бакуриани",
+      },
+      ka: {
+        metaTitle: "თბილისი — ბორჯომი და ბაკურიანი პერსონალური მძღოლით | PrimeCarGeo",
+        metaDescription:
+          "პრემიუმ შავი Mercedes-Benz ტრანსფერი და დღიური ტური თბილისიდან ბორჯომში, ლიკანსა და ბაკურიანში. სრული დღე 1,350 ₾-დან.",
+        eyebrow: "სამცხე-ჯავახეთი · მინერალური წყლები და ბაკურიანი",
+        title: "თბილისი — ბორჯომი და ბაკურიანი პრემიუმ კომფორტით.",
+        lede: "კარიდან კარამდე მგზავრობა თბილისიდან ბორჯომის ცენტრალურ პარკში, ლიკანის კურორტებსა და ბაკურიანში — სურვილისამებრ მცხეთის ან უფლისციხის მონახულებით.",
+        facts: [
+          { label: "მგზავრობის დრო", value: "≈ 2 სთ ბორჯომამდე · ≈ 2.5 სთ ბაკურიანამდე" },
+          { label: "სრული დღე (9 სთ-მდე)", value: "1,350 ₾ V-Class · 1,500 ₾ S-Class · 2,500 ₾ Maybach" },
+          { label: "9 საათის შემდეგ", value: "+135 ₾/სთ V-Class · +150 ₾/სთ S-Class · +250 ₾/სთ Maybach" },
+        ],
+        sections: [
+          {
+            heading: "ერთდღიანი ტური ან პირდაპირი ტრანსფერი კურორტზე",
+            body: "თბილისი–ბორჯომი–თბილისი გზაზე სულ 4–5 საათს მოითხოვს, ამიტომ მშვიდად ეტევა 9-საათიან «სრული დღის» ტარიფში (1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach) პარკის, საბაგიროს, მინერალური წყაროებისა და სადილის ჩათვლით. თუ ლიკანში ან ბაკურიანში რჩებით, ერთმხრივი ტრანსფერის ფიქსირებული ტარიფი წერილობით დასტურდება გამგზავრებამდე.",
+          },
+          {
+            heading: "ბაკურიანის ზამთრის საოჯახო ტრანსფერები",
+            body: "ჩვენი 2025 და 2026 წლის V-Class მოდელები იტევს 7 მგზავრს და 7 დიდ ჩემოდანს ზამთრის აღჭურვილობასთან ერთად — იდეალურია ოჯახებისთვის.",
+          },
+          {
+            heading: "ისტორიული გაჩერებები გზად",
+            body: "სურვილისამებრ შეგიძლიათ დაამატოთ გაჩერება უფლისციხის კლდეში ნაკვეთ ქალაქში, გორში ან ლიკანის ისტორიულ პარკში — მძღოლი ადგილზე გელოდებათ.",
+          },
+        ],
+        ctaLabel: "ბორჯომი / ბაკურიანის დაჯავშნა",
+      },
+    },
+  },
+  {
     slug: "batumi-multi-day-tours",
     image: "/images/dest-batumi.jpg",
     content: {
       en: {
         metaTitle: "Tbilisi to Batumi & Multi-Day Georgia Chauffeur Tours | PrimeCarGeo",
         metaDescription:
-          "Private cross-country Mercedes-Benz transfers from Tbilisi to Batumi and bespoke multi-day itineraries across Borjomi, Kutaisi, and Svaneti.",
+          "Private cross-country Mercedes-Benz transfers from Tbilisi to Batumi (from 1,500 ₾) and multi-day itineraries across Borjomi, Kutaisi, and Svaneti.",
         eyebrow: "Black Sea & Cross-Country Georgia",
         title: "Tbilisi to Batumi & bespoke multi-day journeys across Georgia.",
         lede: "Seamless cross-country chauffeur travel connecting Tbilisi, Borjomi, Kutaisi, Batumi, and Svaneti with one dedicated vehicle and driver throughout.",
         facts: [
           { label: "Tbilisi → Batumi", value: "≈ 5 hours door-to-door" },
-          { label: "Coverage", value: "Tbilisi · Borjomi · Kutaisi · Batumi · Svaneti" },
-          { label: "Quoting", value: "Custom itinerary quote confirmed in writing" },
+          { label: "Starting tariff", value: "From 1,500 ₾ one-way (V-Class) · From 1,350 ₾ / day multi-day" },
+          { label: "Quoting", value: "Fixed total confirmed in writing (incl. driver return)" },
         ],
         sections: [
           {
@@ -325,8 +415,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         lede: "Прямые междугородние поездки и многодневные маршруты через Боржоми, Кутаиси, Батуми и Сванетию с одним выделенным водителем.",
         facts: [
           { label: "Тбилиси → Батуми", value: "≈ 5 часов от двери до двери" },
-          { label: "География", value: "Тбилиси · Боржоми · Кутаиси · Батуми · Сванетия" },
-          { label: "Расчёт", value: "Индивидуальная смета письменно до выезда" },
+          { label: "Ориентир цены", value: "От 1 500 ₾ в одну сторону (V-Class) · От 1 350 ₾ / день" },
+          { label: "Расчёт", value: "Итоговая сумма письменно (включая возврат авто)" },
         ],
         sections: [
           {
@@ -349,8 +439,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         lede: "კომფორტული საქალაქთაშორისო გადაადგილება თბილისს, ბორჯომს, ქუთაისს, ბათუმსა და სვანეთს შორის ერთი პერსონალური მძღოლით.",
         facts: [
           { label: "თბილისი → ბათუმი", value: "≈ 5 საათი კარიდან კარამდე" },
-          { label: "დაფარვა", value: "თბილისი · ბორჯომი · ქუთაისი · ბათუმი · სვანეთი" },
-          { label: "ტარიფი", value: "ინდივიდუალური შეთავაზება წერილობით" },
+          { label: "საწყისი ტარიფი", value: "1,500 ₾-დან ერთი გზა (V-Class) · 1,350 ₾ / დღე" },
+          { label: "ტარიფი", value: "საბოლოო ფასი წერილობით (მძღოლის დაბრუნებით)" },
         ],
         sections: [
           {
