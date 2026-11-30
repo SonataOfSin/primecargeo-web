@@ -1,0 +1,262 @@
+import { parsePhoneNumbers, SITE_CONFIG } from "./config";
+import type { FleetVehicle, SiteSettings } from "./db";
+import type { Dictionary, Locale } from "./i18n";
+import type { RouteGuide } from "./routes-content";
+
+const BASE_URL = SITE_CONFIG.siteUrl;
+export const ORG_ID = `${BASE_URL}/#organization`;
+export const WEBSITE_ID = `${BASE_URL}/#website`;
+
+/** Serialize JSON-LD safely for inline HTML script tags. */
+export function serializeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
+function getVerifiedSameAs(settings: SiteSettings): string[] {
+  return [settings.instagram_url, settings.facebook_url, settings.tiktok_url]
+    .map((u) => u.trim())
+    .filter((u) => u.startsWith("http://") || u.startsWith("https://"));
+}
+
+function getPrimaryTelephone(settings: SiteSettings): string {
+  return parsePhoneNumbers(settings.phone_display)[0]?.display || settings.phone_display;
+}
+
+/** Build the canonical LimousineService / LocalBusiness JSON-LD entity. */
+export function buildOrganizationSchema(
+  settings: SiteSettings,
+  description: string,
+  pageUrl: string,
+  vehicles?: FleetVehicle[],
+) {
+  const telephone = getPrimaryTelephone(settings);
+  const sameAs = getVerifiedSameAs(settings);
+
+  return {
+    "@type": "LimousineService",
+    "@id": ORG_ID,
+    name: SITE_CONFIG.brandName,
+    alternateName: ["PrimeCarGeo", "Prime Car Service Georgia"],
+    description,
+    url: BASE_URL,
+    mainEntityOfPage: pageUrl,
+    logo: {
+      "@type": "ImageObject",
+      url: `${BASE_URL}/images/primecargeo-logo.jpg`,
+      width: 1290,
+      height: 1290,
+    },
+    image: [
+      `${BASE_URL}/images/hero-vclass.jpg`,
+      `${BASE_URL}/images/fleet-maybach.jpg`,
+      `${BASE_URL}/images/fleet-sclass.jpg`,
+    ],
+    telephone,
+    email: settings.contact_email,
+    priceRange: "$$$",
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Tbilisi",
+      addressRegion: "Tbilisi",
+      addressCountry: "GE",
+    },
+    areaServed: [
+      { "@type": "Country", name: "Georgia" },
+      { "@type": "City", name: "Tbilisi" },
+      { "@type": "City", name: "Batumi" },
+      { "@type": "City", name: "Kutaisi" },
+      { "@type": "City", name: "Stepantsminda (Kazbegi)" },
+      { "@type": "Place", name: "Tbilisi International Airport (TBS)" },
+      { "@type": "Place", name: "Kutaisi International Airport (KUT)" },
+      { "@type": "Place", name: "Batumi International Airport (BUS)" },
+    ],
+    availableLanguage: ["English", "Georgian", "Russian"],
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: "reservations",
+        telephone,
+        email: settings.contact_email,
+        availableLanguage: ["English", "Georgian", "Russian"],
+        areaServed: "GE",
+        hoursAvailable: {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday",
+          ],
+          opens: "00:00",
+          closes: "23:59",
+        },
+      },
+    ],
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
+        closes: "23:59",
+      },
+    ],
+    paymentAccepted: settings.payment_methods,
+    currenciesAccepted: "GEL, USD, EUR",
+    ...(vehicles && vehicles.length > 0
+      ? {
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Mercedes-Benz Chauffeur Fleet & Fixed Tariffs",
+            itemListElement: vehicles.map((v) => ({
+              "@type": "Offer",
+              name: `${v.year} ${v.name} — Tbilisi Airport (TBS) Transfer`,
+              description: `${v.category_en} (${v.passengers} pax, ${v.luggage} bags). Full day: ${v.day_gel} GEL; Hourly: ${v.hourly_gel} GEL/h.`,
+              priceCurrency: "GEL",
+              price: v.airport_gel,
+              availability: "https://schema.org/InStock",
+              url: `${BASE_URL}/en#fleet`,
+            })),
+          },
+        }
+      : {}),
+  };
+}
+
+/** Build the WebSite entity linked to the Organization. */
+export function buildWebsiteSchema(locale: Locale) {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: `${BASE_URL}/${locale}`,
+    name: SITE_CONFIG.brandName,
+    inLanguage: ["en", "ka", "ru"],
+    publisher: { "@id": ORG_ID },
+  };
+}
+
+/** Build a BreadcrumbList entity from ordered page items. */
+export function buildBreadcrumbSchema(items: Array<{ name: string; url: string }>) {
+  return {
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+/** Build the connected homepage @graph (Organization, WebSite, FAQPage). */
+export function buildHomeGraph(
+  locale: Locale,
+  dict: Dictionary,
+  settings: SiteSettings,
+  vehicles: FleetVehicle[],
+) {
+  const pageUrl = `${BASE_URL}/${locale}`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(settings, dict.meta.description, pageUrl, vehicles),
+      buildWebsiteSchema(locale),
+      {
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        mainEntity: dict.faq.items.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      },
+    ],
+  };
+}
+
+/** Build a connected @graph for localized route guide pages. */
+export function buildRouteServiceSchema(
+  locale: Locale,
+  guide: RouteGuide,
+  settings: SiteSettings,
+  vehicles: FleetVehicle[],
+) {
+  const copy = guide.content[locale];
+  const pageUrl = `${BASE_URL}/${locale}/routes/${guide.slug}`;
+  const homeLabel = locale === "ru" ? "Главная" : locale === "ka" ? "მთავარი" : "Home";
+  const routesLabel = locale === "ru" ? "Маршруты" : locale === "ka" ? "მარშრუტები" : "Routes";
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(settings, copy.metaDescription, pageUrl),
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: copy.title,
+        description: copy.metaDescription,
+        url: pageUrl,
+        image: `${BASE_URL}${guide.image}`,
+        provider: { "@id": ORG_ID },
+        areaServed: { "@type": "Country", name: "Georgia" },
+        offers: vehicles.map((v) => ({
+          "@type": "Offer",
+          name: `${v.year} ${v.name}`,
+          priceCurrency: "GEL",
+          price: v.airport_gel,
+          availability: "https://schema.org/InStock",
+        })),
+      },
+      buildBreadcrumbSchema([
+        { name: homeLabel, url: `${BASE_URL}/${locale}` },
+        { name: routesLabel, url: `${BASE_URL}/${locale}#destinations` },
+        { name: copy.title, url: pageUrl },
+      ]),
+    ],
+  };
+}
+
+/** Build a connected @graph for the localized contact page. */
+export function buildContactPageSchema(
+  locale: Locale,
+  settings: SiteSettings,
+  title: string,
+  description: string,
+) {
+  const pageUrl = `${BASE_URL}/${locale}/contact`;
+  const homeLabel = locale === "ru" ? "Главная" : locale === "ka" ? "მთავარი" : "Home";
+  const contactLabel = locale === "ru" ? "Контакты" : locale === "ka" ? "კონტაქტი" : "Contact";
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(settings, description, pageUrl),
+      {
+        "@type": "ContactPage",
+        "@id": `${pageUrl}#contactpage`,
+        name: title,
+        description,
+        url: pageUrl,
+        mainEntity: { "@id": ORG_ID },
+      },
+      buildBreadcrumbSchema([
+        { name: homeLabel, url: `${BASE_URL}/${locale}` },
+        { name: contactLabel, url: pageUrl },
+      ]),
+    ],
+  };
+}

@@ -13,6 +13,9 @@ export const metadata: Metadata = {
   title: "PrimeCarGeo | Luxury Mercedes-Benz Chauffeur & Airport Transfers in Georgia",
   description:
     "Private black Mercedes-Benz chauffeur service in Tbilisi and across Georgia. Fixed-rate TBS airport transfers, hourly hire, and private tours.",
+  verification: {
+    google: "y8Og8U9mqu-EA0Dt2qG4mVTPO7eFYjv1p1-FFLiTiDU",
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

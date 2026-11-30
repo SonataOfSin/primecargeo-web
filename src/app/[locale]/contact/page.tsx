@@ -5,6 +5,7 @@ import { ContactSection } from "@/components/FormsAndFooter";
 import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
 import { getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
+import { buildContactPageSchema, serializeJsonLd } from "@/lib/schema";
 
 export const dynamic = "force-dynamic";
 
@@ -41,8 +42,23 @@ export async function generateMetadata({
       type: "website",
       locale: LOCALE_META[locale].ogLocale,
       url,
+      siteName: SITE_CONFIG.brandName,
       title,
       description,
+      images: [
+        {
+          url: `${SITE_CONFIG.siteUrl}/images/hero-vclass.jpg`,
+          width: 1920,
+          height: 1080,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [`${SITE_CONFIG.siteUrl}/images/hero-vclass.jpg`],
     },
   };
 }
@@ -57,6 +73,14 @@ export default async function ContactPage({
 
   const dict = getDictionary(locale);
   const settings = getSiteSettings();
+  const title = `${dict.nav.contact} | PrimeCarGeo`;
+  const description =
+    locale === "ru"
+      ? "Круглосуточная диспетчерская PrimeCarGeo в Тбилиси — телефон, WhatsApp и email для заказа автомобиля с водителем по всей Грузии."
+      : locale === "ka"
+        ? "PrimeCarGeo-ს 24/7 დისპეტჩერი თბილისში — ტელეფონი, WhatsApp და ელ. ფოსტა პერსონალური მძღოლის დასაჯავშნად."
+        : "24/7 PrimeCarGeo dispatch in Tbilisi, Georgia — phone, WhatsApp, and concierge email for airport transfers and private chauffeur bookings.";
+  const contactSchema = buildContactPageSchema(locale, settings, title, description);
 
   const notice =
     locale === "ru"
@@ -85,6 +109,10 @@ export default async function ContactPage({
 
   return (
     <main className="min-h-screen bg-[var(--color-onyx)] text-[var(--color-ink-light)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactSchema) }}
+      />
       <div className="mx-auto max-w-[1400px] px-4 pt-12 sm:px-8">
         <Link
           href={`/${locale}`}

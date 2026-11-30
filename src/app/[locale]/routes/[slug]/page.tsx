@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, MessageCircle } from "lucide-react";
-import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
 import { formatPaymentMethods, getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
 import { getRouteGuide, ROUTE_GUIDES } from "@/lib/routes-content";
+import { buildRouteServiceSchema, serializeJsonLd } from "@/lib/schema";
 
 export const dynamic = "force-dynamic";
 
@@ -44,9 +45,16 @@ export async function generateMetadata({
       type: "article",
       locale: LOCALE_META[locale].ogLocale,
       url,
+      siteName: SITE_CONFIG.brandName,
       title: copy.metaTitle,
       description: copy.metaDescription,
       images: [{ url: `${SITE_CONFIG.siteUrl}${guide.image}`, width: 1920, height: 1080 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: copy.metaTitle,
+      description: copy.metaDescription,
+      images: [`${SITE_CONFIG.siteUrl}${guide.image}`],
     },
   };
 }
@@ -72,25 +80,13 @@ export default async function RouteGuidePage({
   )}`;
   const hourUnit = locale === "ru" ? "ч" : locale === "ka" ? "სთ" : "h";
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: copy.title,
-    description: copy.metaDescription,
-    provider: {
-      "@type": "LimousineService",
-      name: SITE_CONFIG.brandName,
-      telephone: parsePhoneNumbers(settings.phone_display)[0]?.display || settings.phone_display,
-      email: settings.contact_email,
-    },
-    areaServed: "Georgia",
-  };
+  const jsonLd = buildRouteServiceSchema(locale, guide, settings, vehicles);
 
   return (
     <div className="min-h-screen bg-[#0D0C0A] text-[#F6F2EB]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
       />
 
       <header className="border-b border-white/10 bg-[#0D0C0A]/95">

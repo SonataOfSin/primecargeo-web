@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
         en: `${base}/en`,
         ru: `${base}/ru`,
         ka: `${base}/ka`,
+        "x-default": `${base}/en`,
       },
     },
   }));
@@ -32,6 +33,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
           en: `${base}/en/routes/${guide.slug}`,
           ru: `${base}/ru/routes/${guide.slug}`,
           ka: `${base}/ka/routes/${guide.slug}`,
+          "x-default": `${base}/en/routes/${guide.slug}`,
         },
       },
     })),
@@ -49,10 +51,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
           en: `${base}/en/${slug}`,
           ru: `${base}/ru/${slug}`,
           ka: `${base}/ka/${slug}`,
+          "x-default": `${base}/en/${slug}`,
         },
       },
     })),
   );
 
-  return [...homeEntries, ...routeEntries, ...legalEntries];
+  const aiDiscoveryEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${base}/llms.txt`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
+    },
+  ];
+
+  return [...homeEntries, ...routeEntries, ...legalEntries, ...aiDiscoveryEntries];
 }

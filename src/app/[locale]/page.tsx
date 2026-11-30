@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PrimeCarSite } from "@/components/PrimeCarSite";
-import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
+import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
 import { getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
+import { buildHomeGraph, serializeJsonLd } from "@/lib/schema";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,22 @@ export async function generateMetadata({
         },
       ],
     },
+    twitter: {
+      card: "summary_large_image",
+      title: dict.meta.title,
+      description: dict.meta.description,
+      images: [`${SITE_CONFIG.siteUrl}/images/hero-vclass.jpg`],
+    },
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-image-preview": "large",
+        "max-snippet": -1,
+      },
+    },
   };
 }
 
@@ -62,74 +79,14 @@ export default async function LocalePage({
   const dict = getDictionary(locale);
   const vehicles = listFleet(false);
   const settings = getSiteSettings();
-
-  const localBusinessSchema = {
-    "@context": "https://schema.org",
-    "@type": "LimousineService",
-    name: SITE_CONFIG.brandName,
-    description: dict.meta.description,
-    url: `${SITE_CONFIG.siteUrl}/${locale}`,
-    telephone: parsePhoneNumbers(settings.phone_display)[0]?.display || settings.phone_display,
-    email: settings.contact_email,
-    priceRange: "$$$",
-    image: `${SITE_CONFIG.siteUrl}/images/hero-vclass.jpg`,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Tbilisi",
-      addressCountry: "GE",
-    },
-    areaServed: {
-      "@type": "Country",
-      name: "Georgia",
-    },
-    openingHoursSpecification: [
-      {
-        "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
-        opens: "00:00",
-        closes: "23:59",
-      },
-    ],
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: "Mercedes-Benz Chauffeur Fleet",
-      itemListElement: vehicles.map((v) => ({
-        "@type": "Offer",
-        name: `${v.year} ${v.name} — Tbilisi Airport Transfer`,
-        priceCurrency: "GEL",
-        price: v.airport_gel,
-        availability: "https://schema.org/InStock",
-      })),
-    },
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: dict.faq.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  };
+  const homeGraph = buildHomeGraph(locale, dict, settings, vehicles);
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify([localBusinessSchema, faqSchema]).replace(/</g, "\\u003c"),
+          __html: serializeJsonLd(homeGraph),
         }}
       />
       <PrimeCarSite locale={locale} dict={dict} initialVehicles={vehicles} settings={settings} />

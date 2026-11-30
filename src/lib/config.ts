@@ -5,9 +5,9 @@ export const SITE_CONFIG = {
   phoneDisplay: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+995 595 14 01 06 / +995 595 01 01 51",
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "n.chigladze112@gmail.com",
   socials: {
-    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
+    instagram: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/primecargeo/",
     tiktok: process.env.NEXT_PUBLIC_TIKTOK_URL || "",
-    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "",
+    facebook: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/profile.php?id=61596893708630",
   },
   showReviews: false,
 } as const;
