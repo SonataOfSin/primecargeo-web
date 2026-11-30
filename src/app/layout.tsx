@@ -15,6 +15,9 @@ export const metadata: Metadata = {
     "Private black Mercedes-Benz chauffeur service in Tbilisi and across Georgia. Fixed-rate TBS airport transfers, hourly hire, and private tours.",
   verification: {
     google: "y8Og8U9mqu-EA0Dt2qG4mVTPO7eFYjv1p1-FFLiTiDU",
+    other: {
+      "msvalidate.01": "474AD09B74EE34A126B94621C07A5BBF",
+    },
   },
 };
 
