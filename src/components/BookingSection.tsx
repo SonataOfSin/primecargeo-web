@@ -348,7 +348,7 @@ export function BookingSection({
 
         <div className="border border-white/15 bg-[var(--color-onyx-elevated)]">
           {/* Step bar */}
-          <div className="grid grid-cols-3 border-b border-white/15" role="list">
+          <ol className="grid grid-cols-3 border-b border-white/15">
             {[
               { n: 1 as const, label: dict.booking.steps.journey },
               { n: 2 as const, label: dict.booking.steps.vehicle },
@@ -358,30 +358,31 @@ export function BookingSection({
               const done = step > item.n || Boolean(submittedName);
               const canJump = item.n < step && !submittedName;
               return (
-                <button
-                  key={item.n}
-                  type="button"
-                  disabled={!canJump}
-                  aria-current={active ? "step" : undefined}
-                  onClick={() => canJump && setStep(item.n)}
-                  className={`flex min-h-[54px] flex-col items-start justify-center gap-0.5 border-r border-white/15 px-3 py-3 text-left last:border-r-0 transition-colors duration-200 sm:flex-row sm:items-center sm:justify-start sm:gap-3 sm:px-7 sm:py-4 ${
-                    active
-                      ? "border-b-2 border-b-[var(--color-gold)] bg-[var(--color-onyx-surface)] text-[var(--color-ink-light)]"
-                      : done
-                        ? "text-[var(--color-gold)] hover:bg-white/5"
-                        : "text-[var(--color-ink-dim-dark)]"
-                  }`}
-                >
-                  <span className="font-mono-tabular text-xs font-medium">
-                    {String(item.n).padStart(2, "0")}
-                  </span>
-                  <span className="text-xs font-medium sm:text-sm">
-                    {item.label}
-                  </span>
-                </button>
+                <li key={item.n} className="border-r border-white/15 last:border-r-0">
+                  <button
+                    type="button"
+                    disabled={!canJump}
+                    aria-current={active ? "step" : undefined}
+                    onClick={() => canJump && setStep(item.n)}
+                    className={`flex min-h-[54px] w-full flex-col items-start justify-center gap-0.5 px-3 py-3 text-left transition-colors duration-200 sm:flex-row sm:items-center sm:justify-start sm:gap-3 sm:px-7 sm:py-4 ${
+                      active
+                        ? "border-b-2 border-b-[var(--color-gold)] bg-[var(--color-onyx-surface)] text-[var(--color-ink-light)]"
+                        : done
+                          ? "text-[var(--color-gold)] hover:bg-white/5"
+                          : "text-[var(--color-ink-dim-dark)]"
+                    }`}
+                  >
+                    <span className="font-mono-tabular text-xs font-medium">
+                      {String(item.n).padStart(2, "0")}
+                    </span>
+                    <span className="text-xs font-medium sm:text-sm">
+                      {item.label}
+                    </span>
+                  </button>
+                </li>
               );
             })}
-          </div>
+          </ol>
 
           <datalist id="primecar-locations">
             {LOCATION_SUGGESTIONS.map((loc) => (

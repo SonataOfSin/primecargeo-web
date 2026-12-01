@@ -76,7 +76,6 @@ export function buildOrganizationSchema(settings: SiteSettings, vehicles?: Fleet
       { "@type": "Place", name: "Kutaisi International Airport (KUT)" },
       { "@type": "Place", name: "Batumi International Airport (BUS)" },
     ],
-    availableLanguage: ["English", "Georgian", "Russian"],
     contactPoint: [
       {
         "@type": "ContactPoint",
