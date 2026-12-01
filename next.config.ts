@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+    qualities: [75, 80, 82],
     minimumCacheTTL: 31536000,
   },
   serverExternalPackages: ["nodemailer"],
