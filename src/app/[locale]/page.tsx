@@ -3,10 +3,14 @@ import { notFound } from "next/navigation";
 import { PrimeCarSite } from "@/components/PrimeCarSite";
 import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
-import { getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
+import { getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
 import { buildHomeGraph, serializeJsonLd } from "@/lib/schema";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,

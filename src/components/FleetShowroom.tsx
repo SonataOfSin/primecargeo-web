@@ -1,10 +1,19 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Briefcase, Users } from "lucide-react";
 import { formatMoney, type CurrencyCode, type ExchangeRates } from "@/lib/currency";
 import type { FleetVehicle } from "@/lib/db";
 import type { Dictionary, Locale } from "@/lib/i18n";
+
+function getFleetPageSlug(dbSlug: string): string {
+  if (dbSlug.includes("maybach-eqs")) return "mercedes-maybach-eqs-680-suv";
+  if (dbSlug.includes("maybach")) return "mercedes-maybach-s-class";
+  if (dbSlug.includes("s-class")) return "mercedes-s-class";
+  return "mercedes-v-class";
+}
 
 interface FleetShowroomProps {
   locale: Locale;
@@ -38,21 +47,15 @@ export function FleetShowroom({
     locale === "ru" ? v.highlights_ru : locale === "ka" ? v.highlights_ka : v.highlights_en;
 
   return (
-    <section id="fleet" className="border-t border-white/10 bg-[var(--color-onyx)] py-16 sm:py-24">
+    <section id="fleet" className="border-t border-white/10 bg-[var(--color-onyx)] py-20 sm:py-28">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="mb-14 grid gap-6 lg:grid-cols-12 lg:items-end">
+        <div className="mb-12 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="inline-block h-px w-8 bg-[var(--color-gold)]" aria-hidden="true" />
-              <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold)]">
-                {dict.fleet.eyebrow}
-              </span>
-            </div>
             <h2 className="font-display text-4xl font-normal text-[var(--color-ink-light)] sm:text-6xl">
               {dict.fleet.title}
             </h2>
           </div>
-          <p className="max-w-[62ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] lg:col-span-5 sm:text-base">
+          <p className="max-w-[58ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] lg:col-span-5 sm:text-base">
             {dict.fleet.lede}
           </p>
         </div>
@@ -64,40 +67,26 @@ export function FleetShowroom({
           aria-labelledby={`fleet-tab-${active.id}`}
           className="grid border border-white/15 bg-[var(--color-onyx-elevated)] lg:grid-cols-12"
         >
-          <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-onyx)] lg:col-span-7 lg:aspect-auto lg:min-h-[500px]">
-            <img
+          <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-onyx)] lg:col-span-7 lg:aspect-auto lg:min-h-[520px]">
+            <Image
               key={active.id}
               src={active.image_url}
-              alt={`${active.year} ${active.name}`}
-              width={1280}
-              height={800}
-              loading="lazy"
-              className="fade-in-soft h-full w-full object-cover object-center transition-transform duration-200 ease-out hover:scale-[1.02]"
+              alt={`${active.year} ${active.name} black exterior chauffeur vehicle in Tbilisi`}
+              fill
+              sizes="(max-width: 1024px) 100vw, 58vw"
+              quality={82}
+              className="fade-in-soft object-cover object-center"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-onyx)]/70 via-transparent to-transparent" />
-            <div className="absolute top-4 left-4 border border-[#BF9850]/50 bg-[var(--color-onyx)]/90 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.2em] text-[var(--color-gold)]">
-              {getLocalizedCategory(active)}
-            </div>
-            <div className="font-mono-tabular absolute bottom-4 left-4 flex items-center gap-5 bg-[var(--color-onyx)]/85 px-4 py-2 text-xs text-[var(--color-ink-light)] backdrop-blur-sm">
-              <span className="inline-flex items-center gap-2">
-                <Users className="h-3.5 w-3.5 text-[var(--color-gold)]" aria-hidden="true" />
-                {active.passengers}&nbsp;{dict.fleet.pax}
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Briefcase className="h-3.5 w-3.5 text-[var(--color-gold)]" aria-hidden="true" />
-                {active.luggage}&nbsp;{dict.fleet.bags}
-              </span>
-            </div>
           </div>
 
           <div className="flex flex-col justify-between border-t border-white/15 p-6 sm:p-10 lg:col-span-5 lg:border-t-0 lg:border-l">
             <div>
-              <div className="font-mono-tabular flex items-baseline justify-between gap-4">
-                <span className="text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-gold)]">
-                  {active.year}
+              <div className="flex items-baseline justify-between gap-4">
+                <span className="text-xs font-medium text-[var(--color-gold)]">
+                  {getLocalizedCategory(active)}
                 </span>
-                <span className="text-xs text-[var(--color-ink-dim-dark)]">
-                  {String(activeIndex + 1).padStart(2, "0")} / {String(vehicles.length).padStart(2, "0")}
+                <span className="font-mono-tabular text-xs text-[var(--color-ink-muted-dark)]">
+                  {active.year}
                 </span>
               </div>
 
@@ -105,15 +94,26 @@ export function FleetShowroom({
                 {active.name}
               </h3>
 
-              <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
+              <div className="font-mono-tabular mt-5 flex items-center gap-6 border-y border-white/10 py-3.5 text-xs text-[var(--color-ink-secondary-dark)]">
+                <span className="inline-flex items-center gap-2">
+                  <Users className="h-3.5 w-3.5 text-[var(--color-gold)]" aria-hidden="true" />
+                  {active.passengers}&nbsp;{dict.fleet.pax}
+                </span>
+                <span className="inline-flex items-center gap-2">
+                  <Briefcase className="h-3.5 w-3.5 text-[var(--color-gold)]" aria-hidden="true" />
+                  {active.luggage}&nbsp;{dict.fleet.bags}
+                </span>
+              </div>
+
+              <p className="mt-5 max-w-[56ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-[15px]">
                 {getLocalizedDescription(active)}
               </p>
 
               {getLocalizedHighlights(active).length > 0 && (
-                <ul className="mt-6 space-y-2 border-t border-white/10 pt-5 text-sm text-[var(--color-ink-secondary-dark)]">
+                <ul className="mt-6 space-y-2.5 text-sm text-[var(--color-ink-secondary-dark)]">
                   {getLocalizedHighlights(active).map((item) => (
                     <li key={item} className="flex items-center gap-3">
-                      <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--color-gold)]" aria-hidden="true" />
+                      <span className="h-px w-3 shrink-0 bg-[var(--color-gold)]" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
@@ -123,8 +123,8 @@ export function FleetShowroom({
 
             <div className="mt-8 border-t border-white/15 pt-6">
               <div className="grid grid-cols-2 gap-3 sm:gap-4">
-                <div className="border border-white/10 bg-[var(--color-onyx)] p-3.5">
-                  <p className="text-[10px] uppercase tracking-[0.14em] text-[var(--color-ink-muted-dark)]">
+                <div className="border border-white/10 bg-[var(--color-onyx)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted-dark)]">
                     {dict.fleet.airportLabel}
                   </p>
                   <p className="font-mono-tabular mt-1.5 text-lg font-medium text-[var(--color-gold)] sm:text-xl">
@@ -132,8 +132,8 @@ export function FleetShowroom({
                   </p>
                 </div>
 
-                <div className="border border-white/10 bg-[var(--color-onyx)] p-3.5">
-                  <p className="text-[10px] uppercase tracking-[0.12em] text-[var(--color-ink-muted-dark)]">
+                <div className="border border-white/10 bg-[var(--color-onyx)] p-4">
+                  <p className="text-xs text-[var(--color-ink-muted-dark)]">
                     {dict.fleet.dayLabel}{" "}
                     <span className="whitespace-nowrap">({dict.fleet.dayHours})</span>
                   </p>
@@ -146,19 +146,31 @@ export function FleetShowroom({
               <button
                 type="button"
                 onClick={() => onSelectVehicleForBooking(active)}
-                className="btn-gold mt-5 flex h-12 w-full items-center justify-center text-[11px] font-semibold uppercase tracking-[0.2em]"
+                className="btn-gold mt-5 flex h-12 w-full items-center justify-center text-sm font-medium"
               >
                 {dict.fleet.requestVehicle}
               </button>
 
               <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-ink-dim-dark)]">
                 <span>{dict.fleet.indicativeNote}</span>
-                <a
-                  href="#pricing"
-                  className="text-[var(--color-gold)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
-                >
-                  {dict.fleet.seeAllRates}
-                </a>
+                <div className="flex items-center gap-4">
+                  <Link
+                    href={`/${locale}/fleet/${getFleetPageSlug(active.slug)}`}
+                    className="text-[var(--color-gold)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+                  >
+                    {locale === "ru"
+                      ? `Подробнее о ${active.name}`
+                      : locale === "ka"
+                        ? `${active.name}-ის დეტალები`
+                        : `${active.name} details`}
+                  </Link>
+                  <a
+                    href="#pricing"
+                    className="text-[var(--color-gold)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+                  >
+                    {dict.fleet.seeAllRates}
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -183,22 +195,20 @@ export function FleetShowroom({
                 onClick={() => setActiveIndex(idx)}
                 className={`relative flex min-w-0 flex-col justify-between p-4 text-left transition-colors duration-200 ${
                   isSelected
-                    ? "bg-[var(--color-onyx-surface)] outline outline-1 -outline-offset-1 outline-[var(--color-gold)]"
-                    : "bg-[var(--color-onyx)] hover:bg-[var(--color-onyx-elevated)]"
+                    ? "border-t-2 border-t-[var(--color-gold)] bg-[var(--color-onyx-surface)]"
+                    : "border-t-2 border-t-transparent bg-[var(--color-onyx)] hover:bg-[var(--color-onyx-elevated)]"
                 }`}
               >
-                <div className="font-mono-tabular flex items-center justify-between gap-2">
-                  <span className="text-[11px] font-medium text-[var(--color-gold)]">
-                    {vehicle.year}
-                  </span>
-                  <span className="text-[11px] text-[var(--color-ink-muted-dark)]">
-                    {vehicle.passengers}&nbsp;{dict.fleet.pax} · {vehicle.luggage}&nbsp;{dict.fleet.bags}
+                <div className="font-mono-tabular flex items-center justify-between gap-2 text-[11px]">
+                  <span className="font-medium text-[var(--color-gold)]">{vehicle.year}</span>
+                  <span className="text-[var(--color-ink-muted-dark)]">
+                    {vehicle.passengers}&nbsp;{dict.fleet.pax}, {vehicle.luggage}&nbsp;{dict.fleet.bags}
                   </span>
                 </div>
                 <p className="mt-2 font-display text-base leading-snug text-[var(--color-ink-light)] lg:text-[17px]">
                   {vehicle.name}
                 </p>
-                <p className="mt-1.5 text-[11px] text-[var(--color-ink-muted-dark)]">
+                <p className="mt-1.5 text-xs text-[var(--color-ink-muted-dark)]">
                   {getLocalizedCategory(vehicle)}
                 </p>
               </button>

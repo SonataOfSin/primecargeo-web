@@ -52,10 +52,8 @@ select.custom-select {
   padding: 0.75rem 1.25rem;
   background-color: var(--color-gold);
   color: var(--color-onyx);
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   transform: translateY(-200%);
   transition: transform var(--duration-fast) var(--ease-out);
 }
@@ -68,19 +66,22 @@ select.custom-select {
 
 .gold-rule {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(191, 152, 80, 0.5), transparent);
+  background-color: rgba(196, 155, 84, 0.32);
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, var(--color-gold-light) 0%, var(--color-gold) 52%, var(--color-gold-dark) 100%);
+  background-color: var(--color-gold);
+  border: 1px solid var(--color-gold);
   color: var(--color-onyx);
   transition:
-    filter var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out),
     transform var(--duration-fast) var(--ease-out);
 }
 
 .btn-gold:hover {
-  filter: brightness(1.07);
+  background-color: var(--color-gold-light);
+  border-color: var(--color-gold-light);
 }
 
 .btn-gold:active {
@@ -89,22 +90,22 @@ select.custom-select {
 
 @keyframes heroGentleSettle {
   0% {
-    transform: scale(1.04);
+    transform: scale(1.03);
   }
   100% {
     transform: scale(1);
   }
 }
 
-/* Autoplay motion <= 5s per Web Interface Guidelines */
+/* Single opening settle <= 5s per Web Interface Guidelines */
 .hero-zoom {
-  animation: heroGentleSettle 4.2s var(--ease-out) forwards;
+  animation: heroGentleSettle 3.6s var(--ease-out) forwards;
 }
 
 @keyframes heroTextIn {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -113,7 +114,7 @@ select.custom-select {
 }
 
 .hero-enter {
-  animation: heroTextIn 550ms var(--ease-out) both;
+  animation: heroTextIn 480ms var(--ease-out) both;
 }
 
 @keyframes fadeInSoft {

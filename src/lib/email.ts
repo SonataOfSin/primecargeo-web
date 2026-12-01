@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { SITE_CONFIG } from "./config";
 import { getSiteSettings } from "./db";
 
 interface EmailPayload {
@@ -101,7 +102,7 @@ export function renderBrandedEmailHtml(opts: {
 
 export async function sendNotificationEmail({ to, subject, text, html }: EmailPayload): Promise<void> {
   const settings = getSiteSettings();
-  const recipient = to || process.env.EMAIL_TO || settings.contact_email || "n.chigladze112@gmail.com";
+  const recipient = to || process.env.EMAIL_TO || settings.contact_email || SITE_CONFIG.contactEmail;
   const from = process.env.EMAIL_FROM || "PrimeCarGeo Concierge <noreply@primecargeo.com>";
   const resendKey = process.env.RESEND_API_KEY;
 

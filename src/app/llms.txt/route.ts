@@ -3,7 +3,7 @@ import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
 import { ROUTE_GUIDES } from "@/lib/routes-content";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function GET() {
   const base = SITE_CONFIG.siteUrl;
@@ -24,12 +24,19 @@ export async function GET() {
     (g) => `- [${g.content.en.title}](${base}/en/routes/${g.slug}): ${g.content.en.metaDescription}`,
   ).join("\n");
 
+  const fleetPageLinks = [
+    `- [Mercedes-Maybach S-Class Chauffeur Tbilisi](${base}/en/fleet/mercedes-maybach-s-class): Flagship Maybach S-Class with extended rear executive lounge.`,
+    `- [Mercedes-Maybach EQS 680 SUV Chauffeur Georgia](${base}/en/fleet/mercedes-maybach-eqs-680-suv): Zero-emission all-electric Maybach SUV for VIP travel.`,
+    `- [Mercedes-Benz S-Class Chauffeur Tbilisi](${base}/en/fleet/mercedes-s-class): Executive obsidian black S-Class sedan for diplomatic and boardroom arrivals.`,
+    `- [Mercedes-Benz V-Class Chauffeur Georgia](${base}/en/fleet/mercedes-v-class): 2025 & 2026 black 7-seat V-Class luxury vans for families, ski trips, and delegations.`,
+  ].join("\n");
+
   const markdown = `# ${SITE_CONFIG.brandName}
 
 > Private black Mercedes-Benz chauffeur service in Tbilisi and nationwide across Georgia — 24/7 fixed-rate airport transfers (TBS, KUT, BUS), hourly executive hire, corporate delegations, and private Caucasus tours.
 
 ## Key Verified Facts
-- **Base & Coverage:** Tbilisi, Georgia (serving all regions nationwide: Kazbegi, Gudauri, Kakheti, Borjomi, Bakuriani, Batumi, Kutaisi, and Sarpi border)
+- **Base & Coverage:** Tbilisi (${SITE_CONFIG.address.streetAddress}, ${SITE_CONFIG.address.postalCode}), Georgia (serving all regions nationwide: Kazbegi, Gudauri, Kakheti, Borjomi, Bakuriani, Batumi, Kutaisi, and Sarpi border)
 - **Airports Served:** Tbilisi International Airport (TBS), Kutaisi International Airport (KUT), Batumi International Airport (BUS)
 - **Operating Hours:** 24/7 dispatch with real-time flight tracking and 60 minutes complimentary airport waiting time after actual landing
 - **Languages:** English, Georgian, Russian
@@ -45,6 +52,9 @@ export async function GET() {
 | --- | --- | --- | --- | --- | --- |
 ${fleetRows}
 
+## Dedicated Fleet Model Pages
+${fleetPageLinks}
+
 ## Route & Service Guides
 ${routeLinks}
 
@@ -52,6 +62,7 @@ ${routeLinks}
 - [English Home](${base}/en)
 - [Georgian Home (ქართული)](${base}/ka)
 - [Russian Home (Русский)](${base}/ru)
+- [About PrimeCarGeo & Safety Standards](${base}/en/about)
 - [24/7 Contact & Dispatch](${base}/en/contact)
 - [Terms of Service](${base}/en/terms)
 - [Privacy Policy](${base}/en/privacy)

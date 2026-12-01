@@ -46,13 +46,14 @@ export function Navbar({
         : "Skip to main content";
 
   const links = [
-    { href: "#fleet", label: dict.nav.fleet },
-    { href: "#airport", label: dict.nav.airport },
-    { href: "#destinations", label: dict.nav.destinations },
-    { href: "#services", label: dict.nav.services },
-    { href: "#pricing", label: dict.nav.pricing },
-    { href: "#corporate", label: dict.nav.corporate },
-    { href: "#contact", label: dict.nav.contact },
+    { href: `/${locale}#fleet`, label: dict.nav.fleet },
+    { href: `/${locale}#airport`, label: dict.nav.airport },
+    { href: `/${locale}#destinations`, label: dict.nav.destinations },
+    { href: `/${locale}#services`, label: dict.nav.services },
+    { href: `/${locale}#pricing`, label: dict.nav.pricing },
+    { href: `/${locale}#corporate`, label: dict.nav.corporate },
+    { href: `/${locale}/about`, label: dict.nav.about },
+    { href: `/${locale}/contact`, label: dict.nav.contact },
   ];
 
   return (
@@ -82,33 +83,30 @@ export function Navbar({
           <a
             href="#top"
             translate="no"
-            className="flex shrink-0 items-baseline gap-2"
+            className="flex shrink-0 items-baseline"
             aria-label="PrimeCarGeo — Home"
           >
             <span className="font-display text-2xl font-semibold tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-[28px]">
               PrimeCar<span className="text-[var(--color-gold)]">Geo</span>
             </span>
-            <span className="hidden text-[10px] font-medium uppercase tracking-[0.26em] text-[var(--color-ink-muted-dark)] 2xl:inline">
-              Georgia
-            </span>
           </a>
 
           <nav className="hidden items-center gap-5 xl:flex 2xl:gap-7" aria-label="Primary navigation">
             {links.map((item) => (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
-                className="relative whitespace-nowrap py-1.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-ink-light)]/90 transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-[var(--color-gold)] after:transition-[width] after:duration-200 hover:text-[var(--color-gold)] hover:after:w-full 2xl:tracking-[0.18em]"
+                className="relative whitespace-nowrap py-1.5 text-[13px] font-normal text-[var(--color-ink-secondary-dark)] transition-colors duration-200 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-[var(--color-gold)] after:transition-[width] after:duration-200 hover:text-[var(--color-ink-light)] hover:after:w-full"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-4 lg:flex">
+          <div className="hidden items-center gap-3 lg:flex">
             <div
               translate="no"
-              className="flex items-center border border-[#BF9850]/35 bg-[var(--color-onyx-elevated)]/80"
+              className="flex items-center border border-white/15 bg-[var(--color-onyx-elevated)]/80"
               role="group"
               aria-label={dict.nav.currencyNote}
             >
@@ -118,7 +116,7 @@ export function Navbar({
                   type="button"
                   aria-pressed={currency === code}
                   onClick={() => onCurrencyChange(code)}
-                  className={`font-mono-tabular px-2.5 py-1.5 text-[11px] font-medium tracking-[0.1em] transition-colors duration-200 ${
+                  className={`font-mono-tabular px-2.5 py-1.5 text-[11px] font-medium transition-colors duration-200 ${
                     currency === code
                       ? "bg-[var(--color-gold)] text-[var(--color-onyx)]"
                       : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
@@ -140,7 +138,7 @@ export function Navbar({
                   key={loc}
                   href={`/${loc}`}
                   aria-current={locale === loc ? "page" : undefined}
-                  className={`font-mono-tabular px-2.5 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] transition-colors duration-200 ${
+                  className={`font-mono-tabular px-2.5 py-1.5 text-[11px] font-medium uppercase transition-colors duration-200 ${
                     locale === loc
                       ? "bg-[var(--color-ink-light)] text-[var(--color-onyx)]"
                       : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
@@ -150,12 +148,19 @@ export function Navbar({
                 </Link>
               ))}
             </div>
+
+            <a
+              href="#book"
+              className="btn-gold ml-1 inline-flex h-9 items-center px-4 text-[13px] font-medium whitespace-nowrap"
+            >
+              {dict.nav.bookNow}
+            </a>
           </div>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-12 w-12 items-center justify-center border border-white/15 text-[var(--color-ink-light)] lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center border border-white/15 text-[var(--color-ink-light)] lg:hidden"
             aria-label={mobileOpen ? dict.nav.menuClose : dict.nav.menuOpen}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
@@ -171,23 +176,23 @@ export function Navbar({
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
-            className="overscroll-contain border-t border-[#BF9850]/20 bg-[var(--color-onyx)] px-4 py-6 lg:hidden"
+            className="overscroll-contain border-t border-white/15 bg-[var(--color-onyx)] px-4 py-6 lg:hidden"
           >
-            <nav className="flex flex-col gap-3" aria-label="Mobile navigation">
+            <nav className="flex flex-col" aria-label="Mobile navigation">
               {links.map((item) => (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="border-b border-white/10 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-[var(--color-ink-light)]"
+                  className="border-b border-white/10 py-3 text-base font-normal text-[var(--color-ink-light)] transition-colors duration-200 hover:text-[var(--color-gold)]"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
             </nav>
 
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-              <div translate="no" className="flex items-center border border-[#BF9850]/35">
+              <div translate="no" className="flex items-center border border-white/15">
                 {CURRENCIES.map((code) => (
                   <button
                     key={code}
@@ -222,6 +227,14 @@ export function Navbar({
                 ))}
               </div>
             </div>
+
+            <a
+              href="#book"
+              onClick={() => setMobileOpen(false)}
+              className="btn-gold mt-5 flex h-12 w-full items-center justify-center text-sm font-medium"
+            >
+              {dict.nav.reserveRide}
+            </a>
           </div>
         )}
       </header>

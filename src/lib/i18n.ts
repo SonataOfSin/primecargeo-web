@@ -24,6 +24,7 @@ export interface Dictionary {
     services: string;
     pricing: string;
     corporate: string;
+    about: string;
     contact: string;
     menuOpen: string;
     menuClose: string;
@@ -34,6 +35,7 @@ export interface Dictionary {
   };
   hero: {
     eyebrow: string;
+    seoHeading: string;
     titleLine1: string;
     titleQuietly: string;
     titleLine2: string;
@@ -296,9 +298,9 @@ export interface Dictionary {
 
 const en: Dictionary = {
   meta: {
-    title: "PrimeCarGeo | Luxury Mercedes-Benz Chauffeur & Airport Transfers in Georgia",
+    title: "Mercedes-Benz Chauffeur Tbilisi & Georgia | PrimeCarGeo",
     description:
-      "Private black Mercedes-Benz chauffeur service in Tbilisi and across Georgia. Fixed-rate TBS airport transfers, Maybach S-Class, Maybach EQS SUV, S-Class & V-Class. Book 24/7.",
+      "Private black Mercedes-Benz chauffeur service in Tbilisi & Georgia. Fixed-rate TBS airport transfers, Maybach, S-Class & V-Class. Book 24/7.",
   },
   nav: {
     fleet: "Fleet",
@@ -307,6 +309,7 @@ const en: Dictionary = {
     services: "Services",
     pricing: "Rates",
     corporate: "Corporate",
+    about: "About",
     contact: "Contact",
     menuOpen: "Open navigation menu",
     menuClose: "Close navigation menu",
@@ -317,6 +320,7 @@ const en: Dictionary = {
   },
   hero: {
     eyebrow: "Private chauffeur · Georgia",
+    seoHeading: "Private Mercedes-Benz Chauffeur Service in Tbilisi & Georgia",
     titleLine1: "Arrive",
     titleQuietly: "quietly.",
     titleLine2: "Travel",
@@ -750,9 +754,9 @@ const en: Dictionary = {
 
 const ru: Dictionary = {
   meta: {
-    title: "PrimeCarGeo | Премиальный автосервис Mercedes-Benz с водителем в Грузии",
+    title: "Аренда Mercedes-Benz с водителем в Тбилиси | PrimeCarGeo",
     description:
-      "Чёрные автомобили Mercedes-Benz с личным водителем в Тбилиси и по всей Грузии. Фиксированные трансферы из аэропорта TBS, Maybach S-Class, EQS SUV, S-Class и V-Class 24/7.",
+      "Чёрные Mercedes-Benz с личным водителем в Тбилиси и Грузии. Фиксированные трансферы аэропорт TBS, Maybach, S-Class и V-Class. Заказ 24/7.",
   },
   nav: {
     fleet: "Автопарк",
@@ -761,6 +765,7 @@ const ru: Dictionary = {
     services: "Услуги",
     pricing: "Тарифы",
     corporate: "Корпоративным",
+    about: "О нас",
     contact: "Контакты",
     menuOpen: "Открыть меню",
     menuClose: "Закрыть меню",
@@ -771,6 +776,7 @@ const ru: Dictionary = {
   },
   hero: {
     eyebrow: "Личный водитель · Грузия",
+    seoHeading: "Частный автосервис Mercedes-Benz с водителем в Тбилиси и Грузии",
     titleLine1: "Прибывайте",
     titleQuietly: "тихо.",
     titleLine2: "Путешествуйте",
@@ -1204,9 +1210,9 @@ const ru: Dictionary = {
 
 const ka: Dictionary = {
   meta: {
-    title: "PrimeCarGeo | პრემიუმ Mercedes-Benz მძღოლის სერვისი და აეროპორტის ტრანსფერები საქართველოში",
+    title: "Mercedes-Benz მძღოლის სერვისი თბილისში | PrimeCarGeo",
     description:
-      "შავი Mercedes-Benz ავტომობილები პერსონალური მძღოლით თბილისსა და მთელ საქართველოში. ფიქსირებული ტრანსფერი TBS აეროპორტიდან, Maybach S-Class, EQS SUV, S-Class და V-Class 24/7.",
+      "შავი Mercedes-Benz ავტომობილები პერსონალური მძღოლით თბილისსა და საქართველოში. ფიქსირებული ტრანსფერი TBS აეროპორტიდან, Maybach, S-Class, V-Class 24/7.",
   },
   nav: {
     fleet: "ავტოპარკი",
@@ -1215,6 +1221,7 @@ const ka: Dictionary = {
     services: "სერვისები",
     pricing: "ტარიფები",
     corporate: "კორპორაციული",
+    about: "ჩვენ შესახებ",
     contact: "კონტაქტი",
     menuOpen: "მენიუს გახსნა",
     menuClose: "მენიუს დახურვა",
@@ -1225,6 +1232,7 @@ const ka: Dictionary = {
   },
   hero: {
     eyebrow: "პერსონალური მძღოლი · საქართველო",
+    seoHeading: "პერსონალური Mercedes-Benz მძღოლის სერვისი თბილისსა და საქართველოში",
     titleLine1: "ჩამოფრინდით",
     titleQuietly: "მშვიდად.",
     titleLine2: "იმგზავრეთ",

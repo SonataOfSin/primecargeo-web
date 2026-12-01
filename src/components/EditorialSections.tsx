@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Building2,
@@ -44,45 +45,36 @@ export function ServicesSection({ dict }: { dict: Dictionary }) {
   return (
     <section
       id="services"
-      className="bg-[var(--color-bone)] py-16 text-[var(--color-ink-dark)] sm:py-24"
+      className="bg-[var(--color-bone)] py-20 text-[var(--color-ink-dark)] sm:py-28"
     >
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:sticky lg:top-28 lg:col-span-4">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="inline-block h-px w-8 bg-[var(--color-gold-on-light)]" aria-hidden="true" />
-              <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold-on-light)]">
-                {dict.services.eyebrow}
-              </span>
-            </div>
             <h2 className="font-display text-4xl font-normal text-[var(--color-ink-dark)] sm:text-5xl">
               {dict.services.title}
             </h2>
           </div>
 
-          <div className="grid border-t border-l border-[#0D0C0A]/15 md:grid-cols-12 lg:col-span-8">
+          <div className="grid border-t border-l border-[#0B0A09]/15 md:grid-cols-12 lg:col-span-8">
             {dict.services.items.map((svc, idx) => {
               const Icon = SERVICE_ICONS[svc.id as keyof typeof SERVICE_ICONS] || Sparkles;
               return (
                 <article
                   key={svc.id}
-                  className={`group flex flex-col justify-between border-r border-b border-[#0D0C0A]/15 p-7 transition-colors duration-200 ease-out hover:bg-[var(--color-onyx)] hover:text-[var(--color-ink-light)] sm:p-9 ${colSpans[idx % colSpans.length]}`}
+                  className={`flex flex-col justify-between border-r border-b border-[#0B0A09]/15 p-7 transition-colors duration-200 ease-out hover:bg-[var(--color-bone-muted)]/55 sm:p-9 ${colSpans[idx % colSpans.length]}`}
                 >
-                  <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono-tabular text-xs text-[var(--color-gold-on-light)] transition-colors duration-200 group-hover:text-[var(--color-gold)]">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
+                  <div>
                     <Icon
-                      className="h-5 w-5 text-[var(--color-gold-on-light)] transition-colors duration-200 group-hover:text-[var(--color-gold)]"
+                      className="h-5 w-5 text-[var(--color-gold-on-light)]"
                       strokeWidth={1.5}
                       aria-hidden="true"
                     />
                   </div>
-                  <div className="mt-10">
-                    <h3 className="font-display text-2xl font-normal sm:text-3xl">
+                  <div className="mt-8">
+                    <h3 className="font-display text-2xl font-normal text-[var(--color-ink-dark)] sm:text-3xl">
                       {svc.title}
                     </h3>
-                    <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-[var(--color-ink-muted-light)] transition-colors duration-200 group-hover:text-[var(--color-ink-secondary-dark)]">
+                    <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-[var(--color-ink-muted-light)]">
                       {svc.description}
                     </p>
                   </div>
@@ -119,29 +111,22 @@ export function AirportSection({
   return (
     <section
       id="airport"
-      className="border-t border-[#0D0C0A]/15 bg-[var(--color-bone)] py-16 text-[var(--color-ink-dark)] sm:py-24"
+      className="border-t border-[#0B0A09]/15 bg-[var(--color-bone)] py-20 text-[var(--color-ink-dark)] sm:py-28"
     >
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
         <div className="lg:col-span-6">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="inline-block h-px w-8 bg-[var(--color-gold-on-light)]" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold-on-light)]">
-              {dict.airport.eyebrow}
-            </span>
-          </div>
-
           <h2 className="font-display text-4xl leading-[1.08] font-normal text-[var(--color-ink-dark)] sm:text-5xl">
             {dict.airport.title}
           </h2>
 
-          <p className="mt-6 max-w-[62ch] text-base leading-relaxed text-[var(--color-ink-muted-light)]">
+          <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-muted-light)]">
             {dict.airport.lede}
           </p>
 
-          <ul className="mt-8 space-y-3 border-t border-[#0D0C0A]/15 pt-6">
+          <ul className="mt-8 space-y-3 border-t border-[#0B0A09]/15 pt-6">
             {dict.airport.features.map((feat) => (
               <li key={feat} className="flex items-center gap-3.5 text-sm text-[#1F1C17]">
-                <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--color-gold-on-light)]" aria-hidden="true" />
+                <span className="h-px w-3 shrink-0 bg-[var(--color-gold-on-light)]" aria-hidden="true" />
                 <span>{feat}</span>
               </li>
             ))}
@@ -151,22 +136,22 @@ export function AirportSection({
             <button
               type="button"
               onClick={onReserveAirport}
-              className="btn-gold inline-flex h-12 items-center px-8 text-[11px] font-semibold uppercase tracking-[0.2em]"
+              className="btn-gold inline-flex h-12 items-center px-7 text-sm font-medium"
             >
               {dict.airport.cta}
             </button>
             <a
               href="#pricing"
-              className="inline-flex min-h-[44px] items-center text-xs font-medium text-[var(--color-gold-on-light)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-75"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--color-gold-on-light)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-75"
             >
               {dict.airport.seeTariffsCta}
             </a>
           </div>
         </div>
 
-        <div className="border border-[#0D0C0A]/15 bg-[var(--color-onyx)] p-6 text-[var(--color-ink-light)] sm:p-10 lg:col-span-6">
+        <div className="border border-[#0B0A09]/15 bg-[var(--color-onyx)] p-6 text-[var(--color-ink-light)] sm:p-10 lg:col-span-6">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--color-gold)]">
+            <p className="text-xs font-medium text-[var(--color-gold)]">
               {dict.airport.rateCardTitle}
             </p>
             <span className="font-mono-tabular text-xs text-[var(--color-gold)]">
@@ -185,7 +170,7 @@ export function AirportSection({
               <div key={ap.code} className="py-5 first:pt-5 last:pb-1">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono-tabular border border-[#BF9850]/45 px-2 py-0.5 text-[11px] font-semibold tracking-[0.14em] text-[var(--color-gold)]">
+                    <span className="font-mono-tabular border border-[#C49B54]/45 px-2 py-0.5 text-[11px] font-semibold tracking-[0.08em] text-[var(--color-gold)]">
                       {ap.code}
                     </span>
                     <p className="font-display text-xl text-[var(--color-ink-light)]">{ap.name}</p>
@@ -217,55 +202,83 @@ export function DestinationsSection({
   dict: Dictionary;
   onSelectRoute: (from: string, to: string, destId: string) => void;
 }) {
-  const routeSlugMap: Record<string, string> = {
-    tbilisi: "tbilisi-airport-transfer",
-    kazbegi: "kazbegi-gudauri-chauffeur",
-    kakheti: "kakheti-wine-tour-chauffeur",
-    borjomi: "borjomi-bakuriani-chauffeur",
-    batumi: "batumi-multi-day-tours",
+  const routeLinkMap: Record<string, { slug: string; label: Record<Locale, string> }> = {
+    tbilisi: {
+      slug: "tbilisi-airport-transfer",
+      label: {
+        en: "Tbilisi Airport (TBS) transfer guide",
+        ru: "Гид по трансферу аэропорт Тбилиси (TBS)",
+        ka: "თბილისის აეროპორტის (TBS) ტრანსფერის გიდი",
+      },
+    },
+    kazbegi: {
+      slug: "kazbegi-gudauri-chauffeur",
+      label: {
+        en: "Kazbegi & Gudauri chauffeur guide",
+        ru: "Гид по маршруту Казбеги и Гудаури",
+        ka: "ყაზბეგისა და გუდაურის მარშრუტის გიდი",
+      },
+    },
+    kakheti: {
+      slug: "kakheti-wine-tour-chauffeur",
+      label: {
+        en: "Kakheti wine tour chauffeur guide",
+        ru: "Гид по винному туру в Кахетию",
+        ka: "კახეთის ღვინის ტურის გიდი",
+      },
+    },
+    borjomi: {
+      slug: "borjomi-bakuriani-chauffeur",
+      label: {
+        en: "Borjomi & Bakuriani transfer guide",
+        ru: "Гид по трансферу Боржоми и Бакуриани",
+        ka: "ბორჯომისა და ბაკურიანის მარშრუტის გიდი",
+      },
+    },
+    batumi: {
+      slug: "batumi-multi-day-tours",
+      label: {
+        en: "Batumi & Black Sea route guide",
+        ru: "Гид по маршруту Тбилиси — Батуми",
+        ka: "ბათუმისა და შავი ზღვის მარშრუტის გიდი",
+      },
+    },
   };
-  const guideLabel = locale === "ru" ? "Гид по маршруту" : locale === "ka" ? "მარშრუტის გიდი" : "Route guide";
 
   return (
-    <section id="destinations" className="bg-[var(--color-onyx)] py-16 text-[var(--color-ink-light)] sm:py-24">
+    <section id="destinations" className="bg-[var(--color-onyx)] py-20 text-[var(--color-ink-light)] sm:py-28">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="mb-14 max-w-2xl">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="inline-block h-px w-8 bg-[var(--color-gold)]" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold)]">
-              {dict.destinations.eyebrow}
-            </span>
-          </div>
+        <div className="mb-12 max-w-2xl">
           <h2 className="font-display text-4xl font-normal text-[var(--color-ink-light)] sm:text-6xl">
             {dict.destinations.title}
           </h2>
         </div>
 
         {/* Full-bleed editorial 6-column bento grid */}
-        <div className="grid auto-rows-[340px] grid-cols-1 gap-4 md:auto-rows-[370px] md:grid-cols-6 md:gap-5">
+        <div className="grid auto-rows-[340px] grid-cols-1 gap-4 md:auto-rows-[380px] md:grid-cols-6 md:gap-5">
           {dict.destinations.items.map((dest, idx) => (
             <article
               key={dest.id}
-              className={`group relative overflow-hidden border border-white/15 bg-[var(--color-onyx-elevated)] ${
+              className={`relative overflow-hidden border border-white/15 bg-[var(--color-onyx-elevated)] ${
                 idx < 2 ? "md:col-span-3" : "md:col-span-2"
               }`}
             >
-              <img
+              <Image
                 src={dest.image}
-                alt={`${dest.name} — ${dest.tag}`}
-                width={1280}
-                height={850}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.03]"
+                alt={`${dest.name} — ${dest.tag} private chauffeur destination in Georgia`}
+                fill
+                sizes={idx < 2 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"}
+                quality={80}
+                className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-onyx)] via-[var(--color-onyx)]/60 to-[#0D0C0A]/15" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-onyx)] via-[var(--color-onyx)]/55 to-transparent" />
 
               <div className="relative z-10 flex h-full flex-col justify-end p-6 sm:p-8">
                 <div className="flex items-center justify-between gap-3">
-                  <span className="text-[10px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold)]">
+                  <span className="text-xs font-medium text-[var(--color-gold)]">
                     {dest.tag}
                   </span>
-                  <span className="font-mono-tabular text-[11px] text-[var(--color-ink-secondary-dark)]">
+                  <span className="font-mono-tabular text-xs text-[var(--color-ink-secondary-dark)]">
                     {dest.duration}
                   </span>
                 </div>
@@ -281,16 +294,16 @@ export function DestinationsSection({
                   <button
                     type="button"
                     onClick={() => onSelectRoute(dest.routeFrom, dest.routeTo, dest.id)}
-                    className="min-h-[44px] border border-white/35 bg-[var(--color-onyx)]/75 px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-ink-light)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-[var(--color-onyx)]"
+                    className="min-h-[44px] border border-white/35 bg-[var(--color-onyx)]/75 px-5 py-2.5 text-xs font-medium text-[var(--color-ink-light)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-[var(--color-onyx)]"
                   >
                     {dict.destinations.cta}
                   </button>
-                  {routeSlugMap[dest.id] && (
+                  {routeLinkMap[dest.id] && (
                     <Link
-                      href={`/${locale}/routes/${routeSlugMap[dest.id]}`}
-                      className="inline-flex min-h-[44px] items-center text-xs text-[var(--color-gold)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+                      href={`/${locale}/routes/${routeLinkMap[dest.id].slug}`}
+                      className="inline-flex min-h-[44px] items-center text-xs font-medium text-[var(--color-gold)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
                     >
-                      {guideLabel}
+                      {routeLinkMap[dest.id].label[locale]}
                     </Link>
                   )}
                 </div>
@@ -394,33 +407,27 @@ export function PricingSection({
           ];
 
   return (
-    <section id="pricing" className="border-t border-white/10 bg-[var(--color-onyx)] py-16 text-[var(--color-ink-light)] sm:py-24">
+    <section id="pricing" className="border-t border-white/10 bg-[var(--color-onyx)] py-20 text-[var(--color-ink-light)] sm:py-28">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
-            <div className="mb-4 flex items-center gap-3">
-              <span className="inline-block h-px w-8 bg-[var(--color-gold)]" aria-hidden="true" />
-              <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold)]">
-                {dict.pricing.eyebrow}
-              </span>
-            </div>
             <h2 className="font-display text-4xl font-normal text-[var(--color-ink-light)] sm:text-6xl">
               {dict.pricing.title}
             </h2>
-            <p className="mt-4 max-w-[65ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] sm:text-base">
+            <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] sm:text-base">
               {dict.pricing.lede}
             </p>
           </div>
 
           <div className="flex flex-col items-start gap-2 lg:items-end">
-            <div translate="no" className="flex border border-[#BF9850]/40 bg-[var(--color-onyx-elevated)]" role="group" aria-label={dict.nav.currencyNote}>
+            <div translate="no" className="flex border border-white/15 bg-[var(--color-onyx-elevated)]" role="group" aria-label={dict.nav.currencyNote}>
               {(["GEL", "USD", "EUR"] as CurrencyCode[]).map((code) => (
                 <button
                   key={code}
                   type="button"
                   aria-pressed={currency === code}
                   onClick={() => onCurrencyChange(code)}
-                  className={`font-mono-tabular min-h-[44px] px-4 py-2 text-[11px] font-semibold tracking-[0.14em] transition-colors duration-200 ${
+                  className={`font-mono-tabular min-h-[44px] px-4 py-2 text-xs font-medium transition-colors duration-200 ${
                     currency === code
                       ? "bg-[var(--color-gold)] text-[var(--color-onyx)]"
                       : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
@@ -430,7 +437,7 @@ export function PricingSection({
                 </button>
               ))}
             </div>
-            <span className="text-[11px] text-[var(--color-ink-dim-dark)] sm:whitespace-nowrap">
+            <span className="text-xs text-[var(--color-ink-dim-dark)] sm:whitespace-nowrap">
               {rates.isLive
                 ? `${dict.pricing.liveRatePrefix} (${rates.updatedAt})`
                 : dict.pricing.fallbackRateNote}
@@ -442,7 +449,7 @@ export function PricingSection({
         <div className="overflow-x-auto border border-white/15 bg-[var(--color-onyx-elevated)]">
           <table className="w-full min-w-[780px] border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-gold)]">
+              <tr className="border-b border-white/15 text-xs font-medium text-[var(--color-gold)]">
                 <th scope="col" className="px-5 py-4">{dict.pricing.columns.vehicle}</th>
                 <th scope="col" className="px-3.5 py-4">{dict.pricing.columns.guests}</th>
                 <th scope="col" className="px-3.5 py-4">{dict.pricing.columns.luggage}</th>
@@ -460,7 +467,7 @@ export function PricingSection({
                     <span className="block font-display text-xl text-[var(--color-ink-light)]">
                       {v.year} {v.name}
                     </span>
-                    <span className="mt-0.5 block text-[11px] tracking-[0.04em] text-[var(--color-ink-muted-dark)]">
+                    <span className="mt-0.5 block text-xs text-[var(--color-ink-muted-dark)]">
                       {getVehicleCategory(v)}
                     </span>
                   </td>
@@ -482,7 +489,7 @@ export function PricingSection({
                     <button
                       type="button"
                       onClick={() => onReserveVehicle(v)}
-                      className="min-h-[40px] border border-[#BF9850]/55 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-gold)] transition-colors duration-200 hover:bg-[var(--color-gold)] hover:text-[var(--color-onyx)]"
+                      className="min-h-[40px] border border-[#C49B54]/55 px-4 py-2 text-xs font-medium text-[var(--color-gold)] transition-colors duration-200 hover:bg-[var(--color-gold)] hover:text-[var(--color-onyx)]"
                     >
                       {dict.nav.bookNow}
                     </button>
@@ -496,8 +503,8 @@ export function PricingSection({
         {/* Tariff & overtime rules explainer */}
         <div className="mt-4 grid gap-3 border border-white/10 bg-[var(--color-onyx-elevated)]/60 p-4 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)] md:grid-cols-2 md:gap-6 md:p-5">
           {dict.pricing.tariffExplainer.map((line) => (
-            <p key={line} className="flex items-start gap-2.5">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--color-gold)]" aria-hidden="true" />
+            <p key={line} className="flex items-start gap-3">
+              <span className="mt-2 h-px w-3 shrink-0 bg-[var(--color-gold)]" aria-hidden="true" />
               <span>{line}</span>
             </p>
           ))}
@@ -514,7 +521,7 @@ export function PricingSection({
                 idx < 3 ? "border-b border-white/10 lg:border-r lg:border-b-0" : ""
               } ${idx === 1 ? "sm:border-b lg:border-b-0" : ""}`}
             >
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-gold)]">
+              <p className="text-xs font-medium text-[var(--color-gold)]">
                 {item.title}
               </p>
               <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)]">{item.body}</p>
@@ -536,7 +543,7 @@ export function PricingSection({
                 className="flex flex-col justify-between border border-white/15 bg-[var(--color-onyx-elevated)] p-5"
               >
                 <div>
-                  <p className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[var(--color-gold)]">
+                  <p className="font-mono-tabular text-xs text-[var(--color-gold)]">
                     {route.duration}
                   </p>
                   <p className="mt-2 font-display text-2xl text-[var(--color-ink-light)]">
@@ -552,7 +559,7 @@ export function PricingSection({
                   <button
                     type="button"
                     onClick={() => onRequestRouteQuote(route.from, route.to)}
-                    className="min-h-[38px] border border-white/25 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                    className="min-h-[38px] border border-white/25 px-3 py-1.5 text-xs font-medium text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
                   >
                     {dict.pricing.requestQuote}
                   </button>
@@ -571,22 +578,16 @@ const WHY_ICONS = [Clock3, ShieldCheck, Receipt, Languages, Route, HeartHandshak
 export function WhySection({ dict }: { dict: Dictionary }) {
   // 2-column Swiss specification ledger + 4-step Dispatch Protocol
   return (
-    <section id="why" className="bg-[var(--color-bone)] py-16 text-[var(--color-ink-dark)] sm:py-24">
+    <section id="why" className="bg-[var(--color-bone)] py-20 text-[var(--color-ink-dark)] sm:py-28">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
           <div className="lg:sticky lg:top-28 lg:col-span-4">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="inline-block h-px w-8 bg-[var(--color-gold-on-light)]" aria-hidden="true" />
-              <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold-on-light)]">
-                {dict.why.eyebrow}
-              </span>
-            </div>
             <h2 className="font-display text-4xl font-normal text-[var(--color-ink-dark)] sm:text-5xl">
               {dict.why.title}
             </h2>
           </div>
 
-          <div className="divide-y divide-[#0D0C0A]/15 border-t border-b border-[#0D0C0A]/15 lg:col-span-8">
+          <div className="divide-y divide-[#0B0A09]/15 border-t border-b border-[#0B0A09]/15 lg:col-span-8">
             {dict.why.items.map((item, idx) => {
               const Icon = WHY_ICONS[idx % WHY_ICONS.length];
               return (
@@ -594,16 +595,13 @@ export function WhySection({ dict }: { dict: Dictionary }) {
                   key={item.title}
                   className="grid gap-4 py-6 transition-colors duration-200 hover:bg-[var(--color-bone-muted)]/45 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-4"
                 >
-                  <div className="flex items-center gap-3 sm:col-span-5">
-                    <span className="font-mono-tabular text-xs text-[var(--color-gold-on-light)]">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
+                  <div className="flex items-center gap-3.5 sm:col-span-5">
                     <Icon className="h-4 w-4 shrink-0 text-[var(--color-gold-on-light)]" strokeWidth={1.5} aria-hidden="true" />
                     <h3 className="font-display text-2xl font-normal text-[var(--color-ink-dark)]">
                       {item.title}
                     </h3>
                   </div>
-                  <p className="max-w-[62ch] text-sm leading-relaxed text-[var(--color-ink-muted-light)] sm:col-span-7">
+                  <p className="max-w-[58ch] text-sm leading-relaxed text-[var(--color-ink-muted-light)] sm:col-span-7">
                     {item.description}
                   </p>
                 </div>
@@ -612,9 +610,9 @@ export function WhySection({ dict }: { dict: Dictionary }) {
           </div>
         </div>
 
-        {/* Operational Dispatch Protocol */}
-        <div className="mt-14 border border-[#0D0C0A]/15 bg-[var(--color-onyx)] p-6 text-[var(--color-ink-light)] sm:p-8">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--color-gold)]">
+        {/* Operational Dispatch Protocol (genuine 4-step sequence) */}
+        <div className="mt-14 border border-[#0B0A09]/15 bg-[var(--color-onyx)] p-6 text-[var(--color-ink-light)] sm:p-8">
+          <p className="text-xs font-medium text-[var(--color-gold)]">
             {dict.why.protocolEyebrow}
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -636,21 +634,15 @@ export function FaqSection({ dict }: { dict: Dictionary }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="border-t border-[#0D0C0A]/15 bg-[var(--color-bone)] py-16 text-[var(--color-ink-dark)] sm:py-24">
+    <section id="faq" className="border-t border-[#0B0A09]/15 bg-[var(--color-bone)] py-20 text-[var(--color-ink-dark)] sm:py-28">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="inline-block h-px w-8 bg-[var(--color-gold-on-light)]" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold-on-light)]">
-              {dict.faq.eyebrow}
-            </span>
-          </div>
           <h2 className="font-display text-4xl font-normal text-[var(--color-ink-dark)] sm:text-5xl">
             {dict.faq.title}
           </h2>
         </div>
 
-        <div className="divide-y divide-[#0D0C0A]/15 border-t border-b border-[#0D0C0A]/15 lg:col-span-7">
+        <div className="divide-y divide-[#0B0A09]/15 border-t border-b border-[#0B0A09]/15 lg:col-span-7">
           {dict.faq.items.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `faq-panel-${idx}`;

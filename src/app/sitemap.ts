@@ -3,13 +3,24 @@ import { SITE_CONFIG } from "@/lib/config";
 import { LOCALES } from "@/lib/i18n";
 import { ROUTE_GUIDES } from "@/lib/routes-content";
 
+const FLEET_SLUGS = [
+  "mercedes-maybach-s-class",
+  "mercedes-maybach-eqs-680-suv",
+  "mercedes-s-class",
+  "mercedes-v-class",
+] as const;
+
+const HOME_LAST_MOD = new Date("2026-12-01T00:00:00Z");
+const FLEET_LAST_MOD = new Date("2026-12-01T00:00:00Z");
+const ABOUT_LAST_MOD = new Date("2026-12-01T00:00:00Z");
+const LEGAL_LAST_MOD = new Date("2026-11-29T00:00:00Z");
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = SITE_CONFIG.siteUrl;
-  const now = new Date();
 
   const homeEntries: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
     url: `${base}/${locale}`,
-    lastModified: now,
+    lastModified: HOME_LAST_MOD,
     changeFrequency: "weekly",
     priority: locale === "en" ? 1 : 0.9,
     alternates: {
@@ -25,9 +36,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const routeEntries: MetadataRoute.Sitemap = ROUTE_GUIDES.flatMap((guide) =>
     LOCALES.map((locale) => ({
       url: `${base}/${locale}/routes/${guide.slug}`,
-      lastModified: now,
+      lastModified: new Date(guide.lastModified || "2026-12-01T00:00:00Z"),
       changeFrequency: "monthly" as const,
-      priority: 0.8,
+      priority: 0.85,
       alternates: {
         languages: {
           en: `${base}/en/routes/${guide.slug}`,
@@ -39,13 +50,45 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  const legalPages = ["privacy", "terms", "contact"];
+  const fleetEntries: MetadataRoute.Sitemap = FLEET_SLUGS.flatMap((slug) =>
+    LOCALES.map((locale) => ({
+      url: `${base}/${locale}/fleet/${slug}`,
+      lastModified: FLEET_LAST_MOD,
+      changeFrequency: "monthly" as const,
+      priority: 0.85,
+      alternates: {
+        languages: {
+          en: `${base}/en/fleet/${slug}`,
+          ru: `${base}/ru/fleet/${slug}`,
+          ka: `${base}/ka/fleet/${slug}`,
+          "x-default": `${base}/en/fleet/${slug}`,
+        },
+      },
+    })),
+  );
+
+  const aboutEntries: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
+    url: `${base}/${locale}/about`,
+    lastModified: ABOUT_LAST_MOD,
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+    alternates: {
+      languages: {
+        en: `${base}/en/about`,
+        ru: `${base}/ru/about`,
+        ka: `${base}/ka/about`,
+        "x-default": `${base}/en/about`,
+      },
+    },
+  }));
+
+  const legalPages = ["contact", "privacy", "terms"] as const;
   const legalEntries: MetadataRoute.Sitemap = legalPages.flatMap((slug) =>
     LOCALES.map((locale) => ({
       url: `${base}/${locale}/${slug}`,
-      lastModified: now,
-      changeFrequency: "yearly" as const,
-      priority: 0.3,
+      lastModified: slug === "contact" ? HOME_LAST_MOD : LEGAL_LAST_MOD,
+      changeFrequency: slug === "contact" ? ("monthly" as const) : ("yearly" as const),
+      priority: slug === "contact" ? 0.6 : 0.3,
       alternates: {
         languages: {
           en: `${base}/en/${slug}`,
@@ -57,14 +100,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  const aiDiscoveryEntries: MetadataRoute.Sitemap = [
-    {
-      url: `${base}/llms.txt`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-  ];
-
-  return [...homeEntries, ...routeEntries, ...legalEntries, ...aiDiscoveryEntries];
+  return [...homeEntries, ...routeEntries, ...fleetEntries, ...aboutEntries, ...legalEntries];
 }

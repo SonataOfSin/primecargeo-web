@@ -55,26 +55,20 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
   }
 
   return (
-    <section id="corporate" className="bg-[var(--color-onyx)] py-16 text-[var(--color-ink-light)] sm:py-24">
+    <section id="corporate" className="bg-[var(--color-onyx)] py-20 text-[var(--color-ink-light)] sm:py-28">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="inline-block h-px w-8 bg-[var(--color-gold)]" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold)]">
-              {dict.corporate.eyebrow}
-            </span>
-          </div>
           <h2 className="font-display text-4xl leading-[1.08] font-normal text-[var(--color-ink-light)] sm:text-5xl">
             {dict.corporate.title}
           </h2>
-          <p className="mt-6 max-w-[60ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] sm:text-base">
+          <p className="mt-6 max-w-[58ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] sm:text-base">
             {dict.corporate.lede}
           </p>
 
           <ul className="mt-8 space-y-3 border-t border-white/10 pt-6">
             {dict.corporate.points.map((point) => (
               <li key={point} className="flex items-center gap-3.5 text-sm text-[var(--color-ink-secondary-dark)]">
-                <span className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[var(--color-gold)]" aria-hidden="true" />
+                <span className="h-px w-3 shrink-0 bg-[var(--color-gold)]" aria-hidden="true" />
                 <span>{point}</span>
               </li>
             ))}
@@ -82,7 +76,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
 
           <Link
             href={`/${locale}/routes/corporate-chauffeur-tbilisi`}
-            className="mt-6 inline-flex min-h-[44px] items-center text-xs text-[var(--color-gold)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
+            className="mt-6 inline-flex min-h-[44px] items-center text-sm text-[var(--color-gold)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
           >
             {locale === "ru"
               ? "Подробнее о корпоративном обслуживании"
@@ -95,7 +89,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
         <div className="border border-white/15 bg-[var(--color-onyx-elevated)] p-6 sm:p-10 lg:col-span-7">
           {done ? (
             <div className="py-8" role="status" aria-live="polite">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-gold)]">
+              <p className="text-xs font-medium text-[var(--color-gold)]">
                 {dict.corporate.successTitle}
               </p>
               <p className="mt-3 font-display text-3xl text-[var(--color-ink-light)]">
@@ -104,7 +98,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
               <button
                 type="button"
                 onClick={() => setDone(false)}
-                className="mt-6 min-h-[44px] border border-white/20 px-5 py-2.5 text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)]"
+                className="mt-6 min-h-[44px] border border-white/20 px-5 py-2.5 text-sm font-normal text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)]"
               >
                 {dict.booking.buttons.newRequest}
               </button>
@@ -114,7 +108,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
               <div>
                 <label
                   htmlFor="corp-company"
-                  className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                 >
                   {dict.corporate.fields.company} *
                 </label>
@@ -133,7 +127,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
               <div>
                 <label
                   htmlFor="corp-contact-name"
-                  className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                 >
                   {dict.corporate.fields.contactName} *
                 </label>
@@ -152,7 +146,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
               <div>
                 <label
                   htmlFor="corp-work-email"
-                  className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                 >
                   {dict.corporate.fields.workEmail} *
                 </label>
@@ -173,7 +167,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
               <div>
                 <label
                   htmlFor="corp-phone"
-                  className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                 >
                   {dict.corporate.fields.phone}
                 </label>
@@ -192,7 +186,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
               <div className="sm:col-span-2">
                 <label
                   htmlFor="corp-monthly-rides"
-                  className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                 >
                   {dict.corporate.fields.monthlyRides}
                 </label>
@@ -210,7 +204,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
               <div className="sm:col-span-2">
                 <label
                   htmlFor="corp-requirements"
-                  className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                 >
                   {dict.corporate.fields.requirements}
                 </label>
@@ -239,7 +233,7 @@ export function CorporateSection({ locale, dict }: { locale: Locale; dict: Dicti
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-gold h-12 w-full px-8 text-[11px] font-semibold uppercase tracking-[0.18em] disabled:opacity-60 sm:w-auto"
+                  className="btn-gold h-12 w-full px-8 text-sm font-medium disabled:opacity-60 sm:w-auto"
                 >
                   {submitting ? dict.corporate.submitting : dict.corporate.submit}
                 </button>
@@ -300,15 +294,9 @@ export function ContactSection({
   }
 
   return (
-    <section id="contact" className="border-t border-white/10 bg-[var(--color-onyx)] py-16 text-[var(--color-ink-light)] sm:py-24">
+    <section id="contact" className="border-t border-white/10 bg-[var(--color-onyx)] py-20 text-[var(--color-ink-light)] sm:py-28">
       <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
-          <div className="mb-4 flex items-center gap-3">
-            <span className="inline-block h-px w-8 bg-[var(--color-gold)]" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold)]">
-              {dict.contact.eyebrow}
-            </span>
-          </div>
           {headingAs === "h1" ? (
             <h1 className="font-display text-4xl leading-[1.08] font-normal text-[var(--color-ink-light)] sm:text-5xl">
               {dict.contact.title}
@@ -323,7 +311,7 @@ export function ContactSection({
             <div className="flex items-start gap-4">
               <Phone className="mt-0.5 h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink-muted-dark)]">
+                <p className="text-xs text-[var(--color-ink-muted-dark)]">
                   {dict.contact.label247}
                 </p>
                 <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -349,7 +337,7 @@ export function ContactSection({
             <div className="flex items-start gap-4">
               <Mail className="mt-0.5 h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink-muted-dark)]">
+                <p className="text-xs text-[var(--color-ink-muted-dark)]">
                   {dict.contact.labelEmail}
                 </p>
                 <a
@@ -364,7 +352,7 @@ export function ContactSection({
             <div className="flex items-start gap-4">
               <MapPin className="mt-0.5 h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
               <div>
-                <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-ink-muted-dark)]">
+                <p className="text-xs text-[var(--color-ink-muted-dark)]">
                   {dict.contact.labelBased}
                 </p>
                 <p className="mt-1 text-base text-[var(--color-ink-secondary-dark)]">{dict.contact.basedValue}</p>
@@ -380,7 +368,7 @@ export function ContactSection({
           <div>
             <label
               htmlFor="concierge-name"
-              className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+              className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
             >
               {dict.contact.fields.name} *
             </label>
@@ -399,7 +387,7 @@ export function ContactSection({
           <div>
             <label
               htmlFor="concierge-email"
-              className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+              className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
             >
               {dict.contact.fields.email} *
             </label>
@@ -420,7 +408,7 @@ export function ContactSection({
           <div className="sm:col-span-2">
             <label
               htmlFor="concierge-phone"
-              className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+              className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
             >
               {dict.contact.fields.phone}
             </label>
@@ -439,7 +427,7 @@ export function ContactSection({
           <div className="sm:col-span-2">
             <label
               htmlFor="concierge-journey"
-              className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+              className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
             >
               {dict.contact.fields.journey} *
             </label>
@@ -473,7 +461,7 @@ export function ContactSection({
             <button
               type="submit"
               disabled={submitting}
-              className="btn-gold h-12 w-full px-8 text-[11px] font-semibold uppercase tracking-[0.18em] disabled:opacity-60 sm:w-auto"
+              className="btn-gold h-12 w-full px-8 text-sm font-medium disabled:opacity-60 sm:w-auto"
             >
               {submitting ? dict.contact.sending : dict.contact.send}
             </button>
@@ -534,7 +522,7 @@ export function Footer({
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[40px] border border-white/15 px-3.5 py-2 text-[11px] uppercase tracking-[0.14em] text-[var(--color-ink-secondary-dark)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                    className="min-h-[40px] border border-white/15 px-3.5 py-2 text-xs text-[var(--color-ink-secondary-dark)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
                   >
                     {s.name}
                   </a>
@@ -544,45 +532,50 @@ export function Footer({
           </div>
 
           <div className="lg:col-span-2">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-gold)]">
+            <p className="text-xs font-medium text-[var(--color-gold)]">
               {dict.footer.explore}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-ink-secondary-dark)]">
               <li>
-                <a href="#fleet" className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                <Link href={`/${locale}#fleet`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
                   {dict.nav.fleet}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#airport" className="transition-colors duration-200 hover:text-[var(--color-gold)]">
-                  {dict.nav.airport}
-                </a>
+                <Link href={`/${locale}/fleet/mercedes-maybach-s-class`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                  Maybach S-Class
+                </Link>
               </li>
               <li>
-                <a href="#destinations" className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                <Link href={`/${locale}/fleet/mercedes-maybach-eqs-680-suv`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                  Maybach EQS 680 SUV
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/fleet/mercedes-s-class`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                  Mercedes-Benz S-Class
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}/fleet/mercedes-v-class`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                  Mercedes-Benz V-Class
+                </Link>
+              </li>
+              <li>
+                <Link href={`/${locale}#destinations`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
                   {dict.nav.destinations}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="#services" className="transition-colors duration-200 hover:text-[var(--color-gold)]">
-                  {dict.nav.services}
-                </a>
-              </li>
-              <li>
-                <a href="#pricing" className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                <Link href={`/${locale}#pricing`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
                   {dict.nav.pricing}
-                </a>
-              </li>
-              <li>
-                <a href="#corporate" className="transition-colors duration-200 hover:text-[var(--color-gold)]">
-                  {dict.nav.corporate}
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-gold)]">
+            <p className="text-xs font-medium text-[var(--color-gold)]">
               {dict.footer.contact}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-ink-secondary-dark)]">
@@ -616,10 +609,18 @@ export function Footer({
           </div>
 
           <div className="sm:col-span-2 lg:col-span-3">
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-gold)]">
+            <p className="text-xs font-medium text-[var(--color-gold)]">
               {dict.footer.legal}
             </p>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-ink-secondary-dark)]">
+              <li>
+                <Link
+                  href={`/${locale}/about`}
+                  className="transition-colors duration-200 hover:text-[var(--color-gold)]"
+                >
+                  {dict.nav.about}
+                </Link>
+              </li>
               <li>
                 <Link
                   href={`/${locale}/privacy`}
@@ -712,26 +713,33 @@ export function FloatingActions({
         href="#book"
         aria-hidden={!visible}
         tabIndex={visible ? 0 : -1}
-        className={`btn-gold fixed right-8 bottom-8 z-40 hidden h-12 items-center px-6 text-[11px] font-semibold uppercase tracking-[0.2em] transition-[opacity,transform] duration-200 md:inline-flex ${
+        className={`btn-gold fixed right-8 bottom-8 z-40 hidden h-12 items-center px-6 text-sm font-medium transition-[opacity,transform] duration-200 md:inline-flex ${
           visible ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
         }`}
       >
         {dict.nav.reserveRide}
       </a>
 
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-[#BF9850]/30 bg-[var(--color-onyx)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden">
+      <div
+        aria-hidden={!pastHero}
+        className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-white/15 bg-[var(--color-onyx)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-[opacity,transform] duration-200 md:hidden ${
+          pastHero ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
+        }`}
+      >
         <a
           href={waHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-14 items-center justify-center gap-2 border-r border-white/10 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--color-ink-light)]"
+          tabIndex={pastHero ? 0 : -1}
+          className="flex h-14 items-center justify-center gap-2 border-r border-white/10 text-sm font-normal text-[var(--color-ink-light)]"
         >
           <MessageCircle className="h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
           <span translate="no">WhatsApp</span>
         </a>
         <a
           href="#book"
-          className="btn-gold flex h-14 items-center justify-center text-[11px] font-semibold uppercase tracking-[0.14em]"
+          tabIndex={pastHero ? 0 : -1}
+          className="btn-gold flex h-14 items-center justify-center text-sm font-medium"
         >
           {dict.nav.bookNow}
         </a>

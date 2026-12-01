@@ -1,31 +1,31 @@
 :root {
   /* Core Palette — WCAG 2.1 AA Verified */
-  --color-onyx: #0d0c0a;
-  --color-onyx-elevated: #161410;
-  --color-onyx-surface: #1e1b16;
-  --color-bone: #f6f2eb;
-  --color-bone-muted: #eae3d5;
-  --color-gold: #bf9850;
-  --color-gold-light: #d7b676;
-  --color-gold-dark: #9a7635;
-  --color-gold-on-light: #7d5e26; /* 5.26:1 contrast on #f6f2eb */
+  --color-onyx: #0b0a09;
+  --color-onyx-elevated: #14120f;
+  --color-onyx-surface: #1d1a15;
+  --color-bone: #f5f1e8;
+  --color-bone-muted: #e9e2d4;
+  --color-gold: #c49b54;
+  --color-gold-light: #d4b06e;
+  --color-gold-dark: #9c7838;
+  --color-gold-on-light: #7a5b23; /* 5.45:1 contrast on #f5f1e8 */
 
   /* Text Contrast Tokens */
-  --color-ink-light: #f6f2eb; /* 17.5:1 on Onyx */
-  --color-ink-secondary-dark: #dfd8cc; /* 13.8:1 on Onyx */
-  --color-ink-muted-dark: #a8a095; /* 7.57:1 on Onyx */
-  --color-ink-dim-dark: #948c80; /* 5.52:1 on Onyx, 5.19:1 on Onyx Elevated */
-  --color-ink-dark: #0d0c0a;
-  --color-ink-muted-light: #47433c; /* 8.9:1 on Bone */
+  --color-ink-light: #f5f1e8; /* 17.8:1 on Obsidian */
+  --color-ink-secondary-dark: #ddd6c9; /* 13.7:1 on Obsidian */
+  --color-ink-muted-dark: #a69e92; /* 7.4:1 on Obsidian */
+  --color-ink-dim-dark: #948b7f; /* 5.5:1 on Obsidian, 5.2:1 on Atelier Slate */
+  --color-ink-dark: #0b0a09;
+  --color-ink-muted-light: #46413a; /* 9.0:1 on Limestone Bone */
 
   /* Semantic Status */
   --color-error: #c32222;
   --color-error-text: #f59393;
 
   /* Typography Pairing */
-  --font-display: "Cormorant Garamond", "Noto Serif Georgian", Georgia, serif;
-  --font-body: "Inter", "Noto Sans Georgian", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: var(--font-cormorant), var(--font-noto-serif-ge), Georgia, serif;
+  --font-body: var(--font-inter), var(--font-noto-sans-ge), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   --tracking-display: -0.03em;
 
   /* 8px Spacing Grid */
@@ -40,9 +40,9 @@
 
   /* Borders & Geometry */
   --radius-none: 0px;
-  --border-hairline-dark: 1px solid rgba(246, 242, 235, 0.14);
-  --border-hairline-light: 1px solid rgba(13, 12, 10, 0.14);
-  --border-gold: 1px solid rgba(191, 152, 80, 0.45);
+  --border-hairline-dark: 1px solid rgba(245, 241, 232, 0.14);
+  --border-hairline-light: 1px solid rgba(11, 10, 9, 0.14);
+  --border-gold: 1px solid rgba(196, 155, 84, 0.45);
 
   /* Restrained Motion (150–250ms ease-out) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

@@ -1,12 +1,20 @@
-import { Clock, IdCard, Plane, ShieldCheck } from "lucide-react";
+import Image from "next/image";
+import { Clock, IdCard, MessageCircle, Plane, ShieldCheck } from "lucide-react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 interface HeroSectionProps {
   locale: Locale;
   dict: Dictionary;
+  startingAirportPrice?: string;
+  whatsappHref?: string;
 }
 
-export function HeroSection({ locale, dict }: HeroSectionProps) {
+export function HeroSection({
+  locale,
+  dict,
+  startingAirportPrice,
+  whatsappHref,
+}: HeroSectionProps) {
   const pillars = [
     { icon: Plane, label: dict.hero.pillars.flight },
     { icon: IdCard, label: dict.hero.pillars.meet },
@@ -16,69 +24,87 @@ export function HeroSection({ locale, dict }: HeroSectionProps) {
 
   const headlineClass =
     locale === "ka"
-      ? "font-display text-4xl leading-[1.12] font-normal text-[var(--color-ink-light)] sm:text-5xl lg:text-[64px]"
-      : "font-display text-[44px] leading-[1.03] font-normal text-[var(--color-ink-light)] sm:text-7xl lg:text-[86px]";
+      ? "mt-3 font-display text-3xl leading-[1.12] font-normal text-[var(--color-ink-light)] sm:text-5xl lg:text-[54px]"
+      : "mt-3 font-display text-[36px] leading-[1.06] font-normal text-[var(--color-ink-light)] sm:text-[52px] lg:text-[62px]";
+
+  const startingFareLabel = startingAirportPrice
+    ? dict.airport.tbsStartingFrom.replace("{price}", startingAirportPrice)
+    : null;
 
   return (
     <section
       id="top"
-      className="relative flex min-h-[640px] items-end overflow-hidden bg-[var(--color-onyx)] pt-28 pb-16 sm:h-[100svh] sm:max-h-[980px] sm:pb-20"
+      className="relative flex min-h-[680px] items-end overflow-hidden bg-[var(--color-onyx)] pt-28 pb-10 sm:h-[100svh] sm:max-h-[960px] sm:pb-12"
     >
       <div className="absolute inset-0 overflow-hidden">
-        <img
+        <Image
           src="/images/hero-vclass.jpg"
           alt={dict.hero.imageAlt}
-          width={1920}
-          height={1080}
+          fill
+          priority
           fetchPriority="high"
-          className="hero-zoom h-full w-full object-cover object-center opacity-70"
+          sizes="100vw"
+          quality={82}
+          className="hero-zoom object-cover object-[66%_center] opacity-90 sm:object-[62%_center]"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-onyx)] via-[var(--color-onyx)]/70 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-onyx)]/80 via-transparent to-[var(--color-onyx)]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-onyx)] via-[var(--color-onyx)]/75 via-45% to-[var(--color-onyx)]/15" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-onyx)]/70 via-transparent to-[var(--color-onyx)]" />
       </div>
 
       <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-8">
-        <div className="hero-enter max-w-3xl">
-          <div className="mb-6 flex items-center gap-3">
-            <span className="inline-block h-px w-8 bg-[var(--color-gold)]" aria-hidden="true" />
-            <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold)]">
-              {dict.hero.eyebrow}
-            </span>
+        <div className="hero-enter">
+          <div className="max-w-3xl">
+            <p className="font-display text-lg tracking-wide text-[var(--color-gold)] italic sm:text-2xl">
+              {dict.hero.titleLine1} {dict.hero.titleQuietly} {dict.hero.titleLine2} {dict.hero.titleBeautifully}
+            </p>
+            <h1 className={headlineClass}>{dict.hero.seoHeading}</h1>
+
+            <p className="mt-6 max-w-[52ch] text-base leading-[1.6] font-light text-[var(--color-ink-secondary-dark)] sm:text-[17px]">
+              {dict.hero.lede}
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
+              <a
+                href="#book"
+                className="btn-gold inline-flex h-12 items-center justify-center px-7 text-sm font-medium"
+              >
+                {dict.nav.reserveRide}
+              </a>
+
+              {whatsappHref && (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-12 items-center justify-center gap-2.5 border border-white/25 bg-[var(--color-onyx)]/60 px-6 text-sm font-normal text-[var(--color-ink-light)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                >
+                  <MessageCircle className="h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
+                  <span translate="no">WhatsApp</span>
+                </a>
+              )}
+
+              {startingFareLabel && (
+                <a
+                  href="#pricing"
+                  className="font-mono-tabular hidden border-l border-white/20 pl-5 text-xs text-[var(--color-ink-secondary-dark)] transition-colors duration-200 hover:text-[var(--color-gold)] sm:inline-block"
+                >
+                  {startingFareLabel}
+                </a>
+              )}
+            </div>
           </div>
 
-          <h1 className={headlineClass}>
-            <span className="block">
-              {dict.hero.titleLine1}{" "}
-              <span className="text-[var(--color-gold)]">{dict.hero.titleQuietly}</span>
-            </span>
-            <span className="block">
-              {dict.hero.titleLine2}{" "}
-              <span className="font-light italic">{dict.hero.titleBeautifully}</span>
-            </span>
-          </h1>
-
-          <p className="mt-6 max-w-[65ch] text-base leading-relaxed font-light text-[var(--color-ink-secondary-dark)] sm:text-lg">
-            {dict.hero.lede}
-          </p>
-
-          <ul className="mt-10 grid grid-cols-2 border border-white/15 bg-[var(--color-onyx)]/70 backdrop-blur-sm sm:grid-cols-4">
-            {pillars.map((pillar, idx) => {
+          <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-6 sm:mt-16 lg:grid-cols-4">
+            {pillars.map((pillar) => {
               const Icon = pillar.icon;
               return (
-                <li
-                  key={pillar.label}
-                  className={`flex items-center gap-3 px-3.5 py-4 transition-colors duration-200 hover:bg-white/[0.03] sm:px-4 ${
-                    idx % 2 === 0 ? "border-r border-white/10" : "sm:border-r sm:border-white/10"
-                  } ${idx < 2 ? "border-b border-white/10 sm:border-b-0" : ""} ${
-                    idx === 3 ? "sm:border-r-0" : ""
-                  }`}
-                >
+                <li key={pillar.label} className="flex items-center gap-3">
                   <Icon
                     className="h-4 w-4 shrink-0 text-[var(--color-gold)]"
                     strokeWidth={1.5}
                     aria-hidden="true"
                   />
-                  <span className="text-xs font-medium tracking-wide text-[var(--color-ink-light)]">
+                  <span className="text-[13px] font-normal text-[var(--color-ink-secondary-dark)]">
                     {pillar.label}
                   </span>
                 </li>

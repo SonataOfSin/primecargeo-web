@@ -3,9 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
-import { getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
+import { getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,
@@ -14,14 +18,18 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  const title = `${dict.privacy.title} | PrimeCarGeo`;
+  const title =
+    locale === "ru"
+      ? "Политика конфиденциальности и защита данных | PrimeCarGeo"
+      : locale === "ka"
+        ? "კონფიდენციალურობის პოლიტიკა და დაცვა | PrimeCarGeo"
+        : "Privacy Policy & Booking Data Protection | PrimeCarGeo";
   const description =
     locale === "ru"
-      ? "Политика обработки и защиты персональных данных при бронировании автомобилей с водителем в PrimeCarGeo."
+      ? "Порядок сбора, хранения и защиты персональных данных клиентов при бронировании автомобилей Mercedes-Benz с водителем в PrimeCarGeo по всей Грузии."
       : locale === "ka"
-        ? "PrimeCarGeo-ს ვებსაიტზე პერსონალური მონაცემების შეგროვების, გამოყენებისა და დაცვის პოლიტიკა."
-        : "How PrimeCarGeo collects, uses, and protects booking and concierge contact details for private chauffeur services in Georgia.";
+        ? "გაეცანით როგორ იცავს და ამუშავებს PrimeCarGeo თქვენს ჯავშნის, ფრენისა და საკონტაქტო მონაცემებს საქართველოში პერსონალური მძღოლის სერვისისთვის."
+        : "Learn how PrimeCarGeo collects, uses, and protects your booking, flight, and concierge contact details for private chauffeur services in Georgia.";
   const url = `${SITE_CONFIG.siteUrl}/${locale}/privacy`;
 
   return {

@@ -11,8 +11,13 @@ const AI_AND_SEARCH_AGENTS = [
   "PerplexityBot",
   "ClaudeBot",
   "Claude-SearchBot",
+  "anthropic-ai",
   "Google-Extended",
   "Applebot-Extended",
+  "FacebookBot",
+  "Amazonbot",
+  "CCBot",
+  "Bytespider",
 ];
 
 export default function robots(): MetadataRoute.Robots {
@@ -23,6 +28,6 @@ export default function robots(): MetadataRoute.Robots {
       disallow: ["/admin", "/api/"],
     })),
     sitemap: `${SITE_CONFIG.siteUrl}/sitemap.xml`,
-    host: SITE_CONFIG.siteUrl,
+    host: new URL(SITE_CONFIG.siteUrl).host,
   };
 }

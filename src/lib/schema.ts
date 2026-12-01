@@ -5,7 +5,11 @@ import type { RouteGuide } from "./routes-content";
 
 const BASE_URL = SITE_CONFIG.siteUrl;
 export const ORG_ID = `${BASE_URL}/#organization`;
+export const SERVICE_ID = `${BASE_URL}/#service`;
 export const WEBSITE_ID = `${BASE_URL}/#website`;
+
+const ORG_CANONICAL_DESCRIPTION =
+  "Private black Mercedes-Benz chauffeur service in Tbilisi and across Georgia — 24/7 fixed-rate airport transfers, corporate hire, and private tours.";
 
 /** Serialize JSON-LD safely for inline HTML script tags. */
 export function serializeJsonLd(data: unknown): string {
@@ -22,24 +26,18 @@ function getPrimaryTelephone(settings: SiteSettings): string {
   return parsePhoneNumbers(settings.phone_display)[0]?.display || settings.phone_display;
 }
 
-/** Build the canonical LimousineService / LocalBusiness JSON-LD entity. */
-export function buildOrganizationSchema(
-  settings: SiteSettings,
-  description: string,
-  pageUrl: string,
-  vehicles?: FleetVehicle[],
-) {
+/** Build the canonical LocalBusiness / AutomotiveBusiness JSON-LD entity (identical on every page). */
+export function buildOrganizationSchema(settings: SiteSettings, vehicles?: FleetVehicle[]) {
   const telephone = getPrimaryTelephone(settings);
   const sameAs = getVerifiedSameAs(settings);
 
   return {
-    "@type": "LimousineService",
+    "@type": ["LocalBusiness", "AutomotiveBusiness"],
     "@id": ORG_ID,
     name: SITE_CONFIG.brandName,
     alternateName: ["PrimeCarGeo", "Prime Car Service Georgia"],
-    description,
+    description: ORG_CANONICAL_DESCRIPTION,
     url: BASE_URL,
-    mainEntityOfPage: pageUrl,
     logo: {
       "@type": "ImageObject",
       url: `${BASE_URL}/images/primecargeo-logo.jpg`,
@@ -57,9 +55,16 @@ export function buildOrganizationSchema(
     ...(sameAs.length > 0 ? { sameAs } : {}),
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Tbilisi",
-      addressRegion: "Tbilisi",
-      addressCountry: "GE",
+      streetAddress: SITE_CONFIG.address.streetAddress,
+      addressLocality: SITE_CONFIG.address.addressLocality,
+      addressRegion: SITE_CONFIG.address.addressRegion,
+      postalCode: SITE_CONFIG.address.postalCode,
+      addressCountry: SITE_CONFIG.address.addressCountry,
+    },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: SITE_CONFIG.geo.latitude,
+      longitude: SITE_CONFIG.geo.longitude,
     },
     areaServed: [
       { "@type": "Country", name: "Georgia" },
@@ -134,6 +139,22 @@ export function buildOrganizationSchema(
   };
 }
 
+/** Build the primary Service entity linked to #organization. */
+export function buildPrimaryServiceSchema() {
+  return {
+    "@type": "Service",
+    "@id": SERVICE_ID,
+    name: "PrimeCarGeo Chauffeur & Airport Transfer Service",
+    serviceType: "Luxury Chauffeur & Limousine Service",
+    provider: { "@id": ORG_ID },
+    areaServed: { "@type": "Country", name: "Georgia" },
+    availableChannel: {
+      "@type": "ServiceChannel",
+      serviceUrl: `${BASE_URL}/en#book`,
+    },
+  };
+}
+
 /** Build the WebSite entity linked to the Organization. */
 export function buildWebsiteSchema(locale: Locale) {
   return {
@@ -143,6 +164,27 @@ export function buildWebsiteSchema(locale: Locale) {
     name: SITE_CONFIG.brandName,
     inLanguage: ["en", "ka", "ru"],
     publisher: { "@id": ORG_ID },
+  };
+}
+
+/** Build a WebPage entity for page-specific metadata. */
+export function buildWebPageSchema(opts: {
+  url: string;
+  name: string;
+  description: string;
+  locale: Locale;
+  type?: string;
+}) {
+  return {
+    "@type": opts.type || "WebPage",
+    "@id": `${opts.url}#webpage`,
+    url: opts.url,
+    name: opts.name,
+    description: opts.description,
+    inLanguage: opts.locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORG_ID },
+    mainEntity: { "@id": ORG_ID },
   };
 }
 
@@ -159,7 +201,7 @@ export function buildBreadcrumbSchema(items: Array<{ name: string; url: string }
   };
 }
 
-/** Build the connected homepage @graph (Organization, WebSite, FAQPage). */
+/** Build the connected homepage @graph (Organization, Service, WebSite, WebPage). */
 export function buildHomeGraph(
   locale: Locale,
   dict: Dictionary,
@@ -170,20 +212,15 @@ export function buildHomeGraph(
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildOrganizationSchema(settings, dict.meta.description, pageUrl, vehicles),
+      buildOrganizationSchema(settings, vehicles),
+      buildPrimaryServiceSchema(),
       buildWebsiteSchema(locale),
-      {
-        "@type": "FAQPage",
-        "@id": `${pageUrl}#faq`,
-        mainEntity: dict.faq.items.map((item) => ({
-          "@type": "Question",
-          name: item.q,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.a,
-          },
-        })),
-      },
+      buildWebPageSchema({
+        url: pageUrl,
+        name: dict.meta.title,
+        description: dict.meta.description,
+        locale,
+      }),
     ],
   };
 }
@@ -203,11 +240,20 @@ export function buildRouteServiceSchema(
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildOrganizationSchema(settings, copy.metaDescription, pageUrl),
+      buildOrganizationSchema(settings),
+      buildPrimaryServiceSchema(),
+      buildWebsiteSchema(locale),
+      buildWebPageSchema({
+        url: pageUrl,
+        name: copy.metaTitle,
+        description: copy.metaDescription,
+        locale,
+      }),
       {
         "@type": "Service",
         "@id": `${pageUrl}#service`,
         name: copy.title,
+        serviceType: "Luxury Chauffeur & Limousine Service",
         description: copy.metaDescription,
         url: pageUrl,
         image: `${BASE_URL}${guide.image}`,
@@ -230,6 +276,94 @@ export function buildRouteServiceSchema(
   };
 }
 
+/** Build a connected @graph for localized fleet model pages. */
+export function buildFleetVehicleSchema(opts: {
+  locale: Locale;
+  slug: string;
+  title: string;
+  description: string;
+  image: string;
+  settings: SiteSettings;
+  vehicleName: string;
+  airportGel: number;
+}) {
+  const pageUrl = `${BASE_URL}/${opts.locale}/fleet/${opts.slug}`;
+  const homeLabel = opts.locale === "ru" ? "Главная" : opts.locale === "ka" ? "მთავარი" : "Home";
+  const fleetLabel =
+    opts.locale === "ru" ? "Автопарк" : opts.locale === "ka" ? "ავტოპარკი" : "Fleet";
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(opts.settings),
+      buildPrimaryServiceSchema(),
+      buildWebsiteSchema(opts.locale),
+      buildWebPageSchema({
+        url: pageUrl,
+        name: opts.title,
+        description: opts.description,
+        locale: opts.locale,
+      }),
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: opts.vehicleName,
+        serviceType: "Luxury Chauffeur & Limousine Service",
+        description: opts.description,
+        url: pageUrl,
+        image: `${BASE_URL}${opts.image}`,
+        provider: { "@id": ORG_ID },
+        areaServed: { "@type": "Country", name: "Georgia" },
+        offers: {
+          "@type": "Offer",
+          name: `${opts.vehicleName} — TBS Airport Transfer`,
+          priceCurrency: "GEL",
+          price: opts.airportGel,
+          availability: "https://schema.org/InStock",
+          url: pageUrl,
+        },
+      },
+      buildBreadcrumbSchema([
+        { name: homeLabel, url: `${BASE_URL}/${opts.locale}` },
+        { name: fleetLabel, url: `${BASE_URL}/${opts.locale}#fleet` },
+        { name: opts.vehicleName, url: pageUrl },
+      ]),
+    ],
+  };
+}
+
+/** Build a connected @graph for the localized About page. */
+export function buildAboutPageSchema(
+  locale: Locale,
+  settings: SiteSettings,
+  title: string,
+  description: string,
+) {
+  const pageUrl = `${BASE_URL}/${locale}/about`;
+  const homeLabel = locale === "ru" ? "Главная" : locale === "ka" ? "მთავარი" : "Home";
+  const aboutLabel = locale === "ru" ? "О нас" : locale === "ka" ? "ჩვენ შესახებ" : "About";
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(settings),
+      buildPrimaryServiceSchema(),
+      buildWebsiteSchema(locale),
+      buildWebPageSchema({
+        url: pageUrl,
+        name: title,
+        description,
+        locale,
+        type: "AboutPage",
+      }),
+      buildBreadcrumbSchema([
+        { name: homeLabel, url: `${BASE_URL}/${locale}` },
+        { name: aboutLabel, url: pageUrl },
+      ]),
+    ],
+  };
+}
+
 /** Build a connected @graph for the localized contact page. */
 export function buildContactPageSchema(
   locale: Locale,
@@ -244,15 +378,16 @@ export function buildContactPageSchema(
   return {
     "@context": "https://schema.org",
     "@graph": [
-      buildOrganizationSchema(settings, description, pageUrl),
-      {
-        "@type": "ContactPage",
-        "@id": `${pageUrl}#contactpage`,
+      buildOrganizationSchema(settings),
+      buildPrimaryServiceSchema(),
+      buildWebsiteSchema(locale),
+      buildWebPageSchema({
+        url: pageUrl,
         name: title,
         description,
-        url: pageUrl,
-        mainEntity: { "@id": ORG_ID },
-      },
+        locale,
+        type: "ContactPage",
+      }),
       buildBreadcrumbSchema([
         { name: homeLabel, url: `${BASE_URL}/${locale}` },
         { name: contactLabel, url: pageUrl },

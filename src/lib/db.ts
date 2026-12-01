@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
+import { SITE_CONFIG } from "./config";
 
 export type RequestStatus = "new" | "contacted" | "confirmed" | "completed" | "cancelled";
 
@@ -625,12 +626,12 @@ export function updateContactStatus(id: number, status: RequestStatus): boolean 
 }
 
 const DEFAULT_SETTINGS: SiteSettings = {
-  phone_display: process.env.NEXT_PUBLIC_PHONE_DISPLAY || "+995 595 14 01 06 / +995 595 01 01 51",
-  whatsapp_number: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "995595140106",
-  contact_email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "n.chigladze112@gmail.com",
-  instagram_url: process.env.NEXT_PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/primecargeo/",
-  tiktok_url: process.env.NEXT_PUBLIC_TIKTOK_URL || "",
-  facebook_url: process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/profile.php?id=61596893708630",
+  phone_display: SITE_CONFIG.phoneDisplay,
+  whatsapp_number: SITE_CONFIG.whatsappNumber,
+  contact_email: SITE_CONFIG.contactEmail,
+  instagram_url: SITE_CONFIG.socials.instagram,
+  tiktok_url: SITE_CONFIG.socials.tiktok,
+  facebook_url: SITE_CONFIG.socials.facebook,
   cancellation_hours: "24",
   payment_methods: "Cash (GEL / USD / EUR), Card, Corporate Invoice",
   announcement_enabled: false,
@@ -644,13 +645,24 @@ export function getSiteSettings(): SiteSettings {
     value: string;
   }>;
   const map = new Map(rows.map((r) => [r.key, r.value]));
+  const storedEmail = map.get("contact_email")?.trim();
+  const storedFacebook = map.get("facebook_url")?.trim();
+  const resolvedEmail =
+    !storedEmail || storedEmail === "n.chigladze112@gmail.com"
+      ? DEFAULT_SETTINGS.contact_email
+      : storedEmail;
+  const resolvedFacebook =
+    !storedFacebook || storedFacebook.includes("profile.php?id=61596893708630")
+      ? DEFAULT_SETTINGS.facebook_url
+      : storedFacebook;
+
   return {
     phone_display: map.get("phone_display") ?? DEFAULT_SETTINGS.phone_display,
     whatsapp_number: map.get("whatsapp_number") ?? DEFAULT_SETTINGS.whatsapp_number,
-    contact_email: map.get("contact_email") ?? DEFAULT_SETTINGS.contact_email,
+    contact_email: resolvedEmail,
     instagram_url: map.get("instagram_url")?.trim() || DEFAULT_SETTINGS.instagram_url,
     tiktok_url: map.get("tiktok_url") ?? DEFAULT_SETTINGS.tiktok_url,
-    facebook_url: map.get("facebook_url")?.trim() || DEFAULT_SETTINGS.facebook_url,
+    facebook_url: resolvedFacebook,
     cancellation_hours: map.get("cancellation_hours") ?? DEFAULT_SETTINGS.cancellation_hours,
     payment_methods: map.get("payment_methods") ?? DEFAULT_SETTINGS.payment_methods,
     announcement_enabled:

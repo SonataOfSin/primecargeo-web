@@ -3,9 +3,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
-import { formatPaymentMethods, getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
+import { formatPaymentMethods, getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
 
 export async function generateMetadata({
   params,
@@ -16,16 +20,16 @@ export async function generateMetadata({
   if (!isValidLocale(locale)) return {};
   const title =
     locale === "ru"
-      ? "Условия обслуживания | PrimeCarGeo"
+      ? "Условия обслуживания и отмены брони | PrimeCarGeo"
       : locale === "ka"
-        ? "მომსახურების პირობები | PrimeCarGeo"
-        : "Terms of Service | PrimeCarGeo";
+        ? "მომსახურების პირობები და გაუქმების წესი | PrimeCarGeo"
+        : "Chauffeur Terms of Service & Cancellation | PrimeCarGeo";
   const description =
     locale === "ru"
-      ? "Условия бронирования, ожидания, отмены и оплаты частного автосервиса с водителем PrimeCarGeo в Грузии."
+      ? "Условия бронирования PrimeCarGeo: фиксированные тарифы в GEL, 60 минут ожидания в аэропорту, бесплатная отмена за 24 часа и стандарты безопасности."
       : locale === "ka"
-        ? "PrimeCarGeo-ს პერსონალური მძღოლის სერვისის დაჯავშნის, ლოდინის, გაუქმებისა და ანგარიშსწორების პირობები."
-        : "Booking confirmation, waiting time, cancellation, payment, and transport terms for PrimeCarGeo private chauffeur service in Georgia.";
+        ? "PrimeCarGeo-ს მომსახურების პირობები: ფიქსირებული GEL ტარიფები, 60 წუთი უფასო ლოდინი აეროპორტში, უფასო გაუქმება 24 საათით ადრე და უსაფრთხოება."
+        : "Read PrimeCarGeo terms of service covering fixed GEL vehicle rates, 60-minute airport wait times, 24-hour free cancellation, and safety in Georgia.";
   const url = `${SITE_CONFIG.siteUrl}/${locale}/terms`;
 
   return {

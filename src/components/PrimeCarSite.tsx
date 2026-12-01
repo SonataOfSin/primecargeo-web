@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { FALLBACK_RATES, type CurrencyCode, type ExchangeRates } from "@/lib/currency";
+import { SITE_CONFIG } from "@/lib/config";
+import { FALLBACK_RATES, formatMoney, type CurrencyCode, type ExchangeRates } from "@/lib/currency";
 import type { FleetVehicle, SiteSettings } from "@/lib/db";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { BookingSection, type BookingPrefill } from "./BookingSection";
@@ -17,7 +18,6 @@ import { FleetShowroom } from "./FleetShowroom";
 import { ContactSection, CorporateSection, FloatingActions, Footer } from "./FormsAndFooter";
 import { HeroSection } from "./HeroSection";
 import { Navbar } from "./Navbar";
-import { Reveal } from "./Reveal";
 
 interface PrimeCarSiteProps {
   locale: Locale;
@@ -63,8 +63,16 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
     if (el) el.scrollIntoView({ behavior: "smooth" });
   }
 
+  const lowestAirportGel = initialVehicles.length
+    ? Math.min(...initialVehicles.map((v) => v.airport_gel))
+    : 350;
+  const startingAirportPrice = formatMoney(lowestAirportGel, currency, rates);
+  const heroWhatsappHref = `https://wa.me/${settings.whatsapp_number || SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+    dict.booking.whatsappTemplate.quickAsk,
+  )}`;
+
   return (
-    <div className="min-h-screen bg-[#0D0C0A] text-[#F6F2EB]">
+    <div className="min-h-screen bg-[var(--color-onyx)] text-[var(--color-ink-light)]">
       <Navbar
         locale={locale}
         dict={dict}
@@ -74,103 +82,88 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
       />
 
       <main id="main-content" tabIndex={-1}>
-        <HeroSection locale={locale} dict={dict} />
+        <HeroSection
+          locale={locale}
+          dict={dict}
+          startingAirportPrice={startingAirportPrice}
+          whatsappHref={heroWhatsappHref}
+        />
 
-        <Reveal>
-          <BookingSection
-            locale={locale}
-            dict={dict}
-            vehicles={initialVehicles}
-            currency={currency}
-            rates={rates}
-            settings={settings}
-            prefill={prefill}
-          />
-        </Reveal>
+        <BookingSection
+          locale={locale}
+          dict={dict}
+          vehicles={initialVehicles}
+          currency={currency}
+          rates={rates}
+          settings={settings}
+          prefill={prefill}
+        />
 
-        <Reveal>
-          <FleetShowroom
-            locale={locale}
-            dict={dict}
-            vehicles={initialVehicles}
-            currency={currency}
-            rates={rates}
-            onSelectVehicleForBooking={(vehicle) => jumpToBooking({ vehicleId: vehicle.id })}
-          />
-        </Reveal>
+        <FleetShowroom
+          locale={locale}
+          dict={dict}
+          vehicles={initialVehicles}
+          currency={currency}
+          rates={rates}
+          onSelectVehicleForBooking={(vehicle) => jumpToBooking({ vehicleId: vehicle.id })}
+        />
 
-        <Reveal>
-          <ServicesSection dict={dict} />
-        </Reveal>
+        <ServicesSection dict={dict} />
 
-        <Reveal>
-          <AirportSection
-            dict={dict}
-            vehicles={initialVehicles}
-            currency={currency}
-            rates={rates}
-            onReserveAirport={() =>
-              jumpToBooking({
-                serviceType: dict.booking.services.airport,
-                pickup: dict.booking.fields.fromDefault,
-                dropoff: dict.booking.fields.toDefault,
-              })
-            }
-          />
-        </Reveal>
+        <AirportSection
+          dict={dict}
+          vehicles={initialVehicles}
+          currency={currency}
+          rates={rates}
+          onReserveAirport={() =>
+            jumpToBooking({
+              serviceType: dict.booking.services.airport,
+              pickup: dict.booking.fields.fromDefault,
+              dropoff: dict.booking.fields.toDefault,
+            })
+          }
+        />
 
-        <Reveal>
-          <DestinationsSection
-            locale={locale}
-            dict={dict}
-            onSelectRoute={(from, to, destId) =>
-              jumpToBooking({
-                serviceType:
-                  destId === "tbilisi"
-                    ? dict.booking.services.airport
-                    : dict.booking.services.tour,
-                pickup: from,
-                dropoff: to,
-              })
-            }
-          />
-        </Reveal>
+        <DestinationsSection
+          locale={locale}
+          dict={dict}
+          onSelectRoute={(from, to, destId) =>
+            jumpToBooking({
+              serviceType:
+                destId === "tbilisi"
+                  ? dict.booking.services.airport
+                  : dict.booking.services.tour,
+              pickup: from,
+              dropoff: to,
+            })
+          }
+        />
 
-        <Reveal>
-          <PricingSection
-            locale={locale}
-            dict={dict}
-            vehicles={initialVehicles}
-            currency={currency}
-            rates={rates}
-            settings={settings}
-            onCurrencyChange={handleCurrencyChange}
-            onReserveVehicle={(vehicle) => jumpToBooking({ vehicleId: vehicle.id })}
-            onRequestRouteQuote={(from, to) =>
-              jumpToBooking({
-                serviceType: dict.booking.services.tour,
-                pickup: from,
-                dropoff: to,
-              })
-            }
-          />
-        </Reveal>
+        <PricingSection
+          locale={locale}
+          dict={dict}
+          vehicles={initialVehicles}
+          currency={currency}
+          rates={rates}
+          settings={settings}
+          onCurrencyChange={handleCurrencyChange}
+          onReserveVehicle={(vehicle) => jumpToBooking({ vehicleId: vehicle.id })}
+          onRequestRouteQuote={(from, to) =>
+            jumpToBooking({
+              serviceType: dict.booking.services.tour,
+              pickup: from,
+              dropoff: to,
+            })
+          }
+        />
 
-        <Reveal>
-          <WhySection dict={dict} />
-        </Reveal>
+        <WhySection dict={dict} />
 
-        <Reveal>
-          <CorporateSection locale={locale} dict={dict} />
-        </Reveal>
+        <CorporateSection locale={locale} dict={dict} />
 
-        <Reveal>
-          <FaqSection dict={dict} />
-        </Reveal>
+        <FaqSection dict={dict} />
 
-        <Reveal>
-          <ContactSection locale={locale} dict={dict} settings={settings} />
-        </Reveal>
+        <ContactSection locale={locale} dict={dict} settings={settings} />
       </main>
 
       <Footer locale={locale} dict={dict} settings={settings} />

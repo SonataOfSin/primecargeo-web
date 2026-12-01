@@ -123,10 +123,10 @@ export function BookingSection({
 
   const perVehicleBadge =
     locale === "ru"
-      ? "Цена за автомобиль, не за место · Подтверждается письменно"
+      ? "Цена за автомобиль, не за место — подтверждается письменно"
       : locale === "ka"
-        ? "ფასი მთელ ავტომობილზე და არა ადგილზე · დასტურდება წერილობით"
-        : "Priced per vehicle, never per seat · Confirmed in writing";
+        ? "ფასი მთელ ავტომობილზე და არა ადგილზე — დასტურდება წერილობით"
+        : "Priced per vehicle, confirmed in writing before dispatch";
 
   const vehicleDisplayName = selectedVehicle
     ? `${selectedVehicle.year} ${selectedVehicle.name}`
@@ -333,21 +333,15 @@ export function BookingSection({
   }
 
   return (
-    <section id="book" className="border-t border-white/10 bg-[var(--color-onyx)] py-16 sm:py-24">
+    <section id="book" className="border-t border-white/10 bg-[var(--color-onyx)] py-20 sm:py-28">
       <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="mb-12 grid gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="mb-10 grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <div className="mb-4 flex items-center gap-3">
-              <span className="inline-block h-px w-8 bg-[var(--color-gold)]" aria-hidden="true" />
-              <span className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-gold)]">
-                {dict.booking.eyebrow}
-              </span>
-            </div>
             <h2 className="font-display text-4xl font-normal text-[var(--color-ink-light)] sm:text-6xl">
               {dict.booking.title}
             </h2>
           </div>
-          <p className="max-w-[62ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] lg:col-span-5 sm:text-base">
+          <p className="max-w-[58ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] lg:col-span-5 sm:text-base">
             {dict.booking.lede}
           </p>
         </div>
@@ -372,16 +366,16 @@ export function BookingSection({
                   onClick={() => canJump && setStep(item.n)}
                   className={`flex min-h-[54px] flex-col items-start justify-center gap-0.5 border-r border-white/15 px-3 py-3 text-left last:border-r-0 transition-colors duration-200 sm:flex-row sm:items-center sm:justify-start sm:gap-3 sm:px-7 sm:py-4 ${
                     active
-                      ? "bg-[var(--color-onyx-surface)] text-[var(--color-ink-light)]"
+                      ? "border-b-2 border-b-[var(--color-gold)] bg-[var(--color-onyx-surface)] text-[var(--color-ink-light)]"
                       : done
                         ? "text-[var(--color-gold)] hover:bg-white/5"
                         : "text-[var(--color-ink-dim-dark)]"
                   }`}
                 >
-                  <span className="font-mono-tabular text-[11px] font-semibold sm:text-xs">
+                  <span className="font-mono-tabular text-xs font-medium">
                     {String(item.n).padStart(2, "0")}
                   </span>
-                  <span className="text-[10px] font-medium uppercase tracking-[0.1em] sm:text-xs sm:tracking-[0.18em]">
+                  <span className="text-xs font-medium sm:text-sm">
                     {item.label}
                   </span>
                 </button>
@@ -400,7 +394,7 @@ export function BookingSection({
               <div className="mb-6 flex h-12 w-12 items-center justify-center border border-[var(--color-gold)] text-[var(--color-gold)]">
                 <Check className="h-5 w-5" aria-hidden="true" />
               </div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--color-gold)]">
+              <p className="text-xs font-medium text-[var(--color-gold)]">
                 {dict.booking.success.title}
               </p>
               <h3 className="mt-2 font-display text-3xl text-[var(--color-ink-light)] sm:text-4xl">
@@ -415,7 +409,7 @@ export function BookingSection({
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-gold inline-flex h-12 items-center gap-2.5 px-7 text-[11px] font-semibold uppercase tracking-[0.2em]"
+                  className="btn-gold inline-flex h-12 items-center gap-2.5 px-7 text-sm font-medium"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
                   {dict.booking.buttons.continueWhatsapp}
@@ -429,7 +423,7 @@ export function BookingSection({
                     setNotes("");
                     setToast("");
                   }}
-                  className="inline-flex h-12 items-center border border-white/25 px-7 text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                  className="inline-flex h-12 items-center border border-white/25 px-7 text-sm font-normal text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
                 >
                   {dict.booking.buttons.newRequest}
                 </button>
@@ -440,13 +434,13 @@ export function BookingSection({
               {step === 1 && (
                 <div className="fade-in-soft space-y-5">
                   {hasChosenVehicle && selectedVehicle && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 border border-[#BF9850]/35 bg-[var(--color-onyx)] px-4 py-2.5 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border border-[#C49B54]/35 bg-[var(--color-onyx)] px-4 py-2.5 text-xs">
                       <span className="text-[var(--color-ink-muted-dark)]">
                         {dict.booking.summary.vehicle}:{" "}
                         <strong className="font-medium text-[var(--color-gold)]">{vehicleDisplayName}</strong>
                       </span>
                       <span className="font-mono-tabular text-[var(--color-ink-secondary-dark)]">
-                        {selectedVehicle.passengers} {dict.fleet.pax} · {selectedVehicle.luggage} {dict.fleet.bags}
+                        {selectedVehicle.passengers} {dict.fleet.pax}, {selectedVehicle.luggage} {dict.fleet.bags}
                       </span>
                     </div>
                   )}
@@ -454,7 +448,7 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="book-service"
-                      className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                      className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                     >
                       {dict.booking.fields.service}
                     </label>
@@ -482,7 +476,7 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="book-pickup"
-                      className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                      className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                     >
                       {dict.booking.fields.from}
                     </label>
@@ -509,7 +503,7 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="book-dropoff"
-                      className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                      className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                     >
                       {dict.booking.fields.to}
                     </label>
@@ -536,7 +530,7 @@ export function BookingSection({
                   <div>
                     <label
                       htmlFor="book-datetime"
-                      className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                      className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                     >
                       {dict.booking.fields.date}
                     </label>
@@ -570,7 +564,7 @@ export function BookingSection({
                     <div className="lg:col-span-2">
                       <label
                         htmlFor="book-vehicle"
-                        className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                        className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                       >
                         {dict.booking.fields.vehicle}
                       </label>
@@ -587,7 +581,7 @@ export function BookingSection({
                         >
                           {vehicles.map((v) => (
                             <option key={v.id} value={v.id}>
-                              {v.year} {v.name} — {formatVehicleOptionRate(v)} ({v.passengers} {dict.fleet.pax} · {v.luggage} {dict.fleet.bags})
+                              {v.year} {v.name} — {formatVehicleOptionRate(v)} ({v.passengers} {dict.fleet.pax}, {v.luggage} {dict.fleet.bags})
                             </option>
                           ))}
                         </select>
@@ -601,7 +595,7 @@ export function BookingSection({
                     <div>
                       <label
                         htmlFor="book-passengers"
-                        className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                        className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                       >
                         {dict.booking.fields.passengers}
                       </label>
@@ -629,7 +623,7 @@ export function BookingSection({
                     <div>
                       <label
                         htmlFor="book-luggage"
-                        className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                        className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                       >
                         {dict.booking.fields.luggage}
                       </label>
@@ -660,7 +654,7 @@ export function BookingSection({
                       <div>
                         <label
                           htmlFor="book-hours"
-                          className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                          className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                         >
                           {durationLabel}
                         </label>
@@ -689,7 +683,7 @@ export function BookingSection({
                     <div>
                       <label
                         htmlFor="book-flight"
-                        className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                        className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                       >
                         {dict.booking.fields.flight}
                       </label>
@@ -717,16 +711,16 @@ export function BookingSection({
                         type="checkbox"
                         checked={meetAndGreet}
                         onChange={(e) => setMeetAndGreet(e.target.checked)}
-                        className="h-4 w-4 shrink-0 accent-[#BF9850]"
+                        className="h-4 w-4 shrink-0 accent-[#C49B54]"
                       />
                       <span>{dict.booking.fields.meetGreet}</span>
                     </label>
                   </div>
 
                   {/* Live Fare Estimator Banner */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 border border-[#BF9850]/30 bg-[var(--color-onyx)] px-5 py-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border border-[#C49B54]/30 bg-[var(--color-onyx)] px-5 py-4">
                     <div>
-                      <p className="text-[10px] font-medium uppercase tracking-[0.18em] text-[var(--color-gold)]">
+                      <p className="text-xs font-medium text-[var(--color-gold)]">
                         {dict.booking.summary.estimatedRate}
                       </p>
                       <p className="mt-0.5 text-xs text-[var(--color-ink-muted-dark)]">{perVehicleBadge}</p>
@@ -752,7 +746,7 @@ export function BookingSection({
                           type="checkbox"
                           checked={bookingForGuest}
                           onChange={(e) => setBookingForGuest(e.target.checked)}
-                          className="h-4 w-4 shrink-0 accent-[#BF9850]"
+                          className="h-4 w-4 shrink-0 accent-[#C49B54]"
                         />
                         <span>{eaLabel}</span>
                       </label>
@@ -762,7 +756,7 @@ export function BookingSection({
                       <div className="sm:col-span-2">
                         <label
                           htmlFor="book-guest-name"
-                          className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-gold)]"
+                          className="mb-2 block text-xs font-medium text-[var(--color-gold)]"
                         >
                           {guestNameLabel}
                         </label>
@@ -773,7 +767,7 @@ export function BookingSection({
                           autoComplete="off"
                           value={guestName}
                           onChange={(e) => setGuestName(e.target.value)}
-                          className="h-12 w-full border border-[#BF9850]/40 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
+                          className="h-12 w-full border border-[#C49B54]/40 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
                         />
                       </div>
                     )}
@@ -781,7 +775,7 @@ export function BookingSection({
                     <div>
                       <label
                         htmlFor="book-fullname"
-                        className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                        className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                       >
                         {dict.booking.fields.fullName} *
                       </label>
@@ -807,7 +801,7 @@ export function BookingSection({
                     <div>
                       <label
                         htmlFor="book-phone"
-                        className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                        className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                       >
                         {dict.booking.fields.phone} *
                       </label>
@@ -835,7 +829,7 @@ export function BookingSection({
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="book-email"
-                        className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                        className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                       >
                         {dict.booking.fields.email}
                       </label>
@@ -862,7 +856,7 @@ export function BookingSection({
                     <div className="sm:col-span-2">
                       <label
                         htmlFor="book-notes"
-                        className="mb-2 block text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]"
+                        className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
                       >
                         {dict.booking.fields.notes}
                       </label>
@@ -920,7 +914,7 @@ export function BookingSection({
                   </div>
 
                   <div className="border border-white/15 bg-[var(--color-onyx)] p-6 lg:col-span-5">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-gold)]">
+                    <p className="text-xs font-medium text-[var(--color-gold)]">
                       {dict.booking.summary.title}
                     </p>
                     <dl className="mt-5 space-y-3.5 text-sm">
@@ -943,7 +937,7 @@ export function BookingSection({
                       <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
                         <dt className="text-[var(--color-ink-muted-dark)]">{dict.booking.summary.party}</dt>
                         <dd className="font-mono-tabular text-right text-[var(--color-ink-light)]">
-                          {passengers}&nbsp;{dict.booking.summary.paxUnit} · {luggage}&nbsp;{dict.booking.summary.bagsUnit}
+                          {passengers}&nbsp;{dict.booking.summary.paxUnit}, {luggage}&nbsp;{dict.booking.summary.bagsUnit}
                         </dd>
                       </div>
                       <div className="flex justify-between gap-4 pt-1">
@@ -982,7 +976,7 @@ export function BookingSection({
                 <button
                   type="button"
                   onClick={handleWhatsAppBooking}
-                  className="inline-flex h-12 items-center gap-2.5 border border-white/20 px-5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] sm:px-6"
+                  className="inline-flex h-12 items-center gap-2.5 border border-white/20 px-5 text-sm font-normal text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)] sm:px-6"
                 >
                   <MessageCircle className="h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
                   {dict.booking.buttons.whatsapp}
@@ -993,7 +987,7 @@ export function BookingSection({
                     <button
                       type="button"
                       onClick={() => setStep((s) => (s === 3 ? 2 : 1))}
-                      className="inline-flex h-12 items-center border border-white/20 px-5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-ink-light)] transition-colors duration-200 hover:border-white/50 sm:px-6"
+                      className="inline-flex h-12 items-center border border-white/20 px-5 text-sm font-normal text-[var(--color-ink-light)] transition-colors duration-200 hover:border-white/50 sm:px-6"
                     >
                       {dict.booking.buttons.back}
                     </button>
@@ -1004,7 +998,7 @@ export function BookingSection({
                       key="booking-continue"
                       type="button"
                       onClick={handleContinue}
-                      className="btn-gold inline-flex h-12 items-center px-7 text-[11px] font-semibold uppercase tracking-[0.18em] sm:px-8"
+                      className="btn-gold inline-flex h-12 items-center px-7 text-sm font-medium sm:px-8"
                     >
                       {dict.booking.buttons.continue}
                     </button>
@@ -1013,7 +1007,7 @@ export function BookingSection({
                       key="booking-submit"
                       type="submit"
                       disabled={submitting}
-                      className="btn-gold inline-flex h-12 items-center px-7 text-[11px] font-semibold uppercase tracking-[0.18em] disabled:opacity-60 sm:px-8"
+                      className="btn-gold inline-flex h-12 items-center px-7 text-sm font-medium disabled:opacity-60 sm:px-8"
                     >
                       {submitting ? dict.booking.buttons.sending : dict.booking.buttons.send}
                     </button>

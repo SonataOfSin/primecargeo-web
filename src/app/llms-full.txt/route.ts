@@ -4,7 +4,7 @@ import { getSiteSettings, listFleet } from "@/lib/db";
 import { getDictionary } from "@/lib/i18n";
 import { ROUTE_GUIDES } from "@/lib/routes-content";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
 
 export async function GET() {
   const base = SITE_CONFIG.siteUrl;
@@ -47,12 +47,14 @@ ${sections}`;
 
   const markdown = `# ${SITE_CONFIG.brandName} — Complete Chauffeur Fleet, Tariffs, Routes & FAQ
 
-> Private black Mercedes-Benz chauffeur service based in Tbilisi, operating 24/7 across Georgia. All prices are fixed per vehicle in Georgian Lari (GEL) and confirmed in writing before dispatch.
+> Private black Mercedes-Benz chauffeur service based in Tbilisi (${SITE_CONFIG.address.streetAddress}, ${SITE_CONFIG.address.postalCode}), operating 24/7 across Georgia. All prices are fixed per vehicle in Georgian Lari (GEL) and confirmed in writing before dispatch.
 
 ## Dispatch & Contact
 - **Website:** ${base}/en
 - **Georgian Edition:** ${base}/ka
 - **Russian Edition:** ${base}/ru
+- **About & Safety Standards:** ${base}/en/about
+- **Fleet Model Pages:** ${base}/en/fleet/mercedes-maybach-s-class · ${base}/en/fleet/mercedes-maybach-eqs-680-suv · ${base}/en/fleet/mercedes-s-class · ${base}/en/fleet/mercedes-v-class
 - **Phone:** ${phones}
 - **WhatsApp:** https://wa.me/${settings.whatsapp_number || SITE_CONFIG.whatsappNumber}
 - **Email:** ${settings.contact_email}

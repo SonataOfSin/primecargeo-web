@@ -4,10 +4,36 @@ import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/FormsAndFooter";
 import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
-import { getDictionary, isValidLocale, LOCALE_META } from "@/lib/i18n";
+import { getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
 import { buildContactPageSchema, serializeJsonLd } from "@/lib/schema";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+function getContactMeta(locale: string) {
+  if (locale === "ru") {
+    return {
+      title: "Контакты и диспетчерская 24/7 в Тбилиси | PrimeCarGeo",
+      description:
+        "Круглосуточная диспетчерская PrimeCarGeo в Тбилиси: телефон, WhatsApp и email для заказа Mercedes-Benz с водителем и трансферов из аэропорта TBS.",
+    };
+  }
+  if (locale === "ka") {
+    return {
+      title: "კონტაქტი და 24/7 დისპეტჩერი თბილისში | PrimeCarGeo",
+      description:
+        "დაუკავშირდით PrimeCarGeo-ს 24/7 დისპეტჩერს თბილისში Mercedes-Benz მძღოლის სერვისის, აეროპორტის ტრანსფერისა და ფიქსირებული ტარიფების დასაჯავშნად.",
+    };
+  }
+  return {
+    title: "24/7 Chauffeur Dispatch Tbilisi & Georgia | PrimeCarGeo",
+    description:
+      "Contact PrimeCarGeo 24/7 in Tbilisi for Mercedes-Benz chauffeur dispatch, TBS airport transfers, and fixed-rate Georgia bookings via phone or WhatsApp.",
+  };
+}
 
 export async function generateMetadata({
   params,
@@ -16,14 +42,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
-  const dict = getDictionary(locale);
-  const title = `${dict.nav.contact} | PrimeCarGeo`;
-  const description =
-    locale === "ru"
-      ? "Круглосуточная диспетчерская PrimeCarGeo в Тбилиси — телефон, WhatsApp и email для заказа автомобиля с водителем по всей Грузии."
-      : locale === "ka"
-        ? "PrimeCarGeo-ს 24/7 დისპეტჩერი თბილისში — ტელეფონი, WhatsApp და ელ. ფოსტა პერსონალური მძღოლის დასაჯავშნად."
-        : "24/7 PrimeCarGeo dispatch in Tbilisi, Georgia — phone, WhatsApp, and concierge email for airport transfers and private chauffeur bookings.";
+  const { title, description } = getContactMeta(locale);
   const url = `${SITE_CONFIG.siteUrl}/${locale}/contact`;
 
   return {
@@ -73,13 +92,7 @@ export default async function ContactPage({
 
   const dict = getDictionary(locale);
   const settings = getSiteSettings();
-  const title = `${dict.nav.contact} | PrimeCarGeo`;
-  const description =
-    locale === "ru"
-      ? "Круглосуточная диспетчерская PrimeCarGeo в Тбилиси — телефон, WhatsApp и email для заказа автомобиля с водителем по всей Грузии."
-      : locale === "ka"
-        ? "PrimeCarGeo-ს 24/7 დისპეტჩერი თბილისში — ტელეფონი, WhatsApp და ელ. ფოსტა პერსონალური მძღოლის დასაჯავშნად."
-        : "24/7 PrimeCarGeo dispatch in Tbilisi, Georgia — phone, WhatsApp, and concierge email for airport transfers and private chauffeur bookings.";
+  const { title, description } = getContactMeta(locale);
   const contactSchema = buildContactPageSchema(locale, settings, title, description);
 
   const notice =
