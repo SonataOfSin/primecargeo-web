@@ -236,6 +236,20 @@ function migrateLegacyFleetCopy(db: DatabaseSync) {
         OR description_en = '2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Elevated seating with zero engine noise.'
       )`,
   ).run();
+
+  // Swap default seed images to real Drive vehicle photos without overwriting custom admin uploads.
+  db.prepare(
+    `UPDATE fleet SET image_url = '/images/fleet/s-class/exterior-front.jpg'
+     WHERE slug = 'mercedes-benz-s-class-2026' AND image_url = '/images/fleet-sclass.jpg'`,
+  ).run();
+  db.prepare(
+    `UPDATE fleet SET image_url = '/images/fleet/v-class-2026/exterior-front.jpg'
+     WHERE slug = 'mercedes-benz-v-class-2026' AND image_url = '/images/fleet-vclass-2026.jpg'`,
+  ).run();
+  db.prepare(
+    `UPDATE fleet SET image_url = '/images/fleet/v-class-2025/exterior-front.jpg'
+     WHERE slug = 'mercedes-benz-v-class-2025' AND image_url = '/images/fleet-vclass-2025.jpg'`,
+  ).run();
 }
 
 function migrateDefaultVClassDifferentiation(db: DatabaseSync) {
@@ -289,7 +303,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 200,
       day_gel: 1500,
       extra_hour_gel: 150,
-      image_url: "/images/fleet-sclass.jpg",
+      image_url: "/images/fleet/s-class/exterior-front.jpg",
       description_en:
         "2026 black Mercedes-Benz S-Class for up to 3 guests and 3 suitcases. Quiet rear cabin for Tbilisi Airport pickups and city meetings.",
       description_ru:
@@ -339,7 +353,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 200,
       day_gel: 1350,
       extra_hour_gel: 135,
-      image_url: "/images/fleet-vclass-2026.jpg",
+      image_url: "/images/fleet/v-class-2026/exterior-front.jpg",
       description_en:
         "Our newest 2026 facelift black V-Class with refreshed MBUX cockpit, ambient cabin lighting, and generous luggage bay — built for families, delegations, and mountain tours.",
       description_ru:
@@ -364,7 +378,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 200,
       day_gel: 1350,
       extra_hour_gel: 135,
-      image_url: "/images/fleet-vclass-2025.jpg",
+      image_url: "/images/fleet/v-class-2025/exterior-front.jpg",
       description_en:
         "Our second black 7-seat V-Class (2025 model year) offered at the exact same tariff — giving groups higher availability and allowing two-van convoys for delegations up to 14 guests.",
       description_ru:

@@ -138,6 +138,9 @@ export function FleetShowroom({
               quality={80}
               className="object-cover object-center"
             />
+            <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 z-10 border border-white/15 bg-[var(--color-ink)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-light)]">
+              {active.year} · {active.name}
+            </span>
           </div>
 
           <div className="flex flex-col justify-between border-t border-white/15 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l">

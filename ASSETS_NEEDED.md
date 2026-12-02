@@ -1,19 +1,26 @@
-# Real Photography Shot List (`ASSETS_NEEDED.md`)
+# Real Photography & Fleet Galleries (`ASSETS_NEEDED.md`)
 
-All current images on `primecargeo.com` are preserved and art-directed without stock or AI-generated replacements. To further elevate trust and replace generic exterior/landscape placeholders with real operational proof, photograph the following 8 real shots:
+## Implemented from Google Drive (`public/images/fleet/`)
 
-| # | Shot Description | Orientation & Ratio | Lighting & Direction | Where Used on Site |
-|---|---|---|---|---|
-| 1 | **TBS Arrivals Meet & Greet**: Black Mercedes-Benz S-Class or V-Class parked cleanly at Tbilisi International Airport (TBS) arrivals curbside; uniformed chauffeur in dark suit holding a crisp printed name sign (no logo clutter). | Landscape `16:10` (min 1800×1125px) | Blue hour / dusk (warm terminal lights against twilight sky — matches current hero mood). | Homepage Hero (`hero-vclass.jpg` replacement) & `/[locale]/routes/tbilisi-airport-transfer` |
-| 2 | **Chauffeur Opening Rear Door**: Chauffeur in dark suit and tie opening the rear passenger door of the black S-Class outside a Tbilisi landmark hotel (e.g. Paragraph Freedom Square or Stamba). Focus on posture and door handle — no face glare. | Landscape `4:3` (min 1400×1050px) | Overcast daylight or early morning soft light (zero harsh reflections on black paint). | Airport section / Operations proof & `/[locale]/about` |
-| 3 | **S-Class / Maybach Rear Cabin Interior**: Shot from the open opposite door looking across the clean rear leather seats, legroom, two chilled glass water bottles, and folded armrest (no clutter, no dashboard flash). | Landscape `16:10` (min 1600×1000px) | Soft natural side light through open door; interior ambient lights off or subtle warm white. | `/[locale]/fleet/mercedes-s-class` & `/[locale]/fleet/mercedes-maybach-s-class` |
-| 4 | **2026 Maybach S-Class on Rustaveli / Sololaki**: Three-quarter front angle of the actual 2026 black Maybach S-Class parked on stone paving in central Tbilisi (license plate cleanly masked or replaced with PrimeCarGeo plate). | Landscape `16:10` (min 1600×1000px) | Overcast daylight (keeps obsidian paint reflections deep and clean). | Fleet Showroom (`fleet-maybach.jpg`) & Maybach detail page |
-| 5 | **2026 V-Class on the Georgian Military Road**: Black V-Class pulled over cleanly at a scenic turnout near Ananuri or Gudauri with Caucasus peaks in the background. Shows real mountain-road capability. | Landscape `4:3` (min 1400×1050px) | Late afternoon side light; clean vehicle body (washed before shoot). | Destinations (`dest-kazbegi.jpg`) & `/[locale]/routes/kazbegi-gudauri-chauffeur` |
-| 6 | **V-Class Rear Luggage Bay & 7-Seat Cabin**: Open tailgate showing 5–7 real hard-shell suitcases neatly fitted, plus a second frame of the face-to-face/conference seating layout. | Landscape `4:3` (min 1400×1050px) | Bright diffused outdoor shade. | `/[locale]/fleet/mercedes-v-class` (answers the #1 family/delegation luggage question) |
-| 7 | **Kakheti Estate Arrival**: Black S-Class or V-Class parked on a gravel driveway at a Kakheti winery (e.g. Tsinandali or Kvareli) with vineyards behind. | Landscape `4:3` (min 1400×1050px) | Golden hour / late afternoon. | Destinations (`dest-kakheti.jpg`) & `/[locale]/routes/kakheti-wine-tour-chauffeur` |
-| 8 | **2026 Maybach EQS 680 SUV**: Clean three-quarter exterior shot in Tbilisi courtyard or modern hotel porte-cochère showing the real vehicle rather than press/studio imagery. | Landscape `16:10` (min 1600×1000px) | Overcast daylight or dusk. | Fleet Showroom (`fleet-maybach-eqs.jpg`) & EQS detail page |
+Real Tbilisi vehicle photography extracted from Google Drive (`მანქანების სურათები` -> `s class W 223 amirani`, `mb v class 2026 video`, `2025 V class`, `v class 2025`), watermark-cropped and standardized to `1600×1000` (`16:10`):
+
+- **`public/images/fleet/s-class/` (`LE-555-EE`, Mercedes-Benz S-Class W223)**:
+  - `exterior-front.jpg`, `exterior-rear.jpg`, `rear-cabin-recline.jpg`, `rear-seats.jpg`, `cockpit.jpg` (5-photo `"Inside the S-Class"` gallery + primary fleet stage).
+- **`public/images/fleet/v-class-2026/` (`FF-333-WW`, 2026 V 300 d Exclusive)**:
+  - `exterior-front.jpg`, `exterior-profile.jpg` (from `FF-333-WW`), plus `captain-seats.jpg`, `conference-table.jpg`, `cockpit.jpg`, `luggage-bay.jpg` (unwrapped W447 MBUX facelift interior from `2025 V class` — replace with `FF-333-WW` cabin shots if interior trim differs).
+- **`public/images/fleet/v-class-2025/` (`FF-010-WW`, 2025 V-Class 2nd Unit)**:
+  - `exterior-front.jpg`.
+
+## Pending Real Photos Needed
+
+| # | Shot Description | Target Directory / File | Notes / Source Status |
+|---|---|---|---|
+| 1 | **Mercedes-Maybach S-Class Exterior + 4–5 `"Inside the Maybach"` Photos** | `public/images/fleet/maybach-s-class/` | Google Drive has only 1 German-plate press photo (`BB AD 1496`). WhatsApp Business catalog (`wa.me/c/995555125588`) is blocked in automated headless browsers (`"WhatsApp works with Google Chrome 100+"`), so gallery is empty (`gallery: []`) until photos are uploaded to Drive or `public/images/fleet/maybach-s-class/`. |
+| 2 | **Mercedes-Maybach EQS 680 SUV Exterior + 4–5 `"Inside the Maybach EQS"` Photos** | `public/images/fleet/maybach-eqs/` | `0` photos in Google Drive; blocked at WhatsApp catalog gateway. Gallery stays empty (`gallery: []`) until photos are uploaded to Drive or `public/images/fleet/maybach-eqs/`. |
+| 3 | **2026 V-Class (`FF-333-WW`) Unwrapped Cabin Shots (Optional)** | `public/images/fleet/v-class-2026/` | Drive's `20260714_*` delivery photos still had protective plastic on seats, so unwrapped MBUX W447 facelift interior photos from `v class 2025` are used meanwhile. |
+| 4 | **TBS Arrivals Meet & Greet** | `public/images/hero-vclass.jpg` | Uniformed chauffeur holding name sign outside Tbilisi International Airport arrivals (`16:10`, min `1800×1125`). |
+| 5 | **Regional Route Locations with Fleet Vehicles** | `dest-kazbegi.jpg`, `dest-kakheti.jpg`, `dest-borjomi.jpg`, `dest-batumi.jpg` | Real black S-Class or V-Class parked cleanly in Kazbegi, Kakheti, Borjomi, and Batumi (`4:3`, min `1400×1050`). |
 
 ## Technical Delivery Spec
-- Deliver as uncompressed JPEG (quality 85+) or WebP, sRGB color profile, minimum 1600px wide for hero/fleet stages.
-- Avoid night flash photography, heavy HDR filters, or wide-angle lens distortion near vehicle bumpers.
-- Ensure license plates are either consistent real Georgian plates or uniformly blurred/masked across all 5 vehicles.
+- Deliver as JPEG or WebP, `16:10` landscape (`1600×1000` minimum) for hero, fleet stage, and cabin gallery slots.
+- Keep original clean shots free of phone corner watermarks (`Galaxy S24` / `S25 Ultra`).

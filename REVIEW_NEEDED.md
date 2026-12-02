@@ -174,4 +174,25 @@ Applied the approved Russian replacements without modifying any other locales, p
 3. **`src/app/[locale]/terms/page.tsx:77`** (RU `serviceValue`):
    `PrimeCarGeo — частный трансфер с водителем`
 
+---
+
+## 8. Fleet Photo Galleries & New RU / KA Captions
+
+- **V-Class 2026 (`FF-333-WW`) cabin photos**: Drive's `20260714_*` delivery shots still showed protective plastic on seats, so unwrapped MBUX W447 facelift interior shots (`captain-seats.jpg`, `conference-table.jpg`, `cockpit.jpg`, `luggage-bay.jpg`) from `2025 V class` (`v class 2025`) were used inside `public/images/fleet/v-class-2026/` alongside `FF-333-WW` exterior shots. Confirm interior leather color matches `FF-333-WW`.
+- **S-Class W223 (`LE-555-EE`) interior/exterior photos**: Cognac quilted rear seat shots (`rear-cabin-recline.jpg`, `rear-seats.jpg`, `cockpit.jpg`) paired with `LE-555-EE` Tbilisi exterior (`exterior-front.jpg`, `exterior-rear.jpg`) from `s class W 223 amirani`. Confirm the S-Class on fleet currently has this cognac Nappa interior with fold-out leg rest.
+- **Gallery UI & caption translations to review (`src/lib/fleet-pages.ts`, `src/components/FleetGallery.tsx`)**:
+  - **Headings:**
+    - RU: `Салон Maybach` / `Салон Maybach EQS` / `Салон S-Class` / `Салон V-Class`
+    - KA: `Maybach-ის სალონი` / `Maybach EQS-ის სალონი` / `S-Class-ის სალონი` / `V-Class-ის სალონი`
+  - **Controls:**
+    - RU: `Предыдущее фото` / `Следующее фото` / `Открыть фото`
+    - KA: `წინა ფოტო` / `შემდეგი ფოტო` / `ფოტოს ნახვა`
+  - **S-Class captions:**
+    - RU: `Заднее кресло с подножкой для ног`, `Задний ряд и центральный подлокотник`, `Передний ряд и панель управления`, `Чёрный седан W223 в Тбилиси`, `Вид сзади на подаче в Тбилиси`
+    - KA: `უკანა სავარძელი ფეხის საყრდენით`, `უკანა რიგი და დასაკეცი იდაყვის საყრდენი`, `წინა სალონი და მართვის პანელი`, `შავი W223 სედანი თბილისში`, `უკანა ხედი თბილისში`
+  - **V-Class captions:**
+    - RU: `Раздельные капитанские кресла второго ряда`, `Конференц-посадка и складной столик`, `Обновлённая панель MBUX 2026`, `Багажный отсек за третьим рядом`, `Чёрный V 300 d Exclusive 2026 в Тбилиси`
+    - KA: `მეორე რიგის ინდივიდუალური სავარძლები`, `პირისპირ განლაგება და დასაკეცი მაგიდა`, `2026 წლის MBUX წინა პანელი`, `უკანა საბარგული მესამე რიგის უკან`, `შავი 2026 წლის V 300 d Exclusive თბილისში`
+
+
 

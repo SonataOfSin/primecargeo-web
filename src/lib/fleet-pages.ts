@@ -15,10 +15,18 @@ export interface FleetPageLocalized {
   ctaLabel: string;
 }
 
+export interface FleetGalleryItem {
+  src: string;
+  caption: Record<Locale, string>;
+  alt: Record<Locale, string>;
+}
+
 export interface FleetPageSpec {
   slug: string;
   vehicleName: string;
   image: string;
+  galleryHeading: Record<Locale, string>;
+  gallery: FleetGalleryItem[];
   passengers: number;
   luggage: number;
   airportGel: number;
@@ -33,6 +41,12 @@ export const FLEET_PAGES: FleetPageSpec[] = [
     slug: "mercedes-maybach-s-class",
     vehicleName: "Mercedes-Maybach S-Class",
     image: "/images/fleet-maybach.jpg",
+    galleryHeading: {
+      en: "Inside the Maybach",
+      ru: "Салон Maybach",
+      ka: "Maybach-ის სალონი",
+    },
+    gallery: [],
     passengers: 3,
     luggage: 3,
     airportGel: 750,
@@ -184,6 +198,12 @@ export const FLEET_PAGES: FleetPageSpec[] = [
     slug: "mercedes-maybach-eqs-680-suv",
     vehicleName: "Mercedes-Maybach EQS 680 SUV",
     image: "/images/fleet-maybach-eqs.jpg",
+    galleryHeading: {
+      en: "Inside the Maybach EQS",
+      ru: "Салон Maybach EQS",
+      ka: "Maybach EQS-ის სალონი",
+    },
+    gallery: [],
     passengers: 3,
     luggage: 3,
     airportGel: 750,
@@ -334,7 +354,79 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-s-class",
     vehicleName: "Mercedes-Benz S-Class",
-    image: "/images/fleet-sclass.jpg",
+    image: "/images/fleet/s-class/exterior-front.jpg",
+    galleryHeading: {
+      en: "Inside the S-Class",
+      ru: "Салон S-Class",
+      ka: "S-Class-ის სალონი",
+    },
+    gallery: [
+      {
+        src: "/images/fleet/s-class/rear-cabin-recline.jpg",
+        caption: {
+          en: "Rear lounge seat with fold-out leg rest",
+          ru: "Заднее кресло с подножкой для ног",
+          ka: "უკანა სავარძელი ფეხის საყრდენით",
+        },
+        alt: {
+          en: "Reclining cognac leather rear lounge seat with extended leg rest in Mercedes-Benz S-Class",
+          ru: "Откидное заднее кресло из коньячной кожи с подножкой в салоне Mercedes-Benz S-Class",
+          ka: "გადასაწევი უკანა სავარძელი ფეხის საყრდენით Mercedes-Benz S-Class-ის სალონში",
+        },
+      },
+      {
+        src: "/images/fleet/s-class/rear-seats.jpg",
+        caption: {
+          en: "Three-seat rear bench with folding armrest",
+          ru: "Задний ряд и центральный подлокотник",
+          ka: "უკანა რიგი და დასაკეცი იდაყვის საყრდენი",
+        },
+        alt: {
+          en: "Quilted cognac leather rear seats and central armrest inside Mercedes-Benz S-Class",
+          ru: "Задний кожаный диван с центральным подлокотником в салоне Mercedes-Benz S-Class",
+          ka: "ტყავის უკანა სავარძლები და ცენტრალური საყრდენი Mercedes-Benz S-Class-ის სალონში",
+        },
+      },
+      {
+        src: "/images/fleet/s-class/cockpit.jpg",
+        caption: {
+          en: "Front cabin and dual-screen cockpit",
+          ru: "Передний ряд и панель управления",
+          ka: "წინა სალონი და მართვის პანელი",
+        },
+        alt: {
+          en: "Front cognac leather cabin and digital driver cockpit of Mercedes-Benz S-Class",
+          ru: "Передняя панель и салон водителя Mercedes-Benz S-Class",
+          ka: "Mercedes-Benz S-Class-ის წინა სალონი და მძღოლის ციფრული პანელი",
+        },
+      },
+      {
+        src: "/images/fleet/s-class/exterior-front.jpg",
+        caption: {
+          en: "Black W223 exterior in Tbilisi",
+          ru: "Чёрный седан W223 в Тбилиси",
+          ka: "შავი W223 სედანი თბილისში",
+        },
+        alt: {
+          en: "Black Mercedes-Benz S-Class W223 sedan front three-quarter view in Tbilisi",
+          ru: "Чёрный седан Mercedes-Benz S-Class W223 спереди в Тбилиси",
+          ka: "შავი Mercedes-Benz S-Class W223 სედანი წინიდან თბილისში",
+        },
+      },
+      {
+        src: "/images/fleet/s-class/exterior-rear.jpg",
+        caption: {
+          en: "Rear profile on Tbilisi service",
+          ru: "Вид сзади на подаче в Тбилиси",
+          ka: "უკანა ხედი თბილისში",
+        },
+        alt: {
+          en: "Black Mercedes-Benz S-Class W223 rear three-quarter view in Tbilisi",
+          ru: "Чёрный седан Mercedes-Benz S-Class W223 сзади в Тбилиси",
+          ka: "შავი Mercedes-Benz S-Class W223 სედანი უკნიდან თბილისში",
+        },
+      },
+    ],
     passengers: 3,
     luggage: 3,
     airportGel: 500,
@@ -485,7 +577,79 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-v-class",
     vehicleName: "Mercedes-Benz V-Class",
-    image: "/images/fleet-vclass-2026.jpg",
+    image: "/images/fleet/v-class-2026/exterior-front.jpg",
+    galleryHeading: {
+      en: "Inside the V-Class",
+      ru: "Салон V-Class",
+      ka: "V-Class-ის სალონი",
+    },
+    gallery: [
+      {
+        src: "/images/fleet/v-class-2026/captain-seats.jpg",
+        caption: {
+          en: "Individual second-row captain seats",
+          ru: "Раздельные капитанские кресла второго ряда",
+          ka: "მეორე რიგის ინდივიდუალური სავარძლები",
+        },
+        alt: {
+          en: "Two individual leather captain seats in the second row of Mercedes-Benz V-Class",
+          ru: "Два раздельных кожаных кресла во втором ряду Mercedes-Benz V-Class",
+          ka: "ორი ინდივიდუალური ტყავის სავარძელი Mercedes-Benz V-Class-ის მეორე რიგში",
+        },
+      },
+      {
+        src: "/images/fleet/v-class-2026/conference-table.jpg",
+        caption: {
+          en: "Face-to-face seating with folding table",
+          ru: "Конференц-посадка и складной столик",
+          ka: "პირისპირ განლაგება და დასაკეცი მაგიდა",
+        },
+        alt: {
+          en: "Face-to-face conference seating with deployed central table in Mercedes-Benz V-Class",
+          ru: "Посадка лицом к лицу со складным столиком в салоне Mercedes-Benz V-Class",
+          ka: "პირისპირ სავარძლები გაშლილი მაგიდით Mercedes-Benz V-Class-ის სალონში",
+        },
+      },
+      {
+        src: "/images/fleet/v-class-2026/cockpit.jpg",
+        caption: {
+          en: "2026 widescreen MBUX cockpit",
+          ru: "Обновлённая панель MBUX 2026",
+          ka: "2026 წლის MBUX წინა პანელი",
+        },
+        alt: {
+          en: "Refreshed dual-screen MBUX cockpit in Mercedes-Benz V-Class",
+          ru: "Обновлённая передняя панель MBUX в Mercedes-Benz V-Class",
+          ka: "განახლებული MBUX პანელი Mercedes-Benz V-Class-ში",
+        },
+      },
+      {
+        src: "/images/fleet/v-class-2026/luggage-bay.jpg",
+        caption: {
+          en: "Full-width rear cargo access",
+          ru: "Багажный отсек за третьим рядом",
+          ka: "უკანა საბარგული მესამე რიგის უკან",
+        },
+        alt: {
+          en: "Open rear tailgate showing luggage bay and third-row seats in Mercedes-Benz V-Class",
+          ru: "Открытая задняя дверь и багажный отсек Mercedes-Benz V-Class",
+          ka: "გაღებული უკანა კარი და საბარგული Mercedes-Benz V-Class-ში",
+        },
+      },
+      {
+        src: "/images/fleet/v-class-2026/exterior-profile.jpg",
+        caption: {
+          en: "Black 2026 V 300 d Exclusive in Tbilisi",
+          ru: "Чёрный V 300 d Exclusive 2026 в Тбилиси",
+          ka: "შავი 2026 წლის V 300 d Exclusive თბილისში",
+        },
+        alt: {
+          en: "Black 2026 Mercedes-Benz V 300 d Exclusive parked in Tbilisi",
+          ru: "Чёрный минивэн Mercedes-Benz V 300 d Exclusive 2026 в Тбилиси",
+          ka: "შავი 2026 წლის Mercedes-Benz V 300 d Exclusive თბილისში",
+        },
+      },
+    ],
     passengers: 7,
     luggage: 7,
     airportGel: 350,

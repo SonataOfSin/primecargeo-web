@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Briefcase, Check, MessageCircle, Users } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { FleetGallery } from "@/components/FleetGallery";
 import { LazyFloatingActions } from "@/components/LazyBelowFold";
 import { Navbar } from "@/components/Navbar";
 import { PriceText } from "@/components/SiteStateProvider";
@@ -206,6 +207,9 @@ export default async function FleetModelPage({
                   quality={82}
                   className="object-cover"
                 />
+                <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 z-10 border border-white/15 bg-[var(--color-ink)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-light)]">
+                  {fleet.vehicleName}
+                </span>
               </div>
             </div>
 
@@ -224,6 +228,17 @@ export default async function FleetModelPage({
             </div>
           </div>
         </section>
+
+        <FleetGallery
+          heading={fleet.galleryHeading[locale]}
+          vehicleName={fleet.vehicleName}
+          locale={locale}
+          items={fleet.gallery.map((item) => ({
+            src: item.src,
+            caption: item.caption[locale],
+            alt: item.alt[locale],
+          }))}
+        />
 
         <section className="mx-auto grid max-w-[1280px] gap-12 px-4 py-16 sm:px-8 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-7">
