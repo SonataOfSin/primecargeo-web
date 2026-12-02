@@ -34,10 +34,10 @@
   --color-error: #b82b2b;
   --color-error-text: #f59b9b;
 
-  /* Typography — 2 Unified Families covering Latin, Cyrillic & Georgian (Mkhedruli) */
-  --font-display: var(--font-noto-serif), var(--font-noto-serif-ge), Georgia, serif;
-  --font-body: var(--font-noto-sans), var(--font-noto-sans-ge), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-noto-sans), var(--font-noto-sans-ge), system-ui, sans-serif;
+  /* Typography — Per-locale subsets covering Latin, Cyrillic & Georgian (Mkhedruli) */
+  --font-display: var(--font-noto-serif), Georgia, serif;
+  --font-body: var(--font-noto-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-body);
   --tracking-display: -0.025em;
 
   /* 8px Spacing Grid */
@@ -62,4 +62,9 @@
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-fast: 150ms;
   --duration-base: 200ms;
+}
+
+[lang="ka"] {
+  --font-display: var(--font-noto-serif-ka), Georgia, serif;
+  --font-body: var(--font-noto-sans-ka), system-ui, -apple-system, sans-serif;
 }

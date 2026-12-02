@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ContactSection } from "@/components/FormsAndFooter";
+import { ContactSection } from "@/components/ContactSection";
 import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
 import { getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
@@ -152,7 +152,13 @@ export default async function ContactPage({
         </div>
       </div>
 
-      <ContactSection locale={locale} dict={dict} settings={settings} headingAs="h1" />
+      <ContactSection
+        locale={locale}
+        contact={dict.contact}
+        phoneDisplay={settings.phone_display}
+        contactEmail={settings.contact_email}
+        headingAs="h1"
+      />
     </main>
   );
 }

@@ -5,24 +5,18 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import type { CurrencyCode } from "@/lib/currency";
 import { LOCALES, LOCALE_META, type Dictionary, type Locale } from "@/lib/i18n";
+import { useSiteState } from "./SiteStateProvider";
 
 interface NavbarProps {
   locale: Locale;
-  dict: Dictionary;
-  currency: CurrencyCode;
-  onCurrencyChange: (c: CurrencyCode) => void;
+  navLabels: Dictionary["nav"];
   announcement?: string;
 }
 
 const CURRENCIES: CurrencyCode[] = ["GEL", "USD", "EUR"];
 
-export function Navbar({
-  locale,
-  dict,
-  currency,
-  onCurrencyChange,
-  announcement,
-}: NavbarProps) {
+export function Navbar({ locale, navLabels, announcement }: NavbarProps) {
+  const { currency, setCurrency } = useSiteState();
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const skipText =
@@ -33,12 +27,12 @@ export function Navbar({
         : "Skip to main content";
 
   const links = [
-    { href: `/${locale}#fleet`, label: dict.nav.fleet },
-    { href: `/${locale}#pricing`, label: dict.nav.pricing },
-    { href: `/${locale}#destinations`, label: dict.nav.destinations },
-    { href: `/${locale}#corporate`, label: dict.nav.corporate },
-    { href: `/${locale}/about`, label: dict.nav.about },
-    { href: `/${locale}/contact`, label: dict.nav.contact },
+    { href: `/${locale}#fleet`, label: navLabels.fleet },
+    { href: `/${locale}#pricing`, label: navLabels.pricing },
+    { href: `/${locale}#destinations`, label: navLabels.destinations },
+    { href: `/${locale}#corporate`, label: navLabels.corporate },
+    { href: `/${locale}/about`, label: navLabels.about },
+    { href: `/${locale}/contact`, label: navLabels.contact },
   ];
 
   return (
@@ -60,7 +54,7 @@ export function Navbar({
             className="flex min-h-[44px] shrink-0 items-center"
             aria-label="PrimeCarGeo — Home"
           >
-            <span className="font-display text-xl font-semibold tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-2xl">
+            <span className="font-display text-xl font-medium tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-2xl">
               PrimeCar<span className="text-[var(--color-accent-light)]">Geo</span>
             </span>
           </a>
@@ -70,6 +64,7 @@ export function Navbar({
               <Link
                 key={item.href}
                 href={item.href}
+                prefetch={false}
                 className="inline-flex min-h-[44px] items-center whitespace-nowrap text-sm font-normal text-[var(--color-ink-secondary-dark)] transition-colors duration-150 hover:text-[var(--color-ink-light)]"
               >
                 {item.label}
@@ -82,14 +77,14 @@ export function Navbar({
               translate="no"
               className="flex items-center border border-white/15 bg-[var(--color-ink-elevated)]"
               role="group"
-              aria-label={dict.nav.currencyNote}
+              aria-label={navLabels.currencyNote}
             >
               {CURRENCIES.map((code) => (
                 <button
                   key={code}
                   type="button"
                   aria-pressed={currency === code}
-                  onClick={() => onCurrencyChange(code)}
+                  onClick={() => setCurrency(code)}
                   className={`font-mono-tabular min-h-[36px] px-2.5 text-xs font-medium transition-colors duration-150 ${
                     currency === code
                       ? "bg-[var(--color-accent)] text-[var(--color-paper)]"
@@ -111,6 +106,7 @@ export function Navbar({
                 <Link
                   key={loc}
                   href={`/${loc}`}
+                  prefetch={false}
                   aria-current={locale === loc ? "page" : undefined}
                   className={`font-mono-tabular inline-flex min-h-[36px] items-center px-2.5 text-xs font-medium uppercase transition-colors duration-150 ${
                     locale === loc
@@ -127,7 +123,7 @@ export function Navbar({
               href="#book"
               className="btn-primary inline-flex min-h-[40px] items-center px-4 text-sm font-medium whitespace-nowrap"
             >
-              {dict.nav.bookNow}
+              {navLabels.bookNow}
             </a>
           </div>
 
@@ -142,6 +138,7 @@ export function Navbar({
                 <Link
                   key={loc}
                   href={`/${loc}`}
+                  prefetch={false}
                   aria-current={locale === loc ? "page" : undefined}
                   className={`font-mono-tabular inline-flex min-h-[44px] min-w-[40px] items-center justify-center px-2 text-xs font-medium uppercase ${
                     locale === loc
@@ -158,7 +155,7 @@ export function Navbar({
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               className="inline-flex h-11 w-11 items-center justify-center border border-white/15 text-[var(--color-ink-light)]"
-              aria-label={mobileOpen ? dict.nav.menuClose : dict.nav.menuOpen}
+              aria-label={mobileOpen ? navLabels.menuClose : navLabels.menuOpen}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
             >
@@ -181,6 +178,7 @@ export function Navbar({
                 <Link
                   key={item.href}
                   href={item.href}
+                  prefetch={false}
                   onClick={() => setMobileOpen(false)}
                   className="flex min-h-[48px] items-center border-b border-white/10 text-base font-normal text-[var(--color-ink-light)]"
                 >
@@ -190,14 +188,14 @@ export function Navbar({
             </nav>
 
             <div className="mt-5 flex items-center justify-between gap-4">
-              <span className="text-xs text-[var(--color-ink-muted-dark)]">{dict.nav.currencyNote}</span>
+              <span className="text-xs text-[var(--color-ink-muted-dark)]">{navLabels.currencyNote}</span>
               <div translate="no" className="flex items-center border border-white/15">
                 {CURRENCIES.map((code) => (
                   <button
                     key={code}
                     type="button"
                     aria-pressed={currency === code}
-                    onClick={() => onCurrencyChange(code)}
+                    onClick={() => setCurrency(code)}
                     className={`font-mono-tabular min-h-[44px] px-4 text-xs font-medium ${
                       currency === code
                         ? "bg-[var(--color-accent)] text-[var(--color-paper)]"
@@ -215,7 +213,7 @@ export function Navbar({
               onClick={() => setMobileOpen(false)}
               className="btn-primary mt-5 flex h-12 w-full items-center justify-center text-sm font-medium"
             >
-              {dict.nav.reserveRide}
+              {navLabels.reserveRide}
             </a>
           </div>
         )}

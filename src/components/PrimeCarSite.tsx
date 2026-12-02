@@ -1,23 +1,23 @@
-"use client";
-
-import { useEffect, useState } from "react";
 import { SITE_CONFIG } from "@/lib/config";
-import { FALLBACK_RATES, formatMoney, type CurrencyCode, type ExchangeRates } from "@/lib/currency";
 import type { FleetVehicle, SiteSettings } from "@/lib/db";
-import type { Dictionary, Locale } from "@/lib/i18n";
-import { BookingSection, type BookingPrefill } from "./BookingSection";
-import {
-  AirportSection,
-  DestinationsSection,
-  FaqSection,
-  PricingSection,
-  ServicesSection,
-  WhySection,
-} from "./EditorialSections";
-import { FleetShowroom } from "./FleetShowroom";
-import { ContactSection, CorporateSection, FloatingActions, Footer } from "./FormsAndFooter";
+import { formatPaymentMethods, type Dictionary, type Locale } from "@/lib/i18n";
+import { AirportSection } from "./AirportSection";
+import { BookingSection, type BookingVehicleOption } from "./BookingSection";
+import { DestinationsSection } from "./DestinationsSection";
+import { FaqSection } from "./FaqSection";
+import { FleetShowroom, type LocalizedFleetItem } from "./FleetShowroom";
+import { Footer } from "./Footer";
 import { HeroSection } from "./HeroSection";
+import {
+  LazyContactSection,
+  LazyCorporateSection,
+  LazyFloatingActions,
+} from "./LazyBelowFold";
 import { Navbar } from "./Navbar";
+import { PricingSection, type PricingVehicleSummary } from "./PricingSection";
+import { ServicesSection } from "./ServicesSection";
+import { SiteStateProvider } from "./SiteStateProvider";
+import { WhySection } from "./WhySection";
 
 interface PrimeCarSiteProps {
   locale: Locale;
@@ -27,144 +27,234 @@ interface PrimeCarSiteProps {
 }
 
 export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeCarSiteProps) {
-  const [currency, setCurrency] = useState<CurrencyCode>("GEL");
-  const [rates, setRates] = useState<ExchangeRates>(FALLBACK_RATES);
-  const [prefill, setPrefill] = useState<BookingPrefill | null>(null);
-
-  useEffect(() => {
-    try {
-      const savedCurrency = localStorage.getItem("primecargeo_currency");
-      if (savedCurrency === "GEL" || savedCurrency === "USD" || savedCurrency === "EUR") {
-        setCurrency(savedCurrency);
-      }
-      localStorage.setItem("primecargeo_locale", locale);
-    } catch {
-      // Ignore storage access restrictions
-    }
-
-    fetch("/api/rates")
-      .then((res) => (res.ok ? res.json() : FALLBACK_RATES))
-      .then((data: ExchangeRates) => setRates(data))
-      .catch(() => setRates(FALLBACK_RATES));
-  }, [locale]);
-
-  function handleCurrencyChange(next: CurrencyCode) {
-    setCurrency(next);
-    try {
-      localStorage.setItem("primecargeo_currency", next);
-    } catch {
-      // Ignore
-    }
-  }
-
-  function jumpToBooking(next: Omit<BookingPrefill, "nonce">) {
-    setPrefill({ ...next, nonce: Date.now() });
-    const el = document.getElementById("book");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
-  }
-
   const lowestAirportGel = initialVehicles.length
     ? Math.min(...initialVehicles.map((v) => v.airport_gel))
     : 350;
-  const startingAirportPrice = formatMoney(lowestAirportGel, currency, rates);
-  const heroWhatsappHref = `https://wa.me/${settings.whatsapp_number || SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+  const highestAirportGel = initialVehicles.length
+    ? Math.max(...initialVehicles.map((v) => v.airport_gel))
+    : 750;
+  const whatsappNumber = settings.whatsapp_number || SITE_CONFIG.whatsappNumber;
+  const heroWhatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     dict.booking.whatsappTemplate.quickAsk,
   )}`;
 
+  const localizedFleet: LocalizedFleetItem[] = initialVehicles.map((v) => ({
+    id: v.id,
+    slug: v.slug,
+    name: v.name,
+    year: v.year,
+    category: locale === "ru" ? v.category_ru : locale === "ka" ? v.category_ka : v.category_en,
+    description:
+      locale === "ru" ? v.description_ru : locale === "ka" ? v.description_ka : v.description_en,
+    highlights:
+      locale === "ru" ? v.highlights_ru : locale === "ka" ? v.highlights_ka : v.highlights_en,
+    passengers: v.passengers,
+    luggage: v.luggage,
+    airport_gel: v.airport_gel,
+    day_gel: v.day_gel,
+    image_url: v.image_url,
+  }));
+
+  const bookingVehicles: BookingVehicleOption[] = initialVehicles.map((v) => ({
+    id: v.id,
+    name: v.name,
+    year: v.year,
+    passengers: v.passengers,
+    luggage: v.luggage,
+    airport_gel: v.airport_gel,
+    hourly_gel: v.hourly_gel,
+    day_gel: v.day_gel,
+    extra_hour_gel: v.extra_hour_gel,
+  }));
+
+  const pricingVehicles: PricingVehicleSummary[] = initialVehicles.map((v) => ({
+    id: v.id,
+    name: v.name,
+    year: v.year,
+    category: locale === "ru" ? v.category_ru : locale === "ka" ? v.category_ka : v.category_en,
+    passengers: v.passengers,
+    luggage: v.luggage,
+    airport_gel: v.airport_gel,
+    hourly_gel: v.hourly_gel,
+    day_gel: v.day_gel,
+    extra_hour_gel: v.extra_hour_gel,
+  }));
+
+  const localizedPaymentMethods = formatPaymentMethods(settings.payment_methods, locale);
+  const policyItems =
+    locale === "ru"
+      ? [
+          {
+            title: "Цена за автомобиль",
+            body: "Все тарифы указаны за машину с водителем и подтверждаются письменно до подачи.",
+          },
+          {
+            title: "Бесплатное ожидание",
+            body: "60 минут после посадки рейса в аэропорту и 15 минут на городских подачах.",
+          },
+          {
+            title: "Способы оплаты",
+            body: localizedPaymentMethods,
+          },
+          {
+            title: "Условия отмены",
+            body: `Бесплатно за ${settings.cancellation_hours} ч до подачи. Менее ${settings.cancellation_hours} ч — до 50%, менее 3 ч или неявка — до 100%.`,
+          },
+        ]
+      : locale === "ka"
+        ? [
+            {
+              title: "ფასი ავტომობილზე",
+              body: "ყველა ტარიფი მოცემულია მთლიან ავტომობილზე მძღოლით და წერილობით დასტურდება გამგზავრებამდე.",
+            },
+            {
+              title: "უფასო ლოდინი",
+              body: "60 წუთი რეისის ჩამოფრენის შემდეგ აეროპორტში და 15 წუთი ქალაქის მისამართებზე.",
+            },
+            {
+              title: "გადახდის მეთოდები",
+              body: localizedPaymentMethods,
+            },
+            {
+              title: "გაუქმების წესი",
+              body: `უფასოა ${settings.cancellation_hours} სთ-ით ადრე. ${settings.cancellation_hours} სთ-ზე ნაკლებ დროში — 50%-მდე, 3 სთ-ზე ნაკლებ დროში ან გამოუცხადებლობისას — 100%-მდე.`,
+            },
+          ]
+        : [
+            {
+              title: "Per vehicle, confirmed in writing",
+              body: "Every rate covers the entire private car and chauffeur, confirmed via WhatsApp or email before dispatch.",
+            },
+            {
+              title: "Complimentary waiting",
+              body: "60 minutes free after actual flight landing at airports; 15 minutes free for city and hotel pickups.",
+            },
+            {
+              title: "Payment methods",
+              body: localizedPaymentMethods,
+            },
+            {
+              title: "Cancellation policy",
+              body: `Free up to ${settings.cancellation_hours} h before pickup. Within ${settings.cancellation_hours} h up to 50%; within 3 h or no-show up to 100%.`,
+            },
+          ];
+
   return (
-    <div className="min-h-screen bg-[var(--color-onyx)] text-[var(--color-ink-light)]">
-      <Navbar
-        locale={locale}
-        dict={dict}
-        currency={currency}
-        onCurrencyChange={handleCurrencyChange}
-        announcement={settings.announcement_enabled ? settings.announcement_text : undefined}
-      />
-
-      <main id="main-content" tabIndex={-1}>
-        <HeroSection
+    <SiteStateProvider locale={locale}>
+      <div className="min-h-screen bg-[var(--color-onyx)] text-[var(--color-ink-light)]">
+        <Navbar
           locale={locale}
-          dict={dict}
-          startingAirportPrice={startingAirportPrice}
-          whatsappHref={heroWhatsappHref}
-          onQuickStart={(pickup, dropoff) => jumpToBooking({ pickup, dropoff })}
+          navLabels={dict.nav}
+          announcement={settings.announcement_enabled ? settings.announcement_text : undefined}
         />
 
-        <BookingSection
-          locale={locale}
-          dict={dict}
-          vehicles={initialVehicles}
-          currency={currency}
-          rates={rates}
-          settings={settings}
-          prefill={prefill}
+        <main id="main-content" tabIndex={-1}>
+          <HeroSection
+            locale={locale}
+            dict={dict}
+            lowestAirportGel={lowestAirportGel}
+            whatsappHref={heroWhatsappHref}
+          />
+
+          <BookingSection
+            locale={locale}
+            booking={dict.booking}
+            paxLabel={dict.fleet.pax}
+            bagsLabel={dict.fleet.bags}
+            fleetDayHours={dict.fleet.dayHours}
+            perDaySuffix={dict.pricing.perDaySuffix}
+            airportOneWay={dict.airport.oneWay}
+            vehicles={bookingVehicles}
+            whatsappNumber={whatsappNumber}
+          />
+
+          <FleetShowroom
+            locale={locale}
+            title={dict.fleet.title}
+            lede={dict.fleet.lede}
+            selectModelLabel={dict.fleet.selectModel}
+            paxLabel={dict.fleet.pax}
+            bagsLabel={dict.fleet.bags}
+            partyLabel={dict.booking.summary.party}
+            airportLabel={dict.fleet.airportLabel}
+            dayLabel={dict.fleet.dayLabel}
+            dayHoursLabel={dict.fleet.dayHours}
+            requestVehicleLabel={dict.fleet.requestVehicle}
+            seeAllRatesLabel={dict.fleet.seeAllRates}
+            vehicles={localizedFleet}
+          />
+
+          <PricingSection
+            title={dict.pricing.title}
+            lede={dict.pricing.lede}
+            note={dict.pricing.note}
+            liveRatePrefix={dict.pricing.liveRatePrefix}
+            fallbackRateNote={dict.pricing.fallbackRateNote}
+            currencyLabel={dict.nav.currencyNote}
+            columns={dict.pricing.columns}
+            tariffExplainer={dict.pricing.tariffExplainer}
+            reserveRideLabel={dict.nav.reserveRide}
+            requestVehicleLabel={dict.fleet.requestVehicle}
+            paxLabel={dict.fleet.pax}
+            bagsLabel={dict.fleet.bags}
+            vehicles={pricingVehicles}
+            policyItems={policyItems}
+          />
+
+          <AirportSection
+            airport={dict.airport}
+            airportServiceLabel={dict.booking.services.airport}
+            defaultFrom={dict.booking.fields.fromDefault}
+            defaultTo={dict.booking.fields.toDefault}
+            lowestAirportGel={lowestAirportGel}
+            highestAirportGel={highestAirportGel}
+          />
+
+          <DestinationsSection
+            locale={locale}
+            title={dict.destinations.title}
+            subtitle={dict.pricing.intercitySubtitle}
+            ctaLabel={dict.destinations.cta}
+            fromPrefix={dict.pricing.fromPrefix}
+            items={dict.destinations.items}
+            lowestAirportGel={lowestAirportGel}
+            airportServiceLabel={dict.booking.services.airport}
+            tourServiceLabel={dict.booking.services.tour}
+          />
+
+          <ServicesSection title={dict.services.title} items={dict.services.items} />
+
+          <WhySection
+            title={dict.why.title}
+            items={dict.why.items}
+            protocolEyebrow={dict.why.protocolEyebrow}
+            protocolSteps={dict.why.protocolSteps}
+          />
+
+          <LazyCorporateSection
+            locale={locale}
+            corporate={dict.corporate}
+            newRequestLabel={dict.booking.buttons.newRequest}
+          />
+
+          <FaqSection title={dict.faq.title} items={dict.faq.items} />
+
+          <LazyContactSection
+            locale={locale}
+            contact={dict.contact}
+            phoneDisplay={settings.phone_display}
+            contactEmail={settings.contact_email}
+          />
+        </main>
+
+        <Footer locale={locale} dict={dict} settings={settings} />
+        <LazyFloatingActions
+          reserveRideLabel={dict.nav.reserveRide}
+          bookNowLabel={dict.nav.bookNow}
+          quickAskText={dict.booking.whatsappTemplate.quickAsk}
+          whatsappNumber={whatsappNumber}
         />
-
-        <FleetShowroom
-          locale={locale}
-          dict={dict}
-          vehicles={initialVehicles}
-          currency={currency}
-          rates={rates}
-          onSelectVehicleForBooking={(vehicle) => jumpToBooking({ vehicleId: vehicle.id })}
-        />
-
-        <PricingSection
-          locale={locale}
-          dict={dict}
-          vehicles={initialVehicles}
-          currency={currency}
-          rates={rates}
-          settings={settings}
-          onCurrencyChange={handleCurrencyChange}
-          onReserveVehicle={(vehicle) => jumpToBooking({ vehicleId: vehicle.id })}
-        />
-
-        <AirportSection
-          dict={dict}
-          vehicles={initialVehicles}
-          currency={currency}
-          rates={rates}
-          onReserveAirport={() =>
-            jumpToBooking({
-              serviceType: dict.booking.services.airport,
-              pickup: dict.booking.fields.fromDefault,
-              dropoff: dict.booking.fields.toDefault,
-            })
-          }
-        />
-
-        <DestinationsSection
-          locale={locale}
-          dict={dict}
-          currency={currency}
-          rates={rates}
-          lowestAirportGel={lowestAirportGel}
-          onSelectRoute={(from, to, destId) =>
-            jumpToBooking({
-              serviceType:
-                destId === "tbilisi"
-                  ? dict.booking.services.airport
-                  : dict.booking.services.tour,
-              pickup: from,
-              dropoff: to,
-            })
-          }
-        />
-
-        <ServicesSection dict={dict} />
-
-        <WhySection dict={dict} />
-
-        <CorporateSection locale={locale} dict={dict} />
-
-        <FaqSection dict={dict} />
-
-        <ContactSection locale={locale} dict={dict} settings={settings} />
-      </main>
-
-      <Footer locale={locale} dict={dict} settings={settings} />
-      <FloatingActions dict={dict} settings={settings} />
-    </div>
+      </div>
+    </SiteStateProvider>
   );
 }

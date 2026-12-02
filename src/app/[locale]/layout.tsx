@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_CONFIG } from "@/lib/config";
+import { notoSansKa, notoSerifKa } from "@/lib/fonts";
 import { getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
 
 export function generateStaticParams() {
@@ -56,5 +57,13 @@ export default async function LocaleLayout({
   if (!isValidLocale(locale)) {
     notFound();
   }
-  return <div lang={LOCALE_META[locale].htmlLang}>{children}</div>;
+
+  const localeFontClass =
+    locale === "ka" ? `${notoSerifKa.variable} ${notoSansKa.variable}` : undefined;
+
+  return (
+    <div lang={LOCALE_META[locale].htmlLang} className={localeFontClass}>
+      {children}
+    </div>
+  );
 }

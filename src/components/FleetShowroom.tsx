@@ -3,9 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { formatMoney, type CurrencyCode, type ExchangeRates } from "@/lib/currency";
-import type { FleetVehicle } from "@/lib/db";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import { formatMoney } from "@/lib/currency";
+import type { Locale } from "@/lib/i18n";
+import { useSiteState } from "./SiteStateProvider";
 
 function getFleetPageSlug(dbSlug: string): string {
   if (dbSlug.includes("maybach-eqs")) return "mercedes-maybach-eqs-680-suv";
@@ -14,36 +14,57 @@ function getFleetPageSlug(dbSlug: string): string {
   return "mercedes-v-class";
 }
 
+export interface LocalizedFleetItem {
+  id: number;
+  slug: string;
+  name: string;
+  year: number;
+  category: string;
+  description: string;
+  highlights: string[];
+  passengers: number;
+  luggage: number;
+  airport_gel: number;
+  day_gel: number;
+  image_url: string;
+}
+
 interface FleetShowroomProps {
   locale: Locale;
-  dict: Dictionary;
-  vehicles: FleetVehicle[];
-  currency: CurrencyCode;
-  rates: ExchangeRates;
-  onSelectVehicleForBooking: (vehicle: FleetVehicle) => void;
+  title: string;
+  lede: string;
+  selectModelLabel: string;
+  paxLabel: string;
+  bagsLabel: string;
+  partyLabel: string;
+  airportLabel: string;
+  dayLabel: string;
+  dayHoursLabel: string;
+  requestVehicleLabel: string;
+  seeAllRatesLabel: string;
+  vehicles: LocalizedFleetItem[];
 }
 
 export function FleetShowroom({
   locale,
-  dict,
+  title,
+  lede,
+  selectModelLabel,
+  paxLabel,
+  bagsLabel,
+  partyLabel,
+  airportLabel,
+  dayLabel,
+  dayHoursLabel,
+  requestVehicleLabel,
+  seeAllRatesLabel,
   vehicles,
-  currency,
-  rates,
-  onSelectVehicleForBooking,
 }: FleetShowroomProps) {
+  const { currency, rates, jumpToBooking } = useSiteState();
   const [activeIndex, setActiveIndex] = useState(0);
   const active = vehicles[activeIndex] || vehicles[0];
 
   if (!active) return null;
-
-  const getLocalizedCategory = (v: FleetVehicle) =>
-    locale === "ru" ? v.category_ru : locale === "ka" ? v.category_ka : v.category_en;
-
-  const getLocalizedDescription = (v: FleetVehicle) =>
-    locale === "ru" ? v.description_ru : locale === "ka" ? v.description_ka : v.description_en;
-
-  const getLocalizedHighlights = (v: FleetVehicle) =>
-    locale === "ru" ? v.highlights_ru : locale === "ka" ? v.highlights_ka : v.highlights_en;
 
   return (
     <section id="fleet" className="border-t border-white/10 bg-[var(--color-ink)] py-16 sm:py-24">
@@ -51,11 +72,11 @@ export function FleetShowroom({
         <div className="mb-10 grid gap-4 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <h2 className="font-display text-3xl font-medium text-[var(--color-ink-light)] sm:text-4xl">
-              {dict.fleet.title}
+              {title}
             </h2>
           </div>
           <p className="max-w-[54ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] lg:col-span-5 sm:text-[15px]">
-            {dict.fleet.lede}
+            {lede}
           </p>
         </div>
 
@@ -63,7 +84,7 @@ export function FleetShowroom({
         <div
           className="mb-4 grid grid-cols-2 gap-px border border-white/15 bg-white/15 md:grid-cols-5"
           role="tablist"
-          aria-label={dict.fleet.selectModel}
+          aria-label={selectModelLabel}
         >
           {vehicles.map((vehicle, idx) => {
             const isSelected = idx === activeIndex;
@@ -89,7 +110,7 @@ export function FleetShowroom({
                   <span>{vehicle.year}</span>
                   {" · "}
                   <span>
-                    {vehicle.passengers} {dict.fleet.pax}, {vehicle.luggage} {dict.fleet.bags}
+                    {vehicle.passengers} {paxLabel}, {vehicle.luggage} {bagsLabel}
                   </span>
                 </p>
               </button>
@@ -110,8 +131,9 @@ export function FleetShowroom({
               src={active.image_url}
               alt={`${active.year} ${active.name} black exterior chauffeur vehicle in Tbilisi`}
               fill
+              loading="lazy"
               sizes="(max-width: 1024px) 100vw, 58vw"
-              quality={82}
+              quality={80}
               className="object-cover object-center"
             />
           </div>
@@ -119,7 +141,7 @@ export function FleetShowroom({
           <div className="flex flex-col justify-between border-t border-white/15 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l">
             <div>
               <p className="font-mono-tabular text-xs text-[var(--color-accent-light)]">
-                {active.year} · {getLocalizedCategory(active)}
+                {active.year} · {active.category}
               </p>
 
               <h3 className="mt-1.5 font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
@@ -127,26 +149,25 @@ export function FleetShowroom({
               </h3>
 
               <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-[15px]">
-                {getLocalizedDescription(active)}
+                {active.description}
               </p>
 
-              {/* Plain specification list */}
               <dl className="mt-6 divide-y divide-white/10 border-y border-white/10 text-sm">
                 <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="text-[var(--color-ink-muted-dark)]">{dict.booking.summary.party}</dt>
+                  <dt className="text-[var(--color-ink-muted-dark)]">{partyLabel}</dt>
                   <dd className="font-mono-tabular text-[var(--color-ink-light)]">
-                    {active.passengers} {dict.fleet.pax} · {active.luggage} {dict.fleet.bags}
+                    {active.passengers} {paxLabel} · {active.luggage} {bagsLabel}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="text-[var(--color-ink-muted-dark)]">{dict.fleet.airportLabel}</dt>
+                  <dt className="text-[var(--color-ink-muted-dark)]">{airportLabel}</dt>
                   <dd className="font-mono-tabular font-medium text-[var(--color-accent-light)]">
                     {formatMoney(active.airport_gel, currency, rates)}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 py-3">
                   <dt className="text-[var(--color-ink-muted-dark)]">
-                    {dict.fleet.dayLabel} ({dict.fleet.dayHours})
+                    {dayLabel} ({dayHoursLabel})
                   </dt>
                   <dd className="font-mono-tabular font-medium text-[var(--color-ink-light)]">
                     {formatMoney(active.day_gel, currency, rates)}
@@ -154,9 +175,9 @@ export function FleetShowroom({
                 </div>
               </dl>
 
-              {getLocalizedHighlights(active).length > 0 && (
+              {active.highlights.length > 0 && (
                 <ul className="mt-5 space-y-2 text-sm text-[var(--color-ink-secondary-dark)]">
-                  {getLocalizedHighlights(active).map((item) => (
+                  {active.highlights.map((item) => (
                     <li key={item} className="flex items-baseline gap-2.5">
                       <span className="text-[var(--color-accent-light)]" aria-hidden="true">—</span>
                       <span>{item}</span>
@@ -169,14 +190,15 @@ export function FleetShowroom({
             <div className="mt-8 pt-2">
               <button
                 type="button"
-                onClick={() => onSelectVehicleForBooking(active)}
+                onClick={() => jumpToBooking({ vehicleId: active.id })}
                 className="btn-primary flex h-12 w-full items-center justify-center text-sm font-medium"
               >
-                {dict.fleet.requestVehicle}
+                {requestVehicleLabel}
               </button>
 
               <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
                 <Link
+                  prefetch={false}
                   href={`/${locale}/fleet/${getFleetPageSlug(active.slug)}`}
                   className="inline-flex min-h-[44px] items-center text-[var(--color-accent-light)] underline underline-offset-4 hover:text-[var(--color-ink-light)]"
                 >
@@ -190,7 +212,7 @@ export function FleetShowroom({
                   href="#pricing"
                   className="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary-dark)] underline underline-offset-4 hover:text-[var(--color-ink-light)]"
                 >
-                  {dict.fleet.seeAllRates}
+                  {seeAllRatesLabel}
                 </a>
               </div>
             </div>

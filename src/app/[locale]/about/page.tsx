@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ShieldCheck, Star } from "lucide-react";
-import { Footer } from "@/components/FormsAndFooter";
+import { Footer } from "@/components/Footer";
 import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
 import { FLEET_PAGES } from "@/lib/fleet-pages";

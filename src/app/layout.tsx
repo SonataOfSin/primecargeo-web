@@ -1,40 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Noto_Sans,
-  Noto_Sans_Georgian,
-  Noto_Serif,
-  Noto_Serif_Georgian,
-} from "next/font/google";
 import { SITE_CONFIG } from "@/lib/config";
+import { notoSans, notoSerif } from "@/lib/fonts";
 import "./globals.css";
-
-const notoSerif = Noto_Serif({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-noto-serif",
-});
-
-const notoSerifGeorgian = Noto_Serif_Georgian({
-  subsets: ["georgian"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-noto-serif-ge",
-});
-
-const notoSans = Noto_Sans({
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-noto-sans",
-});
-
-const notoSansGeorgian = Noto_Sans_Georgian({
-  subsets: ["georgian"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-  variable: "--font-noto-sans-ge",
-});
 
 export const viewport: Viewport = {
   themeColor: "#11100E",
@@ -59,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${notoSerif.variable} ${notoSerifGeorgian.variable} ${notoSans.variable} ${notoSansGeorgian.variable}`}
+      className={`${notoSerif.variable} ${notoSans.variable}`}
     >
       <body className="bg-[var(--color-ink)] text-[var(--color-ink-light)] antialiased">
         {children}
