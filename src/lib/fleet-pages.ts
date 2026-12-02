@@ -263,13 +263,79 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-maybach-eqs-680-suv",
     vehicleName: "Mercedes-Maybach EQS 680 SUV",
-    image: "/images/fleet-maybach-eqs.jpg",
+    image: "/images/fleet/maybach-eqs/exterior-front.jpg",
     galleryHeading: {
       en: "Inside the Maybach EQS",
       ru: "Салон Maybach EQS",
       ka: "Maybach EQS-ის სალონი",
     },
-    gallery: [],
+    gallery: [
+      {
+        src: "/images/fleet/maybach-eqs/rear-lounge-left.jpg",
+        caption: {
+          en: "Reclining rear lounge seat with pillow headrest",
+          ru: "Заднее кресло Maybach с откидной спинкой и подушкой",
+          ka: "Maybach-ის უკანა გადასაწევი სავარძელი ბალიშით",
+        },
+        alt: {
+          en: "Cream quilted leather rear lounge seat with pillow and screen inside Mercedes-Maybach EQS 680 SUV",
+          ru: "Заднее стеганое кожаное кресло с подушкой и экраном в салоне Mercedes-Maybach EQS 680 SUV",
+          ka: "ღია ტყავის უკანა სავარძელი ბალიშით და ეკრანით Mercedes-Maybach EQS 680 SUV-ის სალონში",
+        },
+      },
+      {
+        src: "/images/fleet/maybach-eqs/rear-lounge-right.jpg",
+        caption: {
+          en: "Right-side executive entry and center console",
+          ru: "Правое заднее место и центральная консоль",
+          ka: "მარჯვენა უკანა სავარძელი და ცენტრალური კონსოლი",
+        },
+        alt: {
+          en: "Open rear passenger door showing center console and leather lounge seating in Maybach EQS 680 SUV",
+          ru: "Открытая задняя дверь, центральная консоль и кожаный салон Maybach EQS 680 SUV",
+          ka: "გაღებული უკანა კარი და ცენტრალური კონსოლი Maybach EQS 680 SUV-ში",
+        },
+      },
+      {
+        src: "/images/fleet/maybach-eqs/cabin-center.jpg",
+        caption: {
+          en: "Rear entertainment screens and front Hyperscreen cockpit",
+          ru: "Два задних экрана и передняя панель Hyperscreen",
+          ka: "უკანა ეკრანები და წინა Hyperscreen პანელი",
+        },
+        alt: {
+          en: "View from rear seats toward dual rear displays and MBUX Hyperscreen inside Maybach EQS 680 SUV",
+          ru: "Вид с задних мест на экраны и переднюю панель Hyperscreen в Maybach EQS 680 SUV",
+          ka: "ხედი უკანა სავარძლებიდან ეკრანებსა და Hyperscreen პანელზე Maybach EQS 680 SUV-ში",
+        },
+      },
+      {
+        src: "/images/fleet/maybach-eqs/exterior-profile.jpg",
+        caption: {
+          en: "Side profile with Maybach monoblock wheels in Tbilisi",
+          ru: "Чёрный силуэт с дисками Maybach в Тбилиси",
+          ka: "გვერდითი პროფილი Maybach-ის დისკებით თბილისში",
+        },
+        alt: {
+          en: "Black Mercedes-Maybach EQS 680 SUV side profile with forged monoblock wheels in central Tbilisi",
+          ru: "Чёрный Mercedes-Maybach EQS 680 SUV в профиль в центре Тбилиси",
+          ka: "შავი Mercedes-Maybach EQS 680 SUV პროფილში თბილისის ცენტრში",
+        },
+      },
+      {
+        src: "/images/fleet/maybach-eqs/exterior-rear.jpg",
+        caption: {
+          en: "All-electric Maybach EQS 680 rear stance in Tbilisi",
+          ru: "Задняя часть электрического Maybach EQS 680 в Тбилиси",
+          ka: "ელექტრო Maybach EQS 680 უკანა ხედით თბილისში",
+        },
+        alt: {
+          en: "Black Mercedes-Maybach EQS 680 SUV rear view with illuminated light bar in Tbilisi",
+          ru: "Вид сзади на чёрный Mercedes-Maybach EQS 680 SUV в Тбилиси",
+          ka: "შავი Mercedes-Maybach EQS 680 SUV უკნიდან თბილისში",
+        },
+      },
+    ],
     passengers: 3,
     luggage: 3,
     airportGel: 750,

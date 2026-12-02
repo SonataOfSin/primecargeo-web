@@ -196,7 +196,9 @@ Applied the approved Russian replacements without modifying any other locales, p
   - **Maybach S-Class captions (`website-photos/WhatsApp Unknown 2026-12-02 at 20.04.32/`):**
     - RU: `Откидное заднее кресло с электроподножкой`, `Два задних кресла с индивидуальными экранами`, `Увеличенное пространство для ног при дневном свете`, `Подача к терминалу аэропорта Тбилиси (TBS)`, `Подача ко входу отеля в центре Тбилиси`
     - KA: `გადასაწევი უკანა სავარძელი ელექტრო ფეხის საყრდენით`, `უკანა ინდივიდუალური სავარძლები და ეკრანები`, `გაფართოებული უკანა სივრცე დღის შუქზე`, `თბილისის საერთაშორისო აეროპორტში (TBS) დახვედრა`, `სასტუმროსთან მომსახურება თბილისის ცენტრში`
-  - **Maybach EQS 680 SUV**: Confirm whether EQS photos exist elsewhere (`website-photos/` held Maybach S-Class Z223 and a black-interior S-Class W223, zero EQS SUV photos).
+  - **Maybach EQS 680 SUV captions (`website-photos/WhatsApp Unknown 2026-12-02 at 20.19.24/`, plate `SO-001-IT`):**
+    - RU: `Заднее кресло Maybach с откидной спинкой и подушкой`, `Правое заднее место и центральная консоль`, `Два задних экрана и передняя панель Hyperscreen`, `Чёрный силуэт с дисками Maybach в Тбилиси`, `Задняя часть электрического Maybach EQS 680 в Тбилиси`
+    - KA: `Maybach-ის უკანა გადასაწევი სავარძელი ბალიშით`, `მარჯვენა უკანა სავარძელი და ცენტრალური კონსოლი`, `უკანა ეკრანები და წინა Hyperscreen პანელი`, `გვერდითი პროფილი Maybach-ის დისკებით თბილისში`, `ელექტრო Maybach EQS 680 უკანა ხედით თბილისში`
 
 
 

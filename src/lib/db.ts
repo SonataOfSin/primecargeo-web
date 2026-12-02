@@ -254,6 +254,10 @@ function migrateLegacyFleetCopy(db: DatabaseSync) {
     `UPDATE fleet SET image_url = '/images/fleet/v-class-2025/exterior-front.jpg'
      WHERE slug = 'mercedes-benz-v-class-2025' AND image_url = '/images/fleet-vclass-2025.jpg'`,
   ).run();
+  db.prepare(
+    `UPDATE fleet SET image_url = '/images/fleet/maybach-eqs/exterior-front.jpg'
+     WHERE slug = 'mercedes-maybach-eqs-680-suv-2026' AND image_url = '/images/fleet-maybach-eqs.jpg'`,
+  ).run();
 }
 
 function migrateDefaultVClassDifferentiation(db: DatabaseSync) {
@@ -419,7 +423,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 300,
       day_gel: 2500,
       extra_hour_gel: 250,
-      image_url: "/images/fleet-maybach-eqs.jpg",
+      image_url: "/images/fleet/maybach-eqs/exterior-front.jpg",
       description_en:
         "2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Elevated seating with no engine noise.",
       description_ru:
