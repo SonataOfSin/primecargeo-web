@@ -197,6 +197,7 @@ export function getDb(): DatabaseSync {
 }
 
 function migrateLegacyFleetCopy(db: DatabaseSync) {
+  // Exact equality guards ensure admin-edited fleet descriptions are never overwritten.
   db.prepare(
     `UPDATE fleet SET
       description_en = '2026 black Mercedes-Benz S-Class for up to 3 guests and 3 suitcases. Quiet rear cabin for Tbilisi Airport pickups and city meetings.',
@@ -206,7 +207,7 @@ function migrateLegacyFleetCopy(db: DatabaseSync) {
       highlights_ru = '["Задний салон бизнес-класса","Шумоизоляция салона","Wi-Fi и питьевая вода"]',
       highlights_ka = '["ბიზნეს-კლასის უკანა სალონი","ხმის იზოლაცია","Wi-Fi და სასმელი წყალი"]'
     WHERE slug = 'mercedes-benz-s-class-2026'
-      AND description_en LIKE '%chairman%'`,
+      AND description_en = 'A chairman''s office on wheels in obsidian black. Designed for boardrooms, diplomats, and discreet arrivals across Tbilisi.'`,
   ).run();
 
   db.prepare(
@@ -218,7 +219,7 @@ function migrateLegacyFleetCopy(db: DatabaseSync) {
       highlights_ru = '["Увеличенное пространство сзади","Откидные кресла с подножками","Wi-Fi и питьевая вода"]',
       highlights_ka = '["გაფართოებული უკანა სივრცე","გადასაწევი სავარძლები ფეხის საყრდენით","Wi-Fi და სასმელი წყალი"]'
     WHERE slug = 'mercedes-maybach-s-class-2026'
-      AND description_en LIKE '%pinnacle%'`,
+      AND description_en = 'The pinnacle of Mercedes-Benz chauffeur luxury — extended rear legroom, executive lounge seating, and whisper-quiet composure.'`,
   ).run();
 
   db.prepare(
@@ -230,7 +231,7 @@ function migrateLegacyFleetCopy(db: DatabaseSync) {
       highlights_ru = '["Бесшумный электропривод","Высокая посадка SUV","Задний салон Maybach"]',
       highlights_ka = '["სრულიად უხმო ელექტრო სვლა","მაღალი SUV პოზიცია","Maybach-ის უკანა სალონი"]'
     WHERE slug = 'mercedes-maybach-eqs-680-suv-2026'
-      AND description_en LIKE '%commanding%'`,
+      AND description_en = 'All-electric Maybach flagship SUV in black — commanding ride height, zero-emission cabin silence, and flagship chauffeur service.'`,
   ).run();
 }
 
