@@ -1,32 +1,44 @@
 :root {
-  /* Core Palette — WCAG 2.1 AA Verified */
-  --color-onyx: #0b0a09;
-  --color-onyx-elevated: #14120f;
-  --color-onyx-surface: #1d1a15;
-  --color-bone: #f5f1e8;
-  --color-bone-muted: #e9e2d4;
-  --color-gold: #c49b54;
-  --color-gold-light: #d4b06e;
-  --color-gold-dark: #9c7838;
-  --color-gold-on-light: #7a5b23; /* 5.45:1 contrast on #f5f1e8 */
+  /* Core Palette — Warm Near-Black + Tbilisi Limestone + Caucasus Cypress (WCAG AA/AAA) */
+  --color-ink: #11100e;
+  --color-ink-elevated: #191714;
+  --color-ink-surface: #221f1b;
+  --color-paper: #f5f2eb;
+  --color-paper-muted: #ebe6dc;
+
+  /* Single Muted Accent sampled from site photography (fleet-maybach.jpg, dest-tbilisi.jpg) */
+  --color-accent: #2c4a3e;        /* 8.71:1 on Paper, 8.71:1 with Paper text */
+  --color-accent-hover: #243e34;  /* 10.36:1 on Paper */
+  --color-accent-light: #8ea99a;  /* 7.51:1 on Ink, 7.06:1 on Ink Elevated */
+
+  /* Backward-compatible semantic aliases */
+  --color-onyx: var(--color-ink);
+  --color-onyx-elevated: var(--color-ink-elevated);
+  --color-onyx-surface: var(--color-ink-surface);
+  --color-bone: var(--color-paper);
+  --color-bone-muted: var(--color-paper-muted);
+  --color-gold: var(--color-accent-light);
+  --color-gold-light: #a5bfb0;
+  --color-gold-dark: var(--color-accent);
+  --color-gold-on-light: var(--color-accent);
 
   /* Text Contrast Tokens */
-  --color-ink-light: #f5f1e8; /* 17.8:1 on Obsidian */
-  --color-ink-secondary-dark: #ddd6c9; /* 13.7:1 on Obsidian */
-  --color-ink-muted-dark: #a69e92; /* 7.4:1 on Obsidian */
-  --color-ink-dim-dark: #948b7f; /* 5.5:1 on Obsidian, 5.2:1 on Atelier Slate */
-  --color-ink-dark: #0b0a09;
-  --color-ink-muted-light: #46413a; /* 9.0:1 on Limestone Bone */
+  --color-ink-light: #f5f2eb;          /* 17.01:1 on Ink */
+  --color-ink-secondary-dark: #ddd8ce; /* 13.39:1 on Ink */
+  --color-ink-muted-dark: #a6a096;     /* 7.33:1 on Ink */
+  --color-ink-dim-dark: #969086;       /* 5.65:1 on Ink Elevated */
+  --color-ink-dark: #11100e;           /* 17.01:1 on Paper */
+  --color-ink-muted-light: #4a4640;    /* 8.38:1 on Paper */
 
   /* Semantic Status */
-  --color-error: #c32222;
-  --color-error-text: #f59393;
+  --color-error: #b82b2b;
+  --color-error-text: #f59b9b;
 
-  /* Typography Pairing */
-  --font-display: var(--font-cormorant), var(--font-noto-serif-ge), Georgia, serif;
-  --font-body: var(--font-inter), var(--font-noto-sans-ge), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --tracking-display: -0.03em;
+  /* Typography — 2 Unified Families covering Latin, Cyrillic & Georgian (Mkhedruli) */
+  --font-display: var(--font-noto-serif), var(--font-noto-serif-ge), Georgia, serif;
+  --font-body: var(--font-noto-sans), var(--font-noto-sans-ge), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-noto-sans), var(--font-noto-sans-ge), system-ui, sans-serif;
+  --tracking-display: -0.025em;
 
   /* 8px Spacing Grid */
   --space-1: 0.5rem;   /* 8px */
@@ -40,12 +52,14 @@
 
   /* Borders & Geometry */
   --radius-none: 0px;
-  --border-hairline-dark: 1px solid rgba(245, 241, 232, 0.14);
-  --border-hairline-light: 1px solid rgba(11, 10, 9, 0.14);
-  --border-gold: 1px solid rgba(196, 155, 84, 0.45);
+  --radius-sm: 2px;
+  --border-hairline-dark: 1px solid rgba(245, 242, 235, 0.14);
+  --border-hairline-light: 1px solid rgba(17, 16, 14, 0.14);
+  --border-accent: 1px solid rgba(142, 169, 154, 0.4);
+  --border-gold: var(--border-accent);
 
-  /* Restrained Motion (150–250ms ease-out) */
+  /* Functional Motion (150–200ms ease-out) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 180ms;
-  --duration-base: 220ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
 }

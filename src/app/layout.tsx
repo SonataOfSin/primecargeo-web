@@ -1,52 +1,43 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Cormorant_Garamond,
-  Inter,
-  JetBrains_Mono,
+  Noto_Sans,
   Noto_Sans_Georgian,
+  Noto_Serif,
   Noto_Serif_Georgian,
 } from "next/font/google";
 import { SITE_CONFIG } from "@/lib/config";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-cormorant",
-});
-
-const inter = Inter({
-  subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-inter",
-});
-
-const jetbrainsMono = JetBrains_Mono({
+const notoSerif = Noto_Serif({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500", "600"],
   display: "swap",
-  variable: "--font-jetbrains",
-});
-
-const notoSansGeorgian = Noto_Sans_Georgian({
-  subsets: ["georgian", "latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-  variable: "--font-noto-sans-ge",
+  variable: "--font-noto-serif",
 });
 
 const notoSerifGeorgian = Noto_Serif_Georgian({
-  subsets: ["georgian", "latin"],
-  weight: ["400", "500", "600", "700"],
+  subsets: ["georgian"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-noto-serif-ge",
 });
 
+const notoSans = Noto_Sans({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-noto-sans",
+});
+
+const notoSansGeorgian = Noto_Sans_Georgian({
+  subsets: ["georgian"],
+  weight: ["400", "500", "600"],
+  display: "swap",
+  variable: "--font-noto-sans-ge",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#0D0C0A",
+  themeColor: "#11100E",
   width: "device-width",
   initialScale: 1,
 };
@@ -68,9 +59,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${cormorant.variable} ${inter.variable} ${jetbrainsMono.variable} ${notoSansGeorgian.variable} ${notoSerifGeorgian.variable}`}
+      className={`${notoSerif.variable} ${notoSerifGeorgian.variable} ${notoSans.variable} ${notoSansGeorgian.variable}`}
     >
-      <body className="bg-[var(--color-onyx)] text-[var(--color-ink-light)] antialiased">
+      <body className="bg-[var(--color-ink)] text-[var(--color-ink-light)] antialiased">
         {children}
       </body>
     </html>
