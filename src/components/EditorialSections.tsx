@@ -325,7 +325,6 @@ export function PricingSection({
   settings,
   onCurrencyChange,
   onReserveVehicle,
-  onRequestRouteQuote,
 }: {
   locale: Locale;
   dict: Dictionary;
@@ -335,18 +334,11 @@ export function PricingSection({
   settings: SiteSettings;
   onCurrencyChange: (c: CurrencyCode) => void;
   onReserveVehicle: (vehicle: FleetVehicle) => void;
-  onRequestRouteQuote: (from: string, to: string) => void;
+  onRequestRouteQuote?: (from: string, to: string) => void;
 }) {
   const localizedPaymentMethods = formatPaymentMethods(settings.payment_methods, locale);
   const getVehicleCategory = (v: FleetVehicle) =>
     locale === "ru" ? v.category_ru : locale === "ka" ? v.category_ka : v.category_en;
-
-  const formatFromFare = (gel: number, perDay?: boolean) => {
-    const money = formatMoney(gel, currency, rates);
-    const suffix = perDay ? ` ${dict.pricing.perDaySuffix}` : "";
-    if (locale === "ka") return `${money}-${dict.pricing.fromPrefix}${suffix}`;
-    return `${dict.pricing.fromPrefix} ${money}${suffix}`;
-  };
 
   const policyItems =
     locale === "ru"
@@ -407,37 +399,37 @@ export function PricingSection({
           ];
 
   return (
-    <section id="pricing" className="border-t border-white/10 bg-[var(--color-onyx)] py-20 text-[var(--color-ink-light)] sm:py-28">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+    <section id="pricing" className="border-t border-[#11100E]/12 bg-[var(--color-paper)] py-16 text-[var(--color-ink-dark)] sm:py-24">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+        <div className="mb-8 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
-            <h2 className="font-display text-4xl font-normal text-[var(--color-ink-light)] sm:text-6xl">
+            <h2 className="font-display text-3xl font-medium text-[var(--color-ink-dark)] sm:text-4xl">
               {dict.pricing.title}
             </h2>
-            <p className="mt-4 max-w-[60ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] sm:text-base">
+            <p className="mt-3 max-w-[58ch] text-sm leading-relaxed text-[var(--color-ink-muted-light)] sm:text-[15px]">
               {dict.pricing.lede}
             </p>
           </div>
 
-          <div className="flex flex-col items-start gap-2 lg:items-end">
-            <div translate="no" className="flex border border-white/15 bg-[var(--color-onyx-elevated)]" role="group" aria-label={dict.nav.currencyNote}>
+          <div className="flex flex-col items-start gap-1.5 lg:items-end">
+            <div translate="no" className="flex border border-[#11100E]/20 bg-white" role="group" aria-label={dict.nav.currencyNote}>
               {(["GEL", "USD", "EUR"] as CurrencyCode[]).map((code) => (
                 <button
                   key={code}
                   type="button"
                   aria-pressed={currency === code}
                   onClick={() => onCurrencyChange(code)}
-                  className={`font-mono-tabular min-h-[44px] px-4 py-2 text-xs font-medium transition-colors duration-200 ${
+                  className={`font-mono-tabular min-h-[44px] px-4 py-2 text-xs font-medium transition-colors duration-150 ${
                     currency === code
-                      ? "bg-[var(--color-gold)] text-[var(--color-onyx)]"
-                      : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
+                      ? "bg-[var(--color-accent)] text-[var(--color-paper)]"
+                      : "text-[var(--color-ink-muted-light)] hover:text-[var(--color-ink-dark)]"
                   }`}
                 >
                   {code}
                 </button>
               ))}
             </div>
-            <span className="text-xs text-[var(--color-ink-dim-dark)] sm:whitespace-nowrap">
+            <span className="text-xs text-[var(--color-ink-muted-light)]">
               {rates.isLive
                 ? `${dict.pricing.liveRatePrefix} (${rates.updatedAt})`
                 : dict.pricing.fallbackRateNote}
@@ -445,54 +437,50 @@ export function PricingSection({
           </div>
         </div>
 
-        {/* Confirmed tariff matrix */}
-        <div className="overflow-x-auto border border-white/15 bg-[var(--color-onyx-elevated)]">
-          <table className="w-full min-w-[780px] border-collapse text-left text-sm">
+        {/* Desktop tariff table (no repeated Book Now buttons) */}
+        <div className="hidden border border-[#11100E]/15 bg-white md:block">
+          <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-white/15 text-xs font-medium text-[var(--color-gold)]">
-                <th scope="col" className="px-5 py-4">{dict.pricing.columns.vehicle}</th>
-                <th scope="col" className="px-3.5 py-4">{dict.pricing.columns.guests}</th>
-                <th scope="col" className="px-3.5 py-4">{dict.pricing.columns.luggage}</th>
-                <th scope="col" className="px-4 py-4">{dict.pricing.columns.airport}</th>
-                <th scope="col" className="px-4 py-4">{dict.pricing.columns.hourly}</th>
-                <th scope="col" className="px-4 py-4">{dict.pricing.columns.fullDay}</th>
-                <th scope="col" className="px-4 py-4">{dict.pricing.columns.extraHour}</th>
-                <th scope="col" className="px-5 py-4 text-right">{dict.pricing.columns.action}</th>
+              <tr className="border-b border-[#11100E]/15 bg-[var(--color-paper-muted)] text-xs font-medium text-[var(--color-ink-muted-light)]">
+                <th scope="col" className="px-5 py-3.5">{dict.pricing.columns.vehicle}</th>
+                <th scope="col" className="px-3 py-3.5">{dict.pricing.columns.guests}</th>
+                <th scope="col" className="px-3 py-3.5">{dict.pricing.columns.luggage}</th>
+                <th scope="col" className="px-4 py-3.5">{dict.pricing.columns.airport}</th>
+                <th scope="col" className="px-4 py-3.5">{dict.pricing.columns.hourly}</th>
+                <th scope="col" className="px-4 py-3.5">{dict.pricing.columns.fullDay}</th>
+                <th scope="col" className="px-4 py-3.5">{dict.pricing.columns.extraHour}</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10">
+            <tbody className="divide-y divide-[#11100E]/10">
               {vehicles.map((v) => (
-                <tr key={v.id} className="transition-colors duration-200 hover:bg-white/[0.03]">
-                  <td className="px-5 py-5">
-                    <span className="block font-display text-xl text-[var(--color-ink-light)]">
-                      {v.year} {v.name}
-                    </span>
-                    <span className="mt-0.5 block text-xs text-[var(--color-ink-muted-dark)]">
-                      {getVehicleCategory(v)}
-                    </span>
-                  </td>
-                  <td className="font-mono-tabular px-3.5 py-5 text-[var(--color-ink-muted-dark)]">{v.passengers}</td>
-                  <td className="font-mono-tabular px-3.5 py-5 text-[var(--color-ink-muted-dark)]">{v.luggage}</td>
-                  <td className="font-mono-tabular px-4 py-5 font-medium text-[var(--color-gold)]">
-                    {formatMoney(v.airport_gel, currency, rates)}
-                  </td>
-                  <td className="font-mono-tabular px-4 py-5 text-[var(--color-ink-light)]">
-                    {formatMoney(v.hourly_gel, currency, rates)}
-                  </td>
-                  <td className="font-mono-tabular px-4 py-5 text-[var(--color-ink-light)]">
-                    {formatMoney(v.day_gel, currency, rates)}
-                  </td>
-                  <td className="font-mono-tabular px-4 py-5 text-[var(--color-ink-muted-dark)]">
-                    {formatMoney(v.extra_hour_gel, currency, rates)}
-                  </td>
-                  <td className="px-5 py-5 text-right">
+                <tr key={v.id} className="transition-colors duration-150 hover:bg-[var(--color-paper)]/60">
+                  <td className="px-5 py-4">
                     <button
                       type="button"
                       onClick={() => onReserveVehicle(v)}
-                      className="min-h-[40px] border border-[#C49B54]/55 px-4 py-2 text-xs font-medium text-[var(--color-gold)] transition-colors duration-200 hover:bg-[var(--color-gold)] hover:text-[var(--color-onyx)]"
+                      className="text-left hover:text-[var(--color-accent)]"
                     >
-                      {dict.nav.bookNow}
+                      <span className="block font-display text-lg font-medium text-[var(--color-ink-dark)]">
+                        {v.year} {v.name}
+                      </span>
+                      <span className="mt-0.5 block text-xs text-[var(--color-ink-muted-light)]">
+                        {getVehicleCategory(v)}
+                      </span>
                     </button>
+                  </td>
+                  <td className="font-mono-tabular px-3 py-4 text-[var(--color-ink-muted-light)]">{v.passengers}</td>
+                  <td className="font-mono-tabular px-3 py-4 text-[var(--color-ink-muted-light)]">{v.luggage}</td>
+                  <td className="font-mono-tabular px-4 py-4 font-semibold text-[var(--color-accent)]">
+                    {formatMoney(v.airport_gel, currency, rates)}
+                  </td>
+                  <td className="font-mono-tabular px-4 py-4 text-[var(--color-ink-dark)]">
+                    {formatMoney(v.hourly_gel, currency, rates)}
+                  </td>
+                  <td className="font-mono-tabular px-4 py-4 font-medium text-[var(--color-ink-dark)]">
+                    {formatMoney(v.day_gel, currency, rates)}
+                  </td>
+                  <td className="font-mono-tabular px-4 py-4 text-[var(--color-ink-muted-light)]">
+                    {formatMoney(v.extra_hour_gel, currency, rates)}
                   </td>
                 </tr>
               ))}
@@ -500,74 +488,74 @@ export function PricingSection({
           </table>
         </div>
 
-        {/* Tariff & overtime rules explainer */}
-        <div className="mt-4 grid gap-3 border border-white/10 bg-[var(--color-onyx-elevated)]/60 p-4 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)] md:grid-cols-2 md:gap-6 md:p-5">
-          {dict.pricing.tariffExplainer.map((line) => (
-            <p key={line} className="flex items-start gap-3">
-              <span className="mt-2 h-px w-3 shrink-0 bg-[var(--color-gold)]" aria-hidden="true" />
-              <span>{line}</span>
-            </p>
-          ))}
-        </div>
-
-        <p className="mt-3 text-xs text-[var(--color-ink-dim-dark)]">{dict.pricing.note}</p>
-
-        {/* Transparent Terms & Policy Strip */}
-        <div className="mt-8 grid border border-white/15 bg-[var(--color-onyx-elevated)] sm:grid-cols-2 lg:grid-cols-4">
-          {policyItems.map((item, idx) => (
-            <div
-              key={item.title}
-              className={`p-5 ${
-                idx < 3 ? "border-b border-white/10 lg:border-r lg:border-b-0" : ""
-              } ${idx === 1 ? "sm:border-b lg:border-b-0" : ""}`}
-            >
-              <p className="text-xs font-medium text-[var(--color-gold)]">
-                {item.title}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)]">{item.body}</p>
+        {/* Mobile 390px stacked tariff rows (zero horizontal scroll) */}
+        <div className="divide-y divide-[#11100E]/15 border border-[#11100E]/15 bg-white md:hidden">
+          {vehicles.map((v) => (
+            <div key={v.id} className="p-4">
+              <div className="flex items-baseline justify-between gap-2">
+                <div>
+                  <p className="font-display text-lg font-medium text-[var(--color-ink-dark)]">
+                    {v.year} {v.name}
+                  </p>
+                  <p className="font-mono-tabular text-xs text-[var(--color-ink-muted-light)]">
+                    {v.passengers} {dict.fleet.pax} · {v.luggage} {dict.fleet.bags}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onReserveVehicle(v)}
+                  className="inline-flex min-h-[44px] shrink-0 items-center text-xs font-medium text-[var(--color-accent)] underline underline-offset-4"
+                >
+                  {dict.fleet.requestVehicle}
+                </button>
+              </div>
+              <dl className="font-mono-tabular mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-[#11100E]/10 pt-3 text-xs">
+                <div className="flex justify-between gap-2">
+                  <dt className="text-[var(--color-ink-muted-light)]">{dict.pricing.columns.airport}</dt>
+                  <dd className="font-semibold text-[var(--color-accent)]">{formatMoney(v.airport_gel, currency, rates)}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-[var(--color-ink-muted-light)]">{dict.pricing.columns.hourly}</dt>
+                  <dd className="text-[var(--color-ink-dark)]">{formatMoney(v.hourly_gel, currency, rates)}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-[var(--color-ink-muted-light)]">{dict.pricing.columns.fullDay}</dt>
+                  <dd className="font-medium text-[var(--color-ink-dark)]">{formatMoney(v.day_gel, currency, rates)}</dd>
+                </div>
+                <div className="flex justify-between gap-2">
+                  <dt className="text-[var(--color-ink-muted-light)]">{dict.pricing.columns.extraHour}</dt>
+                  <dd className="text-[var(--color-ink-muted-light)]">{formatMoney(v.extra_hour_gel, currency, rates)}</dd>
+                </div>
+              </dl>
             </div>
           ))}
         </div>
 
-        {/* Intercity & multi-day cards with transparent starting rates */}
-        <div className="mt-12">
-          <h3 className="font-display text-2xl text-[var(--color-ink-light)] sm:text-3xl">
-            {dict.pricing.intercityTitle}
-          </h3>
-          <p className="mt-2 text-sm text-[var(--color-ink-muted-dark)]">{dict.pricing.intercitySubtitle}</p>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-            {dict.pricing.intercityRoutes.map((route) => (
-              <div
-                key={`${route.from}-${route.to}`}
-                className="flex flex-col justify-between border border-white/15 bg-[var(--color-onyx-elevated)] p-5"
-              >
-                <div>
-                  <p className="font-mono-tabular text-xs text-[var(--color-gold)]">
-                    {route.duration}
-                  </p>
-                  <p className="mt-2 font-display text-2xl text-[var(--color-ink-light)]">
-                    {route.from} → {route.to}
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-muted-dark)]">{route.note}</p>
-                </div>
-
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4">
-                  <span className="font-mono-tabular text-sm font-medium text-[var(--color-gold)]">
-                    {formatFromFare(route.fromGel, route.perDay)}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => onRequestRouteQuote(route.from, route.to)}
-                    className="min-h-[38px] border border-white/25 px-3 py-1.5 text-xs font-medium text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
-                  >
-                    {dict.pricing.requestQuote}
-                  </button>
-                </div>
-              </div>
+        {/* Single primary CTA + concise overtime rule beneath table */}
+        <div className="mt-6 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+          <div className="max-w-[65ch] space-y-1 text-xs leading-relaxed text-[var(--color-ink-muted-light)]">
+            {dict.pricing.tariffExplainer.map((line) => (
+              <p key={line}>{line}</p>
             ))}
+            <p>{dict.pricing.note}</p>
           </div>
+          <a
+            href="#book"
+            className="btn-primary inline-flex h-12 shrink-0 items-center justify-center px-7 text-sm font-medium"
+          >
+            {dict.nav.reserveRide}
+          </a>
         </div>
+
+        {/* Concise terms strip */}
+        <dl className="mt-10 grid gap-6 border-t border-[#11100E]/15 pt-8 sm:grid-cols-2 lg:grid-cols-4">
+          {policyItems.map((item) => (
+            <div key={item.title}>
+              <dt className="text-xs font-semibold text-[var(--color-accent)]">{item.title}</dt>
+              <dd className="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-muted-light)]">{item.body}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );
