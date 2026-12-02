@@ -143,7 +143,7 @@ export function Navbar({
                   key={loc}
                   href={`/${loc}`}
                   aria-current={locale === loc ? "page" : undefined}
-                  className={`font-mono-tabular inline-flex min-h-[44px] min-w-[36px] items-center justify-center px-2 text-xs font-medium uppercase ${
+                  className={`font-mono-tabular inline-flex min-h-[44px] min-w-[40px] items-center justify-center px-2 text-xs font-medium uppercase ${
                     locale === loc
                       ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
                       : "text-[var(--color-ink-muted-dark)]"

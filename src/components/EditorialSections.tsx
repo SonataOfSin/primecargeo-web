@@ -111,30 +111,30 @@ export function AirportSection({
             {dict.airport.rateCardSubtitle}
           </p>
 
-          <dl className="mt-5 divide-y divide-[#11100E]/12 border-t border-[#11100E]/12">
+          <ul className="mt-5 divide-y divide-[#11100E]/12 border-t border-[#11100E]/12">
             {dict.airport.airportsList.map((ap) => (
-              <div key={ap.code} className="py-4">
+              <li key={ap.code} className="py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <dt className="flex items-baseline gap-2.5">
+                  <div className="flex items-baseline gap-2.5">
                     <span className="font-mono-tabular text-xs font-semibold text-[var(--color-accent)]">
                       {ap.code}
                     </span>
                     <span className="font-display text-lg font-medium text-[var(--color-ink-dark)]">
                       {ap.name}
                     </span>
-                  </dt>
+                  </div>
                   <span className="font-mono-tabular text-xs text-[var(--color-ink-muted-light)]">
                     {ap.transferTime}
                   </span>
                 </div>
-                <dd className="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-muted-light)]">
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-muted-light)]">
                   {ap.pricingSummary
                     .replace("{min}", formatMoney(lowestAirportGel, currency, rates))
                     .replace("{max}", formatMoney(highestAirportGel, currency, rates))}
-                </dd>
-              </div>
+                </p>
+              </li>
             ))}
-          </dl>
+          </ul>
         </div>
       </div>
     </section>
