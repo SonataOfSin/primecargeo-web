@@ -160,13 +160,13 @@ export default async function RouteGuidePage({
           <div className="relative mx-auto max-w-[1100px] px-4 sm:px-8">
             <Link
               href={`/${locale}#destinations`}
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-[var(--color-gold)] hover:opacity-80"
+              className="inline-flex items-center gap-2 text-xs font-medium text-[var(--color-accent-light)] hover:opacity-80"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               {dict.privacy.backHome}
             </Link>
 
-            <p className="mt-8 text-[11px] font-medium uppercase tracking-[0.26em] text-[var(--color-gold)]">
+            <p className="mt-8 text-xs font-medium text-[var(--color-accent-light)]">
               {copy.eyebrow}
             </p>
             <h1 className="mt-3 max-w-3xl font-display text-4xl leading-[1.08] font-normal sm:text-6xl">
@@ -182,7 +182,7 @@ export default async function RouteGuidePage({
                   key={fact.label}
                   className={`p-5 ${idx < 2 ? "border-b border-white/10 sm:border-r sm:border-b-0" : ""}`}
                 >
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-gold)]">{fact.label}</p>
+                  <p className="text-xs font-medium text-[var(--color-accent-light)]">{fact.label}</p>
                   <p className="mt-1.5 text-sm text-[var(--color-ink-light)]">{fact.value}</p>
                 </div>
               ))}
@@ -246,7 +246,7 @@ export default async function RouteGuidePage({
             <div className="flex flex-wrap gap-4 pt-2">
               <Link
                 href={`/${locale}#book`}
-                className="btn-gold inline-flex h-12 items-center px-8 text-xs font-semibold uppercase tracking-[0.18em]"
+                className="btn-primary inline-flex h-12 items-center px-8 text-sm font-medium"
               >
                 {copy.ctaLabel}
               </Link>
@@ -254,9 +254,9 @@ export default async function RouteGuidePage({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 border border-white/25 px-6 text-xs font-medium uppercase tracking-[0.16em] text-[var(--color-ink-light)] transition-colors hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                className="inline-flex h-12 items-center gap-2 border border-white/25 px-6 text-sm font-medium text-[var(--color-ink-light)] transition-colors hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)]"
               >
-                <MessageCircle className="h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4 text-[var(--color-accent-light)]" aria-hidden="true" />
                 WhatsApp
               </a>
             </div>
@@ -264,7 +264,7 @@ export default async function RouteGuidePage({
 
           <aside className="lg:col-span-5">
             <div className="sticky top-8 border border-white/15 bg-[var(--color-onyx-elevated)] p-6 sm:p-8">
-              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[var(--color-gold)]">
+              <p className="text-xs font-medium text-[var(--color-accent-light)]">
                 {dict.pricing.eyebrow}
               </p>
               <div className="mt-5 divide-y divide-white/10 border-t border-white/10">
@@ -314,7 +314,7 @@ export default async function RouteGuidePage({
                     className="group flex flex-col justify-between border border-white/15 bg-[var(--color-onyx)] p-6 transition-colors hover:border-[var(--color-gold)]"
                   >
                     <div>
-                      <p className="text-[10px] uppercase tracking-[0.2em] text-[var(--color-gold)]">
+                      <p className="text-xs font-medium text-[var(--color-accent-light)]">
                         {relCopy.eyebrow}
                       </p>
                       <h3 className="mt-2 font-display text-xl text-[var(--color-ink-light)] group-hover:text-[var(--color-gold)]">

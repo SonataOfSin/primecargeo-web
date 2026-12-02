@@ -44,8 +44,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         ],
         sections: [
           {
-            heading: "TBS arrivals logistics, live flight tracking & meet-and-greet",
-            body: "International arrivals into Tbilisi International Airport (TBS) frequently land between 01:00 and 05:30 AM from Gulf, European, and Central Asian hubs. Instead of negotiating unmetered terminal taxis after passport control, your PrimeCarGeo chauffeur tracks your tail number live and positions inside the arrivals hall 15 minutes before touchdown. You receive the chauffeur's name, mobile number, and vehicle license plate via WhatsApp before boarding. Once your flight touches down, 60 minutes of complimentary waiting time starts automatically—giving you unhurried clearance through immigration, baggage claim, and currency exchange.",
+            heading: "TBS arrivals logistics, live flight tracking, and meet-and-greet",
+            body: "International arrivals into Tbilisi International Airport (TBS) frequently land between 01:00 and 05:30 AM from Gulf, European, and Central Asian hubs. Instead of negotiating unmetered terminal taxis after passport control, your PrimeCarGeo chauffeur tracks your flight number live and waits inside the arrivals hall 15 minutes before touchdown. You receive the driver's name, mobile number, and vehicle license plate via WhatsApp before boarding. Once your flight lands, 60 minutes of complimentary waiting time starts automatically, giving you time through immigration, baggage claim, and currency exchange.",
           },
           {
             heading: "Transparent fixed fares across every Tbilisi neighborhood",
@@ -56,8 +56,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
             body: "Many guests land at TBS and head directly into the mountains or wine country without checking into a Tbilisi hotel first. Because Tbilisi Airport sits on the eastern edge of the capital along the Kakheti highway, onward transfers to Sighnaghi (1 hr 30 min) or Telavi (1 hr 45 min) bypass city traffic completely. Direct departures from TBS to Gudauri (2 hr 15 min), Stepantsminda/Kazbegi (3 hr), or Borjomi (2 hr 15 min) are also available 24/7 with chilled bottled water, onboard Wi-Fi, and child seats pre-installed on request.",
           },
           {
-            heading: "Return departures to TBS & multi-car diplomatic arrivals",
-            body: "For departures to TBS, your chauffeur arrives 10 minutes early at your hotel lobby or private residence and monitors Kakheti Highway and Baratashvili Bridge traffic before pickup. Embassies, corporate travel desks, and family groups of 8 to 14 passengers can reserve both our 2026 and 2025 black V-Class units together or pair a Maybach S-Class with a V-Class luggage van for seamless diplomatic protocol.",
+            heading: "Return departures to TBS and multi-car diplomatic arrivals",
+            body: "For departures to TBS, your driver arrives 10 minutes early at your hotel lobby or residence and checks Kakheti Highway traffic before pickup. Embassies, corporate travel desks, and groups of 8 to 14 passengers can reserve our 2026 and 2025 black V-Class vans together or pair a Maybach S-Class with a V-Class luggage van.",
           },
         ],
         itineraryHeading: "TBS Arrival & Transfer Timeline",
@@ -240,8 +240,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
             body: "Arriving on an early morning flight into TBS and heading straight to Gudauri ski slopes or Rooms Hotel Kazbegi? Your chauffeur meets you inside TBS arrivals, loads luggage and ski gear, and takes the Tbilisi bypass directly onto the Georgian Military Highway—saving up to 45 minutes compared to crossing central Tbilisi.",
           },
           {
-            heading: "One-way drop-offs & multi-day mountain charters",
-            body: "If you are staying overnight at Rooms Hotel Kazbegi, Quadrum Gudauri, or Marco Polo, ask for a one-way resort transfer or a 2-day dedicated chauffeur package. We confirm total pricing—including chauffeur overnight if retained—in writing prior to pickup.",
+            heading: "One-way drop-offs and multi-day mountain charters",
+            body: "If you are staying overnight at Rooms Hotel Kazbegi, Quadrum Gudauri, or Marco Polo, ask for a one-way resort transfer or a 2-day dedicated chauffeur package. We confirm the full price in writing before pickup, including driver overnight costs when retained.",
           },
         ],
         itineraryHeading: "Recommended Georgian Military Highway Stops",
@@ -404,7 +404,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         imageAlt: "Alazani Valley vineyards in Kakheti wine region viewed along a private Mercedes-Benz wine tour route",
         eyebrow: "Kakheti · Georgian Wine Country",
         title: "Private Kakheti wine tour chauffeur — nobody in your party drives.",
-        lede: "Enjoy unhurried tastings across Sighnaghi, Tsinandali, Telavi, and Kvareli while your dedicated Mercedes-Benz chauffeur manages cellar timing, scenic Gombori Pass roads, and your safe return to Tbilisi.",
+        lede: "Visit Sighnaghi, Tsinandali, Telavi, and Kvareli wineries while your dedicated Mercedes-Benz driver manages cellar timing, Gombori Pass roads, and your return to Tbilisi.",
         facts: [
           { label: "Distance & drive time", value: "100–145 km · 1.5–2.5 h from Tbilisi" },
           { label: "Full-day charter (up to 9 h)", value: "1,350 ₾ V-Class · 1,500 ₾ S-Class · 2,500 ₾ Maybach" },
@@ -413,15 +413,15 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         sections: [
           {
             heading: "One simple wine-day rule: zero designated driver compromises",
-            body: "Georgian hospitality around qvevri amphora tastings and long supra lunches means someone in a self-drive rental always misses out. With a dedicated PrimeCarGeo chauffeur waiting quietly outside each winery courtyard, every guest in your group enjoys the full pairing—from amber Rkatsiteli skin-contact wines to aged Saperavi and chacha—while your climate-controlled Mercedes-Benz handles the mountain bends back to Tbilisi.",
+            body: "Georgian qvevri amphora tastings and long supra lunches mean someone in a rental car always has to stay dry. With a PrimeCarGeo driver waiting outside each winery courtyard, every guest in your group can join the full tasting while the Mercedes-Benz handles the mountain bends back to Tbilisi.",
           },
           {
-            heading: "Gombori Pass vs. Sighnaghi Ridge — smart loop routing",
-            body: "The classic Kakheti day forms a natural scenic loop rather than an out-and-back backtrack. Your chauffeur can ascend the forested Gombori Pass (1,620 m) in the morning toward Telavi and Tsinandali Estate, lunch at a cellar overlooking the Alazani Valley and the snow-capped Greater Caucasus wall, and return via Sighnaghi's hilltop fortified town and the smooth Kakheti highway—minimizing driving fatigue.",
+            heading: "Gombori Pass and Sighnaghi loop routing",
+            body: "A Kakheti day works cleanly as a loop rather than an out-and-back drive. Your driver climbs forested Gombori Pass (1,620 m) in the morning toward Telavi and Tsinandali Estate, waits during lunch overlooking the Alazani Valley, and returns via Sighnaghi and the Kakheti highway.",
           },
           {
-            heading: "Tailored for heritage chateaus, boutique qvevri cellars & weddings",
-            body: "Whether you have pre-booked tastings at Tsinandali Estate (Radisson Collection), Chateau Mere, Vazisubani Estate, Shumi, Twins Wine Cellar, or Khareba Tunnel in Kvareli—or want our dispatch to connect you with a small family marani—your chauffeur coordinates directly with winery hosts on arrival timing. Our Maybach S-Class and twin V-Class units are also popular for private vineyard celebrations and executive offsites.",
+            heading: "Wine estates, family qvevri cellars, and weddings",
+            body: "Whether you have booked tastings at Tsinandali Estate (Radisson Collection), Chateau Mere, Vazisubani Estate, Shumi, Twins Wine Cellar, or Khareba Tunnel in Kvareli, or want a small family marani, your driver coordinates arrival times directly with the host. Our Maybach S-Class and twin V-Class vans are also booked for vineyard weddings and company offsites.",
           },
           {
             heading: "Fixed full-day pricing & wine case luggage capacity",
@@ -472,7 +472,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         sections: [
           {
             heading: "Главное правило винного дня — никто не остаётся за рулём",
-            body: "Кахетинские дегустации в квеври-марани и долгие обеды в Алазанской долине теряют смысл, если кто-то из компании вынужден ограничивать себя из-за вождения. С водителем PrimeCarGeo каждый гость свободно участвует в дегустации, а автомобиль класса люкс спокойно ожидает вас у входа каждой винодельни.",
+            body: "Кахетинские дегустации в квеври-марани и долгие обеды в Алазанской долине теряют смысл, если кто-то из компании вынужден ограничивать себя из-за вождения. С водителем PrimeCarGeo каждый гость свободно участвует в дегустации, а автомобиль Mercedes-Benz ожидает вас у входа каждой винодельни.",
           },
           {
             heading: "Умный кольцевой маршрут через Гомборский перевал и Сигнахи",
@@ -538,8 +538,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
             body: "ერთი და იმავე გზის ორჯერ გავლის ნაცვლად, დილით შეგიძლიათ გაემგზავროთ თელავსა და წინანდალში გომბორის ტყიანი უღელტეხილით (1,620 მ), ისადილოთ ალაზნის ველისა და კავკასიონის პანორამაზე და დაბრუნდეთ სიღნაღის ისტორიული გალავნისა და კახეთის გზატკეცილის გავლით — ეს ამცირებს მგზავრობის დაღლილობას და მაქსიმალურად იყენებს დღის შუქს.",
           },
           {
-            heading: "პრესტიჟული შატოები და საოჯახო ქვევრის მარნები",
-            body: "ვემსახურებით წინანდლის მამულს (Radisson Collection), შატო მერეს, ვაზისუბნის მამულს, შუმის, ხარებას გვირაბსა და ბუტიკურ საოჯახო მარნებს. მძღოლი წინასწარ უკავშირდება მარნის მასპინძლებს ჩასვლის დროზე შესათანხმებლად. საჭიროების შემთხვევაში შესაძლებელია Maybach S-Class-ის ან ორი შავი V-Class-ის დაჯავშნა ქორწილებისა და კორპორაციული გასვლებისთვის.",
+            heading: "ღვინის მამულები და საოჯახო ქვევრის მარნები",
+            body: "ვემსახურებით წინანდლის მამულს (Radisson Collection), შატო მერეს, ვაზისუბნის მამულს, შუმის, ხარებას გვირაბსა და საოჯახო მარნებს. მძღოლი წინასწარ უკავშირდება მარნის მასპინძლებს ჩასვლის დროზე შესათანხმებლად. საჭიროების შემთხვევაში შესაძლებელია Maybach S-Class-ის ან ორი შავი V-Class-ის დაჯავშნა ქორწილებისა და კორპორაციული გასვლებისთვის.",
           },
           {
             heading: "ფიქსირებული ტარიფი და ადგილი ღვინის ყუთებისთვის",
@@ -596,16 +596,16 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         ],
         sections: [
           {
-            heading: "Easy full-day spa & park excursion within 9 hours",
-            body: "At just 2 hours each way along the smooth E60 East–West Expressway and Mtkvari gorge, Borjomi is one of Georgia's most relaxing day trips from Tbilisi. Within a single 9-hour Full Day charter (1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach), you enjoy 4–5 unhurried hours on the ground to walk Borjomi Central Park, taste warm natural mineral water at the source, ride the plateau cable car, and dine in Likani before returning to Tbilisi for dinner.",
+            heading: "Full-day spa and park excursion within 9 hours",
+            body: "At 2 hours each way along the E60 Expressway and Mtkvari gorge, Borjomi fits well as a day trip from Tbilisi. Within a single 9-hour Full Day charter (1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach), you get 4–5 hours on the ground to walk Borjomi Central Park, taste warm mineral water at the spring, ride the cable car, and dine in Likani before heading back.",
           },
           {
-            heading: "Bakuriani winter ski transfers & family luggage capacity",
-            body: "Families visiting Bakuriani (1,700 m elevation) often travel with strollers, winter coats, suitcases, and ski gear. Rather than booking two separate taxis, our 2026 and 2025 Mercedes-Benz V-Class vans seat up to 7 guests with 7 large suitcases and heated leather comfort up the forested switchbacks from Borjomi to Bakuriani. Winter tires and snow chains are standard across the winter season.",
+            heading: "Bakuriani winter ski transfers and family luggage capacity",
+            body: "Families visiting Bakuriani (1,700 m elevation) often travel with strollers, winter coats, suitcases, and ski gear. Instead of two taxis, our 2026 and 2025 Mercedes-Benz V-Class vans seat up to 7 guests with 7 large suitcases up the switchbacks from Borjomi to Bakuriani. Winter tires and snow chains are carried across the winter season.",
           },
           {
-            heading: "Optional heritage stops: Uplistsikhe Cave Town & Gori",
-            body: "The route west from Tbilisi passes within 15 minutes of Mtskheta (Georgia's ancient capital) and Gori / Uplistsikhe rock-hewn cave city. Many private tour guests pause for 75 minutes at Uplistsikhe on the morning outbound leg, lunch by the river in Borjomi, and stroll the Romanov Park in Likani before returning smoothly along the highway.",
+            heading: "Optional heritage stops: Uplistsikhe Cave Town and Gori",
+            body: "The route west from Tbilisi passes within 15 minutes of Mtskheta and Uplistsikhe rock-hewn cave city. Guests often stop for 75 minutes at Uplistsikhe on the morning outbound leg, have lunch by the river in Borjomi, and walk Romanov Park in Likani before returning along the highway.",
           },
           {
             heading: "Resort hotel drop-offs & multi-day Vardzia extensions",
@@ -705,7 +705,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
           "კერძო Mercedes-Benz ტრანსფერი თბილისიდან ბორჯომის კურორტებსა და ბაკურიანში. 7-ადგილიანი V-Class საოჯახო ბარგით და თხილამურებით 1,350 ₾-დან.",
         imageAlt: "ბორჯომის წიწვოვანი ხეობა და საკურორტო ზონა სამცხე-ჯავახეთში",
         eyebrow: "სამცხე-ჯავახეთი · მინერალური წყლები და ბაკურიანი",
-        title: "თბილისი — ბორჯომი და ბაკურიანი პრემიუმ Mercedes-Benz მძღოლით.",
+        title: "თბილისი — ბორჯომი და ბაკურიანი კერძო Mercedes-Benz მძღოლით.",
         lede: "კომფორტული კერძო მგზავრობა თბილისიდან ან TBS აეროპორტიდან ბორჯომის ცენტრალურ პარკში, ლიკანის სპა-სასტუმროებსა და ბაკურიანში — სურვილისამებრ უფლისციხის მონახულებით.",
         facts: [
           { label: "მანძილი და დრო", value: "160 კმ ბორჯომი (2 სთ) · 185 კმ ბაკურიანი (2.5 სთ)" },
@@ -772,7 +772,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         imageAlt: "Batumi Black Sea coastline and evening promenade at sunset on a private cross-country transfer",
         eyebrow: "Black Sea & Cross-Country Georgia",
         title: "Tbilisi to Batumi & multi-day private chauffeur tours across Georgia.",
-        lede: "Seamless East-to-West cross-country travel connecting Tbilisi, Kutaisi, Batumi, and Svaneti with one dedicated black Mercedes-Benz and experienced chauffeur from start to finish.",
+        lede: "Direct East-to-West cross-country travel connecting Tbilisi, Kutaisi, Batumi, and Svaneti with one dedicated black Mercedes-Benz and experienced chauffeur from start to finish.",
         facts: [
           { label: "Tbilisi → Batumi", value: "375 km · ≈ 5 hours via Rikoti Expressway" },
           { label: "Starting tariff", value: "From 1,500 ₾ one-way (V-Class) · From 1,350 ₾/day multi-day" },
@@ -784,8 +784,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
             body: "Flying Tbilisi–Batumi involves airport transfers at both ends, baggage weight caps, and weather cancellations. With a PrimeCarGeo private Mercedes-Benz chauffeur, you step out of your Tbilisi hotel or TBS Airport at your chosen hour, travel smoothly along the upgraded E60 Expressway and new Rikoti Pass tunnel corridor, and arrive directly at your Black Sea residence, Paragraph Resort & Spa Shekvetili, or Hilton/Radisson Batumi in roughly 5 hours door-to-door.",
           },
           {
-            heading: "Scenic dining & sightseeing stops between East and West Georgia",
-            body: "Because the car is exclusively yours, cross-country transfers double as effortless sightseeing days. Pause for Imeretian lunch in Kutaisi, visit Gelati Monastery or Prometheus Cave, stop at Borjomi Central Park, or enjoy coffee overlooking the Black Sea coast in Ureki and Shekvetili without juggling luggage at train stations.",
+            heading: "Dining and sightseeing stops between East and West Georgia",
+            body: "Because the car stays with your party, cross-country transfers can include flexible sightseeing stops. Stop for an Imeretian lunch in Kutaisi, visit Gelati Monastery or Prometheus Cave, walk Borjomi Central Park, or pause on the coast in Shekvetili without moving luggage between train stations.",
           },
           {
             heading: "Multi-day dedicated chauffeur logistics (3 to 10 days)",
@@ -953,7 +953,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Corporate & Diplomatic Chauffeur Tbilisi | PrimeCarGeo",
         metaDescription:
           "Executive black Mercedes-Benz chauffeur service in Tbilisi for embassies, delegations, and corporate accounts with monthly GEL, USD, EUR billing.",
-        imageAlt: "Obsidian black Mercedes-Benz S-Class executive sedan staged for corporate and diplomatic transport in Tbilisi",
+        imageAlt: "Black Mercedes-Benz S-Class executive sedan staged for corporate and diplomatic transport in Tbilisi",
         eyebrow: "Executive & Diplomatic Mobility",
         title: "Corporate & diplomatic Mercedes-Benz chauffeur service in Tbilisi.",
         lede: "Built for executive assistants, embassies, international institutions, and 5-star hotel concierges — with priority dispatch, uniform all-black 2025–2026 vehicles, and consolidated monthly invoicing in GEL, USD, or EUR.",
@@ -964,20 +964,20 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         ],
         sections: [
           {
-            heading: "Designed for executive assistants, embassies & visiting delegations",
-            body: "When managing schedules for C-suite executives, diplomatic envoys, or visiting board directors in Tbilisi, certainty matters more than an app timer. Use our 'Booking on behalf of a guest' option or message your assigned PrimeCarGeo coordinator directly. We share the chauffeur's full name, direct mobile line, and license plate hours in advance, send proactive wheels-down and pickup confirmations, and maintain strict cabin discretion under NDA standards.",
+            heading: "Built for executive assistants, embassies, and visiting delegations",
+            body: "When managing schedules for executives, diplomatic envoys, or visiting board directors in Tbilisi, you need confirmation on time rather than guessing wait times. Use our 'Booking on behalf of a guest' option or message your assigned PrimeCarGeo coordinator directly. We share the driver's name, direct mobile number, and license plate hours in advance and send landing and pickup updates directly to the assistant.",
           },
           {
             heading: "Diplomatic protocol, forum roadshows & multi-car standby",
             body: "Whether coordinating a single principal in a Mercedes-Maybach S-Class or moving a 14-person delegation across synchronized 2026 and 2025 Mercedes-Benz V-Class vans, our dispatch tracks shifting government, ministry, and hotel meeting schedules in real time. Vehicles wait on standby along Rustaveli Avenue, Sololaki, Vake, or Tbilisi Hills without forcing executives to wait on curbs.",
           },
           {
-            heading: "Five-star hotel concierge & VIP event partnerships",
-            body: "We partner seamlessly with concierge desks at Paragraph Freedom Square, Biltmore Tbilisi, Stamba, Rooms, Tbilisi Marriott, and Radisson Blu Iveria. Concierges receive priority vehicle allocation for late-night TBS VIP arrivals, private Kakheti winery hosting, and embassy receptions—with transparent fixed tariffs and zero unexpected surge pricing during major Tbilisi conferences.",
+            heading: "Five-star hotel concierge and VIP event partnerships",
+            body: "We work directly with concierge desks at Paragraph Freedom Square, Biltmore Tbilisi, Stamba, Rooms, Tbilisi Marriott, and Radisson Blu Iveria. Concierges get priority vehicle allocation for late-night TBS arrivals, Kakheti winery visits, and embassy receptions at fixed tariffs without conference surge pricing.",
           },
           {
-            heading: "Consolidated invoicing, VAT documentation & fixed hourly rates",
-            body: "Corporate account holders enjoy monthly consolidated invoicing in GEL, USD, or EUR with itemized trip logs, flight numbers, and passenger references. Standard corporate disposal starts at 200 ₾/h (3-hour minimum) for S-Class and V-Class or 300 ₾/h for Maybach S-Class and Maybach EQS 680 SUV, with dedicated account terms tailored to monthly ride volume.",
+            heading: "Consolidated invoicing, VAT documentation, and fixed hourly rates",
+            body: "Corporate account holders receive monthly consolidated invoices in GEL, USD, or EUR with itemized trip logs, flight numbers, and passenger references. Standard hourly disposal starts at 200 ₾/h (3-hour minimum) for S-Class and V-Class or 300 ₾/h for Maybach S-Class and Maybach EQS 680 SUV, with account terms matched to monthly ride volume.",
           },
         ],
         itineraryHeading: "Corporate Dispatch & Protocol Workflow",
