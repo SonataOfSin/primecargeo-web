@@ -53,7 +53,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
           },
           {
             heading: "Direct onward regional transfers straight from TBS terminal",
-            body: "Many guests land at TBS and head directly into the mountains or wine country without checking into a Tbilisi hotel first. Because Tbilisi Airport sits on the eastern edge of the capital along the Kakheti highway, onward transfers to Sighnaghi (1 hr 30 min) or Telavi (1 hr 45 min) bypass city traffic completely. Direct departures from TBS to Gudauri (2 hr 15 min), Stepantsminda/Kazbegi (3 hr), or Borjomi (2 hr 15 min) are also available 24/7 with chilled bottled water, onboard Wi-Fi, and child seats pre-installed on request.",
+            body: "Many guests land at TBS and head directly into the mountains or wine country without checking into a Tbilisi hotel first. Because Tbilisi Airport sits on the eastern edge of the capital along the Kakheti highway, onward transfers to Sighnaghi (1 hr 30 min) or Telavi (1 hr 45 min) bypass city traffic completely. Direct departures from TBS to Gudauri (2 hr 15 min), Stepantsminda/Kazbegi (3 hr), or Borjomi (2 hr 15 min) are also available 24/7 with bottled water, Wi-Fi, and child seats pre-installed on request.",
           },
           {
             heading: "Return departures to TBS and multi-car diplomatic arrivals",
@@ -79,7 +79,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
           },
           {
             q: "How much luggage fits in the V-Class vs. S-Class from TBS?",
-            a: "The Mercedes-Benz S-Class and Maybach S-Class comfortably hold up to 3 passengers with 3 standard suitcases. Our long-wheelbase V-Class units hold up to 7 passengers and 7 large suitcases—or 5–6 passengers with ski bags.",
+            a: "The Mercedes-Benz S-Class and Maybach S-Class comfortably hold up to 3 passengers with 3 standard suitcases. Our long-wheelbase V-Class units hold up to 7 passengers and 7 large suitcases, or 5–6 passengers with ski bags.",
           },
           {
             q: "Can we pay the driver in USD, EUR, or by corporate invoice?",
@@ -237,7 +237,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
           },
           {
             heading: "Direct TBS Airport to Gudauri & Kazbegi transfers",
-            body: "Arriving on an early morning flight into TBS and heading straight to Gudauri ski slopes or Rooms Hotel Kazbegi? Your chauffeur meets you inside TBS arrivals, loads luggage and ski gear, and takes the Tbilisi bypass directly onto the Georgian Military Highway—saving up to 45 minutes compared to crossing central Tbilisi.",
+            body: "Arriving on an early morning flight into TBS and heading straight to Gudauri ski slopes or Rooms Hotel Kazbegi? Your chauffeur meets you inside TBS arrivals, loads luggage and ski gear, and takes the Tbilisi bypass onto the Georgian Military Highway, saving up to 45 minutes compared to crossing central Tbilisi.",
           },
           {
             heading: "One-way drop-offs and multi-day mountain charters",
@@ -439,7 +439,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         faqs: [
           {
             q: "Does the chauffeur rate include winery tasting fees or lunch?",
-            a: "No—our tariff covers the private Mercedes-Benz, professional chauffeur, fuel, and 9 hours of disposal. You choose and pay wineries directly so you have complete freedom over tastings and restaurants.",
+            a: "No. Our tariff covers the private Mercedes-Benz, driver, fuel, and 9 hours of disposal. You choose and pay wineries directly with no markups.",
           },
           {
             q: "Can we visit 3 wineries in one day from Tbilisi?",
@@ -635,7 +635,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
           },
           {
             q: "What is included in a one-way resort transfer to Borjomi or Bakuriani?",
-            a: "Private Mercedes-Benz vehicle, English/Russian/Georgian-speaking chauffeur, fuel, highway tolls, bottled water, and door-to-door luggage service—confirmed in writing before departure.",
+            a: "Private Mercedes-Benz vehicle, English/Russian/Georgian-speaking driver, fuel, highway tolls, bottled water, and luggage service, all confirmed in writing before departure.",
           },
         ],
         ctaLabel: "Reserve Borjomi / Bakuriani Route",

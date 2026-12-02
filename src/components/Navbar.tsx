@@ -11,13 +11,22 @@ interface NavbarProps {
   locale: Locale;
   navLabels: Dictionary["nav"];
   announcement?: string;
+  localeHrefPrefix?: string;
 }
 
 const CURRENCIES: CurrencyCode[] = ["GEL", "USD", "EUR"];
 
-export function Navbar({ locale, navLabels, announcement }: NavbarProps) {
+export function Navbar({
+  locale,
+  navLabels,
+  announcement,
+  localeHrefPrefix = "",
+}: NavbarProps) {
   const { currency, setCurrency } = useSiteState();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const logoHref = localeHrefPrefix ? `/${locale}` : "#top";
+  const bookHref = localeHrefPrefix ? `/${locale}#book` : "#book";
 
   const skipText =
     locale === "ru"
@@ -48,8 +57,9 @@ export function Navbar({ locale, navLabels, announcement }: NavbarProps) {
         )}
 
         <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-8">
-          <a
-            href="#top"
+          <Link
+            href={logoHref}
+            prefetch={false}
             translate="no"
             className="flex min-h-[44px] shrink-0 items-center"
             aria-label="PrimeCarGeo — Home"
@@ -57,7 +67,7 @@ export function Navbar({ locale, navLabels, announcement }: NavbarProps) {
             <span className="font-display text-xl font-medium tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-2xl">
               PrimeCar<span className="text-[var(--color-accent-light)]">Geo</span>
             </span>
-          </a>
+          </Link>
 
           <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary navigation">
             {links.map((item) => (
@@ -85,7 +95,7 @@ export function Navbar({ locale, navLabels, announcement }: NavbarProps) {
                   type="button"
                   aria-pressed={currency === code}
                   onClick={() => setCurrency(code)}
-                  className={`font-mono-tabular min-h-[36px] px-2.5 text-xs font-medium transition-colors duration-150 ${
+                  className={`font-mono-tabular min-h-[44px] min-w-[44px] px-2.5 text-xs font-medium transition-colors duration-150 ${
                     currency === code
                       ? "bg-[var(--color-accent)] text-[var(--color-paper)]"
                       : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
@@ -105,10 +115,10 @@ export function Navbar({ locale, navLabels, announcement }: NavbarProps) {
               {LOCALES.map((loc) => (
                 <Link
                   key={loc}
-                  href={`/${loc}`}
+                  href={`/${loc}${localeHrefPrefix}`}
                   prefetch={false}
                   aria-current={locale === loc ? "page" : undefined}
-                  className={`font-mono-tabular inline-flex min-h-[36px] items-center px-2.5 text-xs font-medium uppercase transition-colors duration-150 ${
+                  className={`font-mono-tabular inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2.5 text-xs font-medium uppercase transition-colors duration-150 ${
                     locale === loc
                       ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
                       : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
@@ -119,15 +129,39 @@ export function Navbar({ locale, navLabels, announcement }: NavbarProps) {
               ))}
             </div>
 
-            <a
-              href="#book"
-              className="btn-primary inline-flex min-h-[40px] items-center px-4 text-sm font-medium whitespace-nowrap"
+            <Link
+              href={bookHref}
+              prefetch={false}
+              className="btn-primary inline-flex min-h-[44px] items-center px-4 text-sm font-medium whitespace-nowrap"
             >
               {navLabels.bookNow}
-            </a>
+            </Link>
           </div>
 
           <div className="flex items-center gap-2 lg:hidden">
+            <div
+              translate="no"
+              className="hidden items-center border border-white/15 bg-[var(--color-ink-elevated)] md:flex"
+              role="group"
+              aria-label={navLabels.currencyNote}
+            >
+              {CURRENCIES.map((code) => (
+                <button
+                  key={code}
+                  type="button"
+                  aria-pressed={currency === code}
+                  onClick={() => setCurrency(code)}
+                  className={`font-mono-tabular min-h-[44px] min-w-[44px] px-2.5 text-xs font-medium transition-colors duration-150 ${
+                    currency === code
+                      ? "bg-[var(--color-accent)] text-[var(--color-paper)]"
+                      : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
+                  }`}
+                >
+                  {code}
+                </button>
+              ))}
+            </div>
+
             <div
               translate="no"
               className="flex items-center border border-white/15"
@@ -137,10 +171,10 @@ export function Navbar({ locale, navLabels, announcement }: NavbarProps) {
               {LOCALES.map((loc) => (
                 <Link
                   key={loc}
-                  href={`/${loc}`}
+                  href={`/${loc}${localeHrefPrefix}`}
                   prefetch={false}
                   aria-current={locale === loc ? "page" : undefined}
-                  className={`font-mono-tabular inline-flex min-h-[44px] min-w-[40px] items-center justify-center px-2 text-xs font-medium uppercase ${
+                  className={`font-mono-tabular inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-xs font-medium uppercase ${
                     locale === loc
                       ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
                       : "text-[var(--color-ink-muted-dark)]"
@@ -208,13 +242,14 @@ export function Navbar({ locale, navLabels, announcement }: NavbarProps) {
               </div>
             </div>
 
-            <a
-              href="#book"
+            <Link
+              href={bookHref}
+              prefetch={false}
               onClick={() => setMobileOpen(false)}
               className="btn-primary mt-5 flex h-12 w-full items-center justify-center text-sm font-medium"
             >
               {navLabels.reserveRide}
-            </a>
+            </Link>
           </div>
         )}
       </header>

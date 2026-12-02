@@ -111,3 +111,17 @@ Please proof these newly rewritten RU and KA copy blocks in `src/lib/fleet-pages
   - `sections[2].heading`: `ღვინის მამულები და საოჯახო ქვევრის მარნები`
 - **Borjomi & Bakuriani Route (`routes-content.ts`)**:
   - `title`: `თბილისი — ბორჯომი და ბაკურიანი კერძო Mercedes-Benz მძღოლით.` (replaced `პრემიუმ` with `კერძო`)
+
+---
+
+## 5. Round-1 Review Copy & Terminology Fixes (Owner Sign-Off Requested)
+
+1. **Russian H1 `"автосервис"` (`src/lib/i18n.ts:770`)**:
+   - In Russian, `"автосервис"` literally means a car repair/maintenance garage rather than a chauffeur car service. Per hard guardrails, H1 was **not** modified automatically; once you approve the SEO change, update `ru.hero.seoHeading` to `Частная аренда Mercedes-Benz с водителем в Тбилиси и Грузии` or `Аренда Mercedes-Benz с водителем в Тбилиси и Грузии`. Non-H1 occurrences in `footer.tagline` and `contact/page.tsx` were updated to `Частная аренда`.
+2. **Fabricated Testimonials Removed (`/about`)**:
+   - Removed the three placeholder reviews (`David R.`, `Elena K.`, `Nika M.`) from `src/app/[locale]/about/page.tsx` across EN, RU, and KA.
+3. **Additional RU / KA UI Strings from Round-1 Fixes**:
+   - **Hero quick action (`HeroSection.tsx`)**: `Проверить время` (RU) / `დროის შემოწმება` (KA)
+   - **Airport CTA (`i18n.ts`)**: `Встреча в аэропорту` (RU) / `აეროპორტში დახვედრა` (KA)
+   - **Sub-page back links**: `Весь автопарк` / `Все маршруты` (RU) and `ყველა ავტომობილი` / `ყველა მარშრუტი` (KA)
+   - **About KA lede (`about/page.tsx`)**: replaced `პრემიუმ სატრანსპორტო ოპერატორი` with `კერძო სატრანსპორტო ოპერატორი`

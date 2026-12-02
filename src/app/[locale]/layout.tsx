@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SITE_CONFIG } from "@/lib/config";
+import { SiteStateProvider } from "@/components/SiteStateProvider";
 import { notoSansKa, notoSerifKa } from "@/lib/fonts";
 import { getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
 
@@ -62,8 +63,14 @@ export default async function LocaleLayout({
     locale === "ka" ? `${notoSerifKa.variable} ${notoSansKa.variable}` : undefined;
 
   return (
-    <div lang={LOCALE_META[locale].htmlLang} className={localeFontClass}>
-      {children}
-    </div>
+    <SiteStateProvider locale={locale}>
+      <div
+        lang={LOCALE_META[locale].htmlLang}
+        className={localeFontClass}
+        style={{ fontFamily: "var(--font-body)" }}
+      >
+        {children}
+      </div>
+    </SiteStateProvider>
   );
 }

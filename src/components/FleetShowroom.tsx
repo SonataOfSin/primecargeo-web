@@ -88,6 +88,8 @@ export function FleetShowroom({
         >
           {vehicles.map((vehicle, idx) => {
             const isSelected = idx === activeIndex;
+            const spanOddLastOnMobile =
+              idx === vehicles.length - 1 && vehicles.length % 2 === 1 ? "col-span-2 md:col-span-1" : "";
             return (
               <button
                 key={vehicle.id}
@@ -97,7 +99,7 @@ export function FleetShowroom({
                 aria-selected={isSelected}
                 aria-controls={`fleet-panel-${vehicle.id}`}
                 onClick={() => setActiveIndex(idx)}
-                className={`flex min-h-[68px] min-w-0 flex-col justify-between p-3.5 text-left transition-colors duration-150 ${
+                className={`flex min-h-[68px] min-w-0 flex-col justify-between p-3.5 text-left transition-colors duration-150 ${spanOddLastOnMobile} ${
                   isSelected
                     ? "border-t-2 border-t-[var(--color-accent-light)] bg-[var(--color-ink-surface)]"
                     : "border-t-2 border-t-transparent bg-[var(--color-ink)] hover:bg-[var(--color-ink-elevated)]"
@@ -131,7 +133,7 @@ export function FleetShowroom({
               src={active.image_url}
               alt={`${active.year} ${active.name} black exterior chauffeur vehicle in Tbilisi`}
               fill
-              loading="lazy"
+              loading="eager"
               sizes="(max-width: 1024px) 100vw, 58vw"
               quality={80}
               className="object-cover object-center"

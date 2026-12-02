@@ -38,10 +38,10 @@ export function HeroQuickForm({
   return (
     <form
       onSubmit={handleQuickSubmit}
-      className="mt-4 border border-white/15 bg-[var(--color-ink-elevated)] p-3.5 sm:mt-6 sm:p-4"
+      className="mt-3 border border-white/15 bg-[var(--color-ink-elevated)] p-3 sm:mt-6 sm:p-4"
       aria-label={formAriaLabel}
     >
-      <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
         <div>
           <label
             htmlFor="hero-pickup"
@@ -54,7 +54,7 @@ export function HeroQuickForm({
             type="text"
             value={pickup}
             onChange={(e) => setPickup(e.target.value)}
-            className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-2.5 text-xs text-[var(--color-ink-light)] focus:border-[var(--color-accent-light)] sm:px-3 sm:text-sm"
+            className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-accent-light)]"
           />
         </div>
 
@@ -70,15 +70,15 @@ export function HeroQuickForm({
             type="text"
             value={dropoff}
             onChange={(e) => setDropoff(e.target.value)}
-            className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-2.5 text-xs text-[var(--color-ink-light)] focus:border-[var(--color-accent-light)] sm:px-3 sm:text-sm"
+            className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-accent-light)]"
           />
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
+      <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
         <button
           type="submit"
-          className="btn-primary flex h-12 w-full items-center justify-center px-3 text-xs font-medium sm:px-5 sm:text-sm"
+          className="btn-primary flex h-11 w-full items-center justify-center whitespace-nowrap px-3 text-xs font-medium sm:h-12 sm:px-5 sm:text-sm"
         >
           {reserveLabel}
         </button>
@@ -87,7 +87,7 @@ export function HeroQuickForm({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-12 w-full items-center justify-center gap-1.5 border border-white/25 bg-[var(--color-ink)] px-3 text-xs font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)] sm:gap-2 sm:px-5 sm:text-sm"
+          className="flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap border border-white/25 bg-[var(--color-ink)] px-3 text-xs font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)] sm:h-12 sm:gap-2 sm:px-5 sm:text-sm"
         >
           <MessageCircle className="h-4 w-4 shrink-0 text-[var(--color-accent-light)]" aria-hidden="true" />
           <span translate="no">WhatsApp</span>

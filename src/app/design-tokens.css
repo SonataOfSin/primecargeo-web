@@ -65,6 +65,6 @@
 }
 
 [lang="ka"] {
-  --font-display: var(--font-noto-serif-ka), Georgia, serif;
-  --font-body: var(--font-noto-sans-ka), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-noto-serif-ka), var(--font-noto-serif), Georgia, serif;
+  --font-body: var(--font-noto-sans-ka), var(--font-noto-sans), system-ui, -apple-system, sans-serif;
 }

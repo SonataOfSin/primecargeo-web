@@ -337,7 +337,7 @@ const en: Dictionary = {
   booking: {
     eyebrow: "Reserve",
     title: "Book your chauffeur",
-    lede: "Send a reservation request in under a minute. A chauffeur coordinator confirms the vehicle, route, and final rate personally — no surge pricing, no surprises.",
+    lede: "Send a reservation request in under a minute. A coordinator confirms your vehicle, route, and final rate in writing without surge pricing.",
     steps: {
       journey: "Journey",
       vehicle: "Vehicle",
@@ -572,7 +572,7 @@ const en: Dictionary = {
     lede: "All fares are per vehicle with chauffeur included. Switch currency for live reference conversion; final billing is confirmed in GEL.",
     note: "Day trips within 8–9 hours follow the Full Day rate. One-way intercity transfers (Batumi, Kutaisi) and multi-day itineraries are confirmed in writing before dispatch.",
     liveRatePrefix: "Live reference rate via Frankfurter",
-    fallbackRateNote: "Indicative conversion — confirmed in GEL",
+    fallbackRateNote: "Indicative conversion (confirmed in GEL)",
     columns: {
       vehicle: "Vehicle",
       guests: "Guests",
@@ -587,7 +587,7 @@ const en: Dictionary = {
       "Extra-hour rates apply only beyond a 9-hour full-day charter. Bookings under a full day use the hourly rate (3-hour minimum).",
     ],
     intercityTitle: "Intercity & Multi-Day Journeys",
-    intercitySubtitle: "Starting fares in V-Class (up to 7 guests) — S-Class and Maybach available on every route, confirmed in writing.",
+    intercitySubtitle: "Starting fares in V-Class (up to 7 guests). S-Class and Maybach available on every route, confirmed in writing.",
     intercityRoutes: [
       { from: "Tbilisi", to: "Kazbegi", duration: "≈ 2.5 h each way", note: "Full-day return (8–9 h) · extra h +135–250 ₾", fromGel: 1350 },
       { from: "Tbilisi", to: "Kakheti", duration: "≈ 2.5 h each way", note: "Full-day wine circuit (8–9 h)", fromGel: 1350 },
@@ -656,7 +656,7 @@ const en: Dictionary = {
     items: [
       {
         q: "How do I book a ride and how fast do you confirm?",
-        a: "Submit the 3-step booking form above, message us on WhatsApp, or use the dispatch form below. A coordinator replies 24/7 — typically within 15 minutes — with vehicle availability and your final fare in writing.",
+        a: "Submit the 3-step booking form above, message us on WhatsApp, or use the dispatch form below. A coordinator replies 24/7, typically within 15 minutes, with vehicle availability and your final fare in writing.",
       },
       {
         q: "Are prices really fixed?",
@@ -664,7 +664,7 @@ const en: Dictionary = {
       },
       {
         q: "How does hourly pricing compare to a 9-hour full day (including Maybach)?",
-        a: "Full Day covers up to 9 hours. On Maybach models, 9 hourly hours would be 2,700 ₾ versus 2,500 ₾ for a Full Day (and overtime beyond 9 hours drops to 250 ₾/h). For 7–8 hour hires, you always pay the lower of hourly or full-day pricing.",
+        a: "Full Day covers up to 9 hours. On Maybach models, 9 hours at the hourly rate would cost 2,700 ₾ versus 2,500 ₾ for a Full Day (and overtime beyond 9 hours drops to 250 ₾/h). For 7–8 hour hires, you always pay the lower of hourly or full-day pricing.",
       },
       {
         q: "What are your waiting time and cancellation rules?",
@@ -784,7 +784,7 @@ const ru: Dictionary = {
   booking: {
     eyebrow: "Бронирование",
     title: "Закажите автомобиль с водителем",
-    lede: "Оставьте заявку меньше чем за минуту. Координатор лично подтвердит автомобиль, маршрут и итоговую стоимость — без скрытых доплат и ночных наценок.",
+    lede: "Оставьте заявку меньше чем за минуту. Координатор подтвердит автомобиль, маршрут и итоговую стоимость без скрытых доплат.",
     steps: {
       journey: "Маршрут",
       vehicle: "Автомобиль",
@@ -928,7 +928,7 @@ const ru: Dictionary = {
       "Детские кресла по предварительному запросу",
       "Питьевая вода и Wi-Fi в каждом автомобиле",
     ],
-    cta: "Заказать встречу в аэропорту",
+    cta: "Встреча в аэропорту",
     rateCardTitle: "Покрытие аэропортов Грузии",
     rateCardSubtitle: "Контроль рейса и 60 минут бесплатного ожидания включены во всех трёх аэропортах",
     oneWay: "в одну сторону",
@@ -1019,7 +1019,7 @@ const ru: Dictionary = {
     lede: "Все тарифы указаны за автомобиль с водителем. Переключайте валюту для ориентира по курсу; итоговый расчёт подтверждается в GEL.",
     note: "Однодневные выезды в пределах 8–9 часов идут по тарифу «Полный день». Односторонние междугородние переезды (Батуми, Кутаиси) и многодневные туры фиксируются письменно до подачи.",
     liveRatePrefix: "Актуальный курс Frankfurter",
-    fallbackRateNote: "Ориентировочный пересчёт — расчёт фиксируется в GEL",
+    fallbackRateNote: "Ориентировочный пересчёт (фиксация в GEL)",
     columns: {
       vehicle: "Автомобиль",
       guests: "Гости",
@@ -1034,7 +1034,7 @@ const ru: Dictionary = {
       "Ставка «Доп. час» применяется сверх 9-часового полного дня. Поездки короче полного дня рассчитываются по почасовому тарифу (минимум 3 часа).",
     ],
     intercityTitle: "Междугородние и многодневные поездки",
-    intercitySubtitle: "Стартовые цены указаны за V-Class (до 7 гостей) — S-Class и Maybach доступны на любом маршруте с письменным подтверждением.",
+    intercitySubtitle: "Стартовые цены указаны за V-Class (до 7 гостей). S-Class и Maybach доступны на любом маршруте с письменным подтверждением.",
     intercityRoutes: [
       { from: "Тбилиси", to: "Казбеги", duration: "≈ 2,5 ч в сторону", note: "Дневной выезд (8–9 ч) · доп. час +135–250 ₾", fromGel: 1350 },
       { from: "Тбилиси", to: "Кахетия", duration: "≈ 2,5 ч в сторону", note: "Винный тур на полный день (8–9 ч)", fromGel: 1350 },
@@ -1103,7 +1103,7 @@ const ru: Dictionary = {
     items: [
       {
         q: "Как оформить заказ и как быстро вы подтверждаете?",
-        a: "Заполните 3-шаговую форму наверху страницы, напишите в WhatsApp или отправьте сообщение диспетчеру ниже. Координатор отвечает 24/7 — обычно в течение 15 минут — и письменно подтверждает автомобиль и итоговую стоимость.",
+        a: "Заполните 3-шаговую форму наверху страницы, напишите в WhatsApp или отправьте сообщение диспетчеру ниже. Координатор отвечает 24/7, обычно в течение 15 минут, и письменно подтверждает автомобиль и итоговую стоимость.",
       },
       {
         q: "Цены действительно фиксированные?",
@@ -1151,7 +1151,7 @@ const ru: Dictionary = {
     error: "Ошибка отправки. Пожалуйста, напишите нам в WhatsApp.",
   },
   footer: {
-    tagline: "Частный автосервис чёрных Mercedes-Benz с водителем в Тбилиси. Работаем 24/7 по всей Грузии.",
+    tagline: "Частная аренда чёрных Mercedes-Benz с водителем в Тбилиси. Работаем 24/7 по всей Грузии.",
     explore: "Разделы",
     contact: "Контакты",
     legal: "Документы",
@@ -1231,7 +1231,7 @@ const ka: Dictionary = {
   booking: {
     eyebrow: "დაჯავშნა",
     title: "დაჯავშნეთ პერსონალური მძღოლი",
-    lede: "გაგზავნეთ ჯავშნის მოთხოვნა ერთ წუთზე ნაკლებ დროში. კოორდინატორი პირადად დაგიდასტურებთ ავტომობილს, მარშრუტსა და საბოლოო ტარიფს — ფარული დანამატების გარეშე.",
+    lede: "გაგზავნეთ მოთხოვნა ერთ წუთზე ნაკლებ დროში. კოორდინატორი წერილობით დაგიდასტურებთ ავტომობილს, მარშრუტსა და საბოლოო ტარიფს ფარული დანამატების გარეშე.",
     steps: {
       journey: "მარშრუტი",
       vehicle: "ავტომობილი",
@@ -1279,7 +1279,7 @@ const ka: Dictionary = {
       continue: "გაგრძელება",
       send: "მოთხოვნის გაგზავნა",
       sending: "იგზავნება…",
-      whatsapp: "დაჯავშნა WhatsApp-ით",
+      whatsapp: "მოგვწერეთ WhatsApp-ში",
       continueWhatsapp: "გაგრძელება WhatsApp-ში",
       newRequest: "ახალი მოთხოვნა",
     },
@@ -1375,7 +1375,7 @@ const ka: Dictionary = {
       "საბავშვო სავარძლები წინასწარი მოთხოვნით",
       "სასმელი წყალი და Wi-Fi ყველა ავტომობილში",
     ],
-    cta: "აეროპორტის დახვედრის დაჯავშნა",
+    cta: "აეროპორტში დახვედრა",
     rateCardTitle: "საქართველოს აეროპორტების დაფარვა",
     rateCardSubtitle: "რეისის კონტროლი და 60 წუთი უფასო ლოდინი შედის სამივე აეროპორტში",
     oneWay: "ერთი გზა",
@@ -1466,7 +1466,7 @@ const ka: Dictionary = {
     lede: "ყველა ტარიფი მოცემულია ერთ ავტომობილზე მძღოლით. ვალუტის გადართვა გაჩვენებთ მიმდინარე კურსს; საბოლოო ფასი დასტურდება GEL-ში.",
     note: "8–9 საათიანი ერთდღიანი გასვლები მოქმედებს «სრული დღის» ტარიფით. ცალმხრივი საქალაქთაშორისო ტრანსფერები (ბათუმი, ქუთაისი) და მრავალდღიანი ტურები წერილობით ფიქსირდება გამგზავრებამდე.",
     liveRatePrefix: "ცოცხალი კურსი Frankfurter-ის მიხედვით",
-    fallbackRateNote: "სავარაუდო გადაანგარიშება — ანგარიშსწორება ფიქსირდება GEL-ში",
+    fallbackRateNote: "სავარაუდო გადაანგარიშება (ანგარიშსწორება GEL-ში)",
     columns: {
       vehicle: "ავტომობილი",
       guests: "სტუმარი",
@@ -1481,7 +1481,7 @@ const ka: Dictionary = {
       "დამატებითი საათის ტარიფი მოქმედებს 9-საათიანი სრული დღის გადაჭარბებისას. სრულ დღეზე ნაკლები დაქირავება ანგარიშდება საათობრივი ტარიფით (მინიმუმ 3 საათი).",
     ],
     intercityTitle: "საქალაქთაშორისო და მრავალდღიანი ტურები",
-    intercitySubtitle: "საწყისი ფასები მოცემულია V-Class-ზე (7 სტუმრამდე) — S-Class და Maybach ხელმისაწვდომია ნებისმიერ მარშრუტზე, წერილობითი დადასტურებით.",
+    intercitySubtitle: "საწყისი ფასები მოცემულია V-Class-ზე (7 სტუმრამდე). S-Class და Maybach ხელმისაწვდომია ნებისმიერ მარშრუტზე, წერილობითი დადასტურებით.",
     intercityRoutes: [
       { from: "თბილისი", to: "ყაზბეგი", duration: "≈ 2.5 სთ გზა", note: "სრული დღე (8–9 სთ) · დამ. სთ +135–250 ₾", fromGel: 1350 },
       { from: "თბილისი", to: "კახეთი", duration: "≈ 2.5 სთ გზა", note: "ღვინის ტური სრული დღით (8–9 სთ)", fromGel: 1350 },
@@ -1550,11 +1550,11 @@ const ka: Dictionary = {
     items: [
       {
         q: "როგორ დავჯავშნო მგზავრობა და რამდენ ხანში ადასტურებთ?",
-        a: "შეავსეთ ზემოთ მოცემული 3-ნაბიჯიანი ფორმა, მოგვწერეთ WhatsApp-ში ან გამოიყენეთ დისპეტჩერის ფორმა ქვემოთ. კოორდინატორი პასუხობს 24/7 — ჩვეულებრივ 15 წუთში — და წერილობით გიდასტურებთ ავტომობილსა და საბოლოო ფასს.",
+        a: "შეავსეთ ზემოთ მოცემული 3-ნაბიჯიანი ფორმა, მოგვწერეთ WhatsApp-ში ან გამოიყენეთ დისპეტჩერის ფორმა ქვემოთ. კოორდინატორი პასუხობს 24/7, ჩვეულებრივ 15 წუთში, და წერილობით გიდასტურებთ ავტომობილსა და საბოლოო ფასს.",
       },
       {
         q: "ფასები ნამდვილად ფიქსირებულია?",
-        a: "დიახ. თბილისის აეროპორტის (TBS), საათობრივი (მინ. 3 სთ) და სრული დღის (9 სთ-მდე) ტარიფები გამოქვეყნებულია ცხრილში, ხოლო საქალაქთაშორისო და KUT/BUS აეროპორტის ფასები გამგზავრებამდე წერილობით ფიქსირდება — ღამის დანამატების გარეშე.",
+        a: "დიახ. თბილისის აეროპორტის (TBS), საათობრივი (მინ. 3 სთ) და სრული დღის (9 სთ-მდე) ტარიფები გამოქვეყნებულია ცხრილში, ხოლო საქალაქთაშორისო და KUT/BUS აეროპორტის ფასები გამგზავრებამდე წერილობით ფიქსირდება ღამის დანამატების გარეშე.",
       },
       {
         q: "როგორ შედარდება საათობრივი ტარიფი 9-საათიან სრულ დღეს (მათ შორის Maybach-ზე)?",

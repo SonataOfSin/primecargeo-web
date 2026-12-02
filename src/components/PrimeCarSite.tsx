@@ -16,7 +16,6 @@ import {
 import { Navbar } from "./Navbar";
 import { PricingSection, type PricingVehicleSummary } from "./PricingSection";
 import { ServicesSection } from "./ServicesSection";
-import { SiteStateProvider } from "./SiteStateProvider";
 import { WhySection } from "./WhySection";
 
 interface PrimeCarSiteProps {
@@ -140,8 +139,7 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
           ];
 
   return (
-    <SiteStateProvider locale={locale}>
-      <div className="min-h-screen bg-[var(--color-onyx)] text-[var(--color-ink-light)]">
+      <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-ink-light)]">
         <Navbar
           locale={locale}
           navLabels={dict.nav}
@@ -255,6 +253,5 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
           whatsappNumber={whatsappNumber}
         />
       </div>
-    </SiteStateProvider>
   );
 }

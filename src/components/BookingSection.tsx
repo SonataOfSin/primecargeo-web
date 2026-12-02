@@ -156,7 +156,7 @@ export function BookingSection({
       `• ${t.vehicle}: ${chosenVehicleText}`,
       `• ${t.pickup}: ${pickup.trim()}`,
       `• ${t.dropoff}: ${dropoff.trim()}`,
-      `• ${t.when}: ${pickupDatetime.replace("T", " ")}`,
+      pickupDatetime.trim() ? `• ${t.when}: ${pickupDatetime.replace("T", " ")}` : "",
       `• ${t.passengers}: ${passengers}`,
       `• ${t.luggage}: ${luggage}`,
       flightNumber.trim() ? `• ${booking.fields.flight}: ${flightNumber.trim()}` : "",
@@ -171,10 +171,22 @@ export function BookingSection({
   }
 
   function handleWhatsAppBooking() {
-    if (!validateStep1()) {
+    if (pickup.trim().length < 2) {
       setStep(1);
+      setError(booking.errors.pickupRequired);
+      setErrorField("pickup");
+      document.getElementById("book-pickup")?.focus();
       return;
     }
+    if (dropoff.trim().length < 2) {
+      setStep(1);
+      setError(booking.errors.dropoffRequired);
+      setErrorField("dropoff");
+      document.getElementById("book-dropoff")?.focus();
+      return;
+    }
+    setError("");
+    setErrorField("");
     window.open(buildWhatsAppUrl(), "_blank", "noopener,noreferrer");
   }
 

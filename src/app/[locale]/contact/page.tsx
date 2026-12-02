@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ContactSection } from "@/components/ContactSection";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
 import { getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
@@ -100,7 +102,7 @@ export default async function ContactPage({
       ? {
           eyebrow: "Диспетчерская и условия работы",
           summary:
-            "PrimeCarGeo · Частный автосервис с водителем в Тбилиси, работаем по всей Грузии 24/7. Каждый тариф и маршрут подтверждаются письменно до подачи автомобиля.",
+            "PrimeCarGeo · Частная аренда Mercedes-Benz с водителем в Тбилиси, работаем по всей Грузии 24/7. Каждый тариф и маршрут подтверждаются письменно до подачи автомобиля.",
           terms: "Условия обслуживания",
           privacy: "Политика конфиденциальности",
         }
@@ -121,44 +123,53 @@ export default async function ContactPage({
           };
 
   return (
-    <main className="min-h-screen bg-[var(--color-onyx)] text-[var(--color-ink-light)]">
+    <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-ink-light)]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactSchema) }}
       />
-      <div className="mx-auto max-w-[1400px] px-4 pt-12 sm:px-8">
-        <Link
-          href={`/${locale}`}
-          className="inline-flex min-h-[44px] items-center border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)] transition-colors duration-200 hover:border-[var(--color-gold)]"
-        >
-          ← {dict.privacy.backHome}
-        </Link>
+      <Navbar
+        locale={locale}
+        navLabels={dict.nav}
+        announcement={settings.announcement_enabled ? settings.announcement_text : undefined}
+        localeHrefPrefix="/contact"
+      />
+      <main id="main-content" tabIndex={-1}>
+        <div className="mx-auto max-w-[1280px] px-4 pt-10 sm:px-8">
+          <Link
+            href={`/${locale}`}
+            className="inline-flex min-h-[44px] items-center border border-white/20 px-4 py-2 text-xs font-medium text-[var(--color-accent-light)] transition-colors duration-200 hover:border-[var(--color-accent-light)]"
+          >
+            ← {dict.privacy.backHome}
+          </Link>
 
-        <div className="mt-8 flex flex-col justify-between gap-4 border border-[var(--color-accent-light)]/30 bg-[var(--color-onyx-elevated)] p-6 text-sm text-[var(--color-ink-secondary-dark)] sm:flex-row sm:items-center">
-          <div>
-            <p className="font-mono-tabular text-xs uppercase tracking-[0.16em] text-[var(--color-gold)]">
-              {notice.eyebrow}
-            </p>
-            <p className="mt-2 max-w-[70ch] leading-relaxed">{notice.summary}</p>
-          </div>
-          <div className="flex shrink-0 flex-wrap gap-4 text-xs">
-            <Link href={`/${locale}/terms`} className="text-[var(--color-gold)] underline underline-offset-4">
-              {notice.terms}
-            </Link>
-            <Link href={`/${locale}/privacy`} className="text-[var(--color-gold)] underline underline-offset-4">
-              {notice.privacy}
-            </Link>
+          <div className="mt-6 flex flex-col justify-between gap-4 border border-[var(--color-accent-light)]/30 bg-[var(--color-ink-elevated)] p-6 text-sm text-[var(--color-ink-secondary-dark)] sm:flex-row sm:items-center">
+            <div>
+              <p className="text-xs font-medium text-[var(--color-accent-light)]">
+                {notice.eyebrow}
+              </p>
+              <p className="mt-2 max-w-[70ch] leading-relaxed">{notice.summary}</p>
+            </div>
+            <div className="flex shrink-0 flex-wrap gap-4 text-xs">
+              <Link href={`/${locale}/terms`} className="inline-flex min-h-[44px] items-center text-[var(--color-accent-light)] underline underline-offset-4">
+                {notice.terms}
+              </Link>
+              <Link href={`/${locale}/privacy`} className="inline-flex min-h-[44px] items-center text-[var(--color-accent-light)] underline underline-offset-4">
+                {notice.privacy}
+              </Link>
+            </div>
           </div>
         </div>
-      </div>
 
-      <ContactSection
-        locale={locale}
-        contact={dict.contact}
-        phoneDisplay={settings.phone_display}
-        contactEmail={settings.contact_email}
-        headingAs="h1"
-      />
-    </main>
+        <ContactSection
+          locale={locale}
+          contact={dict.contact}
+          phoneDisplay={settings.phone_display}
+          contactEmail={settings.contact_email}
+          headingAs="h1"
+        />
+      </main>
+      <Footer locale={locale} dict={dict} settings={settings} />
+    </div>
   );
 }
