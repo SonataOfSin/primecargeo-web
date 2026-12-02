@@ -100,13 +100,13 @@ export function PricingSection({
           <table className="w-full border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[#11100E]/15 bg-[var(--color-paper-muted)] text-xs font-medium text-[var(--color-ink-muted-light)]">
-                <th scope="col" className="px-5 py-3.5">{columns.vehicle}</th>
-                <th scope="col" className="px-3 py-3.5">{columns.guests}</th>
-                <th scope="col" className="px-3 py-3.5">{columns.luggage}</th>
-                <th scope="col" className="px-4 py-3.5">{columns.airport}</th>
-                <th scope="col" className="px-4 py-3.5">{columns.hourly}</th>
-                <th scope="col" className="px-4 py-3.5">{columns.fullDay}</th>
-                <th scope="col" className="px-4 py-3.5">{columns.extraHour}</th>
+                <th scope="col" className="px-5 py-3.5 font-medium">{columns.vehicle}</th>
+                <th scope="col" className="px-3 py-3.5 font-medium">{columns.guests}</th>
+                <th scope="col" className="px-3 py-3.5 font-medium">{columns.luggage}</th>
+                <th scope="col" className="px-4 py-3.5 font-medium">{columns.airport}</th>
+                <th scope="col" className="px-4 py-3.5 font-medium">{columns.hourly}</th>
+                <th scope="col" className="px-4 py-3.5 font-medium">{columns.fullDay}</th>
+                <th scope="col" className="px-4 py-3.5 font-medium">{columns.extraHour}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#11100E]/10">

@@ -133,7 +133,7 @@ export default async function PrivacyPage({
           </p>
           <ul className="mt-3 space-y-1.5 text-xs sm:text-sm">
             <li>
-              {extra.operatorLabel}: <strong className="text-[var(--color-ink-light)]">{extra.operatorValue}</strong>
+              {extra.operatorLabel}: <strong className="font-medium text-[var(--color-ink-light)]">{extra.operatorValue}</strong>
             </li>
             <li>
               {extra.emailLabel}:{" "}

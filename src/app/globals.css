@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @import "./design-tokens.css";
 
+@layer base {
+  b,
+  strong,
+  th {
+    font-weight: 500;
+  }
+}
+
 html {
   color-scheme: dark;
   scroll-behavior: smooth;

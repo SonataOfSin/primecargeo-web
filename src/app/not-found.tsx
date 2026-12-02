@@ -14,7 +14,7 @@ export default function NotFound() {
       </h1>
       <Link
         href="/en"
-        className="btn-gold mt-8 inline-flex h-12 items-center px-8 text-[11px] font-semibold uppercase tracking-[0.2em]"
+        className="btn-gold mt-8 inline-flex h-12 items-center px-8 text-[11px] font-medium uppercase tracking-[0.2em]"
       >
         {dict.notFound.cta}
       </Link>

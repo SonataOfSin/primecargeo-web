@@ -205,10 +205,10 @@ export default async function TermsPage({
           </p>
           <ul className="mt-3 space-y-1.5 text-xs sm:text-sm">
             <li>
-              {copy.serviceLabel}: <strong className="text-[var(--color-ink-light)]">{copy.serviceValue}</strong>
+              {copy.serviceLabel}: <strong className="font-medium text-[var(--color-ink-light)]">{copy.serviceValue}</strong>
             </li>
             <li>
-              {copy.baseLabel}: <strong className="text-[var(--color-ink-light)]">{copy.baseValue}</strong>
+              {copy.baseLabel}: <strong className="font-medium text-[var(--color-ink-light)]">{copy.baseValue}</strong>
             </li>
             <li>
               {copy.contactLabel}:{" "}
@@ -234,7 +234,7 @@ export default async function TermsPage({
               </span>
             </li>
             <li>
-              {copy.lawLabel}: <strong className="text-[var(--color-ink-light)]">{copy.lawValue}</strong>
+              {copy.lawLabel}: <strong className="font-medium text-[var(--color-ink-light)]">{copy.lawValue}</strong>
             </li>
           </ul>
         </div>

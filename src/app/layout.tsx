@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_CONFIG } from "@/lib/config";
-import { notoSans, notoSerif } from "@/lib/fonts";
+import { lariFont, notoSans, notoSerif } from "@/lib/fonts";
 import "./globals.css";
 
 export const viewport: Viewport = {
@@ -26,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${notoSerif.variable} ${notoSans.variable}`}
+      className={`${lariFont.variable} ${notoSerif.variable} ${notoSans.variable}`}
     >
       <body className="bg-[var(--color-ink)] text-[var(--color-ink-light)] antialiased">
         {children}

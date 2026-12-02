@@ -295,7 +295,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
 
           <button
             type="submit"
-            className="btn-gold mt-6 h-11 w-full text-[11px] font-semibold uppercase tracking-[0.2em]"
+            className="btn-gold mt-6 h-11 w-full text-[11px] font-medium uppercase tracking-[0.2em]"
           >
             Sign in
           </button>
@@ -405,13 +405,13 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
             ) : (
               <table className="w-full min-w-[960px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-white/15 text-[11px] uppercase tracking-[0.16em] text-[#BF9850]">
-                    <th className="px-4 py-3.5">Received</th>
-                    <th className="px-4 py-3.5">Customer</th>
-                    <th className="px-4 py-3.5">Journey</th>
-                    <th className="px-4 py-3.5">Vehicle & Party</th>
-                    <th className="px-4 py-3.5">Status</th>
-                    <th className="px-4 py-3.5 text-right">Delete</th>
+                  <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.16em] text-[#BF9850]">
+                    <th className="px-4 py-3.5 font-medium">Received</th>
+                    <th className="px-4 py-3.5 font-medium">Customer</th>
+                    <th className="px-4 py-3.5 font-medium">Journey</th>
+                    <th className="px-4 py-3.5 font-medium">Vehicle & Party</th>
+                    <th className="px-4 py-3.5 font-medium">Status</th>
+                    <th className="px-4 py-3.5 text-right font-medium">Delete</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/10">
@@ -486,12 +486,12 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
             ) : (
               <table className="w-full min-w-[780px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-white/15 text-[11px] uppercase tracking-[0.16em] text-[#BF9850]">
-                    <th className="px-4 py-3.5">Received</th>
-                    <th className="px-4 py-3.5">Company</th>
-                    <th className="px-4 py-3.5">Contact</th>
-                    <th className="px-4 py-3.5">Volume & Notes</th>
-                    <th className="px-4 py-3.5">Status</th>
+                  <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.16em] text-[#BF9850]">
+                    <th className="px-4 py-3.5 font-medium">Received</th>
+                    <th className="px-4 py-3.5 font-medium">Company</th>
+                    <th className="px-4 py-3.5 font-medium">Contact</th>
+                    <th className="px-4 py-3.5 font-medium">Volume & Notes</th>
+                    <th className="px-4 py-3.5 font-medium">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/10">
@@ -537,11 +537,11 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
             ) : (
               <table className="w-full min-w-[780px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-white/15 text-[11px] uppercase tracking-[0.16em] text-[#BF9850]">
-                    <th className="px-4 py-3.5">Received</th>
-                    <th className="px-4 py-3.5">Sender</th>
-                    <th className="px-4 py-3.5">Message</th>
-                    <th className="px-4 py-3.5">Status</th>
+                  <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.16em] text-[#BF9850]">
+                    <th className="px-4 py-3.5 font-medium">Received</th>
+                    <th className="px-4 py-3.5 font-medium">Sender</th>
+                    <th className="px-4 py-3.5 font-medium">Message</th>
+                    <th className="px-4 py-3.5 font-medium">Status</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-white/10">
@@ -585,7 +585,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
               <button
                 type="button"
                 onClick={() => (showCarForm ? setShowCarForm(false) : startAddCar())}
-                className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em]"
+                className="btn-gold inline-flex items-center gap-2 px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em]"
               >
                 <Plus className="h-4 w-4" />
                 {showCarForm ? "Close Form" : "Add New Car"}
@@ -815,7 +815,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 <div className="flex flex-wrap gap-3 sm:col-span-2 lg:col-span-4">
                   <button
                     type="submit"
-                    className="btn-gold inline-flex h-11 items-center gap-2 px-8 text-[11px] font-semibold uppercase tracking-[0.2em]"
+                    className="btn-gold inline-flex h-11 items-center gap-2 px-8 text-[11px] font-medium uppercase tracking-[0.2em]"
                   >
                     <Save className="h-3.5 w-3.5" />
                     {editingVehicleId ? "Update Vehicle" : "Save Vehicle to Showroom"}
@@ -1046,7 +1046,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
               <button
                 type="submit"
                 disabled={savingSettings}
-                className="btn-gold inline-flex h-11 items-center gap-2 px-8 text-[11px] font-semibold uppercase tracking-[0.2em] disabled:opacity-60"
+                className="btn-gold inline-flex h-11 items-center gap-2 px-8 text-[11px] font-medium uppercase tracking-[0.2em] disabled:opacity-60"
               >
                 <Save className="h-3.5 w-3.5" />
                 {savingSettings ? "Saving…" : "Save Site Settings"}

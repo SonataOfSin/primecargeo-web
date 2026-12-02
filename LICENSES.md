@@ -20,17 +20,15 @@ All direct runtime and build dependencies use permissive open-source licenses. *
 
 ---
 
-## 2. Self-Hosted Fonts (`public/fonts/`)
+## 2. Self-Hosted Fonts (`src/app/fonts/` & `next/font/google`)
 
-All fonts are self-hosted locally in `public/fonts/` so zero visitor IP addresses are transmitted to external font CDNs:
+All fonts are served locally via `next/font` so zero visitor IP addresses are transmitted to external font CDNs:
 
 | Font Family | License | Copyright / Designer |
 | :--- | :--- | :--- |
-| **Cormorant Garamond** | SIL Open Font License 1.1 (OFL-1.1) | Christian Thalmann (Catharsis Fonts) |
-| **Inter** | SIL Open Font License 1.1 (OFL-1.1) | Rasmus Andersson (The Inter Project Authors) |
-| **JetBrains Mono** | SIL Open Font License 1.1 (OFL-1.1) | JetBrains s.r.o. |
-| **Noto Serif Georgian** | SIL Open Font License 1.1 (OFL-1.1) | Google LLC |
-| **Noto Sans Georgian** | SIL Open Font License 1.1 (OFL-1.1) | Google LLC |
+| **Noto Serif** & **Noto Sans** (EN/RU via `next/font/google`) | SIL Open Font License 1.1 (OFL-1.1) | Google LLC |
+| **Noto Serif Georgian** & **Noto Sans Georgian** (KA via `next/font/google`) | SIL Open Font License 1.1 (OFL-1.1) | Google LLC |
+| **`src/app/fonts/noto-sans-lari.woff2`** (`U+20BE` Lari `₾` subset of Noto Sans) | SIL Open Font License 1.1 (OFL-1.1) | Google LLC |
 
 ---
 

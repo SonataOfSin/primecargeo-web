@@ -4,6 +4,16 @@ import {
   Noto_Serif,
   Noto_Serif_Georgian,
 } from "next/font/google";
+import localFont from "next/font/local";
+
+export const lariFont = localFont({
+  src: "../app/fonts/noto-sans-lari.woff2",
+  weight: "400 500",
+  display: "swap",
+  preload: false,
+  variable: "--font-lari",
+  declarations: [{ prop: "unicode-range", value: "U+20BE" }],
+});
 
 export const notoSerif = Noto_Serif({
   subsets: ["latin", "cyrillic"],
