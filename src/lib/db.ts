@@ -190,8 +190,47 @@ export function getDb(): DatabaseSync {
 
   seedFleetIfEmpty(db);
   migrateDefaultVClassDifferentiation(db);
+  migrateLegacyFleetCopy(db);
   dbInstance = db;
   return db;
+}
+
+function migrateLegacyFleetCopy(db: DatabaseSync) {
+  db.prepare(
+    `UPDATE fleet SET
+      description_en = '2026 black Mercedes-Benz S-Class for up to 3 guests and 3 suitcases. Quiet rear cabin for Tbilisi Airport pickups and city meetings.',
+      description_ru = 'Чёрный Mercedes-Benz S-Class 2026 года до 3 пассажиров и 3 чемоданов. Тихий задний салон для встреч в аэропорту и деловых поездок по Тбилиси.',
+      description_ka = '2026 წლის შავი Mercedes-Benz S-Class 3 მგზავრამდე და 3 ჩემოდანზე. მშვიდი უკანა სალონი თბილისის აეროპორტის ტრანსფერებისა და საქმიანი შეხვედრებისთვის.',
+      highlights_en = '["Rear executive seating","Acoustic cabin glass","Wi-Fi and chilled water"]',
+      highlights_ru = '["Задний салон бизнес-класса","Шумоизоляция салона","Wi-Fi и питьевая вода"]',
+      highlights_ka = '["ბიზნეს-კლასის უკანა სალონი","ხმის იზოლაცია","Wi-Fi და სასმელი წყალი"]'
+    WHERE slug = 'mercedes-benz-s-class-2026'
+      AND description_en LIKE '%chairman%'`,
+  ).run();
+
+  db.prepare(
+    `UPDATE fleet SET
+      description_en = 'Extended-wheelbase 2026 Mercedes-Maybach S-Class with reclining rear lounge seats and footrests for up to 3 guests.',
+      description_ru = 'Удлинённый Mercedes-Maybach S-Class 2026 года с откидными задними креслами и подножками для 3 пассажиров.',
+      description_ka = '2026 წლის გაფართოებული Mercedes-Maybach S-Class უკანა ლაუნჯ-სავარძლებითა და ფეხის საყრდენით 3 მგზავრამდე.',
+      highlights_en = '["Extended rear legroom","Reclining seats with footrests","Wi-Fi and chilled water"]',
+      highlights_ru = '["Увеличенное пространство сзади","Откидные кресла с подножками","Wi-Fi и питьевая вода"]',
+      highlights_ka = '["გაფართოებული უკანა სივრცე","გადასაწევი სავარძლები ფეხის საყრდენით","Wi-Fi და სასმელი წყალი"]'
+    WHERE slug = 'mercedes-maybach-s-class-2026'
+      AND description_en LIKE '%pinnacle%'`,
+  ).run();
+
+  db.prepare(
+    `UPDATE fleet SET
+      description_en = '2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Elevated seating with zero engine noise.',
+      description_ru = 'Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV 2026 года до 3 пассажиров и 3 чемоданов. Высокая посадка и бесшумный ход.',
+      description_ka = '2026 წლის სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV 3 მგზავრამდე და 3 ჩემოდანზე. მაღალი პოზიცია და უხმო სვლა.',
+      highlights_en = '["All-electric zero-noise drive","High SUV seating position","Maybach rear cabin"]',
+      highlights_ru = '["Бесшумный электропривод","Высокая посадка SUV","Задний салон Maybach"]',
+      highlights_ka = '["სრულიად უხმო ელექტრო სვლა","მაღალი SUV პოზიცია","Maybach-ის უკანა სალონი"]'
+    WHERE slug = 'mercedes-maybach-eqs-680-suv-2026'
+      AND description_en LIKE '%commanding%'`,
+  ).run();
 }
 
 function migrateDefaultVClassDifferentiation(db: DatabaseSync) {
@@ -247,14 +286,14 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       extra_hour_gel: 150,
       image_url: "/images/fleet-sclass.jpg",
       description_en:
-        "A chairman's office on wheels in obsidian black. Designed for boardrooms, diplomats, and discreet arrivals across Tbilisi.",
+        "2026 black Mercedes-Benz S-Class for up to 3 guests and 3 suitcases. Quiet rear cabin for Tbilisi Airport pickups and city meetings.",
       description_ru:
-        "Кабинет руководителя на колёсах в глубоком чёрном цвете. Для деловых встреч, дипломатических визитов и сдержанных прибытий по Тбилиси.",
+        "Чёрный Mercedes-Benz S-Class 2026 года до 3 пассажиров и 3 чемоданов. Тихий задний салон для встреч в аэропорту и деловых поездок по Тбилиси.",
       description_ka:
-        "მშვიდი და დახვეწილი ბიზნეს-კლასის სალონი შავ ფერში — საქმიანი შეხვედრებისთვის, დიპლომატიური ვიზიტებისა და თბილისში კომფორტული გადაადგილებისთვის.",
-      highlights_en: ["Executive rear cabin", "Discreet city arrivals", "Boardroom-ready silence"],
-      highlights_ru: ["Задний салон бизнес-класса", "Сдержанные деловые подачи", "Акустический комфорт"],
-      highlights_ka: ["ბიზნეს-კლასის უკანა სალონი", "თავშეკავებული და პრესტიჟული სერვისი", "სრული აკუსტიკური სიმშვიდე"],
+        "2026 წლის შავი Mercedes-Benz S-Class 3 მგზავრამდე და 3 ჩემოდანზე. მშვიდი უკანა სალონი თბილისის აეროპორტის ტრანსფერებისა და საქმიანი შეხვედრებისთვის.",
+      highlights_en: ["Rear executive seating", "Acoustic cabin glass", "Wi-Fi and chilled water"],
+      highlights_ru: ["Задний салон бизнес-класса", "Шумоизоляция салона", "Wi-Fi и питьевая вода"],
+      highlights_ka: ["ბიზნეს-კლასის უკანა სალონი", "ხმის იზოლაცია", "Wi-Fi და სასმელი წყალი"],
       sort_order: 1,
     },
     {
@@ -272,14 +311,14 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       extra_hour_gel: 250,
       image_url: "/images/fleet-maybach.jpg",
       description_en:
-        "The pinnacle of Mercedes-Benz chauffeur luxury — extended rear legroom, executive lounge seating, and whisper-quiet composure.",
+        "Extended-wheelbase 2026 Mercedes-Maybach S-Class with reclining rear lounge seats and footrests for up to 3 guests.",
       description_ru:
-        "Вершина роскоши Mercedes-Benz — удлинённый задний салон первого класса, кресла с оттоманками и абсолютная тишина в движении.",
+        "Удлинённый Mercedes-Maybach S-Class 2026 года с откидными задними креслами и подножками для 3 пассажиров.",
       description_ka:
-        "Mercedes-Benz-ის ფუფუნების მწვერვალი — პირველი კლასის გაფართოებული უკანა სალონი, ლაუნჯ-სავარძლები და სრული სიჩუმე მოძრაობისას.",
-      highlights_en: ["First-class rear suite", "Executive footrests", "Whisper-quiet composure"],
-      highlights_ru: ["Задний салон первого класса", "Выдвижные подножки", "Безупречная плавность хода"],
-      highlights_ka: ["პირველი კლასის უკანა სალონი", "სავარძლები ფეხის საყრდენით", "უმაღლესი სიმშვიდე და კომფორტი"],
+        "2026 წლის გაფართოებული Mercedes-Maybach S-Class უკანა ლაუნჯ-სავარძლებითა და ფეხის საყრდენით 3 მგზავრამდე.",
+      highlights_en: ["Extended rear legroom", "Reclining seats with footrests", "Wi-Fi and chilled water"],
+      highlights_ru: ["Увеличенное пространство сзади", "Откидные кресла с подножками", "Wi-Fi и питьевая вода"],
+      highlights_ka: ["გაფართოებული უკანა სივრცე", "გადასაწევი სავარძლები ფეხის საყრდენით", "Wi-Fi და სასმელი წყალი"],
       sort_order: 2,
     },
     {
@@ -359,14 +398,14 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       extra_hour_gel: 250,
       image_url: "/images/fleet-maybach-eqs.jpg",
       description_en:
-        "All-electric Maybach flagship SUV in black — commanding ride height, zero-emission cabin silence, and flagship chauffeur service.",
+        "2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Elevated seating with zero engine noise.",
       description_ru:
-        "Полностью электрический флагманский внедорожник Maybach в чёрном цвете — высокая посадка, нулевой шум и привилегированный сервис.",
+        "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV 2026 года до 3 пассажиров и 3 чемоданов. Высокая посадка и бесшумный ход.",
       description_ka:
-        "სრულად ელექტრო ფლაგმანური Maybach SUV შავ ფერში — მაღალი ხილვადობა, უხმო სვლა და უმაღლესი კლასის მომსახურება.",
-      highlights_en: ["Zero-emission silence", "Elevated SUV commanding view", "Maybach lounge interior"],
-      highlights_ru: ["Бесшумный электропривод", "Преимущество высокой посадки", "Отделка салона Maybach"],
-      highlights_ka: ["სრულიად უხმო ელექტრო სვლა", "მაღალი SUV კომფორტი", "Maybach-ის ლაუნჯ-ინტერიერი"],
+        "2026 წლის სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV 3 მგზავრამდე და 3 ჩემოდანზე. მაღალი პოზიცია და უხმო სვლა.",
+      highlights_en: ["All-electric zero-noise drive", "High SUV seating position", "Maybach rear cabin"],
+      highlights_ru: ["Бесшумный электропривод", "Высокая посадка SUV", "Задний салон Maybach"],
+      highlights_ka: ["სრულიად უხმო ელექტრო სვლა", "მაღალი SUV პოზიცია", "Maybach-ის უკანა სალონი"],
       sort_order: 5,
     },
   ];
