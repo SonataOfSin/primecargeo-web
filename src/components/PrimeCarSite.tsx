@@ -87,6 +87,7 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
           dict={dict}
           startingAirportPrice={startingAirportPrice}
           whatsappHref={heroWhatsappHref}
+          onQuickStart={(pickup, dropoff) => jumpToBooking({ pickup, dropoff })}
         />
 
         <BookingSection

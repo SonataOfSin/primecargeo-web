@@ -433,9 +433,9 @@ export function BookingSection({
           ) : (
             <form onSubmit={handleSubmit} noValidate className="p-5 sm:p-10">
               {step === 1 && (
-                <div className="fade-in-soft space-y-5">
+                <div className="space-y-5">
                   {hasChosenVehicle && selectedVehicle && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 border border-[#C49B54]/35 bg-[var(--color-onyx)] px-4 py-2.5 text-xs">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border border-[var(--color-accent-light)]/35 bg-[var(--color-onyx)] px-4 py-2.5 text-xs">
                       <span className="text-[var(--color-ink-muted-dark)]">
                         {dict.booking.summary.vehicle}:{" "}
                         <strong className="font-medium text-[var(--color-gold)]">{vehicleDisplayName}</strong>
@@ -560,7 +560,7 @@ export function BookingSection({
               )}
 
               {step === 2 && (
-                <div className="fade-in-soft space-y-6">
+                <div className="space-y-6">
                   <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
                     <div className="lg:col-span-2">
                       <label
@@ -712,14 +712,14 @@ export function BookingSection({
                         type="checkbox"
                         checked={meetAndGreet}
                         onChange={(e) => setMeetAndGreet(e.target.checked)}
-                        className="h-4 w-4 shrink-0 accent-[#C49B54]"
+                        className="h-4 w-4 shrink-0 accent-[var(--color-accent)]"
                       />
                       <span>{dict.booking.fields.meetGreet}</span>
                     </label>
                   </div>
 
                   {/* Live Fare Estimator Banner */}
-                  <div className="flex flex-wrap items-center justify-between gap-4 border border-[#C49B54]/30 bg-[var(--color-onyx)] px-5 py-4">
+                  <div className="flex flex-wrap items-center justify-between gap-4 border border-[var(--color-accent-light)]/35 bg-[var(--color-onyx)] px-5 py-4">
                     <div>
                       <p className="text-xs font-medium text-[var(--color-gold)]">
                         {dict.booking.summary.estimatedRate}
@@ -734,7 +734,7 @@ export function BookingSection({
               )}
 
               {step === 3 && (
-                <div className="fade-in-soft grid gap-8 lg:grid-cols-12">
+                <div className="grid gap-8 lg:grid-cols-12">
                   <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
                     <div className="sm:col-span-2">
                       <label
@@ -747,7 +747,7 @@ export function BookingSection({
                           type="checkbox"
                           checked={bookingForGuest}
                           onChange={(e) => setBookingForGuest(e.target.checked)}
-                          className="h-4 w-4 shrink-0 accent-[#C49B54]"
+                          className="h-4 w-4 shrink-0 accent-[var(--color-accent)]"
                         />
                         <span>{eaLabel}</span>
                       </label>
@@ -768,7 +768,7 @@ export function BookingSection({
                           autoComplete="off"
                           value={guestName}
                           onChange={(e) => setGuestName(e.target.value)}
-                          className="h-12 w-full border border-[#C49B54]/40 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
+                          className="h-12 w-full border border-[var(--color-accent-light)]/40 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
                         />
                       </div>
                     )}

@@ -1,5 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import { Clock, IdCard, MessageCircle, Plane, ShieldCheck } from "lucide-react";
+import { MessageCircle } from "lucide-react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 interface HeroSectionProps {
@@ -7,6 +10,7 @@ interface HeroSectionProps {
   dict: Dictionary;
   startingAirportPrice?: string;
   whatsappHref?: string;
+  onQuickStart?: (pickup: string, dropoff: string) => void;
 }
 
 export function HeroSection({
@@ -14,103 +18,124 @@ export function HeroSection({
   dict,
   startingAirportPrice,
   whatsappHref,
+  onQuickStart,
 }: HeroSectionProps) {
-  const pillars = [
-    { icon: Plane, label: dict.hero.pillars.flight },
-    { icon: IdCard, label: dict.hero.pillars.meet },
-    { icon: ShieldCheck, label: dict.hero.pillars.price },
-    { icon: Clock, label: dict.hero.pillars.support },
-  ];
+  const [pickup, setPickup] = useState(dict.booking.fields.fromDefault);
+  const [dropoff, setDropoff] = useState(dict.booking.fields.toDefault);
 
   const headlineClass =
     locale === "ka"
-      ? "mt-3 font-display text-3xl leading-[1.12] font-normal text-[var(--color-ink-light)] sm:text-5xl lg:text-[54px]"
-      : "mt-3 font-display text-[36px] leading-[1.06] font-normal text-[var(--color-ink-light)] sm:text-[52px] lg:text-[62px]";
+      ? "font-display text-[28px] leading-[1.2] font-medium text-[var(--color-ink-light)] sm:text-4xl lg:text-[44px]"
+      : "font-display text-[32px] leading-[1.1] font-medium text-[var(--color-ink-light)] sm:text-[42px] lg:text-[50px]";
 
-  const startingFareLabel = startingAirportPrice
-    ? dict.airport.tbsStartingFrom.replace("{price}", startingAirportPrice)
-    : null;
+  const promiseLine = startingAirportPrice
+    ? `${dict.airport.tbsStartingFrom.replace("{price}", startingAirportPrice)} · ${dict.hero.pillars.flight} · ${dict.hero.pillars.support}`
+    : `${dict.hero.titleLine1} ${dict.hero.titleQuietly} ${dict.hero.titleLine2}`;
+
+  function handleQuickSubmit(e: React.FormEvent) {
+    e.preventDefault();
+    if (onQuickStart) {
+      onQuickStart(pickup.trim() || dict.booking.fields.fromDefault, dropoff.trim() || dict.booking.fields.toDefault);
+    } else {
+      const el = document.getElementById("book");
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+  }
 
   return (
-    <section
-      id="top"
-      className="relative flex min-h-[680px] items-end overflow-hidden bg-[var(--color-onyx)] pt-28 pb-10 sm:h-[100svh] sm:max-h-[960px] sm:pb-12"
-    >
-      <div className="absolute inset-0 overflow-hidden">
-        <Image
-          src="/images/hero-vclass.jpg"
-          alt={dict.hero.imageAlt}
-          fill
-          priority
-          fetchPriority="high"
-          sizes="100vw"
-          quality={82}
-          className="hero-zoom object-cover object-[66%_center] opacity-90 sm:object-[62%_center]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-onyx)] via-[var(--color-onyx)]/75 via-45% to-[var(--color-onyx)]/15" />
-        <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-onyx)]/70 via-transparent to-[var(--color-onyx)]" />
-      </div>
+    <section id="top" className="bg-[var(--color-ink)]">
+      <div className="mx-auto grid max-w-[1280px] lg:grid-cols-12">
+        {/* Copy + Above-the-fold booking entry */}
+        <div className="order-2 flex flex-col justify-center px-4 py-8 sm:px-8 sm:py-12 lg:order-1 lg:col-span-6 lg:py-16 lg:pr-10">
+          <p className="font-mono-tabular text-sm text-[var(--color-accent-light)]">
+            {promiseLine}
+          </p>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1400px] px-4 sm:px-8">
-        <div className="hero-enter">
-          <div className="max-w-3xl">
-            <p className="font-display text-lg tracking-wide text-[var(--color-gold)] italic sm:text-2xl">
-              {dict.hero.titleLine1} {dict.hero.titleQuietly} {dict.hero.titleLine2} {dict.hero.titleBeautifully}
-            </p>
-            <h1 className={headlineClass}>{dict.hero.seoHeading}</h1>
+          <h1 className={`mt-3 ${headlineClass}`}>{dict.hero.seoHeading}</h1>
 
-            <p className="mt-6 max-w-[52ch] text-base leading-[1.6] font-light text-[var(--color-ink-secondary-dark)] sm:text-[17px]">
-              {dict.hero.lede}
-            </p>
+          <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.6] text-[var(--color-ink-secondary-dark)] sm:text-base">
+            {dict.hero.lede}
+          </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-              <a
-                href="#book"
-                className="btn-gold inline-flex h-12 items-center justify-center px-7 text-sm font-medium"
+          {/* Compact above-the-fold booking start */}
+          <form
+            onSubmit={handleQuickSubmit}
+            className="mt-6 border border-white/15 bg-[var(--color-ink-elevated)] p-4"
+            aria-label={dict.booking.title}
+          >
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div>
+                <label
+                  htmlFor="hero-pickup"
+                  className="mb-1.5 block text-xs font-medium text-[var(--color-ink-muted-dark)]"
+                >
+                  {dict.booking.fields.from}
+                </label>
+                <input
+                  id="hero-pickup"
+                  type="text"
+                  value={pickup}
+                  onChange={(e) => setPickup(e.target.value)}
+                  className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-accent-light)]"
+                />
+              </div>
+
+              <div>
+                <label
+                  htmlFor="hero-dropoff"
+                  className="mb-1.5 block text-xs font-medium text-[var(--color-ink-muted-dark)]"
+                >
+                  {dict.booking.fields.to}
+                </label>
+                <input
+                  id="hero-dropoff"
+                  type="text"
+                  value={dropoff}
+                  onChange={(e) => setDropoff(e.target.value)}
+                  className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-accent-light)]"
+                />
+              </div>
+            </div>
+
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <button
+                type="submit"
+                className="btn-primary flex h-12 w-full items-center justify-center px-5 text-sm font-medium"
               >
                 {dict.nav.reserveRide}
-              </a>
+              </button>
 
               {whatsappHref && (
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-12 items-center justify-center gap-2.5 border border-white/25 bg-[var(--color-onyx)]/60 px-6 text-sm font-normal text-[var(--color-ink-light)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                  className="flex h-12 w-full items-center justify-center gap-2 border border-white/25 bg-[var(--color-ink)] px-5 text-sm font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)]"
                 >
-                  <MessageCircle className="h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
-                  <span translate="no">WhatsApp</span>
-                </a>
-              )}
-
-              {startingFareLabel && (
-                <a
-                  href="#pricing"
-                  className="font-mono-tabular hidden border-l border-white/20 pl-5 text-xs text-[var(--color-ink-secondary-dark)] transition-colors duration-200 hover:text-[var(--color-gold)] sm:inline-block"
-                >
-                  {startingFareLabel}
+                  <MessageCircle className="h-4 w-4 text-[var(--color-accent-light)]" aria-hidden="true" />
+                  <span>{dict.booking.buttons.whatsapp}</span>
                 </a>
               )}
             </div>
-          </div>
+          </form>
 
-          <ul className="mt-12 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/15 pt-6 sm:mt-16 lg:grid-cols-4">
-            {pillars.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <li key={pillar.label} className="flex items-center gap-3">
-                  <Icon
-                    className="h-4 w-4 shrink-0 text-[var(--color-gold)]"
-                    strokeWidth={1.5}
-                    aria-hidden="true"
-                  />
-                  <span className="text-[13px] font-normal text-[var(--color-ink-secondary-dark)]">
-                    {pillar.label}
-                  </span>
-                </li>
-              );
-            })}
-          </ul>
+          <p className="mt-4 text-xs text-[var(--color-ink-muted-dark)]">
+            {dict.fleet.indicativeNote}
+          </p>
+        </div>
+
+        {/* Unobstructed real vehicle photography */}
+        <div className="relative order-1 aspect-[16/10] w-full overflow-hidden bg-[var(--color-ink-elevated)] lg:order-2 lg:col-span-6 lg:aspect-auto lg:min-h-[560px]">
+          <Image
+            src="/images/hero-vclass.jpg"
+            alt={dict.hero.imageAlt}
+            fill
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            quality={82}
+            className="object-cover object-center"
+          />
         </div>
       </div>
     </section>
