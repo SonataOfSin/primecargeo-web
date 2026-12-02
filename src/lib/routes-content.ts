@@ -36,7 +36,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         imageAlt: "Evening skyline of Old Tbilisi and Mtkvari River viewed along the private transfer corridor from TBS Airport",
         eyebrow: "Tbilisi International Airport · TBS",
         title: "Fixed-rate Tbilisi Airport (TBS) transfers in black Mercedes-Benz.",
-        lede: "Door-to-door private transfers between Shota Rustaveli Tbilisi International Airport (TBS) and every Tbilisi district or regional resort — priced per vehicle, confirmed in writing, with zero night or delay surcharges.",
+        lede: "Door-to-door private transfers between Shota Rustaveli Tbilisi International Airport (TBS) and every Tbilisi district or regional resort. Priced per vehicle, confirmed in writing, with zero night or delay surcharges.",
         facts: [
           { label: "Distance & drive time", value: "17–22 km · 25–35 min to central Tbilisi" },
           { label: "Complimentary wait", value: "60 minutes after actual flight landing" },
@@ -246,7 +246,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         ],
         itineraryHeading: "Recommended Georgian Military Highway Stops",
         itinerary: [
-          { stop: "Zhinvali Reservoir Overlook", timing: "45 min from Tbilisi · 15 min stop", detail: "Turquoise alpine reservoir framed by forested slopes—quick photo stop right off the highway." },
+          { stop: "Zhinvali Reservoir Overlook", timing: "45 min from Tbilisi · 15 min stop", detail: "Turquoise alpine reservoir framed by forested slopes. Quick photo stop right off the highway." },
           { stop: "Ananuri Fortress Complex", timing: "1 hr 15 min from Tbilisi · 30 min stop", detail: "17th-century lakeside castle and church towers overlooking the Aragvi River." },
           { stop: "Pasanauri & Gudauri Ski Resort", timing: "2 hr from Tbilisi · lunch or drop-off", detail: "Birthplace of khinkali mountain dumplings, followed by the Russia–Georgia Friendship Monument at 2,380 m." },
           { stop: "Stepantsminda & Gergeti Viewpoint", timing: "3 hr from Tbilisi · 1.5–2 hr", detail: "Arrive beneath Mount Kazbek (5,047 m); optional local 4x4 shuttle coordination up to Gergeti Trinity Church." },

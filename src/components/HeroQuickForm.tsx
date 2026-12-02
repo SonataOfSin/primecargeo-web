@@ -41,7 +41,7 @@ export function HeroQuickForm({
       className="mt-3 border border-white/15 bg-[var(--color-ink-elevated)] p-3 sm:mt-6 sm:p-4"
       aria-label={formAriaLabel}
     >
-      <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
+      <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3">
         <div>
           <label
             htmlFor="hero-pickup"

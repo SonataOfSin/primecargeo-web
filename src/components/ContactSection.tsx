@@ -85,7 +85,7 @@ export function ContactSection({
                       )}
                       <a
                         href={phoneItem.href}
-                        className="font-mono-tabular whitespace-nowrap text-lg text-[var(--color-ink-light)] transition-colors duration-150 hover:text-[var(--color-gold)] sm:text-xl"
+                        className="font-mono-tabular inline-flex min-h-[44px] items-center whitespace-nowrap text-lg text-[var(--color-ink-light)] transition-colors duration-150 hover:text-[var(--color-accent-light)] sm:text-xl"
                       >
                         {phoneItem.display}
                       </a>
@@ -103,7 +103,7 @@ export function ContactSection({
                 </p>
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="mt-1 block break-all text-base text-[var(--color-ink-light)] transition-colors duration-150 hover:text-[var(--color-gold)]"
+                  className="mt-1 inline-flex min-h-[44px] items-center break-all text-base text-[var(--color-ink-light)] transition-colors duration-150 hover:text-[var(--color-accent-light)]"
                 >
                   {contactEmail}
                 </a>
