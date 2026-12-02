@@ -104,7 +104,13 @@ export function DestinationsSection({
                   <Image
                     key={activeDest.id}
                     src={activeDest.image}
-                    alt={`${activeDest.name} — ${activeDest.tag} private chauffeur destination in Georgia`}
+                    alt={
+                      locale === "ru"
+                        ? `${activeDest.name} — ${activeDest.tag}, трансфер с водителем по Грузии`
+                        : locale === "ka"
+                          ? `${activeDest.name} — ${activeDest.tag}, პერსონალური მძღოლის მარშრუტი საქართველოში`
+                          : `${activeDest.name} — ${activeDest.tag} private chauffeur destination in Georgia`
+                    }
                     fill
                     loading="eager"
                     sizes="42vw"
@@ -161,7 +167,13 @@ export function DestinationsSection({
                       <div className="relative aspect-[16/9] w-full">
                         <Image
                           src={dest.image}
-                          alt={`${dest.name} — ${dest.tag} private chauffeur destination in Georgia`}
+                          alt={
+                            locale === "ru"
+                              ? `${dest.name} — ${dest.tag}, трансфер с водителем по Грузии`
+                              : locale === "ka"
+                                ? `${dest.name} — ${dest.tag}, პერსონალური მძღოლის მარშრუტი საქართველოში`
+                                : `${dest.name} — ${dest.tag} private chauffeur destination in Georgia`
+                          }
                           fill
                           loading="eager"
                           sizes="(max-width: 1024px) 100vw, 42vw"

@@ -70,14 +70,9 @@ export function FleetGallery({ heading, vehicleName, locale, items }: FleetGalle
           </div>
 
           <figcaption className="flex flex-col justify-between gap-6 border-t border-white/15 p-4 sm:p-6 lg:col-span-4 lg:border-t-0 lg:border-l">
-            <div>
-              <p className="font-mono-tabular text-xs text-[var(--color-accent-light)]">
-                {String(activeIndex + 1).padStart(2, "0")} / {String(items.length).padStart(2, "0")}
-              </p>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-light)] sm:text-base">
-                {current.caption}
-              </p>
-            </div>
+            <p className="text-sm leading-relaxed text-[var(--color-ink-light)] sm:text-base">
+              {current.caption}
+            </p>
             <div className="flex items-center gap-2">
               <button
                 type="button"

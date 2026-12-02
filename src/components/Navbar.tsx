@@ -69,20 +69,20 @@ export function Navbar({
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-4 xl:flex 2xl:gap-6" aria-label="Primary navigation">
             {links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 prefetch={false}
-                className="inline-flex min-h-[44px] items-center whitespace-nowrap text-sm font-normal text-[var(--color-ink-secondary-dark)] transition-colors duration-150 hover:text-[var(--color-ink-light)]"
+                className="inline-flex min-h-[44px] items-center whitespace-nowrap text-[13px] font-normal text-[var(--color-ink-secondary-dark)] transition-colors duration-150 hover:text-[var(--color-ink-light)] 2xl:text-sm"
               >
                 {item.label}
               </Link>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 lg:flex">
+          <div className="hidden items-center gap-2.5 xl:flex 2xl:gap-3">
             <div
               translate="no"
               className="flex items-center border border-white/15 bg-[var(--color-ink-elevated)]"
@@ -138,7 +138,7 @@ export function Navbar({
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-2 xl:hidden">
             <div
               translate="no"
               className="hidden items-center border border-white/15 bg-[var(--color-ink-elevated)] md:flex"
@@ -205,7 +205,7 @@ export function Navbar({
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
-            className="overscroll-contain border-t border-white/15 bg-[var(--color-ink)] px-4 py-5 lg:hidden"
+            className="overscroll-contain border-t border-white/15 bg-[var(--color-ink)] px-4 py-5 xl:hidden"
           >
             <nav className="flex flex-col" aria-label="Mobile navigation">
               {links.map((item) => (

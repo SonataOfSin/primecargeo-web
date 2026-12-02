@@ -946,7 +946,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
   },
   {
     slug: "corporate-chauffeur-tbilisi",
-    image: "/images/fleet-sclass.jpg",
+    image: "/images/fleet/s-class/exterior-front.jpg",
     lastModified: "2026-12-01T00:00:00Z",
     content: {
       en: {

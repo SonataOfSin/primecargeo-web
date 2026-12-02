@@ -58,8 +58,8 @@ export async function generateMetadata({
       images: [
         {
           url: `${SITE_CONFIG.siteUrl}${fleet.image}`,
-          width: 1264,
-          height: 848,
+          width: 1600,
+          height: 1000,
           alt: copy.imageAlt,
         },
       ],

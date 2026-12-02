@@ -131,10 +131,16 @@ export function FleetShowroom({
             <Image
               key={active.id}
               src={active.image_url}
-              alt={`${active.year} ${active.name} black exterior chauffeur vehicle in Tbilisi`}
+              alt={
+                locale === "ru"
+                  ? `${active.year} ${active.name} с водителем в Тбилиси`
+                  : locale === "ka"
+                    ? `${active.year} ${active.name} მძღოლით თბილისში`
+                    : `${active.year} ${active.name} black exterior chauffeur vehicle in Tbilisi`
+              }
               fill
               loading="eager"
-              sizes="(max-width: 1024px) 100vw, 58vw"
+              sizes="(max-width: 1024px) 100vw, 740px"
               quality={80}
               className="object-cover object-center"
             />
