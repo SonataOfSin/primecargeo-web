@@ -74,7 +74,7 @@ export default async function TermsPage({
           updated: "Обновлено: 29 ноября 2026",
           operatorTitle: "Оператор и реквизиты обслуживания",
           serviceLabel: "Оператор",
-          serviceValue: "PrimeCarGeo — частный автосервис с водителем",
+          serviceValue: "PrimeCarGeo — частный трансфер с водителем",
           baseLabel: "Базирование",
           baseValue: "Тбилиси, Грузия (работаем по всей стране)",
           contactLabel: "Диспетчерская 24/7",

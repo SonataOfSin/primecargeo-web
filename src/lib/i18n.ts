@@ -767,7 +767,7 @@ const ru: Dictionary = {
   },
   hero: {
     eyebrow: "Тбилиси, Грузия · Диспетчерская 24/7",
-    seoHeading: "Частный автосервис Mercedes-Benz с водителем в Тбилиси и Грузии",
+    seoHeading: "Частная аренда Mercedes-Benz с водителем в Тбилиси и Грузии",
     titleLine1: "Фиксированные тарифы в GEL.",
     titleQuietly: "Контроль рейсов.",
     titleLine2: "60 мин бесплатного ожидания в аэропорту.",

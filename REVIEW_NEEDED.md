@@ -161,3 +161,17 @@ Confirm every equipment, trim, and operational claim in `src/lib/db.ts` and `src
   - Winter tires & snow chains carried for Kazbegi / Gudauri mountain routes (`fleet-pages.ts`).
   - Identical black 2025 second unit available to pair for up to 14 guests (`db.ts`, `fleet-pages.ts`).
 
+---
+
+## 7. Russian `"автосервис"` Wording Fix (Applied per Approval)
+
+Applied the approved Russian replacements without modifying any other locales, prices, URLs, or JSON-LD values:
+
+1. **`src/lib/i18n.ts:770`** (`ru.hero.seoHeading`, `/ru` H1):
+   `Частная аренда Mercedes-Benz с водителем в Тбилиси и Грузии`
+2. **`src/lib/routes-content.ts:1014`** (`corporate-chauffeur-tbilisi` `ru.metaDescription`):
+   `Аренда Mercedes-Benz с водителем для компаний, посольств и отелей в Тбилиси. Приоритетная подача 24/7 и оплата по счёту.`
+3. **`src/app/[locale]/terms/page.tsx:77`** (RU `serviceValue`):
+   `PrimeCarGeo — частный трансфер с водителем`
+
+
