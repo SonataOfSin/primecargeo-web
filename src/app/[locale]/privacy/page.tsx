@@ -127,7 +127,7 @@ export default async function PrivacyPage({
           {dict.privacy.updated}
         </p>
 
-        <div className="mt-8 border border-[#BF9850]/35 bg-[var(--color-onyx-elevated)] p-5 text-sm leading-relaxed text-[var(--color-ink-secondary-dark)]">
+        <div className="mt-8 border border-[var(--color-accent-light)]/35 bg-[var(--color-onyx-elevated)] p-5 text-sm leading-relaxed text-[var(--color-ink-secondary-dark)]">
           <p className="font-mono-tabular text-xs uppercase tracking-[0.14em] text-[var(--color-gold)]">
             {extra.controllerHeading}
           </p>

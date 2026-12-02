@@ -134,7 +134,7 @@ export default async function ContactPage({
           ← {dict.privacy.backHome}
         </Link>
 
-        <div className="mt-8 flex flex-col justify-between gap-4 border border-[#BF9850]/30 bg-[var(--color-onyx-elevated)] p-6 text-sm text-[var(--color-ink-secondary-dark)] sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col justify-between gap-4 border border-[var(--color-accent-light)]/30 bg-[var(--color-onyx-elevated)] p-6 text-sm text-[var(--color-ink-secondary-dark)] sm:flex-row sm:items-center">
           <div>
             <p className="font-mono-tabular text-xs uppercase tracking-[0.16em] text-[var(--color-gold)]">
               {notice.eyebrow}

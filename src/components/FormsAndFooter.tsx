@@ -522,7 +522,7 @@ export function Footer({
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="min-h-[40px] border border-white/15 px-3.5 py-2 text-xs text-[var(--color-ink-secondary-dark)] transition-colors duration-200 hover:border-[var(--color-gold)] hover:text-[var(--color-gold)]"
+                    className="inline-flex min-h-[44px] items-center border border-white/15 px-4 text-xs text-[var(--color-ink-secondary-dark)] transition-colors duration-150 hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)]"
                   >
                     {s.name}
                   </a>
@@ -532,42 +532,42 @@ export function Footer({
           </div>
 
           <div className="lg:col-span-2">
-            <p className="text-xs font-medium text-[var(--color-gold)]">
+            <p className="text-xs font-medium text-[var(--color-accent-light)]">
               {dict.footer.explore}
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-ink-secondary-dark)]">
+            <ul className="mt-3 space-y-0.5 text-sm text-[var(--color-ink-secondary-dark)]">
               <li>
-                <Link href={`/${locale}#fleet`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                <Link href={`/${locale}#fleet`} className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]">
                   {dict.nav.fleet}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/fleet/mercedes-maybach-s-class`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                <Link href={`/${locale}/fleet/mercedes-maybach-s-class`} className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]">
                   Maybach S-Class
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/fleet/mercedes-maybach-eqs-680-suv`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                <Link href={`/${locale}/fleet/mercedes-maybach-eqs-680-suv`} className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]">
                   Maybach EQS 680 SUV
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/fleet/mercedes-s-class`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                <Link href={`/${locale}/fleet/mercedes-s-class`} className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]">
                   Mercedes-Benz S-Class
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}/fleet/mercedes-v-class`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                <Link href={`/${locale}/fleet/mercedes-v-class`} className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]">
                   Mercedes-Benz V-Class
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}#destinations`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                <Link href={`/${locale}#destinations`} className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]">
                   {dict.nav.destinations}
                 </Link>
               </li>
               <li>
-                <Link href={`/${locale}#pricing`} className="transition-colors duration-200 hover:text-[var(--color-gold)]">
+                <Link href={`/${locale}#pricing`} className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]">
                   {dict.nav.pricing}
                 </Link>
               </li>
@@ -575,10 +575,10 @@ export function Footer({
           </div>
 
           <div className="lg:col-span-3">
-            <p className="text-xs font-medium text-[var(--color-gold)]">
+            <p className="text-xs font-medium text-[var(--color-accent-light)]">
               {dict.footer.contact}
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-ink-secondary-dark)]">
+            <ul className="mt-3 space-y-1 text-sm text-[var(--color-ink-secondary-dark)]">
               <li className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                 {parsePhoneNumbers(settings.phone_display).map((phoneItem, idx) => (
                   <span key={phoneItem.href} className="inline-flex items-center gap-2.5">
@@ -589,7 +589,7 @@ export function Footer({
                     )}
                     <a
                       href={phoneItem.href}
-                      className="font-mono-tabular whitespace-nowrap transition-colors duration-200 hover:text-[var(--color-gold)]"
+                      className="font-mono-tabular inline-flex min-h-[44px] items-center whitespace-nowrap transition-colors duration-150 hover:text-[var(--color-accent-light)]"
                     >
                       {phoneItem.display}
                     </a>
@@ -599,24 +599,24 @@ export function Footer({
               <li>
                 <a
                   href={`mailto:${settings.contact_email}`}
-                  className="break-all transition-colors duration-200 hover:text-[var(--color-gold)]"
+                  className="inline-flex min-h-[44px] items-center break-all transition-colors duration-150 hover:text-[var(--color-accent-light)]"
                 >
                   {settings.contact_email}
                 </a>
               </li>
-              <li className="text-[var(--color-ink-muted-dark)]">{dict.footer.based}</li>
+              <li className="pt-1 text-[var(--color-ink-muted-dark)]">{dict.footer.based}</li>
             </ul>
           </div>
 
           <div className="sm:col-span-2 lg:col-span-3">
-            <p className="text-xs font-medium text-[var(--color-gold)]">
+            <p className="text-xs font-medium text-[var(--color-accent-light)]">
               {dict.footer.legal}
             </p>
-            <ul className="mt-4 space-y-2.5 text-sm text-[var(--color-ink-secondary-dark)]">
+            <ul className="mt-3 space-y-0.5 text-sm text-[var(--color-ink-secondary-dark)]">
               <li>
                 <Link
                   href={`/${locale}/about`}
-                  className="transition-colors duration-200 hover:text-[var(--color-gold)]"
+                  className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]"
                 >
                   {dict.nav.about}
                 </Link>
@@ -624,7 +624,7 @@ export function Footer({
               <li>
                 <Link
                   href={`/${locale}/privacy`}
-                  className="transition-colors duration-200 hover:text-[var(--color-gold)]"
+                  className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]"
                 >
                   {dict.footer.privacy}
                 </Link>
@@ -632,7 +632,7 @@ export function Footer({
               <li>
                 <Link
                   href={`/${locale}/terms`}
-                  className="transition-colors duration-200 hover:text-[var(--color-gold)]"
+                  className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]"
                 >
                   {termsLabel}
                 </Link>
@@ -640,7 +640,7 @@ export function Footer({
               <li>
                 <Link
                   href={`/${locale}/contact`}
-                  className="transition-colors duration-200 hover:text-[var(--color-gold)]"
+                  className="inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)]"
                 >
                   {contactPageLabel}
                 </Link>
