@@ -3,86 +3,40 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  Building2,
-  Calendar,
-  ChevronDown,
-  Clock3,
-  HeartHandshake,
-  Languages,
-  Mountain,
-  Plane,
-  Receipt,
-  Route,
-  ShieldCheck,
-  Sparkles,
-  Wine,
-} from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { formatMoney, type CurrencyCode, type ExchangeRates } from "@/lib/currency";
 import type { FleetVehicle, SiteSettings } from "@/lib/db";
 import { formatPaymentMethods, type Dictionary, type Locale } from "@/lib/i18n";
 
-const SERVICE_ICONS = {
-  airport: Plane,
-  executive: Building2,
-  tours: Mountain,
-  wine: Wine,
-  events: Calendar,
-  concierge: Sparkles,
-} as const;
-
 export function ServicesSection({ dict }: { dict: Dictionary }) {
-  // Asymmetric Swiss bento grid (replaces uniform 3x2 icon card grid)
-  const colSpans = [
-    "md:col-span-7",
-    "md:col-span-5",
-    "md:col-span-5",
-    "md:col-span-7",
-    "md:col-span-6",
-    "md:col-span-6",
-  ];
-
   return (
     <section
       id="services"
-      className="bg-[var(--color-bone)] py-20 text-[var(--color-ink-dark)] sm:py-28"
+      className="border-t border-[#11100E]/12 bg-[var(--color-paper)] py-16 text-[var(--color-ink-dark)] sm:py-24"
     >
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="lg:sticky lg:top-28 lg:col-span-4">
-            <h2 className="font-display text-4xl font-normal text-[var(--color-ink-dark)] sm:text-5xl">
-              {dict.services.title}
-            </h2>
-          </div>
-
-          <div className="grid border-t border-l border-[#0B0A09]/15 md:grid-cols-12 lg:col-span-8">
-            {dict.services.items.map((svc, idx) => {
-              const Icon = SERVICE_ICONS[svc.id as keyof typeof SERVICE_ICONS] || Sparkles;
-              return (
-                <article
-                  key={svc.id}
-                  className={`flex flex-col justify-between border-r border-b border-[#0B0A09]/15 p-7 transition-colors duration-200 ease-out hover:bg-[var(--color-bone-muted)]/55 sm:p-9 ${colSpans[idx % colSpans.length]}`}
-                >
-                  <div>
-                    <Icon
-                      className="h-5 w-5 text-[var(--color-gold-on-light)]"
-                      strokeWidth={1.5}
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div className="mt-8">
-                    <h3 className="font-display text-2xl font-normal text-[var(--color-ink-dark)] sm:text-3xl">
-                      {svc.title}
-                    </h3>
-                    <p className="mt-3 max-w-[56ch] text-sm leading-relaxed text-[var(--color-ink-muted-light)]">
-                      {svc.description}
-                    </p>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+        <div className="max-w-2xl">
+          <h2 className="font-display text-3xl font-medium text-[var(--color-ink-dark)] sm:text-4xl">
+            {dict.services.title}
+          </h2>
         </div>
+
+        {/* Simple two-column typographic list — no cards, no icon boxes */}
+        <ul className="mt-10 grid gap-x-12 border-t border-[#11100E]/15 md:grid-cols-2">
+          {dict.services.items.map((svc) => (
+            <li
+              key={svc.id}
+              className="border-b border-[#11100E]/15 py-6"
+            >
+              <h3 className="font-display text-xl font-medium text-[var(--color-ink-dark)] sm:text-2xl">
+                {svc.title}
+              </h3>
+              <p className="mt-2 max-w-[52ch] text-sm leading-relaxed text-[var(--color-ink-muted-light)] sm:text-[15px]">
+                {svc.description}
+              </p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -111,82 +65,76 @@ export function AirportSection({
   return (
     <section
       id="airport"
-      className="border-t border-[#0B0A09]/15 bg-[var(--color-bone)] py-20 text-[var(--color-ink-dark)] sm:py-28"
+      className="border-t border-[#11100E]/12 bg-[var(--color-paper)] py-16 text-[var(--color-ink-dark)] sm:py-24"
     >
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12 lg:items-center">
+      <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6">
-          <h2 className="font-display text-4xl leading-[1.08] font-normal text-[var(--color-ink-dark)] sm:text-5xl">
+          <h2 className="font-display text-3xl leading-[1.15] font-medium text-[var(--color-ink-dark)] sm:text-4xl">
             {dict.airport.title}
           </h2>
 
-          <p className="mt-6 max-w-[58ch] text-base leading-relaxed text-[var(--color-ink-muted-light)]">
+          <p className="mt-4 max-w-[54ch] text-[15px] leading-relaxed text-[var(--color-ink-muted-light)]">
             {dict.airport.lede}
           </p>
 
-          <ul className="mt-8 space-y-3 border-t border-[#0B0A09]/15 pt-6">
+          <ul className="mt-6 space-y-2.5 border-t border-[#11100E]/15 pt-5">
             {dict.airport.features.map((feat) => (
-              <li key={feat} className="flex items-center gap-3.5 text-sm text-[#1F1C17]">
-                <span className="h-px w-3 shrink-0 bg-[var(--color-gold-on-light)]" aria-hidden="true" />
+              <li key={feat} className="flex items-baseline gap-3 text-sm text-[var(--color-ink-dark)]">
+                <span className="text-[var(--color-accent)]" aria-hidden="true">—</span>
                 <span>{feat}</span>
               </li>
             ))}
           </ul>
 
-          <div className="mt-9 flex flex-wrap items-center gap-5">
+          <div className="mt-7 flex flex-wrap items-center gap-5">
             <button
               type="button"
               onClick={onReserveAirport}
-              className="btn-gold inline-flex h-12 items-center px-7 text-sm font-medium"
+              className="btn-primary inline-flex h-12 items-center px-6 text-sm font-medium"
             >
               {dict.airport.cta}
             </button>
             <a
               href="#pricing"
-              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--color-gold-on-light)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-75"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--color-accent)] underline underline-offset-4 hover:opacity-80"
             >
               {dict.airport.seeTariffsCta}
             </a>
           </div>
         </div>
 
-        <div className="border border-[#0B0A09]/15 bg-[var(--color-onyx)] p-6 text-[var(--color-ink-light)] sm:p-10 lg:col-span-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <p className="text-xs font-medium text-[var(--color-gold)]">
-              {dict.airport.rateCardTitle}
-            </p>
-            <span className="font-mono-tabular text-xs text-[var(--color-gold)]">
-              {dict.airport.tbsStartingFrom.replace(
-                "{price}",
-                formatMoney(lowestAirportGel, currency, rates),
-              )}
-            </span>
-          </div>
-          <p className="mt-2 text-sm text-[var(--color-ink-muted-dark)]">
+        <div className="border-t border-[#11100E]/15 pt-6 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+          <p className="text-xs font-semibold text-[var(--color-accent)]">
+            {dict.airport.rateCardTitle}
+          </p>
+          <p className="mt-1.5 text-sm text-[var(--color-ink-muted-light)]">
             {dict.airport.rateCardSubtitle}
           </p>
 
-          <div className="mt-6 divide-y divide-white/10 border-t border-white/10">
+          <dl className="mt-5 divide-y divide-[#11100E]/12 border-t border-[#11100E]/12">
             {dict.airport.airportsList.map((ap) => (
-              <div key={ap.code} className="py-5 first:pt-5 last:pb-1">
+              <div key={ap.code} className="py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <div className="flex items-baseline gap-3">
-                    <span className="font-mono-tabular border border-[#C49B54]/45 px-2 py-0.5 text-[11px] font-semibold tracking-[0.08em] text-[var(--color-gold)]">
+                  <dt className="flex items-baseline gap-2.5">
+                    <span className="font-mono-tabular text-xs font-semibold text-[var(--color-accent)]">
                       {ap.code}
                     </span>
-                    <p className="font-display text-xl text-[var(--color-ink-light)]">{ap.name}</p>
-                  </div>
-                  <span className="font-mono-tabular text-xs text-[var(--color-ink-muted-dark)]">
+                    <span className="font-display text-lg font-medium text-[var(--color-ink-dark)]">
+                      {ap.name}
+                    </span>
+                  </dt>
+                  <span className="font-mono-tabular text-xs text-[var(--color-ink-muted-light)]">
                     {ap.transferTime}
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)]">
+                <dd className="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-muted-light)]">
                   {ap.pricingSummary
                     .replace("{min}", formatMoney(lowestAirportGel, currency, rates))
                     .replace("{max}", formatMoney(highestAirportGel, currency, rates))}
-                </p>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
         </div>
       </div>
     </section>
@@ -196,120 +144,169 @@ export function AirportSection({
 export function DestinationsSection({
   locale,
   dict,
+  currency,
+  rates,
+  lowestAirportGel = 350,
   onSelectRoute,
 }: {
   locale: Locale;
   dict: Dictionary;
+  currency: CurrencyCode;
+  rates: ExchangeRates;
+  lowestAirportGel?: number;
   onSelectRoute: (from: string, to: string, destId: string) => void;
 }) {
-  const routeLinkMap: Record<string, { slug: string; label: Record<Locale, string> }> = {
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeDest = dict.destinations.items[activeIdx] || dict.destinations.items[0];
+
+  const routeLinkMap: Record<string, { slug: string; fromGel: number; label: Record<Locale, string> }> = {
     tbilisi: {
       slug: "tbilisi-airport-transfer",
+      fromGel: lowestAirportGel,
       label: {
-        en: "Tbilisi Airport (TBS) transfer guide",
-        ru: "Гид по трансферу аэропорт Тбилиси (TBS)",
-        ka: "თბილისის აეროპორტის (TBS) ტრანსფერის გიდი",
+        en: "Route guide",
+        ru: "Гид по маршруту",
+        ka: "მარშრუტის გიდი",
       },
     },
     kazbegi: {
       slug: "kazbegi-gudauri-chauffeur",
+      fromGel: 1350,
       label: {
-        en: "Kazbegi & Gudauri chauffeur guide",
-        ru: "Гид по маршруту Казбеги и Гудаури",
-        ka: "ყაზბეგისა და გუდაურის მარშრუტის გიდი",
+        en: "Route guide",
+        ru: "Гид по маршруту",
+        ka: "მარშრუტის გიდი",
       },
     },
     kakheti: {
       slug: "kakheti-wine-tour-chauffeur",
+      fromGel: 1350,
       label: {
-        en: "Kakheti wine tour chauffeur guide",
-        ru: "Гид по винному туру в Кахетию",
-        ka: "კახეთის ღვინის ტურის გიდი",
+        en: "Route guide",
+        ru: "Гид по маршруту",
+        ka: "მარშრუტის გიდი",
       },
     },
     borjomi: {
       slug: "borjomi-bakuriani-chauffeur",
+      fromGel: 1350,
       label: {
-        en: "Borjomi & Bakuriani transfer guide",
-        ru: "Гид по трансферу Боржоми и Бакуриани",
-        ka: "ბორჯომისა და ბაკურიანის მარშრუტის გიდი",
+        en: "Route guide",
+        ru: "Гид по маршруту",
+        ka: "მარშრუტის გიდი",
       },
     },
     batumi: {
       slug: "batumi-multi-day-tours",
+      fromGel: 1500,
       label: {
-        en: "Batumi & Black Sea route guide",
-        ru: "Гид по маршруту Тбилиси — Батуми",
-        ka: "ბათუმისა და შავი ზღვის მარშრუტის გიდი",
+        en: "Route guide",
+        ru: "Гид по маршруту",
+        ka: "მარშრუტის გიდი",
       },
     },
   };
 
+  const formatStartFare = (gel: number) => {
+    const money = formatMoney(gel, currency, rates);
+    if (locale === "ka") return `${money}-${dict.pricing.fromPrefix}`;
+    return `${dict.pricing.fromPrefix} ${money}`;
+  };
+
   return (
-    <section id="destinations" className="bg-[var(--color-onyx)] py-20 text-[var(--color-ink-light)] sm:py-28">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="mb-12 max-w-2xl">
-          <h2 className="font-display text-4xl font-normal text-[var(--color-ink-light)] sm:text-6xl">
+    <section id="destinations" className="bg-[var(--color-ink)] py-16 text-[var(--color-ink-light)] sm:py-24">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+        <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
+          <h2 className="font-display text-3xl font-medium text-[var(--color-ink-light)] sm:text-4xl">
             {dict.destinations.title}
           </h2>
+          <p className="max-w-[52ch] text-sm text-[var(--color-ink-muted-dark)]">
+            {dict.pricing.intercitySubtitle}
+          </p>
         </div>
 
-        {/* Full-bleed editorial 6-column bento grid */}
-        <div className="grid auto-rows-[340px] grid-cols-1 gap-4 md:auto-rows-[380px] md:grid-cols-6 md:gap-5">
-          {dict.destinations.items.map((dest, idx) => (
-            <article
-              key={dest.id}
-              className={`relative overflow-hidden border border-white/15 bg-[var(--color-onyx-elevated)] ${
-                idx < 2 ? "md:col-span-3" : "md:col-span-2"
-              }`}
-            >
-              <Image
-                src={dest.image}
-                alt={`${dest.name} — ${dest.tag} private chauffeur destination in Georgia`}
-                fill
-                sizes={idx < 2 ? "(max-width: 768px) 100vw, 50vw" : "(max-width: 768px) 100vw, 33vw"}
-                quality={80}
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-onyx)] via-[var(--color-onyx)]/55 to-transparent" />
-
-              <div className="relative z-10 flex h-full flex-col justify-end p-6 sm:p-8">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-xs font-medium text-[var(--color-gold)]">
-                    {dest.tag}
-                  </span>
-                  <span className="font-mono-tabular text-xs text-[var(--color-ink-secondary-dark)]">
-                    {dest.duration}
-                  </span>
+        {/* Asymmetric editorial photo + structured route list (replaces 5-card grid) */}
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-5">
+            {activeDest && (
+              <div className="overflow-hidden border border-white/15 bg-[var(--color-ink-elevated)]">
+                <div className="relative aspect-[4/3] w-full">
+                  <Image
+                    key={activeDest.id}
+                    src={activeDest.image}
+                    alt={`${activeDest.name} — ${activeDest.tag} private chauffeur destination in Georgia`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 42vw"
+                    quality={80}
+                    className="object-cover"
+                  />
                 </div>
-
-                <h3 className="mt-2 font-display text-3xl font-normal text-[var(--color-ink-light)] sm:text-4xl">
-                  {dest.name}
-                </h3>
-                <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)]">
-                  {dest.description}
-                </p>
-
-                <div className="mt-5 flex flex-wrap items-center gap-4">
-                  <button
-                    type="button"
-                    onClick={() => onSelectRoute(dest.routeFrom, dest.routeTo, dest.id)}
-                    className="min-h-[44px] border border-white/35 bg-[var(--color-onyx)]/75 px-5 py-2.5 text-xs font-medium text-[var(--color-ink-light)] backdrop-blur-sm transition-colors duration-200 hover:border-[var(--color-gold)] hover:bg-[var(--color-gold)] hover:text-[var(--color-onyx)]"
-                  >
-                    {dict.destinations.cta}
-                  </button>
-                  {routeLinkMap[dest.id] && (
-                    <Link
-                      href={`/${locale}/routes/${routeLinkMap[dest.id].slug}`}
-                      className="inline-flex min-h-[44px] items-center text-xs font-medium text-[var(--color-gold)] underline underline-offset-4 transition-opacity duration-200 hover:opacity-80"
-                    >
-                      {routeLinkMap[dest.id].label[locale]}
-                    </Link>
-                  )}
+                <div className="flex items-baseline justify-between gap-4 border-t border-white/12 px-5 py-4">
+                  <div>
+                    <p className="font-display text-xl text-[var(--color-ink-light)]">{activeDest.name}</p>
+                    <p className="text-xs text-[var(--color-ink-muted-dark)]">{activeDest.tag}</p>
+                  </div>
+                  <p className="font-mono-tabular text-sm font-medium text-[var(--color-accent-light)]">
+                    {formatStartFare(routeLinkMap[activeDest.id]?.fromGel ?? 1350)}
+                  </p>
                 </div>
               </div>
-            </article>
-          ))}
+            )}
+          </div>
+
+          <ul className="divide-y divide-white/12 border-y border-white/12 lg:col-span-7">
+            {dict.destinations.items.map((dest, idx) => {
+              const meta = routeLinkMap[dest.id];
+              const isSelected = idx === activeIdx;
+              return (
+                <li
+                  key={dest.id}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  className={`py-5 transition-colors duration-150 ${
+                    isSelected ? "bg-[var(--color-ink-elevated)]/70 px-4 -mx-4" : ""
+                  }`}
+                >
+                  <div className="flex flex-wrap items-baseline justify-between gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveIdx(idx)}
+                      className="text-left font-display text-xl font-medium text-[var(--color-ink-light)] hover:text-[var(--color-accent-light)] sm:text-2xl"
+                    >
+                      {dest.name}
+                    </button>
+                    <div className="font-mono-tabular flex items-baseline gap-3 text-xs sm:text-sm">
+                      <span className="text-[var(--color-ink-muted-dark)]">{dest.duration}</span>
+                      <span className="font-medium text-[var(--color-accent-light)]">
+                        {formatStartFare(meta?.fromGel ?? 1350)}
+                      </span>
+                    </div>
+                  </div>
+
+                  <p className="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)]">
+                    {dest.description}
+                  </p>
+
+                  <div className="mt-2.5 flex flex-wrap items-center gap-5 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => onSelectRoute(dest.routeFrom, dest.routeTo, dest.id)}
+                      className="inline-flex min-h-[44px] items-center font-medium text-[var(--color-accent-light)] underline underline-offset-4 hover:text-[var(--color-ink-light)]"
+                    >
+                      {dict.destinations.cta}
+                    </button>
+                    {meta && (
+                      <Link
+                        href={`/${locale}/routes/${meta.slug}`}
+                        className="inline-flex min-h-[44px] items-center text-[var(--color-ink-muted-dark)] underline underline-offset-4 hover:text-[var(--color-ink-light)]"
+                      >
+                        {meta.label[locale]}
+                      </Link>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
@@ -561,57 +558,48 @@ export function PricingSection({
   );
 }
 
-const WHY_ICONS = [Clock3, ShieldCheck, Receipt, Languages, Route, HeartHandshake];
-
 export function WhySection({ dict }: { dict: Dictionary }) {
-  // 2-column Swiss specification ledger + 4-step Dispatch Protocol
   return (
-    <section id="why" className="bg-[var(--color-bone)] py-20 text-[var(--color-ink-dark)] sm:py-28">
-      <div className="mx-auto max-w-[1400px] px-4 sm:px-8">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
-          <div className="lg:sticky lg:top-28 lg:col-span-4">
-            <h2 className="font-display text-4xl font-normal text-[var(--color-ink-dark)] sm:text-5xl">
-              {dict.why.title}
-            </h2>
-          </div>
+    <section id="why" className="border-t border-[#11100E]/12 bg-[var(--color-paper)] py-16 text-[var(--color-ink-dark)] sm:py-24">
+      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+        <h2 className="font-display text-3xl font-medium text-[var(--color-ink-dark)] sm:text-4xl">
+          {dict.why.title}
+        </h2>
 
-          <div className="divide-y divide-[#0B0A09]/15 border-t border-b border-[#0B0A09]/15 lg:col-span-8">
-            {dict.why.items.map((item, idx) => {
-              const Icon = WHY_ICONS[idx % WHY_ICONS.length];
-              return (
-                <div
-                  key={item.title}
-                  className="grid gap-4 py-6 transition-colors duration-200 hover:bg-[var(--color-bone-muted)]/45 sm:grid-cols-12 sm:items-baseline sm:gap-6 sm:px-4"
-                >
-                  <div className="flex items-center gap-3.5 sm:col-span-5">
-                    <Icon className="h-4 w-4 shrink-0 text-[var(--color-gold-on-light)]" strokeWidth={1.5} aria-hidden="true" />
-                    <h3 className="font-display text-2xl font-normal text-[var(--color-ink-dark)]">
-                      {item.title}
-                    </h3>
-                  </div>
-                  <p className="max-w-[58ch] text-sm leading-relaxed text-[var(--color-ink-muted-light)] sm:col-span-7">
-                    {item.description}
-                  </p>
-                </div>
-              );
-            })}
-          </div>
+        {/* 3 concrete proof points — plain editorial columns */}
+        <div className="mt-10 grid gap-8 border-t border-[#11100E]/15 pt-8 md:grid-cols-3">
+          {dict.why.items.map((item) => (
+            <div key={item.title}>
+              <h3 className="font-display text-xl font-medium text-[var(--color-ink-dark)]">
+                {item.title}
+              </h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted-light)]">
+                {item.description}
+              </p>
+            </div>
+          ))}
         </div>
 
-        {/* Operational Dispatch Protocol (genuine 4-step sequence) */}
-        <div className="mt-14 border border-[#0B0A09]/15 bg-[var(--color-onyx)] p-6 text-[var(--color-ink-light)] sm:p-8">
-          <p className="text-xs font-medium text-[var(--color-gold)]">
+        {/* 4-step Dispatch Timeline */}
+        <div className="mt-14 border border-[#11100E]/15 bg-[var(--color-ink)] p-6 text-[var(--color-ink-light)] sm:p-8">
+          <p className="text-xs font-semibold text-[var(--color-accent-light)]">
             {dict.why.protocolEyebrow}
           </p>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {dict.why.protocolSteps.map((s) => (
-              <div key={s.step} className="border-t border-white/15 pt-4">
-                <span className="font-mono-tabular text-xs text-[var(--color-gold)]">{s.step}</span>
-                <h3 className="mt-2 font-display text-xl text-[var(--color-ink-light)]">{s.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)]">{s.detail}</p>
-              </div>
+              <li key={s.step} className="border-t border-white/15 pt-4">
+                <span className="font-mono-tabular text-xs font-semibold text-[var(--color-accent-light)]">
+                  {s.step}
+                </span>
+                <h3 className="mt-1.5 font-display text-lg font-medium text-[var(--color-ink-light)]">
+                  {s.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)]">
+                  {s.detail}
+                </p>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </section>
@@ -622,15 +610,15 @@ export function FaqSection({ dict }: { dict: Dictionary }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="border-t border-[#0B0A09]/15 bg-[var(--color-bone)] py-20 text-[var(--color-ink-dark)] sm:py-28">
-      <div className="mx-auto grid max-w-[1400px] gap-12 px-4 sm:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h2 className="font-display text-4xl font-normal text-[var(--color-ink-dark)] sm:text-5xl">
+    <section id="faq" className="border-t border-[#11100E]/12 bg-[var(--color-paper)] py-16 text-[var(--color-ink-dark)] sm:py-24">
+      <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-8 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 className="font-display text-3xl font-medium text-[var(--color-ink-dark)] sm:text-4xl">
             {dict.faq.title}
           </h2>
         </div>
 
-        <div className="divide-y divide-[#0B0A09]/15 border-t border-b border-[#0B0A09]/15 lg:col-span-7">
+        <div className="divide-y divide-[#11100E]/15 border-y border-[#11100E]/15 lg:col-span-8">
           {dict.faq.items.map((item, idx) => {
             const isOpen = openIndex === idx;
             const panelId = `faq-panel-${idx}`;
@@ -644,14 +632,14 @@ export function FaqSection({ dict }: { dict: Dictionary }) {
                     onClick={() => setOpenIndex(isOpen ? null : idx)}
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    className="flex w-full items-center justify-between gap-4 py-6 text-left"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-4 py-5 text-left"
                   >
-                    <span className="font-display text-2xl font-normal text-[var(--color-ink-dark)]">
+                    <span className="font-display text-lg font-medium text-[var(--color-ink-dark)] sm:text-xl">
                       {item.q}
                     </span>
                     <ChevronDown
                       aria-hidden="true"
-                      className={`h-5 w-5 shrink-0 text-[var(--color-gold-on-light)] transition-transform duration-200 ease-out ${
+                      className={`h-5 w-5 shrink-0 text-[var(--color-accent)] transition-transform duration-150 ${
                         isOpen ? "rotate-180" : ""
                       }`}
                     />
@@ -661,12 +649,12 @@ export function FaqSection({ dict }: { dict: Dictionary }) {
                   id={panelId}
                   role="region"
                   aria-labelledby={btnId}
-                  className={`grid transition-[grid-template-rows,opacity] duration-200 ease-out ${
+                  className={`grid transition-[grid-template-rows,opacity] duration-150 ${
                     isOpen ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
                   }`}
                 >
                   <div className="overflow-hidden">
-                    <p className="max-w-[65ch] pb-6 pr-4 text-sm leading-relaxed text-[var(--color-ink-muted-light)] sm:text-base">
+                    <p className="max-w-[65ch] pb-5 pr-4 text-sm leading-relaxed text-[var(--color-ink-muted-light)] sm:text-[15px]">
                       {item.a}
                     </p>
                   </div>

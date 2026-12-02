@@ -109,7 +109,16 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
           onSelectVehicleForBooking={(vehicle) => jumpToBooking({ vehicleId: vehicle.id })}
         />
 
-        <ServicesSection dict={dict} />
+        <PricingSection
+          locale={locale}
+          dict={dict}
+          vehicles={initialVehicles}
+          currency={currency}
+          rates={rates}
+          settings={settings}
+          onCurrencyChange={handleCurrencyChange}
+          onReserveVehicle={(vehicle) => jumpToBooking({ vehicleId: vehicle.id })}
+        />
 
         <AirportSection
           dict={dict}
@@ -128,6 +137,9 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
         <DestinationsSection
           locale={locale}
           dict={dict}
+          currency={currency}
+          rates={rates}
+          lowestAirportGel={lowestAirportGel}
           onSelectRoute={(from, to, destId) =>
             jumpToBooking({
               serviceType:
@@ -140,23 +152,7 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
           }
         />
 
-        <PricingSection
-          locale={locale}
-          dict={dict}
-          vehicles={initialVehicles}
-          currency={currency}
-          rates={rates}
-          settings={settings}
-          onCurrencyChange={handleCurrencyChange}
-          onReserveVehicle={(vehicle) => jumpToBooking({ vehicleId: vehicle.id })}
-          onRequestRouteQuote={(from, to) =>
-            jumpToBooking({
-              serviceType: dict.booking.services.tour,
-              pickup: from,
-              dropoff: to,
-            })
-          }
-        />
+        <ServicesSection dict={dict} />
 
         <WhySection dict={dict} />
 

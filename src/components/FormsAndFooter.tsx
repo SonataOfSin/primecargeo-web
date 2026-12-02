@@ -653,7 +653,6 @@ export function Footer({
           <p>
             © {year} <span translate="no">{SITE_CONFIG.brandName}</span>. {dict.footer.rights}
           </p>
-          <p>{dict.footer.crafted}</p>
         </div>
       </div>
     </footer>
@@ -671,13 +670,12 @@ export function FloatingActions({
   const [hiddenBySection, setHiddenBySection] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.5);
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.45);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
 
     const targets = [
       document.getElementById("book"),
-      document.getElementById("pricing"),
       document.querySelector("footer"),
     ].filter((el): el is HTMLElement => Boolean(el));
 
@@ -713,8 +711,8 @@ export function FloatingActions({
         href="#book"
         aria-hidden={!visible}
         tabIndex={visible ? 0 : -1}
-        className={`btn-gold fixed right-8 bottom-8 z-40 hidden h-12 items-center px-6 text-sm font-medium transition-[opacity,transform] duration-200 md:inline-flex ${
-          visible ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"
+        className={`btn-primary fixed right-8 bottom-8 z-40 hidden h-12 items-center px-6 text-sm font-medium transition-[opacity,transform] duration-150 md:inline-flex ${
+          visible ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-2 opacity-0"
         }`}
       >
         {dict.nav.reserveRide}
@@ -722,7 +720,7 @@ export function FloatingActions({
 
       <div
         aria-hidden={!pastHero}
-        className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-white/15 bg-[var(--color-onyx)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md transition-[opacity,transform] duration-200 md:hidden ${
+        className={`fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 border-t border-white/15 bg-[var(--color-ink)] pb-[env(safe-area-inset-bottom)] transition-[opacity,transform] duration-150 md:hidden ${
           pastHero ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none translate-y-full opacity-0"
         }`}
       >
@@ -731,15 +729,15 @@ export function FloatingActions({
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={pastHero ? 0 : -1}
-          className="flex h-14 items-center justify-center gap-2 border-r border-white/10 text-sm font-normal text-[var(--color-ink-light)]"
+          className="flex h-14 items-center justify-center gap-2 border-r border-white/15 text-sm font-medium text-[var(--color-ink-light)]"
         >
-          <MessageCircle className="h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
+          <MessageCircle className="h-4 w-4 text-[var(--color-accent-light)]" aria-hidden="true" />
           <span translate="no">WhatsApp</span>
         </a>
         <a
           href="#book"
           tabIndex={pastHero ? 0 : -1}
-          className="btn-gold flex h-14 items-center justify-center text-sm font-medium"
+          className="btn-primary flex h-14 items-center justify-center rounded-none text-sm font-medium"
         >
           {dict.nav.bookNow}
         </a>
