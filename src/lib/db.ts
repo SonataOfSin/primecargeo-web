@@ -224,14 +224,17 @@ function migrateLegacyFleetCopy(db: DatabaseSync) {
 
   db.prepare(
     `UPDATE fleet SET
-      description_en = '2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Elevated seating with zero engine noise.',
-      description_ru = 'Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV 2026 года до 3 пассажиров и 3 чемоданов. Высокая посадка и бесшумный ход.',
-      description_ka = '2026 წლის სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV 3 მგზავრამდე და 3 ჩემოდანზე. მაღალი პოზიცია და უხმო სვლა.',
-      highlights_en = '["All-electric zero-noise drive","High SUV seating position","Maybach rear cabin"]',
-      highlights_ru = '["Бесшумный электропривод","Высокая посадка SUV","Задний салон Maybach"]',
-      highlights_ka = '["სრულიად უხმო ელექტრო სვლა","მაღალი SUV პოზიცია","Maybach-ის უკანა სალონი"]'
+      description_en = '2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Elevated seating with no engine noise.',
+      description_ru = 'Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV 2026 года до 3 пассажиров и 3 чемоданов. Высокая посадка и ход без шума двигателя.',
+      description_ka = '2026 წლის სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV 3 მგზავრამდე და 3 ჩემოდანზე. მაღალი პოზიცია და სვლა ძრავის ხმაურის გარეშე.',
+      highlights_en = '["All-electric, no engine noise","High SUV seating position","Maybach rear cabin"]',
+      highlights_ru = '["Электропривод без шума двигателя","Высокая посадка SUV","Задний салон Maybach"]',
+      highlights_ka = '["ელექტრო სვლა ძრავის ხმაურის გარეშე","მაღალი SUV პოზიცია","Maybach-ის უკანა სალონი"]'
     WHERE slug = 'mercedes-maybach-eqs-680-suv-2026'
-      AND description_en = 'All-electric Maybach flagship SUV in black — commanding ride height, zero-emission cabin silence, and flagship chauffeur service.'`,
+      AND (
+        description_en = 'All-electric Maybach flagship SUV in black — commanding ride height, zero-emission cabin silence, and flagship chauffeur service.'
+        OR description_en = '2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Elevated seating with zero engine noise.'
+      )`,
   ).run();
 }
 
@@ -400,14 +403,14 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       extra_hour_gel: 250,
       image_url: "/images/fleet-maybach-eqs.jpg",
       description_en:
-        "2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Elevated seating with zero engine noise.",
+        "2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Elevated seating with no engine noise.",
       description_ru:
-        "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV 2026 года до 3 пассажиров и 3 чемоданов. Высокая посадка и бесшумный ход.",
+        "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV 2026 года до 3 пассажиров и 3 чемоданов. Высокая посадка и ход без шума двигателя.",
       description_ka:
-        "2026 წლის სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV 3 მგზავრამდე და 3 ჩემოდანზე. მაღალი პოზიცია და უხმო სვლა.",
-      highlights_en: ["All-electric zero-noise drive", "High SUV seating position", "Maybach rear cabin"],
-      highlights_ru: ["Бесшумный электропривод", "Высокая посадка SUV", "Задний салон Maybach"],
-      highlights_ka: ["სრულიად უხმო ელექტრო სვლა", "მაღალი SUV პოზიცია", "Maybach-ის უკანა სალონი"],
+        "2026 წლის სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV 3 მგზავრამდე და 3 ჩემოდანზე. მაღალი პოზიცია და სვლა ძრავის ხმაურის გარეშე.",
+      highlights_en: ["All-electric, no engine noise", "High SUV seating position", "Maybach rear cabin"],
+      highlights_ru: ["Электропривод без шума двигателя", "Высокая посадка SUV", "Задний салон Maybach"],
+      highlights_ka: ["ელექტრო სვლა ძრავის ხმაურის გარეშე", "მაღალი SUV პოზიცია", "Maybach-ის უკანა სალონი"],
       sort_order: 5,
     },
   ];

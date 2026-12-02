@@ -125,3 +125,39 @@ Please proof these newly rewritten RU and KA copy blocks in `src/lib/fleet-pages
    - **Airport CTA (`i18n.ts`)**: `Встреча в аэропорту` (RU) / `აეროპორტში დახვედრა` (KA)
    - **Sub-page back links**: `Весь автопарк` / `Все маршруты` (RU) and `ყველა ავტომობილი` / `ყველა მარშრუტი` (KA)
    - **About KA lede (`about/page.tsx`)**: replaced `პრემიუმ სატრანსპორტო ოპერატორი` with `კერძო სატრანსპორტო ოპერატორი`
+
+---
+
+## 6. Confirm against real vehicles
+
+Confirm every equipment, trim, and operational claim in `src/lib/db.ts` and `src/lib/fleet-pages.ts` against the actual physical vehicles operated in Tbilisi before publishing.
+
+### A. Newly introduced claims on `unslop` (EN / RU / KA)
+
+1. **Mercedes-Benz S-Class (`mercedes-benz-s-class-2026`, `src/lib/db.ts` + `src/lib/fleet-pages.ts`)**
+   - **"Acoustic cabin glass"** / **RU:** `Шумоизоляция салона` / **KA:** `ხმის იზოლაცია` (`db.ts` highlights) — confirm the vehicle actually has laminated acoustic glass rather than standard glazing.
+   - **"Wi-Fi and chilled water"** / **RU:** `Wi-Fi и питьевая вода` / **KA:** `Wi-Fi და სასმელი წყალი` (`db.ts` highlights — newly added to S-Class card highlights).
+   - **"Air suspension"** (`Air suspension tuned for Tbilisi streets`, `fleet-pages.ts` EN; `Пневмоподвеска` RU; `პნევმოდაკიდება` KA) — confirm standard AIRMATIC fitment on the actual unit.
+   - **Rear tinted privacy glass** (`тонированные стёкла` in S-Class RU copy in `fleet-pages.ts`) — confirm privacy glass is installed on the S-Class.
+
+2. **Mercedes-Maybach S-Class (`mercedes-maybach-s-class-2026`, `src/lib/db.ts` + `src/lib/fleet-pages.ts`)**
+   - **"Extended rear legroom"** / **RU:** `Увеличенное пространство сзади` / **KA:** `გაფართოებული უკანა სივრცე` (`db.ts` highlights, `fleet-pages.ts`).
+   - **"Reclining rear lounge seats and footrests"** / **"Reclining backrests with power calf rests"** / **RU:** `Откидные кресла с подножками` / **KA:** `გადასაწევი სავარძლები ფეხის საყრდენით` (`db.ts` description & highlights, `fleet-pages.ts`) — confirm Executive seats with power calf rests & footrests are fitted on the specific Maybach S-Class unit.
+   - **"Wi-Fi and chilled water"** / **RU:** `Wi-Fi и питьевая вода` / **KA:** `Wi-Fi და სასმელი წყალი` (`db.ts` highlights).
+   - **"Acoustic insulation"** & **"Multi-zone climate control"** (`fleet-pages.ts` EN/RU/KA) — confirm multi-zone rear climate package.
+
+3. **Mercedes-Maybach EQS 680 SUV (`mercedes-maybach-eqs-680-suv-2026`, `src/lib/db.ts` + `src/lib/fleet-pages.ts`)**
+   - **"All-electric, no engine noise"** / **"Elevated seating with no engine noise"** (softened from `"zero-noise"` / `"zero engine noise"`) / **RU (please review):** `Электропривод без шума двигателя`, `Высокая посадка и ход без шума двигателя.`, `Салон без шума двигателя` / **KA (please review):** `ელექტრო სვლა ძრავის ხმაურის გარეშე`, `სვლა ძრავის ხმაურის გარეშე`, `VIP სალონი ძრავის ხმაურის გარეშე`.
+   - **"High SUV seating position"** / **RU:** `Высокая посадка SUV` / **KA:** `მაღალი SUV პოზიცია` (`db.ts` highlights — reworded from `"Elevated SUV commanding view"`).
+   - **"Maybach rear cabin"** (`leather lounge seats`, **climate air filtration**, **USB-C charging**, **onboard Wi-Fi**, **bottled water** in `fleet-pages.ts`) — confirm actual rear-seat specification and cabin filtration package.
+   - **Single-charge range & depot prep** (`fleet-pages.ts`: TBS airport, Mtskheta, and Kakheti loops on a single overnight depot charge; pre-conditioned & charged between bookings) — confirm real-world winter/mountain range covers full Kakheti loop without mid-day charging.
+
+### B. Pre-existing / carried-over fleet claims in `db.ts` & `fleet-pages.ts` also to verify
+
+- **Mercedes-Benz V-Class 2026 & 2025 (`mercedes-benz-v-class-2026`, `mercedes-benz-v-class-classic`)**:
+  - 2026 facelift interior with refreshed MBUX cockpit & ambient cabin lighting (`db.ts`, `fleet-pages.ts`).
+  - Dual sliding doors, standing headroom, and conference-style rear seating (`fleet-pages.ts`).
+  - Complimentary ISOFIX child seats / booster seats upon request (`fleet-pages.ts`).
+  - Winter tires & snow chains carried for Kazbegi / Gudauri mountain routes (`fleet-pages.ts`).
+  - Identical black 2025 second unit available to pair for up to 14 guests (`db.ts`, `fleet-pages.ts`).
+

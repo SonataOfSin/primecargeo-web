@@ -194,11 +194,11 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       en: {
         metaTitle: "Maybach EQS 680 SUV Chauffeur Georgia | PrimeCarGeo",
         metaDescription:
-          "All-electric black Mercedes-Maybach EQS 680 SUV with private chauffeur in Tbilisi & Georgia. Zero-emission silence, TBS transfer 750 GEL 24/7.",
+          "All-electric black Mercedes-Maybach EQS 680 SUV with private chauffeur in Tbilisi & Georgia. No engine noise, TBS transfer 750 GEL 24/7.",
         imageAlt: "All-electric black 2026 Mercedes-Maybach EQS 680 SUV parked in Tbilisi",
         eyebrow: "All-Electric SUV · 2026",
         title: "Mercedes-Maybach EQS 680 SUV with private chauffeur in Tbilisi & Georgia.",
-        lede: "2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Higher SUV seating position with zero engine noise for TBS pickups and Tbilisi meetings.",
+        lede: "2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Higher SUV seating position with no engine noise for TBS pickups and Tbilisi meetings.",
         specs: [
           { label: "Cabin capacity", value: "Up to 3 passengers · 3 standard suitcases" },
           { label: "TBS Airport transfer", value: "750 ₾ fixed per vehicle (60-min free wait)" },
@@ -240,11 +240,11 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       ru: {
         metaTitle: "Mercedes-Maybach EQS 680 SUV с водителем | PrimeCarGeo",
         metaDescription:
-          "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV с водителем в Тбилиси и Грузии. Бесшумный VIP-салон, трансфер из аэропорта TBS 750 ₾.",
+          "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV с водителем в Тбилиси и Грузии. Салон без шума двигателя, трансфер из аэропорта TBS 750 ₾.",
         imageAlt: "Электрический чёрный внедорожник Mercedes-Maybach EQS 680 SUV 2026 года в Тбилиси",
         eyebrow: "Электрический SUV · 2026",
         title: "Mercedes-Maybach EQS 680 SUV с водителем в Тбилиси и Грузии.",
-        lede: "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV 2026 года до 3 пассажиров и 3 чемоданов. Высокая посадка и бесшумный ход для встреч в аэропорту TBS и поездок по Тбилиси.",
+        lede: "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV 2026 года до 3 пассажиров и 3 чемоданов. Высокая посадка и ход без шума двигателя для встреч в аэропорту TBS и поездок по Тбилиси.",
         specs: [
           { label: "Вместимость", value: "До 3 пассажиров · 3 стандартных чемодана" },
           { label: "Аэропорт TBS", value: "750 ₾ за авто (60 мин ожидания)" },
@@ -286,7 +286,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       ka: {
         metaTitle: "Maybach EQS 680 SUV მძღოლით საქართველოში | PrimeCarGeo",
         metaDescription:
-          "სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV პერსონალური მძღოლით თბილისსა და საქართველოში. უხმო VIP სალონი, TBS აეროპორტის ტრანსფერი 750 ₾.",
+          "სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV პერსონალური მძღოლით თბილისსა და საქართველოში. VIP სალონი ძრავის ხმაურის გარეშე, TBS აეროპორტის ტრანსფერი 750 ₾.",
         imageAlt: "შავი 2026 Mercedes-Maybach EQS 680 SUV ელექტრო ავტომობილი თბილისში",
         eyebrow: "ელექტრო SUV · 2026",
         title: "Mercedes-Maybach EQS 680 SUV მძღოლით თბილისსა და საქართველოში.",
@@ -298,7 +298,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         sections: [
           {
-            heading: "უხმო ელექტრო სვლა და მაღალი SUV პოზიცია",
+            heading: "ელექტრო სვლა ძრავის ხმაურის გარეშე და მაღალი SUV პოზიცია",
             body: "ძრავის ვიბრაციის გარეშე მგზავრობა თბილისის მოძრაობაში მშვიდია, ხოლო მაღალი კორპუსი ბევრ სტუმარს სედანზე მეტად ეკომფორტულება ჩასხდომისას.",
           },
           {
@@ -308,7 +308,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         idealForHeading: "ძირითადი მიმართულებები Maybach EQS 680 SUV-ით",
         idealFor: [
-          "უხმო ტრანსფერები TBS აეროპორტიდან — 750 ₾",
+          "ელექტრო ტრანსფერები TBS აეროპორტიდან (ძრავის ხმაურის გარეშე) — 750 ₾",
           "საქმიანი შეხვედრები თბილისში მაღალი SUV ჩასხდომით — 300 ₾/სთ",
           "საერთაშორისო დელეგაციები და ESG მოთხოვნების მქონე კომპანიები",
           "დღიური გასვლები მცხეთასა და კახეთში — 2,500 ₾/დღე",
