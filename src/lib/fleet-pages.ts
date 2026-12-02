@@ -40,13 +40,79 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-maybach-s-class",
     vehicleName: "Mercedes-Maybach S-Class",
-    image: "/images/fleet-maybach.jpg",
+    image: "/images/fleet/maybach-s-class/exterior-front.jpg",
     galleryHeading: {
       en: "Inside the Maybach",
       ru: "Салон Maybach",
       ka: "Maybach-ის სალონი",
     },
-    gallery: [],
+    gallery: [
+      {
+        src: "/images/fleet/maybach-s-class/rear-lounge.jpg",
+        caption: {
+          en: "Reclining rear lounge seat with power leg rest",
+          ru: "Откидное заднее кресло с электроподножкой",
+          ka: "გადასაწევი უკანა სავარძელი ელექტრო ფეხის საყრდენით",
+        },
+        alt: {
+          en: "Reclining cream leather rear lounge seat with extended leg rest inside Mercedes-Maybach S-Class",
+          ru: "Откидное заднее кресло из светлой кожи с подножкой в салоне Mercedes-Maybach S-Class",
+          ka: "გადასაწევი ღია ტყავის უკანა სავარძელი ფეხის საყრდენით Mercedes-Maybach S-Class-ში",
+        },
+      },
+      {
+        src: "/images/fleet/maybach-s-class/rear-cabin-night.jpg",
+        caption: {
+          en: "Rear executive seats and rear entertainment screens",
+          ru: "Два задних кресла с индивидуальными экранами",
+          ka: "უკანა ინდივიდუალური სავარძლები და ეკრანები",
+        },
+        alt: {
+          en: "Dual reclining cream leather rear seats and seatback screens inside Mercedes-Maybach S-Class",
+          ru: "Два задних кресла из светлой кожи и экраны в салоне Mercedes-Maybach S-Class",
+          ka: "ორი უკანა ტყავის სავარძელი და ეკრანები Mercedes-Maybach S-Class-ის სალონში",
+        },
+      },
+      {
+        src: "/images/fleet/maybach-s-class/rear-cabin-day.jpg",
+        caption: {
+          en: "Extended rear legroom in daylight",
+          ru: "Увеличенное пространство для ног при дневном свете",
+          ka: "გაფართოებული უკანა სივრცე დღის შუქზე",
+        },
+        alt: {
+          en: "Daylight view of cream leather rear seating and extended legroom in Mercedes-Maybach S-Class",
+          ru: "Дневной вид на задние кресла из светлой кожи и простор для ног в Mercedes-Maybach S-Class",
+          ka: "Mercedes-Maybach S-Class-ის უკანა სალონი და გაზრდილი სივრცე დღის შუქზე",
+        },
+      },
+      {
+        src: "/images/fleet/maybach-s-class/airport-tarmac.jpg",
+        caption: {
+          en: "Tbilisi International Airport (TBS) tarmac arrival",
+          ru: "Подача к терминалу аэропорта Тбилиси (TBS)",
+          ka: "თბილისის საერთაშორისო აეროპორტში (TBS) დახვედრა",
+        },
+        alt: {
+          en: "Black Mercedes-Maybach S-Class rear three-quarter view at Tbilisi International Airport",
+          ru: "Чёрный Mercedes-Maybach S-Class сзади у терминала аэропорта Тбилиси",
+          ka: "შავი Mercedes-Maybach S-Class თბილისის საერთაშორისო აეროპორტთან",
+        },
+      },
+      {
+        src: "/images/fleet/maybach-s-class/hotel-arrival.jpg",
+        caption: {
+          en: "Central Tbilisi hotel arrival",
+          ru: "Подача ко входу отеля в центре Тбилиси",
+          ka: "სასტუმროსთან მომსახურება თბილისის ცენტრში",
+        },
+        alt: {
+          en: "Black Mercedes-Maybach S-Class parked outside a central Tbilisi hotel entrance",
+          ru: "Чёрный Mercedes-Maybach S-Class у входа в отель в центре Тбилиси",
+          ka: "შავი Mercedes-Maybach S-Class თბილისის ცენტრალური სასტუმროს შესასვლელთან",
+        },
+      },
+    ],
     passengers: 3,
     luggage: 3,
     airportGel: 750,

@@ -239,6 +239,10 @@ function migrateLegacyFleetCopy(db: DatabaseSync) {
 
   // Swap default seed images to real Drive vehicle photos without overwriting custom admin uploads.
   db.prepare(
+    `UPDATE fleet SET image_url = '/images/fleet/maybach-s-class/exterior-front.jpg'
+     WHERE slug = 'mercedes-maybach-s-class-2026' AND image_url = '/images/fleet-maybach.jpg'`,
+  ).run();
+  db.prepare(
     `UPDATE fleet SET image_url = '/images/fleet/s-class/exterior-front.jpg'
      WHERE slug = 'mercedes-benz-s-class-2026' AND image_url = '/images/fleet-sclass.jpg'`,
   ).run();
@@ -328,7 +332,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 300,
       day_gel: 2500,
       extra_hour_gel: 250,
-      image_url: "/images/fleet-maybach.jpg",
+      image_url: "/images/fleet/maybach-s-class/exterior-front.jpg",
       description_en:
         "Extended-wheelbase 2026 Mercedes-Maybach S-Class with reclining rear lounge seats and footrests for up to 3 guests.",
       description_ru:
