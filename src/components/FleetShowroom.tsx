@@ -66,30 +66,47 @@ export function FleetShowroom({
 
   if (!active) return null;
 
+  const isKa = locale === "ka";
+
   return (
-    <section id="fleet" className="border-t border-white/10 bg-[var(--color-ink)] py-16 sm:py-24">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-        <div className="mb-10 grid gap-4 lg:grid-cols-12 lg:items-end">
+    <section
+      id="fleet"
+      className="bg-[var(--color-ink)] text-[var(--color-ink-light)]"
+    >
+      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
+        <div className="gold-rule" aria-hidden="true" />
+      </div>
+
+      <div className="mx-auto max-w-[var(--container-max)] px-6 py-20 sm:px-10 sm:py-[var(--section-py)]">
+        <div className="mb-10 grid gap-5 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <h2 className="font-display text-3xl font-medium text-[var(--color-ink-light)] sm:text-4xl">
+            <h2
+              className={`font-display text-[var(--color-ink-light)] ${
+                isKa
+                  ? "font-light text-[30px] leading-[1.2] tracking-normal sm:text-[38px] lg:text-[44px]"
+                  : "font-normal text-[40px] leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[54px]"
+              }`}
+            >
               {title}
             </h2>
           </div>
-          <p className="max-w-[54ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] lg:col-span-5 sm:text-[15px]">
+          <p className="max-w-[54ch] text-[15px] leading-[1.6] font-light text-[var(--color-ink-muted-dark)] lg:col-span-5">
             {lede}
           </p>
         </div>
 
         {/* Compact 5-vehicle selector bar */}
         <div
-          className="mb-4 grid grid-cols-2 gap-px border border-white/15 bg-white/15 md:grid-cols-5"
+          className="mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-white/12 bg-white/10 md:grid-cols-5"
           role="tablist"
           aria-label={selectModelLabel}
         >
           {vehicles.map((vehicle, idx) => {
             const isSelected = idx === activeIndex;
             const spanOddLastOnMobile =
-              idx === vehicles.length - 1 && vehicles.length % 2 === 1 ? "col-span-2 md:col-span-1" : "";
+              idx === vehicles.length - 1 && vehicles.length % 2 === 1
+                ? "col-span-2 md:col-span-1"
+                : "";
             return (
               <button
                 key={vehicle.id}
@@ -99,13 +116,13 @@ export function FleetShowroom({
                 aria-selected={isSelected}
                 aria-controls={`fleet-panel-${vehicle.id}`}
                 onClick={() => setActiveIndex(idx)}
-                className={`flex min-h-[68px] min-w-0 flex-col justify-between p-3.5 text-left transition-colors duration-150 ${spanOddLastOnMobile} ${
+                className={`flex min-h-[68px] min-w-0 flex-col justify-between p-4 text-left transition-colors duration-150 ${spanOddLastOnMobile} ${
                   isSelected
-                    ? "border-t-2 border-t-[var(--color-accent-light)] bg-[var(--color-ink-surface)]"
-                    : "border-t-2 border-t-transparent bg-[var(--color-ink)] hover:bg-[var(--color-ink-elevated)]"
+                    ? "border-t-2 border-t-[var(--color-accent)] bg-[var(--color-ink-surface)]"
+                    : "border-t-2 border-t-transparent bg-[var(--color-ink-elevated)] hover:bg-[var(--color-ink-surface)]/70"
                 }`}
               >
-                <p className="font-display text-[15px] leading-snug text-[var(--color-ink-light)]">
+                <p className="text-[14px] leading-snug font-medium text-[var(--color-ink-light)]">
                   {vehicle.name}
                 </p>
                 <p className="font-mono-tabular mt-1.5 text-xs text-[var(--color-ink-muted-dark)]">
@@ -125,9 +142,9 @@ export function FleetShowroom({
           id={`fleet-panel-${active.id}`}
           role="tabpanel"
           aria-labelledby={`fleet-tab-${active.id}`}
-          className="grid border border-white/15 bg-[var(--color-ink-elevated)] lg:grid-cols-12"
+          className="grid overflow-hidden rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] lg:grid-cols-12"
         >
-          <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-ink)] lg:col-span-7 lg:aspect-auto lg:min-h-[480px]">
+          <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-ink)] lg:col-span-7 lg:aspect-auto lg:min-h-[500px]">
             <Image
               key={active.id}
               src={active.image_url}
@@ -144,34 +161,50 @@ export function FleetShowroom({
               quality={80}
               className="object-cover object-center"
             />
-            <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 z-10 border border-white/15 bg-[var(--color-ink)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-light)]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(180deg, rgba(13,12,10,0) 60%, rgba(13,12,10,0.6) 100%)",
+              }}
+            />
+            <span className="font-mono-tabular pointer-events-none absolute bottom-4 left-4 z-10 rounded-[8px] border border-white/15 bg-[#0d0c0a]/85 px-3.5 py-1.5 text-xs font-medium text-[var(--color-ink-light)] backdrop-blur-md">
               {active.year} · {active.name}
             </span>
           </div>
 
-          <div className="flex flex-col justify-between border-t border-white/15 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l">
+          <div className="flex flex-col justify-between border-t border-white/12 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-10">
             <div>
-              <p className="font-mono-tabular text-xs text-[var(--color-accent-light)]">
+              <p
+                className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
+                  isKa ? "tracking-normal" : "uppercase tracking-[0.14em]"
+                }`}
+              >
                 {active.year} · {active.category}
               </p>
 
-              <h3 className="mt-1.5 font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
+              <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-[28px]">
                 {active.name}
               </h3>
 
-              <p className="mt-4 max-w-[52ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-[15px]">
+              <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.6] font-light text-[var(--color-ink-secondary-dark)]">
                 {active.description}
               </p>
 
               <dl className="mt-6 divide-y divide-white/10 border-y border-white/10 text-sm">
                 <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="text-[var(--color-ink-muted-dark)]">{partyLabel}</dt>
+                  <dt className="text-[var(--color-ink-muted-dark)]">
+                    {partyLabel}
+                  </dt>
                   <dd className="font-mono-tabular text-[var(--color-ink-light)]">
                     {active.passengers} {paxLabel} · {active.luggage} {bagsLabel}
                   </dd>
                 </div>
                 <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="text-[var(--color-ink-muted-dark)]">{airportLabel}</dt>
+                  <dt className="text-[var(--color-ink-muted-dark)]">
+                    {airportLabel}
+                  </dt>
                   <dd className="font-mono-tabular font-medium text-[var(--color-accent-light)]">
                     {formatMoney(active.airport_gel, currency, rates)}
                   </dd>
@@ -190,7 +223,12 @@ export function FleetShowroom({
                 <ul className="mt-5 space-y-2 text-sm text-[var(--color-ink-secondary-dark)]">
                   {active.highlights.map((item) => (
                     <li key={item} className="flex items-baseline gap-2.5">
-                      <span className="text-[var(--color-accent-light)]" aria-hidden="true">—</span>
+                      <span
+                        className="text-[var(--color-accent)]"
+                        aria-hidden="true"
+                      >
+                        —
+                      </span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -202,7 +240,9 @@ export function FleetShowroom({
               <button
                 type="button"
                 onClick={() => jumpToBooking({ vehicleId: active.id })}
-                className="btn-primary flex h-12 w-full items-center justify-center text-sm font-medium"
+                className={`btn-primary flex h-12 w-full items-center justify-center text-[13px] font-semibold ${
+                  isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
+                }`}
               >
                 {requestVehicleLabel}
               </button>

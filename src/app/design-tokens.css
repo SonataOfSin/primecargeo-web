@@ -36,9 +36,9 @@
   --color-error: #c32222;
   --color-error-text: #f59393;
 
-  /* Typography — Per-locale subsets covering Latin, Cyrillic & Georgian (Mkhedruli) + self-hosted U+20BE (₾) */
-  --font-display: var(--font-lari), var(--font-noto-serif), Georgia, serif;
-  --font-body: var(--font-lari), var(--font-noto-sans), system-ui, -apple-system, sans-serif;
+  /* Typography — Candidate C: EB Garamond (display >= 40px) + Manrope (body), Noto Georgian for KA + U+20BE (₾) */
+  --font-display: var(--font-lari), var(--font-eb-garamond), Georgia, serif;
+  --font-body: var(--font-lari), var(--font-manrope), system-ui, -apple-system, sans-serif;
   --font-mono: var(--font-body);
   --tracking-display: -0.025em;
 

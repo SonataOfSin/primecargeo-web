@@ -1,4 +1,6 @@
 import {
+  EB_Garamond,
+  Manrope,
   Noto_Sans,
   Noto_Sans_Georgian,
   Noto_Serif,
@@ -13,6 +15,23 @@ export const lariFont = localFont({
   preload: false,
   variable: "--font-lari",
   declarations: [{ prop: "unicode-range", value: "U+20BE" }],
+});
+
+export const ebGaramond = EB_Garamond({
+  subsets: ["latin", "cyrillic"],
+  weight: ["400", "500"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-eb-garamond",
+  preload: false,
+});
+
+export const manrope = Manrope({
+  subsets: ["latin", "cyrillic"],
+  weight: ["300", "400", "500", "600"],
+  display: "swap",
+  variable: "--font-manrope",
+  preload: false,
 });
 
 export const notoSerif = Noto_Serif({

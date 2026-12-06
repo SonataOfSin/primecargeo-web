@@ -220,7 +220,12 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
             tourServiceLabel={dict.booking.services.tour}
           />
 
-          <ServicesSection title={dict.services.title} items={dict.services.items} />
+          <ServicesSection
+            locale={locale}
+            eyebrow={dict.services.eyebrow}
+            title={dict.services.title}
+            items={dict.services.items}
+          />
 
           <WhySection
             title={dict.why.title}

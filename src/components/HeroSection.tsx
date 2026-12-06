@@ -18,8 +18,8 @@ export function HeroSection({
 }: HeroSectionProps) {
   const isKa = locale === "ka";
   const headlineClass = isKa
-    ? "font-display font-normal text-[26px] leading-[1.22] tracking-normal text-[var(--color-ink-light)] sm:text-[36px] lg:text-[46px]"
-    : "font-display font-light text-[32px] leading-[1.08] tracking-[-0.025em] text-[var(--color-ink-light)] sm:text-[44px] lg:text-[58px]";
+    ? "font-display font-light text-[28px] leading-[1.22] tracking-normal text-[var(--color-ink-light)] sm:text-[38px] lg:text-[48px]"
+    : "font-display font-normal text-[40px] leading-[1.06] tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-[52px] lg:text-[64px]";
 
   const promiseSuffix = ` · ${dict.hero.pillars.flight} · ${dict.hero.pillars.support}`;
   const heroActionLabel =

@@ -66,7 +66,7 @@ export function Navbar({
             className="flex min-h-[44px] shrink-0 items-center"
             aria-label="PrimeCarGeo — Home"
           >
-            <span className="font-display text-xl font-normal tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-2xl">
+            <span className="text-xl font-semibold tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-2xl">
               PrimeCar<span className="text-[var(--color-accent)]">Geo</span>
             </span>
           </Link>
