@@ -207,16 +207,7 @@ export interface Dictionary {
       action: string;
     };
     tariffExplainer: string[];
-    intercityTitle: string;
     intercitySubtitle: string;
-    intercityRoutes: Array<{
-      from: string;
-      to: string;
-      duration: string;
-      note: string;
-      fromGel: number;
-      perDay?: boolean;
-    }>;
     fromPrefix: string;
     perDaySuffix: string;
     requestQuote: string;
@@ -586,15 +577,7 @@ const en: Dictionary = {
     tariffExplainer: [
       "Extra-hour rates apply only beyond a 9-hour full-day charter. Bookings under a full day use the hourly rate (3-hour minimum).",
     ],
-    intercityTitle: "Intercity & Multi-Day Journeys",
     intercitySubtitle: "Starting fares in V-Class (up to 7 guests). S-Class and Maybach available on every route, confirmed in writing.",
-    intercityRoutes: [
-      { from: "Tbilisi", to: "Kazbegi", duration: "≈ 2.5 h each way", note: "Full-day return (8–9 h) · extra h +135–250 ₾", fromGel: 1350 },
-      { from: "Tbilisi", to: "Kakheti", duration: "≈ 2.5 h each way", note: "Full-day wine circuit (8–9 h)", fromGel: 1350 },
-      { from: "Tbilisi", to: "Borjomi", duration: "≈ 2 h each way", note: "Full-day return or Bakuriani transfer", fromGel: 1350 },
-      { from: "Tbilisi", to: "Batumi", duration: "≈ 5 h one-way", note: "Cross-country one-way incl. driver return", fromGel: 1500 },
-      { from: "Multi-day", to: "Georgia Tour", duration: "2–10 days", note: "Dedicated chauffeur (+ driver lodging outside Tbilisi)", fromGel: 1350, perDay: true },
-    ],
     fromPrefix: "From",
     perDaySuffix: "/ day",
     requestQuote: "Book route",
@@ -1033,15 +1016,7 @@ const ru: Dictionary = {
     tariffExplainer: [
       "Ставка «Доп. час» применяется сверх 9-часового полного дня. Поездки короче полного дня рассчитываются по почасовому тарифу (минимум 3 часа).",
     ],
-    intercityTitle: "Междугородние и многодневные поездки",
     intercitySubtitle: "Стартовые цены указаны за V-Class (до 7 гостей). S-Class и Maybach доступны на любом маршруте с письменным подтверждением.",
-    intercityRoutes: [
-      { from: "Тбилиси", to: "Казбеги", duration: "≈ 2,5 ч в сторону", note: "Дневной выезд (8–9 ч) · доп. час +135–250 ₾", fromGel: 1350 },
-      { from: "Тбилиси", to: "Кахетия", duration: "≈ 2,5 ч в сторону", note: "Винный тур на полный день (8–9 ч)", fromGel: 1350 },
-      { from: "Тбилиси", to: "Боржоми", duration: "≈ 2 ч в сторону", note: "Полный день или трансфер в Бакуриани", fromGel: 1350 },
-      { from: "Тбилиси", to: "Батуми", duration: "≈ 5 ч в сторону", note: "Переезд в одну сторону с возвратом авто", fromGel: 1500 },
-      { from: "Многодневный", to: "Тур по Грузии", duration: "2–10 дней", note: "Личный водитель (+ ночёвка вне Тбилиси)", fromGel: 1350, perDay: true },
-    ],
     fromPrefix: "От",
     perDaySuffix: "/ день",
     requestQuote: "Выбрать маршрут",
@@ -1480,15 +1455,7 @@ const ka: Dictionary = {
     tariffExplainer: [
       "დამატებითი საათის ტარიფი მოქმედებს 9-საათიანი სრული დღის გადაჭარბებისას. სრულ დღეზე ნაკლები დაქირავება ანგარიშდება საათობრივი ტარიფით (მინიმუმ 3 საათი).",
     ],
-    intercityTitle: "საქალაქთაშორისო და მრავალდღიანი ტურები",
     intercitySubtitle: "საწყისი ფასები მოცემულია V-Class-ზე (7 სტუმრამდე). S-Class და Maybach ხელმისაწვდომია ნებისმიერ მარშრუტზე, წერილობითი დადასტურებით.",
-    intercityRoutes: [
-      { from: "თბილისი", to: "ყაზბეგი", duration: "≈ 2.5 სთ გზა", note: "სრული დღე (8–9 სთ) · დამ. სთ +135–250 ₾", fromGel: 1350 },
-      { from: "თბილისი", to: "კახეთი", duration: "≈ 2.5 სთ გზა", note: "ღვინის ტური სრული დღით (8–9 სთ)", fromGel: 1350 },
-      { from: "თბილისი", to: "ბორჯომი", duration: "≈ 2 სთ გზა", note: "სრული დღე ან ბაკურიანის ტრანსფერი", fromGel: 1350 },
-      { from: "თბილისი", to: "ბათუმი", duration: "≈ 5 სთ ერთი გზა", note: "ერთი გზა მძღოლის დაბრუნების ჩათვლით", fromGel: 1500 },
-      { from: "მრავალდღიანი", to: "ტური საქართველოში", duration: "2–10 დღე", note: "პერსონალური მძღოლი (+ ღამისთევა თბილისს გარეთ)", fromGel: 1350, perDay: true },
-    ],
     fromPrefix: "დან",
     perDaySuffix: "/ დღე",
     requestQuote: "მარშრუტის არჩევა",
