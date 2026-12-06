@@ -776,12 +776,12 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         facts: [
           { label: "Tbilisi → Batumi", value: "375 km · ≈ 5 hours via Rikoti Expressway" },
           { label: "Starting tariff", value: "From 1,500 ₾ one-way (V-Class) · From 1,350 ₾/day multi-day" },
-          { label: "Airports & borders", value: "TBS · KUT (Kutaisi) · BUS (Batumi) · Sarpi Border" },
+          { label: "Airports & borders", value: "KUT (Kutaisi) · BUS (Batumi) · Sarpi Border" },
         ],
         sections: [
           {
             heading: "Cross-country comfort without domestic flight check-in delays",
-            body: "Flying Tbilisi–Batumi involves airport transfers at both ends, baggage weight caps, and weather cancellations. With a PrimeCarGeo private Mercedes-Benz chauffeur, you step out of your Tbilisi hotel or TBS Airport at your chosen hour, travel smoothly along the upgraded E60 Expressway and new Rikoti Pass tunnel corridor, and arrive directly at your Black Sea residence, Paragraph Resort & Spa Shekvetili, or Hilton/Radisson Batumi in roughly 5 hours door-to-door.",
+            body: "Flying Tbilisi–Batumi involves airport transfers at both ends, baggage weight caps, and weather cancellations. With a PrimeCarGeo private Mercedes-Benz chauffeur, you step out of your Tbilisi hotel at your chosen hour, travel smoothly along the upgraded E60 Expressway and new Rikoti Pass tunnel corridor, and arrive directly at your Black Sea residence, Paragraph Resort & Spa Shekvetili, or Hilton/Radisson Batumi in roughly 5 hours door-to-door.",
           },
           {
             heading: "Dining and sightseeing stops between East and West Georgia",
@@ -835,7 +835,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         facts: [
           { label: "Тбилиси → Батуми", value: "375 км · ≈ 5 часов по новой трассе" },
           { label: "Ориентир цены", value: "От 1 500 ₾ в одну сторону (V-Class) · От 1 350 ₾/день" },
-          { label: "Аэропорты и границы", value: "TBS · KUT (Кутаиси) · BUS (Батуми) · Сарпи" },
+          { label: "Аэропорты и границы", value: "KUT (Кутаиси) · BUS (Батуми) · Сарпи" },
         ],
         sections: [
           {
@@ -894,7 +894,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         facts: [
           { label: "თბილისი → ბათუმი", value: "375 კმ · ≈ 5 საათი რიკოთის მაგისტრალით" },
           { label: "საწყისი ტარიფი", value: "1,500 ₾-დან ერთი გზა (V-Class) · 1,350 ₾/დღე" },
-          { label: "აეროპორტები", value: "TBS · KUT (ქუთაისი) · BUS (ბათუმი) · სარფი" },
+          { label: "აეროპორტები", value: "KUT (ქუთაისი) · BUS (ბათუმი) · სარფი" },
         ],
         sections: [
           {

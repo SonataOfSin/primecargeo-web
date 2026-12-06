@@ -495,8 +495,8 @@ const en: Dictionary = {
       {
         code: "BUS",
         name: "Batumi International Airport",
-        transferTime: "15–25 min to Batumi · ≈ 5 h to Tbilisi",
-        pricingSummary: "Coastal pickups and cross-country transfers confirmed in writing before landing.",
+        transferTime: "15–25 min to central Batumi",
+        pricingSummary: "Local Batumi airport transfers and daily charters confirmed in writing before landing.",
       },
     ],
   },
@@ -561,7 +561,7 @@ const en: Dictionary = {
     eyebrow: "Tariffs",
     title: "Published tariffs in GEL",
     lede: "All fares are per vehicle with chauffeur included. Switch currency for live reference conversion; final billing is confirmed in GEL.",
-    note: "Day trips within 8–9 hours follow the Full Day rate. One-way intercity transfers (Batumi, Kutaisi) and multi-day itineraries are confirmed in writing before dispatch.",
+    note: "We offer fixed-rate airport transfers (TBS), hourly hire (3-hour minimum), and full-day charters (up to 9 hours). Multi-day itineraries and regional requests are confirmed in writing before dispatch.",
     liveRatePrefix: "Live reference rate via Frankfurter",
     fallbackRateNote: "Indicative conversion (confirmed in GEL)",
     columns: {
@@ -934,8 +934,8 @@ const ru: Dictionary = {
       {
         code: "BUS",
         name: "Международный аэропорт Батуми",
-        transferTime: "15–25 мин до Батуми · ≈ 5 ч до Тбилиси",
-        pricingSummary: "Трансферы по побережью и в Тбилиси по фиксированной цене, подтверждённой заранее.",
+        transferTime: "15–25 мин до центра Батуми",
+        pricingSummary: "Трансферы из аэропорта по Батуми и дневная аренда подтверждаются письменно до посадки.",
       },
     ],
   },
@@ -1000,7 +1000,7 @@ const ru: Dictionary = {
     eyebrow: "Тарифы",
     title: "Фиксированные тарифы в GEL",
     lede: "Все тарифы указаны за автомобиль с водителем. Переключайте валюту для ориентира по курсу; итоговый расчёт подтверждается в GEL.",
-    note: "Однодневные выезды в пределах 8–9 часов идут по тарифу «Полный день». Односторонние междугородние переезды (Батуми, Кутаиси) и многодневные туры фиксируются письменно до подачи.",
+    note: "Мы выполняем фиксированные трансферы из аэропорта (TBS), почасовую аренду (от 3 часов) и дневные выезды (до 9 часов). Многодневные и региональные маршруты подтверждаются письменно до подачи.",
     liveRatePrefix: "Актуальный курс Frankfurter",
     fallbackRateNote: "Ориентировочный пересчёт (фиксация в GEL)",
     columns: {
@@ -1373,8 +1373,8 @@ const ka: Dictionary = {
       {
         code: "BUS",
         name: "ბათუმის საერთაშორისო აეროპორტი",
-        transferTime: "15–25 წთ ბათუმამდე · ≈ 5 სთ თბილისამდე",
-        pricingSummary: "სანაპიროსა და თბილისის ტრანსფერები წინასწარ წერილობით დადასტურებული ფასით.",
+        transferTime: "15–25 წთ ბათუმის ცენტრამდე",
+        pricingSummary: "ბათუმის აეროპორტის ადგილობრივი ტრანსფერები და დღიური მომსახურება წერილობით დასტურდება ჩამოფრენამდე.",
       },
     ],
   },
@@ -1439,7 +1439,7 @@ const ka: Dictionary = {
     eyebrow: "ტარიფები",
     title: "ფიქსირებული ტარიფები ლარში (GEL)",
     lede: "ყველა ტარიფი მოცემულია ერთ ავტომობილზე მძღოლით. ვალუტის გადართვა გაჩვენებთ მიმდინარე კურსს; საბოლოო ფასი დასტურდება GEL-ში.",
-    note: "8–9 საათიანი ერთდღიანი გასვლები მოქმედებს «სრული დღის» ტარიფით. ცალმხრივი საქალაქთაშორისო ტრანსფერები (ბათუმი, ქუთაისი) და მრავალდღიანი ტურები წერილობით ფიქსირდება გამგზავრებამდე.",
+    note: "ვასრულებთ ფიქსირებულ აეროპორტის ტრანსფერებს (TBS), საათობრივ დაქირავებას (მინ. 3 საათი) და სრულ დღიურ მომსახურებას (9 საათამდე). მრავალდღიანი და რეგიონული მარშრუტები წერილობით დასტურდება გამგზავრებამდე.",
     liveRatePrefix: "ცოცხალი კურსი Frankfurter-ის მიხედვით",
     fallbackRateNote: "სავარაუდო გადაანგარიშება (ანგარიშსწორება GEL-ში)",
     columns: {
