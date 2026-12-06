@@ -1,20 +1,20 @@
 :root {
-  /* Core Palette — Pre-Redesign Onyx & Gold (#bf9850) (WCAG AA/AAA) */
-  --color-ink: #0d0c0a;
-  --color-ink-elevated: #161410;
-  --color-ink-surface: #1e1b16;
-  --color-ink-rgb: 13, 12, 10;
-  --color-ink-elevated-rgb: 22, 20, 16;
-  --color-accent-rgb: 191, 152, 80;
-  --color-paper: #f6f2eb;
-  --color-paper-muted: #eae3d5;
+  /* Core Palette — Option A: Exact Prism Lux Measured Palette */
+  --color-ink: #0a140e;
+  --color-ink-elevated: #14241d;
+  --color-ink-surface: #1a2e26;
+  --color-ink-rgb: 10, 20, 14;
+  --color-ink-elevated-rgb: 20, 36, 29;
+  --color-accent-rgb: 201, 148, 74;
+  --color-paper: #faf5ee;
+  --color-paper-muted: #f0e8dc;
 
-  /* Pre-Redesign Gold Accent (verified from git 530ee41) */
-  --color-accent: #bf9850;           /* 7.18:1 with #0d0c0a ink (WCAG AAA) */
-  --color-accent-hover: #ab8540;
-  --color-accent-light: #d7b676;     /* 9.6:1 on #0d0c0a */
-  --color-accent-dark: #9a7635;
-  --color-accent-on-light: #7d5e26;  /* 5.26:1 contrast on #f6f2eb */
+  /* Prism Lux Gold Accent */
+  --color-accent: #c9944a;
+  --color-accent-hover: #b8833a;
+  --color-accent-light: #c9944a;
+  --color-accent-dark: #8c6228;
+  --color-accent-on-light: #8c6228;
 
   /* Backward-compatible semantic aliases */
   --color-onyx: var(--color-ink);
@@ -28,12 +28,12 @@
   --color-gold-on-light: var(--color-accent-on-light);
 
   /* Text Contrast Tokens */
-  --color-ink-light: #f6f2eb;          /* 17.5:1 on Ink */
-  --color-ink-secondary-dark: #dfd8cc; /* 13.8:1 on Ink */
-  --color-ink-muted-dark: #a8a095;     /* 7.57:1 on Ink */
-  --color-ink-dim-dark: #948c80;       /* 5.52:1 on Ink, 5.19:1 on Ink Elevated */
-  --color-ink-dark: #0d0c0a;
-  --color-ink-muted-light: #47433c;    /* 8.9:1 on Paper */
+  --color-ink-light: #ffffff;
+  --color-ink-secondary-dark: rgba(255, 255, 255, 0.75);
+  --color-ink-muted-dark: rgba(255, 255, 255, 0.55);
+  --color-ink-dim-dark: rgba(255, 255, 255, 0.45);
+  --color-ink-dark: #1a1208;
+  --color-ink-muted-light: #4a4238;
 
   /* Semantic Status */
   --color-error: #c32222;
@@ -68,7 +68,7 @@
   --radius-card: 16px;
   --border-hairline-dark: 1px solid rgba(246, 242, 235, 0.14);
   --border-hairline-light: 1px solid rgba(13, 12, 10, 0.14);
-  --border-accent: 1px solid rgba(191, 152, 80, 0.45);
+  --border-accent: 1px solid rgba(201, 148, 74, 0.45);
   --border-gold: var(--border-accent);
 
   /* Functional Motion (150–200ms ease-out) */
