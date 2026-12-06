@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { formatMoney } from "@/lib/currency";
@@ -32,8 +32,35 @@ export function DestinationsSection({
 }) {
   const { currency, rates, jumpToBooking } = useSiteState();
   const [activeIdx, setActiveIdx] = useState(0);
+  const [preloadRest, setPreloadRest] = useState(false);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const activeDest = items[activeIdx] || items[0];
   const isKa = locale === "ka";
+
+  useEffect(() => {
+    if (preloadRest) return;
+    const node = sectionRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setPreloadRest(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setPreloadRest(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "450px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [preloadRest]);
+
+  const selectDestination = (idx: number) => {
+    if (!preloadRest) setPreloadRest(true);
+    setActiveIdx(idx);
+  };
 
   const routeLinkMap: Record<
     string,
@@ -101,6 +128,7 @@ export function DestinationsSection({
 
   return (
     <section
+      ref={sectionRef}
       id="destinations"
       className="bg-[var(--color-ink)] text-[var(--color-ink-light)]"
     >
@@ -147,6 +175,8 @@ export function DestinationsSection({
               >
                 {items.map((dest, idx) => {
                   const isCurrent = idx === activeIdx;
+                  const shouldMount = idx === 0 || preloadRest || isCurrent;
+                  if (!shouldMount) return null;
                   return (
                     <Image
                       key={dest.id}
@@ -206,7 +236,7 @@ export function DestinationsSection({
               return (
                 <li
                   key={dest.id}
-                  onMouseEnter={() => setActiveIdx(idx)}
+                  onMouseEnter={() => selectDestination(idx)}
                   className={`border-l-2 py-5 pr-4 pl-4 transition-colors duration-150 motion-reduce:transition-none ${
                     isSelected
                       ? "border-l-[var(--color-accent)] bg-[var(--color-ink-elevated)]/80"
@@ -216,9 +246,9 @@ export function DestinationsSection({
                   <button
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => setActiveIdx(idx)}
-                    onFocus={() => setActiveIdx(idx)}
-                    onMouseEnter={() => setActiveIdx(idx)}
+                    onClick={() => selectDestination(idx)}
+                    onFocus={() => selectDestination(idx)}
+                    onMouseEnter={() => selectDestination(idx)}
                     className="flex min-h-[44px] w-full flex-wrap items-center justify-between gap-3 text-left"
                   >
                     <span className="inline-flex items-center gap-3">
