@@ -326,7 +326,7 @@ const en: Dictionary = {
     titleLine2: "60 min free airport wait.",
     titleBeautifully: "",
     lede: "2025–2026 black Mercedes-Benz fleet for Tbilisi Airport (TBS) pickups, hourly city hire, and intercity transfers across Georgia. Written fare confirmation before dispatch.",
-    imageAlt: "Black Mercedes-Benz V-Class on a dusk city street",
+    imageAlt: "Black Mercedes-Benz V-Class and S-Class outside an airport terminal",
     pillars: {
       flight: "Live flight tracking",
       meet: "Arrivals meet & greet",
@@ -773,7 +773,7 @@ const ru: Dictionary = {
     titleLine2: "60 мин бесплатного ожидания в аэропорту.",
     titleBeautifully: "",
     lede: "Чёрные Mercedes-Benz 2025–2026 годов для трансферов из аэропорта Тбилиси (TBS), почасовой аренды в городе и поездок по Грузии. Письменное подтверждение цены до подачи.",
-    imageAlt: "Чёрный Mercedes-Benz V-Class на вечерней городской улице",
+    imageAlt: "Чёрные Mercedes-Benz V-Class и S-Class у здания терминала аэропорта",
     pillars: {
       flight: "Контроль рейсов",
       meet: "Встреча с табличкой",
@@ -1220,7 +1220,7 @@ const ka: Dictionary = {
     titleLine2: "60 წთ უფასო ლოდინი აეროპორტში.",
     titleBeautifully: "",
     lede: "2025–2026 წლის შავი Mercedes-Benz ავტოპარკი თბილისის აეროპორტის (TBS) ტრანსფერებისთვის, საათობრივი დაქირავებისა და საქალაქთაშორისო მგზავრობისთვის. ფასის წერილობითი დადასტურება გამგზავრებამდე.",
-    imageAlt: "შავი Mercedes-Benz V-Class საღამოს ქალაქის ქუჩაზე",
+    imageAlt: "შავი Mercedes-Benz V-Class და S-Class აეროპორტის ტერმინალთან",
     pillars: {
       flight: "რეისის კონტროლი",
       meet: "დახვედრა აბრით",

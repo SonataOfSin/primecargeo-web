@@ -35,7 +35,7 @@ export function HeroSection({
       className="relative overflow-hidden bg-[var(--color-ink)] lg:flex lg:min-h-[min(820px,calc(100svh-78px))] lg:items-center"
     >
       {/* Single responsive LCP Mercedes photography — unobstructed on mobile, full-bleed with scrim on desktop */}
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-ink-elevated)] lg:pointer-events-none lg:absolute lg:inset-0 lg:aspect-auto">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-ink-elevated)] sm:aspect-[16/10] lg:pointer-events-none lg:absolute lg:inset-0 lg:aspect-auto">
         <Image
           src="/images/hero-vclass.jpg"
           alt={dict.hero.imageAlt}
@@ -44,7 +44,7 @@ export function HeroSection({
           fetchPriority="high"
           sizes="100vw"
           quality={82}
-          className="object-cover object-center lg:object-[70%_center]"
+          className="object-cover object-[50%_62%] lg:object-[72%_62%]"
         />
         <div
           aria-hidden="true"
