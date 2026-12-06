@@ -184,8 +184,8 @@ export function DestinationsSection({
                       alt={getDestAlt(dest)}
                       aria-hidden={!isCurrent}
                       fill
-                      loading="eager"
-                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      loading={idx === 0 ? "lazy" : "eager"}
+                      sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(100vw - 80px), 576px"
                       quality={80}
                       className={`object-cover object-center transition-opacity duration-200 ease-out motion-reduce:transition-none ${
                         isCurrent
