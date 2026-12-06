@@ -768,14 +768,14 @@ export const ROUTE_GUIDES: RouteGuide[] = [
       en: {
         metaTitle: "Tbilisi to Batumi Chauffeur Transfer | PrimeCarGeo",
         metaDescription:
-          "Private Mercedes-Benz chauffeur from Tbilisi to Batumi (from 1,500 GEL) and multi-day Georgia tours across Kutaisi, Borjomi, and Svaneti.",
+          "Private Mercedes-Benz chauffeur from Tbilisi to Batumi (quoted in writing) and multi-day Georgia tours across Kutaisi, Borjomi, and Svaneti.",
         imageAlt: "Batumi Black Sea coastline and waterfront promenade at sunset",
         eyebrow: "Black Sea & Cross-Country Georgia",
         title: "Tbilisi to Batumi & multi-day private chauffeur tours across Georgia.",
         lede: "Direct East-to-West cross-country travel connecting Tbilisi, Kutaisi, Batumi, and Svaneti with one dedicated black Mercedes-Benz and experienced chauffeur from start to finish.",
         facts: [
           { label: "Tbilisi → Batumi", value: "375 km · ≈ 5 hours via Rikoti Expressway" },
-          { label: "Starting tariff", value: "From 1,500 ₾ one-way (V-Class) · From 1,350 ₾/day multi-day" },
+          { label: "Starting tariff", value: "Quoted in writing one-way · From 1,350 ₾/day multi-day" },
           { label: "Airports & borders", value: "KUT (Kutaisi) · BUS (Batumi) · Sarpi Border" },
         ],
         sections: [
@@ -806,7 +806,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         faqHeading: "Batumi & Cross-Country Chauffeur FAQs",
         faqs: [
           {
-            q: "Does the 1,500 ₾ one-way Tbilisi to Batumi V-Class rate include the driver's return?",
+            q: "Does a one-way Tbilisi to Batumi quote include the driver's return?",
             a: "Yes. Every quoted one-way cross-country tariff is all-inclusive (fuel, road fees, and the chauffeur's empty return leg to Tbilisi) and is confirmed in writing prior to dispatch.",
           },
           {
@@ -827,14 +827,14 @@ export const ROUTE_GUIDES: RouteGuide[] = [
       ru: {
         metaTitle: "Трансфер Тбилиси — Батуми на Mercedes | PrimeCarGeo",
         metaDescription:
-          "Междугородний трансфер на Mercedes-Benz из Тбилиси в Батуми (от 1 500 GEL) и многодневные туры через Боржоми, Кутаиси и Сванетию с водителем.",
+          "Междугородний трансфер на Mercedes-Benz из Тбилиси в Батуми (по письменному расчёту) и многодневные туры через Боржоми, Кутаиси и Сванетию с водителем.",
         imageAlt: "Побережье Чёрного моря и набережная Батуми на закате",
         eyebrow: "Чёрное море и маршруты по всей Грузии",
         title: "Тбилиси — Батуми и многодневные туры по Грузии с водителем.",
         lede: "Прямые междугородние поездки через Рикотский перевал и комплексные туры по маршруту Тбилиси — Боржоми — Кутаиси — Батуми — Сванетия с одним закреплённым автомобилем Mercedes-Benz.",
         facts: [
           { label: "Тбилиси → Батуми", value: "375 км · ≈ 5 часов по новой трассе" },
-          { label: "Ориентир цены", value: "От 1 500 ₾ в одну сторону (V-Class) · От 1 350 ₾/день" },
+          { label: "Ориентир цены", value: "По письменному расчёту в одну сторону · От 1 350 ₾/день" },
           { label: "Аэропорты и границы", value: "KUT (Кутаиси) · BUS (Батуми) · Сарпи" },
         ],
         sections: [
@@ -865,7 +865,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         faqHeading: "Вопросы о трансфере в Батуми и многодневных турах",
         faqs: [
           {
-            q: "Включён ли обратный перегон пустой машины в тариф 1 500 ₾ до Батуми?",
+            q: "Включён ли обратный перегон пустой машины в расчёт поездки до Батуми?",
             a: "Да. Указанная цена в одну сторону полностью включает топливо, работу водителя и возврат автомобиля в Тбилиси.",
           },
           {
@@ -886,14 +886,14 @@ export const ROUTE_GUIDES: RouteGuide[] = [
       ka: {
         metaTitle: "თბილისი — ბათუმი Mercedes-Benz ტრანსფერი | PrimeCarGeo",
         metaDescription:
-          "კერძო შავი Mercedes-Benz ტრანსფერი თბილისიდან ბათუმში (1,500 ₾-დან) და მრავალდღიანი ტურები ბორჯომში, ქუთაისსა და სვანეთში ერთი მძღოლით.",
+          "კერძო შავი Mercedes-Benz მგზავრობა თბილისიდან ბათუმში (წერილობითი ფასით) და მრავალდღიანი ტურები ბორჯომში, ქუთაისსა და სვანეთში ერთი მძღოლით.",
         imageAlt: "ბათუმის შავი ზღვის სანაპირო და ბულვარი მზის ჩასვლისას",
         eyebrow: "შავი ზღვა და მთელი საქართველო",
         title: "თბილისი — ბათუმი და მრავალდღიანი კერძო ტურები Mercedes-Benz-ით.",
         lede: "უწყვეტი საქალაქთაშორისო მგზავრობა თბილისს, ბორჯომს, ქუთაისს, ბათუმსა და სვანეთს შორის ერთი პერსონალური შავი Mercedes-Benz-ით და გამოცდილი მძღოლით.",
         facts: [
           { label: "თბილისი → ბათუმი", value: "375 კმ · ≈ 5 საათი რიკოთის მაგისტრალით" },
-          { label: "საწყისი ტარიფი", value: "1,500 ₾-დან ერთი გზა (V-Class) · 1,350 ₾/დღე" },
+          { label: "საწყისი ტარიფი", value: "წერილობითი ფასით ერთი გზა · 1,350 ₾/დღე" },
           { label: "აეროპორტები", value: "KUT (ქუთაისი) · BUS (ბათუმი) · სარფი" },
         ],
         sections: [
@@ -924,7 +924,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         faqHeading: "ხშირი კითხვები ბათუმისა და მრავალდღიან ტურებზე",
         faqs: [
           {
-            q: "შედის თუ არა 1,500 ₾ ტარიფში მძღოლის უკან დაბრუნება?",
+            q: "შედის თუ არა ბათუმის ერთმხრივ შეთავაზებაში მძღოლის უკან დაბრუნება?",
             a: "დიახ. ერთმხრივი ტარიფი მოიცავს საწვავს, მძღოლის მომსახურებას და თბილისში დაბრუნების ხარჯს.",
           },
           {

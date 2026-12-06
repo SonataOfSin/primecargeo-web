@@ -64,7 +64,7 @@ export function DestinationsSection({
 
   const routeLinkMap: Record<
     string,
-    { slug: string; fromGel: number; label: Record<Locale, string> }
+    { slug: string; fromGel?: number; label: Record<Locale, string> }
   > = {
     tbilisi: {
       slug: "tbilisi-airport-transfer",
@@ -104,7 +104,6 @@ export function DestinationsSection({
     },
     batumi: {
       slug: "batumi-multi-day-tours",
-      fromGel: 1500,
       label: {
         en: "Route guide",
         ru: "Гид по маршруту",
@@ -113,7 +112,12 @@ export function DestinationsSection({
     },
   };
 
-  const formatStartFare = (gel: number) => {
+  const formatStartFare = (gel?: number) => {
+    if (gel == null) {
+      if (locale === "ru") return "По письменному расчёту";
+      if (locale === "ka") return "წერილობითი ფასით";
+      return "Quoted in writing";
+    }
     const money = formatMoney(gel, currency, rates);
     if (locale === "ka") return `${money}-${fromPrefix}`;
     return `${fromPrefix} ${money}`;
@@ -245,7 +249,7 @@ export function DestinationsSection({
                     </p>
                   </div>
                   <p className="font-mono-tabular shrink-0 text-sm font-medium text-[var(--color-accent-light)]">
-                    {formatStartFare(routeLinkMap[activeDest.id]?.fromGel ?? 1350)}
+                    {formatStartFare(routeLinkMap[activeDest.id]?.fromGel)}
                   </p>
                 </div>
               </div>
@@ -300,7 +304,7 @@ export function DestinationsSection({
                         {dest.duration}
                       </span>
                       <span className="font-medium text-[var(--color-accent-light)]">
-                        {formatStartFare(meta?.fromGel ?? 1350)}
+                        {formatStartFare(meta?.fromGel)}
                       </span>
                     </span>
                   </button>
