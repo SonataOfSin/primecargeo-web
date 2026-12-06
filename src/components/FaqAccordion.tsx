@@ -28,7 +28,7 @@ export function FaqAccordion({ items }: { items: Array<{ q: string; a: string }>
                 </span>
                 <ChevronDown
                   aria-hidden="true"
-                  className={`h-5 w-5 shrink-0 text-[var(--color-accent)] transition-transform duration-150 ${
+                  className={`h-5 w-5 shrink-0 text-[var(--color-accent-on-light)] transition-transform duration-150 ${
                     isOpen ? "rotate-180" : ""
                   }`}
                 />

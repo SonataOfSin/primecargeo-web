@@ -34,7 +34,7 @@ export function AirportSection({
           <ul className="mt-6 space-y-2.5 border-t border-[var(--color-ink-dark)]/15 pt-5">
             {airport.features.map((feat) => (
               <li key={feat} className="flex items-baseline gap-3 text-sm text-[var(--color-ink-dark)]">
-                <span className="text-[var(--color-accent)]" aria-hidden="true">—</span>
+                <span className="text-[var(--color-accent-on-light)]" aria-hidden="true">—</span>
                 <span>{feat}</span>
               </li>
             ))}
@@ -52,7 +52,7 @@ export function AirportSection({
             />
             <a
               href="#pricing"
-              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--color-accent)] underline underline-offset-4 hover:opacity-80"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-[var(--color-accent-on-light)] underline underline-offset-4 hover:opacity-80"
             >
               {airport.seeTariffsCta}
             </a>
@@ -60,7 +60,7 @@ export function AirportSection({
         </div>
 
         <div className="border-t border-[var(--color-ink-dark)]/15 pt-6 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
-          <p className="text-xs font-medium text-[var(--color-accent)]">
+          <p className="text-xs font-medium text-[var(--color-accent-on-light)]">
             {airport.rateCardTitle}
           </p>
           <p className="mt-1.5 text-sm text-[var(--color-ink-muted-light)]">
@@ -72,7 +72,7 @@ export function AirportSection({
               <li key={ap.code} className="py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <div className="flex items-baseline gap-2.5">
-                    <span className="font-mono-tabular text-xs font-medium text-[var(--color-accent)]">
+                    <span className="font-mono-tabular text-xs font-medium text-[var(--color-accent-on-light)]">
                       {ap.code}
                     </span>
                     <span className="font-display text-lg font-medium text-[var(--color-ink-dark)]">
