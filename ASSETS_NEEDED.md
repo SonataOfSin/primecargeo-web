@@ -21,7 +21,7 @@ Real Tbilisi vehicle photography extracted from Google Drive (`მანქა�
 |---|---|---|---|
 | 1 | **2026 V-Class (`FF-333-WW`) Unwrapped Cabin Shots (Optional)** | `public/images/fleet/v-class-2026/` | Drive's `20260714_*` delivery photos still had protective plastic on seats, so unwrapped MBUX W447 facelift interior photos from `v class 2025` are used meanwhile. |
 | 2 | **TBS Arrivals Meet & Greet** | `public/images/hero-vclass.jpg` | Uniformed chauffeur holding name sign outside Tbilisi International Airport arrivals (`16:10`, min `1800×1125`). |
-| 3 | **Regional Route Locations with Fleet Vehicles** | `dest-kazbegi.jpg`, `dest-kakheti.jpg`, `dest-borjomi.jpg`, `dest-batumi.jpg` | Real black S-Class or V-Class parked cleanly in Kazbegi, Kakheti, Borjomi, and Batumi (`4:3`, min `1400×1050`). |
+| 3 | **Regional Route & Destination Locations** | `dest-tbilisi.jpg`, `dest-kazbegi.jpg`, `dest-kakheti.jpg`, `dest-borjomi.jpg`, `dest-batumi.jpg` | Real Tbilisi, Kazbegi, Kakheti, Borjomi, and Batumi location/vehicle photos (`3:2` `>= 1600×1067` or `1440×960` center-safe for `4:3`/`16:10`, or `4:3` `>= 1400×1050` with OG height updated). **Note:** `dest-kazbegi.jpg` and `dest-kakheti.jpg` also appear in the homepage Services section (`src/components/ServicesSection.tsx`), and all five appear in Destinations and `/[locale]/routes/[slug]`. |
 
 ## Technical Delivery Spec
 - Deliver as JPEG or WebP, `16:10` landscape (`1600×1000` minimum) for hero, fleet stage, and cabin gallery slots.
