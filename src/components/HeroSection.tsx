@@ -16,10 +16,10 @@ export function HeroSection({
   lowestAirportGel,
   whatsappHref,
 }: HeroSectionProps) {
-  const headlineClass =
-    locale === "ka"
-      ? "font-display text-[26px] leading-[1.2] font-medium text-[var(--color-ink-light)] sm:text-3xl md:text-[32px] lg:text-[44px]"
-      : "font-display text-[30px] leading-[1.1] font-medium text-[var(--color-ink-light)] sm:text-4xl md:text-[34px] lg:text-[50px]";
+  const isKa = locale === "ka";
+  const headlineClass = isKa
+    ? "font-display font-normal text-[26px] leading-[1.22] tracking-normal text-[var(--color-ink-light)] sm:text-[36px] lg:text-[46px]"
+    : "font-display font-light text-[32px] leading-[1.08] tracking-[-0.025em] text-[var(--color-ink-light)] sm:text-[44px] lg:text-[58px]";
 
   const promiseSuffix = ` · ${dict.hero.pillars.flight} · ${dict.hero.pillars.support}`;
   const heroActionLabel =
@@ -30,11 +30,52 @@ export function HeroSection({
         : "Check availability";
 
   return (
-    <section id="top" className="bg-[var(--color-ink)]">
-      <div className="mx-auto grid max-w-[1280px] md:grid-cols-12">
-        {/* Copy + Above-the-fold booking entry */}
-        <div className="order-2 flex flex-col justify-center px-4 py-4 sm:px-6 sm:py-8 md:order-1 md:col-span-6 md:py-10 md:pr-6 lg:px-8 lg:py-16 lg:pr-10">
-          <p className="font-mono-tabular text-xs text-[var(--color-accent-light)] sm:text-sm">
+    <section
+      id="top"
+      className="relative overflow-hidden bg-[var(--color-ink)] lg:flex lg:min-h-[min(820px,calc(100svh-78px))] lg:items-center"
+    >
+      {/* Single responsive LCP Mercedes photography — unobstructed on mobile, full-bleed with scrim on desktop */}
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-ink-elevated)] lg:pointer-events-none lg:absolute lg:inset-0 lg:aspect-auto">
+        <Image
+          src="/images/hero-vclass.jpg"
+          alt={dict.hero.imageAlt}
+          fill
+          priority
+          fetchPriority="high"
+          sizes="100vw"
+          quality={82}
+          className="object-cover object-center lg:object-[70%_center]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0d0c0a] to-transparent lg:hidden"
+        />
+        <div
+          aria-hidden="true"
+          className="hidden lg:absolute lg:inset-0 lg:block"
+          style={{
+            background:
+              "linear-gradient(90deg, #0d0c0a 6%, rgba(13,12,10,0.92) 44%, rgba(13,12,10,0.45) 68%, rgba(13,12,10,0.22) 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="hidden lg:absolute lg:inset-0 lg:block"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(13,12,10,0.25) 0%, rgba(13,12,10,0) 25%, rgba(13,12,10,0.85) 100%)",
+          }}
+        />
+      </div>
+
+      {/* Foreground editorial stack + quick booking entry */}
+      <div className="relative z-10 mx-auto w-full max-w-[var(--container-max)] px-6 pt-3 pb-8 sm:px-10 sm:pt-5 sm:pb-12 lg:py-16">
+        <div className="max-w-[660px]">
+          <p
+            className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] sm:text-xs ${
+              isKa ? "tracking-normal" : "uppercase tracking-[0.14em]"
+            }`}
+          >
             <AirportPromiseLine
               template={dict.airport.tbsStartingFrom}
               lowestAirportGel={lowestAirportGel}
@@ -42,13 +83,16 @@ export function HeroSection({
             />
           </p>
 
-          <h1 className={`mt-2 ${headlineClass}`}>{dict.hero.seoHeading}</h1>
+          <h1 className={`mt-3 sm:mt-4 ${headlineClass}`}>
+            {dict.hero.seoHeading}
+          </h1>
 
-          <p className="mt-2.5 max-w-[52ch] text-sm leading-[1.5] text-[var(--color-ink-secondary-dark)] sm:mt-4 sm:text-base">
+          <p className="mt-3 max-w-[50ch] text-[15px] leading-[1.6] font-light text-[var(--color-ink-secondary-dark)] sm:mt-4 sm:text-[17px]">
             {dict.hero.lede}
           </p>
 
           <HeroQuickForm
+            locale={locale}
             fromLabel={dict.booking.fields.from}
             toLabel={dict.booking.fields.to}
             defaultFrom={dict.booking.fields.fromDefault}
@@ -58,23 +102,9 @@ export function HeroSection({
             whatsappHref={whatsappHref}
           />
 
-          <p className="mt-2.5 text-xs text-[var(--color-ink-muted-dark)]">
+          <p className="mt-3 text-xs text-[var(--color-ink-muted-dark)]">
             {dict.fleet.indicativeNote}
           </p>
-        </div>
-
-        {/* Unobstructed real vehicle photography — ONLY priority image on the page */}
-        <div className="relative order-1 aspect-[21/10] w-full overflow-hidden bg-[var(--color-ink-elevated)] md:order-2 md:col-span-6 md:aspect-auto md:min-h-[420px] lg:min-h-[540px]">
-          <Image
-            src="/images/hero-vclass.jpg"
-            alt={dict.hero.imageAlt}
-            fill
-            priority
-            fetchPriority="high"
-            sizes="(max-width: 768px) 100vw, 50vw"
-            quality={80}
-            className="object-cover object-center"
-          />
         </div>
       </div>
     </section>

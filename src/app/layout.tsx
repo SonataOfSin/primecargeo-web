@@ -4,7 +4,7 @@ import { lariFont, notoSans, notoSerif } from "@/lib/fonts";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#11100E",
+  themeColor: "#0D0C0A",
   width: "device-width",
   initialScale: 1,
 };

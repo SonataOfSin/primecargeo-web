@@ -44,19 +44,21 @@ export function Navbar({
     { href: `/${locale}/contact`, label: navLabels.contact },
   ];
 
+  const isKa = locale === "ka";
+
   return (
     <>
       <a href="#main-content" className="skip-link">
         {skipText}
       </a>
-      <header className="sticky top-0 z-50 border-b border-white/12 bg-[var(--color-ink)]">
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-[var(--color-ink)]/95 backdrop-blur-md">
         {announcement && (
           <div className="border-b border-white/10 bg-[var(--color-ink-elevated)] px-4 py-2 text-center text-xs text-[var(--color-ink-secondary-dark)]">
             {announcement}
           </div>
         )}
 
-        <div className="mx-auto flex h-16 max-w-[1280px] items-center justify-between gap-4 px-4 sm:h-[72px] sm:px-8">
+        <div className="mx-auto flex h-[70px] max-w-[var(--container-max)] items-center justify-between gap-4 px-5 sm:h-[78px] sm:px-10">
           <Link
             href={logoHref}
             prefetch={false}
@@ -64,18 +66,21 @@ export function Navbar({
             className="flex min-h-[44px] shrink-0 items-center"
             aria-label="PrimeCarGeo — Home"
           >
-            <span className="font-display text-xl font-medium tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-2xl">
-              PrimeCar<span className="text-[var(--color-accent-light)]">Geo</span>
+            <span className="font-display text-xl font-normal tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-2xl">
+              PrimeCar<span className="text-[var(--color-accent)]">Geo</span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-4 xl:flex 2xl:gap-6" aria-label="Primary navigation">
+          <nav
+            className="hidden items-center gap-4 xl:flex 2xl:gap-6"
+            aria-label="Primary navigation"
+          >
             {links.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
                 prefetch={false}
-                className="inline-flex min-h-[44px] items-center whitespace-nowrap text-[13px] font-normal text-[var(--color-ink-secondary-dark)] transition-colors duration-150 hover:text-[var(--color-ink-light)] 2xl:text-sm"
+                className="inline-flex min-h-[44px] items-center whitespace-nowrap text-[13px] font-normal text-[var(--color-ink-secondary-dark)] transition-colors duration-150 hover:text-[var(--color-ink-light)]"
               >
                 {item.label}
               </Link>
@@ -85,7 +90,7 @@ export function Navbar({
           <div className="hidden items-center gap-2.5 xl:flex 2xl:gap-3">
             <div
               translate="no"
-              className="flex items-center border border-white/15 bg-[var(--color-ink-elevated)]"
+              className="flex items-center overflow-hidden rounded-[var(--radius-btn)] border border-white/15 bg-[var(--color-ink-elevated)]"
               role="group"
               aria-label={navLabels.currencyNote}
             >
@@ -97,7 +102,7 @@ export function Navbar({
                   onClick={() => setCurrency(code)}
                   className={`font-mono-tabular min-h-[44px] min-w-[44px] px-2.5 text-xs font-medium transition-colors duration-150 ${
                     currency === code
-                      ? "bg-[var(--color-accent)] text-[var(--color-paper)]"
+                      ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
                       : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
                   }`}
                 >
@@ -108,7 +113,7 @@ export function Navbar({
 
             <div
               translate="no"
-              className="flex items-center border border-white/15"
+              className="flex items-center overflow-hidden rounded-[var(--radius-btn)] border border-white/15"
               role="group"
               aria-label="Language"
             >
@@ -132,7 +137,9 @@ export function Navbar({
             <Link
               href={bookHref}
               prefetch={false}
-              className="btn-primary inline-flex min-h-[44px] items-center px-4 text-sm font-medium whitespace-nowrap"
+              className={`btn-primary inline-flex min-h-[44px] items-center px-5 text-[12px] font-semibold whitespace-nowrap ${
+                isKa ? "tracking-normal" : "uppercase tracking-[0.1em]"
+              }`}
             >
               {navLabels.bookNow}
             </Link>
@@ -141,7 +148,7 @@ export function Navbar({
           <div className="flex items-center gap-2 xl:hidden">
             <div
               translate="no"
-              className="hidden items-center border border-white/15 bg-[var(--color-ink-elevated)] md:flex"
+              className="hidden items-center overflow-hidden rounded-[var(--radius-btn)] border border-white/15 bg-[var(--color-ink-elevated)] md:flex"
               role="group"
               aria-label={navLabels.currencyNote}
             >
@@ -153,7 +160,7 @@ export function Navbar({
                   onClick={() => setCurrency(code)}
                   className={`font-mono-tabular min-h-[44px] min-w-[44px] px-2.5 text-xs font-medium transition-colors duration-150 ${
                     currency === code
-                      ? "bg-[var(--color-accent)] text-[var(--color-paper)]"
+                      ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
                       : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
                   }`}
                 >
@@ -164,7 +171,7 @@ export function Navbar({
 
             <div
               translate="no"
-              className="flex items-center border border-white/15"
+              className="flex items-center overflow-hidden rounded-[var(--radius-btn)] border border-white/15"
               role="group"
               aria-label="Language"
             >
@@ -188,7 +195,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-11 w-11 items-center justify-center border border-white/15 text-[var(--color-ink-light)]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-btn)] border border-white/15 text-[var(--color-ink-light)]"
               aria-label={mobileOpen ? navLabels.menuClose : navLabels.menuOpen}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
@@ -205,7 +212,7 @@ export function Navbar({
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
-            className="overscroll-contain border-t border-white/15 bg-[var(--color-ink)] px-4 py-5 xl:hidden"
+            className="overscroll-contain border-t border-white/15 bg-[var(--color-ink)] px-5 py-5 sm:px-10 xl:hidden"
           >
             <nav className="flex flex-col" aria-label="Mobile navigation">
               {links.map((item) => (
@@ -222,8 +229,13 @@ export function Navbar({
             </nav>
 
             <div className="mt-5 flex items-center justify-between gap-4">
-              <span className="text-xs text-[var(--color-ink-muted-dark)]">{navLabels.currencyNote}</span>
-              <div translate="no" className="flex items-center border border-white/15">
+              <span className="text-xs text-[var(--color-ink-muted-dark)]">
+                {navLabels.currencyNote}
+              </span>
+              <div
+                translate="no"
+                className="flex items-center overflow-hidden rounded-[var(--radius-btn)] border border-white/15 bg-[var(--color-ink-elevated)]"
+              >
                 {CURRENCIES.map((code) => (
                   <button
                     key={code}
@@ -232,7 +244,7 @@ export function Navbar({
                     onClick={() => setCurrency(code)}
                     className={`font-mono-tabular min-h-[44px] px-4 text-xs font-medium ${
                       currency === code
-                        ? "bg-[var(--color-accent)] text-[var(--color-paper)]"
+                        ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
                         : "text-[var(--color-ink-muted-dark)]"
                     }`}
                   >
@@ -246,7 +258,9 @@ export function Navbar({
               href={bookHref}
               prefetch={false}
               onClick={() => setMobileOpen(false)}
-              className="btn-primary mt-5 flex h-12 w-full items-center justify-center text-sm font-medium"
+              className={`btn-primary mt-5 flex h-12 w-full items-center justify-center text-sm font-semibold ${
+                isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
+              }`}
             >
               {navLabels.reserveRide}
             </Link>

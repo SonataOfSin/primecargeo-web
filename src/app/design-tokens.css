@@ -1,15 +1,17 @@
 :root {
-  /* Core Palette — Warm Near-Black + Tbilisi Limestone + Caucasus Cypress (WCAG AA/AAA) */
-  --color-ink: #11100e;
-  --color-ink-elevated: #191714;
-  --color-ink-surface: #221f1b;
-  --color-paper: #f5f2eb;
-  --color-paper-muted: #ebe6dc;
+  /* Core Palette — Pre-Redesign Onyx & Gold (#bf9850) (WCAG AA/AAA) */
+  --color-ink: #0d0c0a;
+  --color-ink-elevated: #161410;
+  --color-ink-surface: #1e1b16;
+  --color-paper: #f6f2eb;
+  --color-paper-muted: #eae3d5;
 
-  /* Single Muted Accent sampled from site photography (fleet-maybach.jpg, dest-tbilisi.jpg) */
-  --color-accent: #2c4a3e;        /* 8.71:1 on Paper, 8.71:1 with Paper text */
-  --color-accent-hover: #243e34;  /* 10.36:1 on Paper */
-  --color-accent-light: #8ea99a;  /* 7.51:1 on Ink, 7.06:1 on Ink Elevated */
+  /* Pre-Redesign Gold Accent (verified from git 530ee41) */
+  --color-accent: #bf9850;           /* 7.18:1 with #0d0c0a ink (WCAG AAA) */
+  --color-accent-hover: #ab8540;
+  --color-accent-light: #d7b676;     /* 9.6:1 on #0d0c0a */
+  --color-accent-dark: #9a7635;
+  --color-accent-on-light: #7d5e26;  /* 5.26:1 contrast on #f6f2eb */
 
   /* Backward-compatible semantic aliases */
   --color-onyx: var(--color-ink);
@@ -17,22 +19,22 @@
   --color-onyx-surface: var(--color-ink-surface);
   --color-bone: var(--color-paper);
   --color-bone-muted: var(--color-paper-muted);
-  --color-gold: var(--color-accent-light);
-  --color-gold-light: #a5bfb0;
-  --color-gold-dark: var(--color-accent);
-  --color-gold-on-light: var(--color-accent);
+  --color-gold: var(--color-accent);
+  --color-gold-light: var(--color-accent-light);
+  --color-gold-dark: var(--color-accent-dark);
+  --color-gold-on-light: var(--color-accent-on-light);
 
   /* Text Contrast Tokens */
-  --color-ink-light: #f5f2eb;          /* 17.01:1 on Ink */
-  --color-ink-secondary-dark: #ddd8ce; /* 13.39:1 on Ink */
-  --color-ink-muted-dark: #a6a096;     /* 7.33:1 on Ink */
-  --color-ink-dim-dark: #969086;       /* 5.65:1 on Ink Elevated */
-  --color-ink-dark: #11100e;           /* 17.01:1 on Paper */
-  --color-ink-muted-light: #4a4640;    /* 8.38:1 on Paper */
+  --color-ink-light: #f6f2eb;          /* 17.5:1 on Ink */
+  --color-ink-secondary-dark: #dfd8cc; /* 13.8:1 on Ink */
+  --color-ink-muted-dark: #a8a095;     /* 7.57:1 on Ink */
+  --color-ink-dim-dark: #948c80;       /* 5.52:1 on Ink, 5.19:1 on Ink Elevated */
+  --color-ink-dark: #0d0c0a;
+  --color-ink-muted-light: #47433c;    /* 8.9:1 on Paper */
 
   /* Semantic Status */
-  --color-error: #b82b2b;
-  --color-error-text: #f59b9b;
+  --color-error: #c32222;
+  --color-error-text: #f59393;
 
   /* Typography — Per-locale subsets covering Latin, Cyrillic & Georgian (Mkhedruli) + self-hosted U+20BE (₾) */
   --font-display: var(--font-lari), var(--font-noto-serif), Georgia, serif;
@@ -40,7 +42,7 @@
   --font-mono: var(--font-body);
   --tracking-display: -0.025em;
 
-  /* 8px Spacing Grid */
+  /* 8px Spacing Grid & Prism Lux Container Rhythm */
   --space-1: 0.5rem;   /* 8px */
   --space-2: 1rem;     /* 16px */
   --space-3: 1.5rem;   /* 24px */
@@ -49,13 +51,21 @@
   --space-8: 4rem;     /* 64px */
   --space-12: 6rem;    /* 96px */
   --space-16: 8rem;    /* 128px */
+  --container-max: 1360px;
+  --container-wide: 1440px;
+  --section-py: 7rem;        /* 112px */
+  --gutter-desktop: 2.5rem;  /* 40px */
+  --gutter-mobile: 1.5rem;   /* 24px */
 
   /* Borders & Geometry */
   --radius-none: 0px;
-  --radius-sm: 2px;
-  --border-hairline-dark: 1px solid rgba(245, 242, 235, 0.14);
-  --border-hairline-light: 1px solid rgba(17, 16, 14, 0.14);
-  --border-accent: 1px solid rgba(142, 169, 154, 0.4);
+  --radius-sm: 4px;
+  --radius-btn: 4px;
+  --radius-input: 8px;
+  --radius-card: 16px;
+  --border-hairline-dark: 1px solid rgba(246, 242, 235, 0.14);
+  --border-hairline-light: 1px solid rgba(13, 12, 10, 0.14);
+  --border-accent: 1px solid rgba(191, 152, 80, 0.45);
   --border-gold: var(--border-accent);
 
   /* Functional Motion (150–200ms ease-out) */

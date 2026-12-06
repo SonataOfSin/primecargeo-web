@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import { MessageCircle } from "lucide-react";
+import type { Locale } from "@/lib/i18n";
 import { useSiteState } from "./SiteStateProvider";
 
 interface HeroQuickFormProps {
+  locale?: Locale;
   fromLabel: string;
   toLabel: string;
   defaultFrom: string;
@@ -15,6 +17,7 @@ interface HeroQuickFormProps {
 }
 
 export function HeroQuickForm({
+  locale = "en",
   fromLabel,
   toLabel,
   defaultFrom,
@@ -27,6 +30,8 @@ export function HeroQuickForm({
   const [pickup, setPickup] = useState(defaultFrom);
   const [dropoff, setDropoff] = useState(defaultTo);
 
+  const isKa = locale === "ka";
+
   function handleQuickSubmit(e: React.FormEvent) {
     e.preventDefault();
     jumpToBooking({
@@ -38,14 +43,16 @@ export function HeroQuickForm({
   return (
     <form
       onSubmit={handleQuickSubmit}
-      className="mt-3 border border-white/15 bg-[var(--color-ink-elevated)] p-3 sm:mt-6 sm:p-4"
+      className="mt-5 rounded-[12px] border border-white/14 bg-[#161410]/90 p-4 backdrop-blur-sm sm:mt-7 sm:p-5"
       aria-label={formAriaLabel}
     >
-      <div className="grid grid-cols-1 gap-2 lg:grid-cols-2 lg:gap-3">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-3.5">
         <div>
           <label
             htmlFor="hero-pickup"
-            className="mb-1 block text-xs font-medium text-[var(--color-ink-muted-dark)]"
+            className={`mb-1.5 block text-[11px] font-medium text-[var(--color-accent-light)] ${
+              isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
+            }`}
           >
             {fromLabel}
           </label>
@@ -54,14 +61,16 @@ export function HeroQuickForm({
             type="text"
             value={pickup}
             onChange={(e) => setPickup(e.target.value)}
-            className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-accent-light)]"
+            className="h-11 w-full rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] px-3.5 text-sm text-[var(--color-ink-light)] transition-colors duration-200 focus:border-[var(--color-accent)]"
           />
         </div>
 
         <div>
           <label
             htmlFor="hero-dropoff"
-            className="mb-1 block text-xs font-medium text-[var(--color-ink-muted-dark)]"
+            className={`mb-1.5 block text-[11px] font-medium text-[var(--color-accent-light)] ${
+              isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
+            }`}
           >
             {toLabel}
           </label>
@@ -70,15 +79,17 @@ export function HeroQuickForm({
             type="text"
             value={dropoff}
             onChange={(e) => setDropoff(e.target.value)}
-            className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-accent-light)]"
+            className="h-11 w-full rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] px-3.5 text-sm text-[var(--color-ink-light)] transition-colors duration-200 focus:border-[var(--color-accent)]"
           />
         </div>
       </div>
 
-      <div className="mt-2.5 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3">
+      <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:mt-4 sm:grid-cols-2 sm:gap-3">
         <button
           type="submit"
-          className="btn-primary flex h-11 w-full items-center justify-center whitespace-nowrap px-3 text-xs font-medium sm:h-12 sm:px-5 sm:text-sm"
+          className={`btn-primary flex h-12 w-full items-center justify-center whitespace-nowrap px-4 text-[13px] font-semibold ${
+            isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
+          }`}
         >
           {reserveLabel}
         </button>
@@ -87,9 +98,12 @@ export function HeroQuickForm({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap border border-white/25 bg-[var(--color-ink)] px-3 text-xs font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)] sm:h-12 sm:gap-2 sm:px-5 sm:text-sm"
+          className="flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-btn)] border border-white/22 bg-transparent px-4 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)]"
         >
-          <MessageCircle className="h-4 w-4 shrink-0 text-[var(--color-accent-light)]" aria-hidden="true" />
+          <MessageCircle
+            className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
+            aria-hidden="true"
+          />
           <span translate="no">WhatsApp</span>
         </a>
       </div>
