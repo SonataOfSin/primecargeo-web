@@ -201,13 +201,13 @@ export function DestinationsSection({
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(13,12,10,0) 48%, rgba(13,12,10,0.86) 100%)",
+                      "linear-gradient(180deg, rgba(var(--color-ink-rgb), 0) 48%, rgba(var(--color-ink-rgb), 0.86) 100%)",
                   }}
                 />
 
                 <div
                   aria-live="polite"
-                  className="pointer-events-none absolute right-4 bottom-4 left-4 flex items-end justify-between gap-4 rounded-[12px] border border-white/15 bg-[#0d0c0a]/85 px-4 py-3 backdrop-blur-md"
+                  className="pointer-events-none absolute right-4 bottom-4 left-4 flex items-end justify-between gap-4 rounded-[12px] border border-white/15 bg-[rgba(var(--color-ink-rgb),0.85)] px-4 py-3 backdrop-blur-md"
                 >
                   <div className="min-w-0">
                     <p

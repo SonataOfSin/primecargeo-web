@@ -245,16 +245,16 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
 
   if (!authenticated) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0D0C0A] px-5 text-[#F6F2EB]">
-        <form onSubmit={handleLogin} className="w-full max-w-md border border-white/15 bg-[#161410] p-8 sm:p-10">
-          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[#BF9850]">
+      <div className="flex min-h-screen items-center justify-center bg-[var(--color-ink)] px-5 text-[var(--color-ink-light)]">
+        <form onSubmit={handleLogin} className="w-full max-w-md border border-white/15 bg-[var(--color-ink-elevated)] p-8 sm:p-10">
+          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-accent)]">
             Staff access only
           </p>
-          <h1 className="mt-2 font-display text-3xl text-[#F6F2EB]">PrimeCarGeo Operations</h1>
+          <h1 className="mt-2 font-display text-3xl text-[var(--color-ink-light)]">PrimeCarGeo Operations</h1>
 
           <div className="mt-6 space-y-4">
             <div>
-              <label htmlFor="admin-email" className="mb-2 block text-[11px] uppercase tracking-[0.18em] text-[#A8A095]">
+              <label htmlFor="admin-email" className="mb-2 block text-[11px] uppercase tracking-[0.18em] text-[var(--color-ink-muted-dark)]">
                 Email
               </label>
               <input
@@ -266,12 +266,12 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3.5 text-sm text-[#F6F2EB] focus:border-[#BF9850]"
+                className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-accent)]"
               />
             </div>
 
             <div>
-              <label htmlFor="admin-password" className="mb-2 block text-[11px] uppercase tracking-[0.18em] text-[#A8A095]">
+              <label htmlFor="admin-password" className="mb-2 block text-[11px] uppercase tracking-[0.18em] text-[var(--color-ink-muted-dark)]">
                 Password
               </label>
               <input
@@ -282,13 +282,13 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3.5 text-sm text-[#F6F2EB] focus:border-[#BF9850]"
+                className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-accent)]"
               />
             </div>
           </div>
 
           {loginError && (
-            <p className="mt-4 border-l-2 border-[#C32222] pl-3 text-sm text-[#F28B8B]">
+            <p className="mt-4 border-l-2 border-[var(--color-error)] pl-3 text-sm text-[var(--color-error-text)]">
               {loginError}
             </p>
           )}
@@ -302,7 +302,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
 
           <Link
             href="/en"
-            className="mt-5 block text-center text-xs text-[#A8A095] hover:text-[#BF9850]"
+            className="mt-5 block text-center text-xs text-[var(--color-ink-muted-dark)] hover:text-[var(--color-accent)]"
           >
             Return to website
           </Link>
@@ -315,27 +315,27 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
   const confirmedCount = data.bookings.filter((b) => b.status === "confirmed").length;
 
   return (
-    <div className="min-h-screen bg-[#0D0C0A] px-5 py-8 text-[#F6F2EB] sm:px-8">
+    <div className="min-h-screen bg-[var(--color-ink)] px-5 py-8 text-[var(--color-ink-light)] sm:px-8">
       <div className="mx-auto max-w-[1400px]">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
           <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#BF9850]">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent)]">
               PrimeCarGeo Operations
             </p>
-            <h1 className="mt-1 font-display text-3xl text-[#F6F2EB]">Dispatch, Fleet & Site Control</h1>
+            <h1 className="mt-1 font-display text-3xl text-[var(--color-ink-light)]">Dispatch, Fleet & Site Control</h1>
           </div>
 
           <div className="flex items-center gap-3">
             <Link
               href="/en"
-              className="border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#C7C0B5] hover:border-[#BF9850] hover:text-[#BF9850]"
+              className="border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-secondary-dark)] hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
             >
               View Site
             </Link>
             <button
               type="button"
               onClick={fetchData}
-              className="inline-flex items-center gap-2 border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#F6F2EB] hover:border-[#BF9850]"
+              className="inline-flex items-center gap-2 border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-light)] hover:border-[var(--color-accent)]"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
               Refresh
@@ -343,7 +343,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-2 border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[#A8A095] hover:border-[#C32222] hover:text-[#F28B8B]"
+              className="inline-flex items-center gap-2 border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)] hover:border-[var(--color-error)] hover:text-[var(--color-error-text)]"
             >
               <LogOut className="h-3.5 w-3.5" />
               Sign out
@@ -353,21 +353,21 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
 
         {/* Dashboard Counters */}
         <div className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4">
-          <div className="border border-white/15 bg-[#161410] p-5">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#A8A095]">Total Bookings</p>
-            <p className="mt-2 font-display text-4xl text-[#F6F2EB]">{data.bookings.length}</p>
+          <div className="border border-white/15 bg-[var(--color-ink-elevated)] p-5">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-ink-muted-dark)]">Total Bookings</p>
+            <p className="mt-2 font-display text-4xl text-[var(--color-ink-light)]">{data.bookings.length}</p>
           </div>
-          <div className="border border-white/15 bg-[#161410] p-5">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#BF9850]">New Requests</p>
-            <p className="mt-2 font-display text-4xl text-[#BF9850]">{newBookingsCount}</p>
+          <div className="border border-white/15 bg-[var(--color-ink-elevated)] p-5">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-accent)]">New Requests</p>
+            <p className="mt-2 font-display text-4xl text-[var(--color-accent)]">{newBookingsCount}</p>
           </div>
-          <div className="border border-white/15 bg-[#161410] p-5">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#A8A095]">Confirmed</p>
-            <p className="mt-2 font-display text-4xl text-[#F6F2EB]">{confirmedCount}</p>
+          <div className="border border-white/15 bg-[var(--color-ink-elevated)] p-5">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-ink-muted-dark)]">Confirmed</p>
+            <p className="mt-2 font-display text-4xl text-[var(--color-ink-light)]">{confirmedCount}</p>
           </div>
-          <div className="border border-white/15 bg-[#161410] p-5">
-            <p className="text-[11px] uppercase tracking-[0.18em] text-[#A8A095]">Active Fleet</p>
-            <p className="mt-2 font-display text-4xl text-[#F6F2EB]">
+          <div className="border border-white/15 bg-[var(--color-ink-elevated)] p-5">
+            <p className="text-[11px] uppercase tracking-[0.18em] text-[var(--color-ink-muted-dark)]">Active Fleet</p>
+            <p className="mt-2 font-display text-4xl text-[var(--color-ink-light)]">
               {data.fleet.filter((v) => v.is_active).length} / {data.fleet.length}
             </p>
           </div>
@@ -388,8 +388,8 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
               onClick={() => setTab(item.id)}
               className={`px-5 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] transition-colors ${
                 tab === item.id
-                  ? "bg-[#BF9850] text-[#0D0C0A]"
-                  : "border border-white/15 bg-[#161410] text-[#C7C0B5] hover:border-[#BF9850]"
+                  ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
+                  : "border border-white/15 bg-[var(--color-ink-elevated)] text-[var(--color-ink-secondary-dark)] hover:border-[var(--color-accent)]"
               }`}
             >
               {item.label}
@@ -399,13 +399,13 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
 
         {/* Bookings Tab */}
         {tab === "bookings" && (
-          <div className="mt-6 overflow-x-auto border border-white/15 bg-[#161410]">
+          <div className="mt-6 overflow-x-auto border border-white/15 bg-[var(--color-ink-elevated)]">
             {data.bookings.length === 0 ? (
-              <p className="p-8 text-sm text-[#A8A095]">No reservation requests yet.</p>
+              <p className="p-8 text-sm text-[var(--color-ink-muted-dark)]">No reservation requests yet.</p>
             ) : (
               <table className="w-full min-w-[960px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.16em] text-[#BF9850]">
+                  <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-accent)]">
                     <th className="px-4 py-3.5 font-medium">Received</th>
                     <th className="px-4 py-3.5 font-medium">Customer</th>
                     <th className="px-4 py-3.5 font-medium">Journey</th>
@@ -417,33 +417,33 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 <tbody className="divide-y divide-white/10">
                   {data.bookings.map((b) => (
                     <tr key={b.id} className="align-top">
-                      <td className="px-4 py-4 text-xs text-[#A8A095]">
+                      <td className="px-4 py-4 text-xs text-[var(--color-ink-muted-dark)]">
                         #{b.id}
                         <br />
                         {b.created_at}
                         <br />
-                        <span className="uppercase text-[#BF9850]">
+                        <span className="uppercase text-[var(--color-accent)]">
                           {b.locale} · {b.currency}
                         </span>
                       </td>
                       <td className="px-4 py-4">
-                        <p className="font-medium text-[#F6F2EB]">{b.full_name}</p>
-                        <p className="text-xs text-[#C7C0B5]">{b.phone}</p>
-                        {b.email && <p className="text-xs text-[#A8A095]">{b.email}</p>}
+                        <p className="font-medium text-[var(--color-ink-light)]">{b.full_name}</p>
+                        <p className="text-xs text-[var(--color-ink-secondary-dark)]">{b.phone}</p>
+                        {b.email && <p className="text-xs text-[var(--color-ink-muted-dark)]">{b.email}</p>}
                       </td>
                       <td className="px-4 py-4">
-                        <p className="text-xs uppercase tracking-wider text-[#BF9850]">{b.service_type}</p>
-                        <p className="mt-1 text-[#F6F2EB]">
+                        <p className="text-xs uppercase tracking-wider text-[var(--color-accent)]">{b.service_type}</p>
+                        <p className="mt-1 text-[var(--color-ink-light)]">
                           {b.pickup} → {b.dropoff}
                         </p>
-                        <p className="text-xs text-[#A8A095]">
+                        <p className="text-xs text-[var(--color-ink-muted-dark)]">
                           {b.pickup_datetime.replace("T", " ")} {b.flight_number ? `· Flight ${b.flight_number}` : ""}
                         </p>
-                        {b.notes && <p className="mt-1 text-xs text-[#C7C0B5]">{b.notes}</p>}
+                        {b.notes && <p className="mt-1 text-xs text-[var(--color-ink-secondary-dark)]">{b.notes}</p>}
                       </td>
                       <td className="px-4 py-4">
-                        <p className="text-[#F6F2EB]">{b.vehicle_name}</p>
-                        <p className="text-xs text-[#A8A095]">
+                        <p className="text-[var(--color-ink-light)]">{b.vehicle_name}</p>
+                        <p className="text-xs text-[var(--color-ink-muted-dark)]">
                           {b.passengers} pax · {b.luggage} bags
                         </p>
                       </td>
@@ -451,7 +451,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                         <select
                           value={b.status}
                           onChange={(e) => updateStatus("booking", b.id, e.target.value as RequestStatus)}
-                          className="border border-white/20 bg-[#0D0C0A] px-2.5 py-1.5 text-xs uppercase tracking-wider text-[#F6F2EB]"
+                          className="border border-white/20 bg-[var(--color-ink)] px-2.5 py-1.5 text-xs uppercase tracking-wider text-[var(--color-ink-light)]"
                         >
                           {STATUSES.map((s) => (
                             <option key={s} value={s}>
@@ -465,7 +465,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                           type="button"
                           onClick={() => deleteBookingRow(b.id)}
                           aria-label={`Delete booking ${b.id}`}
-                          className="p-2 text-[#A8A095] hover:text-[#F28B8B]"
+                          className="p-2 text-[var(--color-ink-muted-dark)] hover:text-[var(--color-error-text)]"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -480,13 +480,13 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
 
         {/* Corporate Tab */}
         {tab === "corporate" && (
-          <div className="mt-6 overflow-x-auto border border-white/15 bg-[#161410]">
+          <div className="mt-6 overflow-x-auto border border-white/15 bg-[var(--color-ink-elevated)]">
             {data.corporate.length === 0 ? (
-              <p className="p-8 text-sm text-[#A8A095]">No corporate enquiries yet.</p>
+              <p className="p-8 text-sm text-[var(--color-ink-muted-dark)]">No corporate enquiries yet.</p>
             ) : (
               <table className="w-full min-w-[780px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.16em] text-[#BF9850]">
+                  <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-accent)]">
                     <th className="px-4 py-3.5 font-medium">Received</th>
                     <th className="px-4 py-3.5 font-medium">Company</th>
                     <th className="px-4 py-3.5 font-medium">Contact</th>
@@ -497,14 +497,14 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 <tbody className="divide-y divide-white/10">
                   {data.corporate.map((c) => (
                     <tr key={c.id}>
-                      <td className="px-4 py-4 text-xs text-[#A8A095]">{c.created_at}</td>
-                      <td className="px-4 py-4 font-medium text-[#F6F2EB]">{c.company}</td>
+                      <td className="px-4 py-4 text-xs text-[var(--color-ink-muted-dark)]">{c.created_at}</td>
+                      <td className="px-4 py-4 font-medium text-[var(--color-ink-light)]">{c.company}</td>
                       <td className="px-4 py-4">
                         <p>{c.contact_name}</p>
-                        <p className="text-xs text-[#A8A095]">{c.work_email}</p>
-                        {c.phone && <p className="text-xs text-[#A8A095]">{c.phone}</p>}
+                        <p className="text-xs text-[var(--color-ink-muted-dark)]">{c.work_email}</p>
+                        {c.phone && <p className="text-xs text-[var(--color-ink-muted-dark)]">{c.phone}</p>}
                       </td>
-                      <td className="px-4 py-4 text-xs text-[#C7C0B5]">
+                      <td className="px-4 py-4 text-xs text-[var(--color-ink-secondary-dark)]">
                         <p>{c.monthly_rides || "-"} rides/mo</p>
                         {c.requirements && <p className="mt-1">{c.requirements}</p>}
                       </td>
@@ -512,7 +512,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                         <select
                           value={c.status}
                           onChange={(e) => updateStatus("corporate", c.id, e.target.value as RequestStatus)}
-                          className="border border-white/20 bg-[#0D0C0A] px-2.5 py-1.5 text-xs uppercase text-[#F6F2EB]"
+                          className="border border-white/20 bg-[var(--color-ink)] px-2.5 py-1.5 text-xs uppercase text-[var(--color-ink-light)]"
                         >
                           {STATUSES.map((s) => (
                             <option key={s} value={s}>
@@ -531,13 +531,13 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
 
         {/* Concierge Contacts Tab */}
         {tab === "contacts" && (
-          <div className="mt-6 overflow-x-auto border border-white/15 bg-[#161410]">
+          <div className="mt-6 overflow-x-auto border border-white/15 bg-[var(--color-ink-elevated)]">
             {data.contacts.length === 0 ? (
-              <p className="p-8 text-sm text-[#A8A095]">No concierge messages yet.</p>
+              <p className="p-8 text-sm text-[var(--color-ink-muted-dark)]">No concierge messages yet.</p>
             ) : (
               <table className="w-full min-w-[780px] border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.16em] text-[#BF9850]">
+                  <tr className="border-b border-white/15 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--color-accent)]">
                     <th className="px-4 py-3.5 font-medium">Received</th>
                     <th className="px-4 py-3.5 font-medium">Sender</th>
                     <th className="px-4 py-3.5 font-medium">Message</th>
@@ -547,18 +547,18 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 <tbody className="divide-y divide-white/10">
                   {data.contacts.map((m) => (
                     <tr key={m.id}>
-                      <td className="px-4 py-4 text-xs text-[#A8A095]">{m.created_at}</td>
+                      <td className="px-4 py-4 text-xs text-[var(--color-ink-muted-dark)]">{m.created_at}</td>
                       <td className="px-4 py-4">
-                        <p className="font-medium text-[#F6F2EB]">{m.full_name}</p>
-                        <p className="text-xs text-[#A8A095]">{m.email}</p>
-                        {m.phone && <p className="text-xs text-[#A8A095]">{m.phone}</p>}
+                        <p className="font-medium text-[var(--color-ink-light)]">{m.full_name}</p>
+                        <p className="text-xs text-[var(--color-ink-muted-dark)]">{m.email}</p>
+                        {m.phone && <p className="text-xs text-[var(--color-ink-muted-dark)]">{m.phone}</p>}
                       </td>
-                      <td className="px-4 py-4 text-xs text-[#C7C0B5]">{m.journey}</td>
+                      <td className="px-4 py-4 text-xs text-[var(--color-ink-secondary-dark)]">{m.journey}</td>
                       <td className="px-4 py-4">
                         <select
                           value={m.status}
                           onChange={(e) => updateStatus("contact", m.id, e.target.value as RequestStatus)}
-                          className="border border-white/20 bg-[#0D0C0A] px-2.5 py-1.5 text-xs uppercase text-[#F6F2EB]"
+                          className="border border-white/20 bg-[var(--color-ink)] px-2.5 py-1.5 text-xs uppercase text-[var(--color-ink-light)]"
                         >
                           {STATUSES.map((s) => (
                             <option key={s} value={s}>
@@ -579,7 +579,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
         {tab === "fleet" && (
           <div className="mt-6 space-y-6">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="text-sm text-[#A8A095]">
+              <p className="text-sm text-[var(--color-ink-muted-dark)]">
                 Add new cars, edit prices, upload real photos, or hide/show models. Changes publish immediately.
               </p>
               <button
@@ -593,22 +593,22 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
             </div>
 
             {fleetMessage && (
-              <p className="border-l-2 border-[#BF9850] pl-3 text-sm text-[#E4DDD2]">{fleetMessage}</p>
+              <p className="border-l-2 border-[var(--color-accent)] pl-3 text-sm text-[var(--color-ink-secondary-dark)]">{fleetMessage}</p>
             )}
 
             {showCarForm && (
               <form
                 onSubmit={handleSaveVehicle}
-                className="grid gap-4 border border-[#BF9850]/40 bg-[#161410] p-6 sm:grid-cols-2 lg:grid-cols-4"
+                className="grid gap-4 border border-[var(--color-accent)]/40 bg-[var(--color-ink-elevated)] p-6 sm:grid-cols-2 lg:grid-cols-4"
               >
                 <div className="sm:col-span-2 lg:col-span-4 border-b border-white/10 pb-3">
-                  <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#BF9850]">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[var(--color-accent)]">
                     {editingVehicleId ? `Editing Vehicle #${editingVehicleId}` : "Add New Vehicle"}
                   </p>
                 </div>
 
                 <div className="lg:col-span-2">
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Model Name *
                   </label>
                   <input
@@ -617,12 +617,12 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                     placeholder="Mercedes-Benz GLS 600"
                     value={carForm.name}
                     onChange={(e) => setCarForm({ ...carForm, name: e.target.value })}
-                    className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                    className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Year *
                   </label>
                   <input
@@ -630,61 +630,61 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                     required
                     value={carForm.year}
                     onChange={(e) => setCarForm({ ...carForm, year: Number(e.target.value) })}
-                    className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                    className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Display Order
                   </label>
                   <input
                     type="number"
                     value={carForm.sort_order}
                     onChange={(e) => setCarForm({ ...carForm, sort_order: Number(e.target.value) })}
-                    className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                    className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Category (EN)
                   </label>
                   <input
                     type="text"
                     value={carForm.category_en}
                     onChange={(e) => setCarForm({ ...carForm, category_en: e.target.value })}
-                    className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                    className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Category (RU)
                   </label>
                   <input
                     type="text"
                     value={carForm.category_ru}
                     onChange={(e) => setCarForm({ ...carForm, category_ru: e.target.value })}
-                    className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                    className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Category (KA)
                   </label>
                   <input
                     type="text"
                     value={carForm.category_ka}
                     onChange={(e) => setCarForm({ ...carForm, category_ka: e.target.value })}
-                    className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                    className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                    <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                       Guests
                     </label>
                     <input
@@ -692,11 +692,11 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                       min={1}
                       value={carForm.passengers}
                       onChange={(e) => setCarForm({ ...carForm, passengers: Number(e.target.value) })}
-                      className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                      className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                     />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                    <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                       Bags
                     </label>
                     <input
@@ -704,61 +704,61 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                       min={0}
                       value={carForm.luggage}
                       onChange={(e) => setCarForm({ ...carForm, luggage: Number(e.target.value) })}
-                      className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                      className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     TBS Airport (GEL)
                   </label>
                   <input
                     type="number"
                     value={carForm.airport_gel}
                     onChange={(e) => setCarForm({ ...carForm, airport_gel: Number(e.target.value) })}
-                    className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                    className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Hourly (GEL)
                   </label>
                   <input
                     type="number"
                     value={carForm.hourly_gel}
                     onChange={(e) => setCarForm({ ...carForm, hourly_gel: Number(e.target.value) })}
-                    className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                    className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Full Day (GEL)
                   </label>
                   <input
                     type="number"
                     value={carForm.day_gel}
                     onChange={(e) => setCarForm({ ...carForm, day_gel: Number(e.target.value) })}
-                    className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                    className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Extra Hour (GEL)
                   </label>
                   <input
                     type="number"
                     value={carForm.extra_hour_gel}
                     onChange={(e) => setCarForm({ ...carForm, extra_hour_gel: Number(e.target.value) })}
-                    className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                    className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div className="sm:col-span-2 lg:col-span-4">
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Photo URL or Upload
                   </label>
                   <div className="flex gap-2">
@@ -766,9 +766,9 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                       type="text"
                       value={carForm.image_url}
                       onChange={(e) => setCarForm({ ...carForm, image_url: e.target.value })}
-                      className="h-11 flex-1 border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                      className="h-11 flex-1 border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                     />
-                    <label className="inline-flex h-11 cursor-pointer items-center gap-2 border border-[#BF9850]/50 px-4 text-xs uppercase tracking-wider text-[#BF9850] hover:bg-[#BF9850] hover:text-[#0D0C0A]">
+                    <label className="inline-flex h-11 cursor-pointer items-center gap-2 border border-[var(--color-accent)]/50 px-4 text-xs uppercase tracking-wider text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)]">
                       <Upload className="h-3.5 w-3.5" />
                       {uploading ? "…" : "Upload"}
                       <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
@@ -777,38 +777,38 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 </div>
 
                 <div className="sm:col-span-2 lg:col-span-4">
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Description (English)
                   </label>
                   <textarea
                     rows={2}
                     value={carForm.description_en}
                     onChange={(e) => setCarForm({ ...carForm, description_en: e.target.value })}
-                    className="w-full border border-white/15 bg-[#0D0C0A] p-3 text-sm text-[#F6F2EB]"
+                    className="w-full border border-white/15 bg-[var(--color-ink)] p-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Description (Russian)
                   </label>
                   <textarea
                     rows={2}
                     value={carForm.description_ru}
                     onChange={(e) => setCarForm({ ...carForm, description_ru: e.target.value })}
-                    className="w-full border border-white/15 bg-[#0D0C0A] p-3 text-sm text-[#F6F2EB]"
+                    className="w-full border border-white/15 bg-[var(--color-ink)] p-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+                  <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                     Description (Georgian)
                   </label>
                   <textarea
                     rows={2}
                     value={carForm.description_ka}
                     onChange={(e) => setCarForm({ ...carForm, description_ka: e.target.value })}
-                    className="w-full border border-white/15 bg-[#0D0C0A] p-3 text-sm text-[#F6F2EB]"
+                    className="w-full border border-white/15 bg-[var(--color-ink)] p-3 text-sm text-[var(--color-ink-light)]"
                   />
                 </div>
 
@@ -826,7 +826,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                       setShowCarForm(false);
                       setEditingVehicleId(null);
                     }}
-                    className="h-11 border border-white/20 px-6 text-[11px] uppercase tracking-[0.18em] text-[#A8A095] hover:text-[#F6F2EB]"
+                    className="h-11 border border-white/20 px-6 text-[11px] uppercase tracking-[0.18em] text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
                   >
                     Cancel
                   </button>
@@ -836,12 +836,12 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
 
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {data.fleet.map((v) => (
-                <div key={v.id} className="flex flex-col border border-white/15 bg-[#161410]">
-                  <div className="relative aspect-[16/9] bg-[#0D0C0A]">
+                <div key={v.id} className="flex flex-col border border-white/15 bg-[var(--color-ink-elevated)]">
+                  <div className="relative aspect-[16/9] bg-[var(--color-ink)]">
                     <img src={v.image_url} alt={v.name} className="h-full w-full object-cover" />
                     <span
                       className={`absolute top-3 left-3 px-2.5 py-1 text-[10px] font-medium uppercase tracking-widest ${
-                        v.is_active ? "bg-[#BF9850] text-[#0D0C0A]" : "bg-[#0D0C0A]/90 text-[#A8A095]"
+                        v.is_active ? "bg-[var(--color-accent)] text-[var(--color-ink)]" : "bg-[var(--color-ink)]/90 text-[var(--color-ink-muted-dark)]"
                       }`}
                     >
                       {v.is_active ? "Active" : "Hidden"}
@@ -850,13 +850,13 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                   <div className="flex flex-1 flex-col justify-between p-5">
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs text-[#BF9850]">{v.year}</span>
-                        <span className="text-xs text-[#A8A095]">
+                        <span className="text-xs text-[var(--color-accent)]">{v.year}</span>
+                        <span className="text-xs text-[var(--color-ink-muted-dark)]">
                           {v.passengers} pax · {v.luggage} bags
                         </span>
                       </div>
-                      <h3 className="mt-1 font-display text-2xl text-[#F6F2EB]">{v.name}</h3>
-                      <p className="mt-2 text-xs text-[#A8A095]">
+                      <h3 className="mt-1 font-display text-2xl text-[var(--color-ink-light)]">{v.name}</h3>
+                      <p className="mt-2 text-xs text-[var(--color-ink-muted-dark)]">
                         Airport {v.airport_gel} ₾ · Hour {v.hourly_gel} ₾ · Day {v.day_gel} ₾ · Extra {v.extra_hour_gel} ₾
                       </p>
                     </div>
@@ -866,7 +866,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                         <button
                           type="button"
                           onClick={() => startEditCar(v)}
-                          className="inline-flex items-center gap-1.5 border border-[#BF9850]/50 px-3 py-1.5 text-[10px] uppercase tracking-wider text-[#BF9850] hover:bg-[#BF9850] hover:text-[#0D0C0A]"
+                          className="inline-flex items-center gap-1.5 border border-[var(--color-accent)]/50 px-3 py-1.5 text-[10px] uppercase tracking-wider text-[var(--color-accent)] hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)]"
                         >
                           <Pencil className="h-3 w-3" />
                           Edit
@@ -874,9 +874,9 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                         <button
                           type="button"
                           onClick={() => toggleVehicleActive(v)}
-                          className="inline-flex items-center gap-1.5 border border-white/20 px-3 py-1.5 text-[10px] uppercase tracking-wider text-[#F6F2EB] hover:border-[#BF9850]"
+                          className="inline-flex items-center gap-1.5 border border-white/20 px-3 py-1.5 text-[10px] uppercase tracking-wider text-[var(--color-ink-light)] hover:border-[var(--color-accent)]"
                         >
-                          <Car className="h-3.5 w-3.5 text-[#BF9850]" />
+                          <Car className="h-3.5 w-3.5 text-[var(--color-accent)]" />
                           {v.is_active ? "Hide" : "Show"}
                         </button>
                       </div>
@@ -884,7 +884,7 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                       <button
                         type="button"
                         onClick={() => removeVehicle(v.id)}
-                        className="inline-flex items-center gap-1 text-xs text-[#A8A095] hover:text-[#F28B8B]"
+                        className="inline-flex items-center gap-1 text-xs text-[var(--color-ink-muted-dark)] hover:text-[var(--color-error-text)]"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         Delete
@@ -901,44 +901,44 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
         {tab === "settings" && settingsForm && (
           <form
             onSubmit={handleSaveSettings}
-            className="mt-6 grid gap-6 border border-white/15 bg-[#161410] p-6 sm:grid-cols-2 sm:p-8"
+            className="mt-6 grid gap-6 border border-white/15 bg-[var(--color-ink-elevated)] p-6 sm:grid-cols-2 sm:p-8"
           >
             <div className="sm:col-span-2 flex items-center gap-3 border-b border-white/10 pb-4">
-              <Settings className="h-4 w-4 text-[#BF9850]" />
+              <Settings className="h-4 w-4 text-[var(--color-accent)]" />
               <div>
-                <h2 className="font-display text-2xl text-[#F6F2EB]">Live Site Configuration</h2>
-                <p className="text-xs text-[#A8A095]">
+                <h2 className="font-display text-2xl text-[var(--color-ink-light)]">Live Site Configuration</h2>
+                <p className="text-xs text-[var(--color-ink-muted-dark)]">
                   Update contact channels, social links, booking policies, or a top announcement without editing code.
                 </p>
               </div>
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                 Public Phone Display
               </label>
               <input
                 type="text"
                 value={settingsForm.phone_display}
                 onChange={(e) => setSettingsForm({ ...settingsForm, phone_display: e.target.value })}
-                className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                 WhatsApp Number (digits only)
               </label>
               <input
                 type="text"
                 value={settingsForm.whatsapp_number}
                 onChange={(e) => setSettingsForm({ ...settingsForm, whatsapp_number: e.target.value })}
-                className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                 Public Contact & Notification Email
               </label>
               <input
@@ -946,12 +946,12 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 value={settingsForm.contact_email}
                 onChange={(e) => setSettingsForm({ ...settingsForm, contact_email: e.target.value })}
                 placeholder="booking@primecargeo.com"
-                className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                 Instagram URL (optional)
               </label>
               <input
@@ -959,12 +959,12 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 value={settingsForm.instagram_url}
                 onChange={(e) => setSettingsForm({ ...settingsForm, instagram_url: e.target.value })}
                 placeholder="https://instagram.com/primecargeo"
-                className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                 TikTok URL (optional)
               </label>
               <input
@@ -972,55 +972,55 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                 value={settingsForm.tiktok_url}
                 onChange={(e) => setSettingsForm({ ...settingsForm, tiktok_url: e.target.value })}
                 placeholder="https://tiktok.com/@primecargeo"
-                className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                 Facebook URL (optional)
               </label>
               <input
                 type="url"
                 value={settingsForm.facebook_url}
                 onChange={(e) => setSettingsForm({ ...settingsForm, facebook_url: e.target.value })}
-                className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
               />
             </div>
 
             <div>
-              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                 Free Cancellation Window (hours before pickup)
               </label>
               <input
                 type="text"
                 value={settingsForm.cancellation_hours}
                 onChange={(e) => setSettingsForm({ ...settingsForm, cancellation_hours: e.target.value })}
-                className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
               />
             </div>
 
             <div className="sm:col-span-2">
-              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[#A8A095]">
+              <label className="mb-1.5 block text-[11px] uppercase tracking-[0.16em] text-[var(--color-ink-muted-dark)]">
                 Accepted Payment Methods
               </label>
               <input
                 type="text"
                 value={settingsForm.payment_methods}
                 onChange={(e) => setSettingsForm({ ...settingsForm, payment_methods: e.target.value })}
-                className="h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                className="h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
               />
             </div>
 
             <div className="sm:col-span-2 border-t border-white/10 pt-5">
-              <label className="flex cursor-pointer items-center gap-3 text-sm text-[#F6F2EB]">
+              <label className="flex cursor-pointer items-center gap-3 text-sm text-[var(--color-ink-light)]">
                 <input
                   type="checkbox"
                   checked={settingsForm.announcement_enabled}
                   onChange={(e) =>
                     setSettingsForm({ ...settingsForm, announcement_enabled: e.target.checked })
                   }
-                  className="h-4 w-4 accent-[#BF9850]"
+                  className="h-4 w-4 accent-[var(--color-accent)]"
                 />
                 <span>Show top announcement notice (e.g., winter Gudauri availability or holiday dispatch)</span>
               </label>
@@ -1031,13 +1031,13 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
                   value={settingsForm.announcement_text}
                   onChange={(e) => setSettingsForm({ ...settingsForm, announcement_text: e.target.value })}
                   placeholder="Gudauri & Kazbegi winter transfers open 24/7 — book in advance."
-                  className="mt-3 h-11 w-full border border-white/15 bg-[#0D0C0A] px-3 text-sm text-[#F6F2EB]"
+                  className="mt-3 h-11 w-full border border-white/15 bg-[var(--color-ink)] px-3 text-sm text-[var(--color-ink-light)]"
                 />
               )}
             </div>
 
             {settingsMessage && (
-              <p className="sm:col-span-2 border-l-2 border-[#BF9850] pl-3 text-sm text-[#E4DDD2]">
+              <p className="sm:col-span-2 border-l-2 border-[var(--color-accent)] pl-3 text-sm text-[var(--color-ink-secondary-dark)]">
                 {settingsMessage}
               </p>
             )}

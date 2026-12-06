@@ -84,7 +84,7 @@ export function WhySection({
               className="pointer-events-none absolute top-[44px] right-[12%] left-[12%] hidden h-px lg:block"
               style={{
                 background:
-                  "linear-gradient(90deg, rgba(191,152,80,0.2) 0%, rgba(191,152,80,0.6) 50%, rgba(191,152,80,0.2) 100%)",
+                  "linear-gradient(90deg, rgba(var(--color-accent-rgb), 0.2) 0%, rgba(var(--color-accent-rgb), 0.6) 50%, rgba(var(--color-accent-rgb), 0.2) 100%)",
               }}
             />
 

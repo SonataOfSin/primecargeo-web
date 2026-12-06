@@ -166,10 +166,10 @@ export function FleetShowroom({
               className="pointer-events-none absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(13,12,10,0) 60%, rgba(13,12,10,0.6) 100%)",
+                  "linear-gradient(180deg, rgba(var(--color-ink-rgb), 0) 60%, rgba(var(--color-ink-rgb), 0.6) 100%)",
               }}
             />
-            <span className="font-mono-tabular pointer-events-none absolute bottom-4 left-4 z-10 rounded-[8px] border border-white/15 bg-[#0d0c0a]/85 px-3.5 py-1.5 text-xs font-medium text-[var(--color-ink-light)] backdrop-blur-md">
+            <span className="font-mono-tabular pointer-events-none absolute bottom-4 left-4 z-10 rounded-[8px] border border-white/15 bg-[rgba(var(--color-ink-rgb),0.85)] px-3.5 py-1.5 text-xs font-medium text-[var(--color-ink-light)] backdrop-blur-md">
               {active.year} · {active.name}
             </span>
           </div>

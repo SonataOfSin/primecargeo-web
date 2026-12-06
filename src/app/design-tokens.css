@@ -31,13 +31,14 @@
   --color-ink-light: #ffffff;
   --color-ink-secondary-dark: rgba(255, 255, 255, 0.75);
   --color-ink-muted-dark: rgba(255, 255, 255, 0.55);
-  --color-ink-dim-dark: rgba(255, 255, 255, 0.45);
+  --color-ink-dim-dark: rgba(255, 255, 255, 0.50);
   --color-ink-dark: #1a1208;
   --color-ink-muted-light: #4a4238;
 
   /* Semantic Status */
-  --color-error: #c32222;
-  --color-error-text: #f59393;
+  --color-error: #e05c5c;
+  --color-error-bg: #2a1414;
+  --color-error-text: #f59b9b;
 
   /* Typography — Candidate C: EB Garamond (display >= 40px) + Manrope (body), Noto Georgian for KA + U+20BE (₾) */
   --font-display: var(--font-lari), var(--font-eb-garamond), Georgia, serif;
@@ -66,8 +67,8 @@
   --radius-btn: 4px;
   --radius-input: 8px;
   --radius-card: 16px;
-  --border-hairline-dark: 1px solid rgba(246, 242, 235, 0.14);
-  --border-hairline-light: 1px solid rgba(13, 12, 10, 0.14);
+  --border-hairline-dark: 1px solid rgba(255, 255, 255, 0.14);
+  --border-hairline-light: 1px solid rgba(26, 18, 8, 0.14);
   --border-accent: 1px solid rgba(201, 148, 74, 0.45);
   --border-gold: var(--border-accent);
 

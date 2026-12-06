@@ -83,7 +83,7 @@ export function FleetGallery({
               quality={82}
               className="object-cover"
             />
-            <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 z-10 rounded-[8px] border border-white/15 bg-[#0d0c0a]/85 px-3 py-1.5 text-xs font-medium text-[var(--color-ink-light)] backdrop-blur-md">
+            <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 z-10 rounded-[8px] border border-white/15 bg-[rgba(var(--color-ink-rgb),0.85)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-light)] backdrop-blur-md">
               {vehicleName}
             </span>
           </div>

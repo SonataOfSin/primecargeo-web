@@ -98,7 +98,7 @@ export function HeroQuickForm({
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-btn)] border border-white/22 bg-transparent px-4 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)]"
+          className="flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-btn)] border border-white/35 bg-transparent px-4 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)]"
         >
           <MessageCircle
             className="h-4 w-4 shrink-0 text-[var(--color-accent)]"

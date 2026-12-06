@@ -19,7 +19,7 @@ export function AirportSection({
   return (
     <section
       id="airport"
-      className="border-t border-[#11100E]/12 bg-[var(--color-paper)] py-16 text-[var(--color-ink-dark)] sm:py-24"
+      className="border-t border-[var(--color-ink-dark)]/12 bg-[var(--color-paper)] py-16 text-[var(--color-ink-dark)] sm:py-24"
     >
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-start">
         <div className="lg:col-span-6">
@@ -31,7 +31,7 @@ export function AirportSection({
             {airport.lede}
           </p>
 
-          <ul className="mt-6 space-y-2.5 border-t border-[#11100E]/15 pt-5">
+          <ul className="mt-6 space-y-2.5 border-t border-[var(--color-ink-dark)]/15 pt-5">
             {airport.features.map((feat) => (
               <li key={feat} className="flex items-baseline gap-3 text-sm text-[var(--color-ink-dark)]">
                 <span className="text-[var(--color-accent)]" aria-hidden="true">—</span>
@@ -59,7 +59,7 @@ export function AirportSection({
           </div>
         </div>
 
-        <div className="border-t border-[#11100E]/15 pt-6 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+        <div className="border-t border-[var(--color-ink-dark)]/15 pt-6 lg:col-span-6 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
           <p className="text-xs font-medium text-[var(--color-accent)]">
             {airport.rateCardTitle}
           </p>
@@ -67,7 +67,7 @@ export function AirportSection({
             {airport.rateCardSubtitle}
           </p>
 
-          <ul className="mt-5 divide-y divide-[#11100E]/12 border-t border-[#11100E]/12">
+          <ul className="mt-5 divide-y divide-[var(--color-ink-dark)]/12 border-t border-[var(--color-ink-dark)]/12">
             {airport.airportsList.map((ap) => (
               <li key={ap.code} className="py-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">

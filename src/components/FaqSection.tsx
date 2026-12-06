@@ -11,7 +11,7 @@ export function FaqSection({
   return (
     <section
       id="faq"
-      className="border-t border-[#11100E]/12 bg-[var(--color-paper)] py-16 text-[var(--color-ink-dark)] sm:py-24"
+      className="border-t border-[var(--color-ink-dark)]/12 bg-[var(--color-paper)] py-16 text-[var(--color-ink-dark)] sm:py-24"
     >
       <div className="mx-auto grid max-w-[1280px] gap-10 px-4 sm:px-8 lg:grid-cols-12">
         <div className="lg:col-span-4">

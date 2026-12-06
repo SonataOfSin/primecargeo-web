@@ -4,7 +4,7 @@ import { ebGaramond, lariFont, manrope } from "@/lib/fonts";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#0D0C0A",
+  themeColor: "#0A140E",
   width: "device-width",
   initialScale: 1,
 };

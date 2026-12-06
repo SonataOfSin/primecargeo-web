@@ -5,7 +5,7 @@ export default function NotFound() {
   const dict = getDictionary("en");
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-[#0D0C0A] px-5 text-center text-[#F6F2EB]">
+    <main className="flex min-h-screen flex-col items-center justify-center bg-[var(--color-ink)] px-5 text-center text-[var(--color-ink-light)]">
       <p className="text-xs font-medium text-[var(--color-accent-light)]">
         {dict.notFound.code}
       </p>

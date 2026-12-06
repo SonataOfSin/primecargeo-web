@@ -486,7 +486,7 @@ export function BookingSection({
                     setNotes("");
                     setToast("");
                   }}
-                  className="inline-flex h-12 items-center rounded-[var(--radius-btn)] border border-white/22 bg-transparent px-7 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)] motion-reduce:transition-none"
+                  className="inline-flex h-12 items-center rounded-[var(--radius-btn)] border border-white/35 bg-transparent px-7 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)] motion-reduce:transition-none"
                 >
                   {booking.buttons.newRequest}
                 </button>
@@ -1047,7 +1047,7 @@ export function BookingSection({
                   id="booking-form-error"
                   role="alert"
                   aria-live="polite"
-                  className="mt-5 rounded-[var(--radius-input)] border border-[var(--color-error)]/60 bg-[#2a1212] px-4 py-3 text-sm font-medium text-[var(--color-error-text)]"
+                  className="mt-5 rounded-[var(--radius-input)] border border-[var(--color-error)]/60 bg-[var(--color-error-bg)] px-4 py-3 text-sm font-medium text-[var(--color-error-text)]"
                 >
                   {error}
                 </p>
@@ -1067,7 +1067,7 @@ export function BookingSection({
                 <button
                   type="button"
                   onClick={handleWhatsAppBooking}
-                  className="inline-flex h-12 items-center gap-2.5 rounded-[var(--radius-btn)] border border-white/22 bg-transparent px-5 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)] motion-reduce:transition-none sm:px-6"
+                  className="inline-flex h-12 items-center gap-2.5 rounded-[var(--radius-btn)] border border-white/35 bg-transparent px-5 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)] motion-reduce:transition-none sm:px-6"
                 >
                   <MessageCircle
                     className="h-4 w-4 text-[var(--color-accent)]"
@@ -1081,7 +1081,7 @@ export function BookingSection({
                     <button
                       type="button"
                       onClick={() => setStep((s) => (s === 3 ? 2 : 1))}
-                      className="inline-flex h-12 items-center rounded-[var(--radius-btn)] border border-white/22 bg-transparent px-5 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-white/50 motion-reduce:transition-none sm:px-6"
+                      className="inline-flex h-12 items-center rounded-[var(--radius-btn)] border border-white/35 bg-transparent px-5 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-white/55 motion-reduce:transition-none sm:px-6"
                     >
                       {booking.buttons.back}
                     </button>
