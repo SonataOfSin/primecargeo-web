@@ -119,12 +119,36 @@ export function DestinationsSection({
     return `${fromPrefix} ${money}`;
   };
 
+  const destAlts: Record<string, Record<Locale, string>> = {
+    tbilisi: {
+      en: "Panoramic view of Old Tbilisi and the Mtkvari River",
+      ru: "Панорамный вид на Старый Тбилиси и реку Кура",
+      ka: "ძველი თბილისისა და მტკვრის პანორამული ხედი",
+    },
+    kazbegi: {
+      en: "Greater Caucasus mountains near Stepantsminda and Mount Kazbek",
+      ru: "Горы Большого Кавказа у Степанцминды и горы Казбек",
+      ka: "დიდი კავკასიონის მთები სტეფანწმინდასთან და მყინვარწვერთან",
+    },
+    kakheti: {
+      en: "Alazani Valley vineyards and mountains in Kakheti",
+      ru: "Виноградники Алазанской долины и горы в Кахетии",
+      ka: "ალაზნის ველის ვენახები და მთები კახეთში",
+    },
+    borjomi: {
+      en: "Pine-covered mountain slopes in the Borjomi valley",
+      ru: "Хвойные горные склоны в долине Боржоми",
+      ka: "წიწვოვანი მთის ფერდობები ბორჯომის ხეობაში",
+    },
+    batumi: {
+      en: "Batumi Black Sea coastline and waterfront promenade",
+      ru: "Побережье Чёрного моря и набережная Батуми",
+      ka: "ბათუმის შავი ზღვის სანაპირო და ბულვარი",
+    },
+  };
+
   const getDestAlt = (dest: Dictionary["destinations"]["items"][number]) =>
-    locale === "ru"
-      ? `${dest.name} — ${dest.tag}, трансфер с водителем по Грузии`
-      : locale === "ka"
-        ? `${dest.name} — ${dest.tag}, პერსონალური მძღოლის მარშრუტი საქართველოში`
-        : `${dest.name} — ${dest.tag} private chauffeur destination in Georgia`;
+    destAlts[dest.id]?.[locale] ?? dest.name;
 
   return (
     <section

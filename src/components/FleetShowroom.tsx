@@ -150,10 +150,10 @@ export function FleetShowroom({
               src={active.image_url}
               alt={
                 locale === "ru"
-                  ? `${active.year} ${active.name} с водителем в Тбилиси`
+                  ? `Чёрный ${active.year} ${active.name}`
                   : locale === "ka"
-                    ? `${active.year} ${active.name} მძღოლით თბილისში`
-                    : `${active.year} ${active.name} black exterior chauffeur vehicle in Tbilisi`
+                    ? `შავი ${active.year} ${active.name}`
+                    : `Black ${active.year} ${active.name}`
               }
               fill
               loading="eager"

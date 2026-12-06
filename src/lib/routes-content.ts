@@ -33,7 +33,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Tbilisi Airport (TBS) Transfer Mercedes | PrimeCarGeo",
         metaDescription:
           "Fixed-rate black Mercedes-Benz transfers from Tbilisi Airport (TBS) to any hotel. Live flight tracking, 60-min free wait & meet and greet.",
-        imageAlt: "Evening skyline of Old Tbilisi and Mtkvari River viewed along the private transfer corridor from TBS Airport",
+        imageAlt: "Panoramic view of Old Tbilisi and the Mtkvari River",
         eyebrow: "Tbilisi International Airport · TBS",
         title: "Fixed-rate Tbilisi Airport (TBS) transfers in black Mercedes-Benz.",
         lede: "Door-to-door private transfers between Shota Rustaveli Tbilisi International Airport (TBS) and every Tbilisi district or regional resort. Priced per vehicle, confirmed in writing, with zero night or delay surcharges.",
@@ -92,7 +92,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Трансфер аэропорт Тбилиси (TBS) Mercedes | PrimeCarGeo",
         metaDescription:
           "Фиксированный трансфер на чёрных Mercedes-Benz из аэропорта Тбилиси (TBS) в любой отель. Отслеживание рейса, 60 минут ожидания и встреча.",
-        imageAlt: "Вечерняя панорама Старого Тбилиси и реки Кура по маршруту трансфера из аэропорта TBS",
+        imageAlt: "Панорамный вид на Старый Тбилиси и реку Кура",
         eyebrow: "Международный аэропорт Тбилиси · TBS",
         title: "Фиксированный трансфер из аэропорта Тбилиси (TBS) на Mercedes-Benz.",
         lede: "Персональная подача от терминала аэропорта Тбилиси имени Шота Руставели (TBS) до любого адреса в городе или регионе — фиксированная цена за весь автомобиль без ночных и пробочных доплат.",
@@ -151,7 +151,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "თბილისის აეროპორტის TBS ტრანსფერი მძღოლით | PrimeCarGeo",
         metaDescription:
           "ფიქსირებული ტარიფის შავი Mercedes-Benz ტრანსფერი თბილისის აეროპორტიდან (TBS) ნებისმიერ სასტუმროში. რეისის კონტროლი, 60 წუთი უფასო ლოდინი 24/7.",
-        imageAlt: "ძველი თბილისის საღამოს ხედი და მტკვრის სანაპირო TBS აეროპორტის ტრანსფერის მარშრუტზე",
+        imageAlt: "ძველი თბილისისა და მტკვრის პანორამული ხედი",
         eyebrow: "თბილისის საერთაშორისო აეროპორტი · TBS",
         title: "ფიქსირებული ტარიფის თბილისის აეროპორტის (TBS) ტრანსფერი Mercedes-Benz-ით.",
         lede: "კარიდან კარამდე კერძო ტრანსფერი შოთა რუსთაველის სახელობის თბილისის აეროპორტიდან (TBS) ქალაქის ნებისმიერ უბანში ან რეგიონში — ფასი მთელ ავტომობილზე, ღამის დანამატების გარეშე.",
@@ -217,7 +217,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Tbilisi to Kazbegi & Gudauri Chauffeur | PrimeCarGeo",
         metaDescription:
           "Private Mercedes-Benz chauffeur from Tbilisi to Kazbegi and Gudauri ski resort. Winter-ready V-Class & S-Class, Ananuri stops, fixed GEL rates.",
-        imageAlt: "Greater Caucasus mountain road toward Stepantsminda and Mount Kazbek along the Georgian Military Highway",
+        imageAlt: "Greater Caucasus mountain landscape near Stepantsminda and Mount Kazbek",
         eyebrow: "Georgian Military Highway · Greater Caucasus",
         title: "Tbilisi to Kazbegi & Gudauri — private Mercedes-Benz mountain chauffeur.",
         lede: "Travel north along the Georgian Military Highway past Zhinvali Reservoir, Ananuri Fortress, and Gudauri (2,200 m) to Stepantsminda in a winter-prepared, all-black Mercedes-Benz cabin.",
@@ -276,7 +276,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Трансфер Тбилиси — Казбеги и Гудаури | PrimeCarGeo",
         metaDescription:
           "Частный водитель на Mercedes-Benz из Тбилиси в Казбеги и Гудаури. Зимние V-Class и S-Class, остановки у Ананури, фиксированные тарифы в GEL.",
-        imageAlt: "Горная панорама Военно-Грузинской дороги по пути из Тбилиси в Гудаури и Казбеги",
+        imageAlt: "Горный пейзаж Большого Кавказа у Степанцминды и горы Казбек",
         eyebrow: "Военно-Грузинская дорога · Большой Кавказ",
         title: "Тбилиси — Казбеги и Гудаури на Mercedes-Benz с водителем.",
         lede: "Комфортное путешествие по Военно-Грузинской дороге мимо Жинвальского водохранилища, крепости Ананури и курорта Гудаури (2 200 м) до Степанцминды в чёрных Mercedes-Benz, подготовленных к горам.",
@@ -335,7 +335,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "თბილისი — ყაზბეგი და გუდაური ტრანსფერი | PrimeCarGeo",
         metaDescription:
           "პერსონალური Mercedes-Benz მძღოლი თბილისიდან ყაზბეგსა და გუდაურში. ზამთრისთვის მზა V-Class და S-Class, გაჩერებები ანანურში, ფიქსირებული GEL.",
-        imageAlt: "კავკასიონის მთების გზა გუდაურის უღელტეხილსა და სტეფანწმინდისკენ",
+        imageAlt: "დიდი კავკასიონის მთების პეიზაჟი სტეფანწმინდასთან და მყინვარწვერთან",
         eyebrow: "საქართველოს სამხედრო გზა · დიდი კავკასიონი",
         title: "თბილისი — ყაზბეგი და გუდაური კერძო Mercedes-Benz მძღოლით.",
         lede: "იმგზავრეთ ჟინვალის წყალსაცავის, ანანურის ციხისა და გუდაურის უღელტეხილის (2 200 მ) გავლით სტეფანწმინდამდე სრული კომფორტითა და ზამთრის პირობებისთვის მზა შავი Mercedes-Benz-ით.",
@@ -401,7 +401,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Kakheti Wine Tour Mercedes Chauffeur | PrimeCarGeo",
         metaDescription:
           "Private Mercedes-Benz chauffeur for Kakheti wine country day tours. Visit Sighnaghi, Tsinandali, Telavi, and qvevri cellars with fixed GEL rates.",
-        imageAlt: "Alazani Valley vineyards in Kakheti wine region viewed along a private Mercedes-Benz wine tour route",
+        imageAlt: "Alazani Valley vineyards in Kakheti against the Caucasus mountains",
         eyebrow: "Kakheti · Georgian Wine Country",
         title: "Private Kakheti wine tour chauffeur — nobody in your party drives.",
         lede: "Visit Sighnaghi, Tsinandali, Telavi, and Kvareli wineries while your dedicated Mercedes-Benz driver manages cellar timing, Gombori Pass roads, and your return to Tbilisi.",
@@ -519,7 +519,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "კახეთის ღვინის ტური Mercedes-Benz-ით | PrimeCarGeo",
         metaDescription:
           "კერძო Mercedes-Benz მძღოლი კახეთის ღვინის ტურებისთვის — სიღნაღი, წინანდალი, თელავი და ქვევრის მარნები ფიქსირებული დღიური ტარიფით 1,350 ₾-დან.",
-        imageAlt: "ალაზნის ველის ვენახები კახეთში კავკასიონის მთების ხედით",
+        imageAlt: "ალაზნის ველის ვენახები კახეთში კავკასიონის მთების ფონზე",
         eyebrow: "კახეთი · ღვინის მხარე",
         title: "კახეთის კერძო ღვინის ტური პერსონალური Mercedes-Benz მძღოლით.",
         lede: "ეწვიეთ სიღნაღს, წინანდალს, თელავსა და ყვარელს სრული სიმშვიდით — სანამ სტუმრები ქვევრის ღვინოს აგემოვნებენ, თქვენი მძღოლი ზრუნავს განრიგსა და თბილისში უსაფრთხო დაბრუნებაზე.",
@@ -585,7 +585,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Tbilisi to Borjomi & Bakuriani Transfer | PrimeCarGeo",
         metaDescription:
           "Private black Mercedes-Benz chauffeur from Tbilisi to Borjomi mineral springs and Bakuriani ski resort. Spacious 7-seat V-Class from 1,350 GEL.",
-        imageAlt: "Pine-covered mountain valley and mineral resort town of Borjomi in Samtskhe-Javakheti, Georgia",
+        imageAlt: "Pine-covered mountain valley of Borjomi in Georgia",
         eyebrow: "Samtskhe-Javakheti · Mineral Springs & Alpine Resort",
         title: "Tbilisi to Borjomi & Bakuriani — private Mercedes-Benz chauffeur.",
         lede: "Door-to-door Mercedes-Benz transfers and day excursions from Tbilisi or TBS Airport to Borjomi Central Park, Likani spa retreats, and Bakuriani ski chalets — with optional Uplistsikhe or Mtskheta stops.",
@@ -644,7 +644,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Трансфер Тбилиси — Боржоми и Бакуриани | PrimeCarGeo",
         metaDescription:
           "Индивидуальный трансфер на чёрном Mercedes-Benz из Тбилиси в Боржоми, Ликани и Бакуриани. Просторный V-Class до 7 мест от 1 350 GEL в день.",
-        imageAlt: "Хвойный склон и курортная долина Боржоми в регионе Самцхе-Джавахети, Грузия",
+        imageAlt: "Хвойная горная долина Боржоми в Грузии",
         eyebrow: "Самцхе-Джавахети · Минеральные источники и горы",
         title: "Тбилиси — Боржоми и Бакуриани на Mercedes-Benz с водителем.",
         lede: "Персональные поездки из Тбилиси и аэропорта TBS в Центральный парк Боржоми, спа-отели Ликани и на горнолыжный курорт Бакуриани — с возможностью заехать в Мцхету или Уплисцихе.",
@@ -703,7 +703,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "თბილისი — ბორჯომი და ბაკურიანი მძღოლით | PrimeCarGeo",
         metaDescription:
           "კერძო Mercedes-Benz ტრანსფერი თბილისიდან ბორჯომის კურორტებსა და ბაკურიანში. 7-ადგილიანი V-Class საოჯახო ბარგით და თხილამურებით 1,350 ₾-დან.",
-        imageAlt: "ბორჯომის წიწვოვანი ხეობა და საკურორტო ზონა სამცხე-ჯავახეთში",
+        imageAlt: "ბორჯომის წიწვოვანი მთის ხეობა საქართველოში",
         eyebrow: "სამცხე-ჯავახეთი · მინერალური წყლები და ბაკურიანი",
         title: "თბილისი — ბორჯომი და ბაკურიანი კერძო Mercedes-Benz მძღოლით.",
         lede: "კომფორტული კერძო მგზავრობა თბილისიდან ან TBS აეროპორტიდან ბორჯომის ცენტრალურ პარკში, ლიკანის სპა-სასტუმროებსა და ბაკურიანში — სურვილისამებრ უფლისციხის მონახულებით.",
@@ -769,7 +769,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Tbilisi to Batumi Chauffeur Transfer | PrimeCarGeo",
         metaDescription:
           "Private Mercedes-Benz chauffeur from Tbilisi to Batumi (from 1,500 GEL) and multi-day Georgia tours across Kutaisi, Borjomi, and Svaneti.",
-        imageAlt: "Batumi Black Sea coastline and evening promenade at sunset on a private cross-country transfer",
+        imageAlt: "Batumi Black Sea coastline and waterfront promenade at sunset",
         eyebrow: "Black Sea & Cross-Country Georgia",
         title: "Tbilisi to Batumi & multi-day private chauffeur tours across Georgia.",
         lede: "Direct East-to-West cross-country travel connecting Tbilisi, Kutaisi, Batumi, and Svaneti with one dedicated black Mercedes-Benz and experienced chauffeur from start to finish.",
@@ -828,7 +828,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Трансфер Тбилиси — Батуми на Mercedes | PrimeCarGeo",
         metaDescription:
           "Междугородний трансфер на Mercedes-Benz из Тбилиси в Батуми (от 1 500 GEL) и многодневные туры через Боржоми, Кутаиси и Сванетию с водителем.",
-        imageAlt: "Побережье Чёрного моря и вечерняя набережная Батуми в Грузии",
+        imageAlt: "Побережье Чёрного моря и набережная Батуми на закате",
         eyebrow: "Чёрное море и маршруты по всей Грузии",
         title: "Тбилиси — Батуми и многодневные туры по Грузии с водителем.",
         lede: "Прямые междугородние поездки через Рикотский перевал и комплексные туры по маршруту Тбилиси — Боржоми — Кутаиси — Батуми — Сванетия с одним закреплённым автомобилем Mercedes-Benz.",
@@ -887,7 +887,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "თბილისი — ბათუმი Mercedes-Benz ტრანსფერი | PrimeCarGeo",
         metaDescription:
           "კერძო შავი Mercedes-Benz ტრანსფერი თბილისიდან ბათუმში (1,500 ₾-დან) და მრავალდღიანი ტურები ბორჯომში, ქუთაისსა და სვანეთში ერთი მძღოლით.",
-        imageAlt: "ბათუმის სანაპირო ზოლი და შავი ზღვის ჰორიზონტი მზის ჩასვლისას",
+        imageAlt: "ბათუმის შავი ზღვის სანაპირო და ბულვარი მზის ჩასვლისას",
         eyebrow: "შავი ზღვა და მთელი საქართველო",
         title: "თბილისი — ბათუმი და მრავალდღიანი კერძო ტურები Mercedes-Benz-ით.",
         lede: "უწყვეტი საქალაქთაშორისო მგზავრობა თბილისს, ბორჯომს, ქუთაისს, ბათუმსა და სვანეთს შორის ერთი პერსონალური შავი Mercedes-Benz-ით და გამოცდილი მძღოლით.",
@@ -953,7 +953,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Corporate & Diplomatic Chauffeur Tbilisi | PrimeCarGeo",
         metaDescription:
           "Executive black Mercedes-Benz chauffeur service in Tbilisi for embassies, delegations, and corporate accounts with monthly GEL, USD, EUR billing.",
-        imageAlt: "Black Mercedes-Benz S-Class executive sedan staged for corporate and diplomatic transport in Tbilisi",
+        imageAlt: "Black Mercedes-Benz S-Class sedan exterior",
         eyebrow: "Executive & Diplomatic Mobility",
         title: "Corporate & diplomatic Mercedes-Benz chauffeur service in Tbilisi.",
         lede: "Built for executive assistants, embassies, international institutions, and 5-star hotel concierges — with priority dispatch, uniform all-black 2025–2026 vehicles, and consolidated monthly invoicing in GEL, USD, or EUR.",
@@ -1012,7 +1012,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "Корпоративный водитель Mercedes Тбилиси | PrimeCarGeo",
         metaDescription:
           "Аренда Mercedes-Benz с водителем для компаний, посольств и отелей в Тбилиси. Приоритетная подача 24/7 и оплата по счёту.",
-        imageAlt: "Чёрный представительский седан Mercedes-Benz S-Class для деловых и дипломатических поездок в Тбилиси",
+        imageAlt: "Чёрный седан Mercedes-Benz S-Class",
         eyebrow: "Корпоративная и дипломатическая мобильность",
         title: "Корпоративный и дипломатический сервис Mercedes-Benz в Тбилиси.",
         lede: "Создано для ассистентов руководителей, посольств, международных организаций и консьержей 5-звёздочных отелей — приоритетная подача чёрных Mercedes-Benz 2025–2026 и единый ежемесячный счёт в GEL, USD или EUR.",
@@ -1071,7 +1071,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         metaTitle: "კორპორაციული მძღოლის სერვისი თბილისში | PrimeCarGeo",
         metaDescription:
           "ბიზნეს და დიპლომატიური შავი Mercedes-Benz სერვისი თბილისში კომპანიებისა და საელჩოებისთვის — 24/7 კოორდინაცია და ყოველთვიური ინვოისირება.",
-        imageAlt: "შავი Mercedes-Benz S-Class ბიზნეს-სედანი თბილისში კორპორაციული და დიპლომატიური მომსახურებისთვის",
+        imageAlt: "შავი სედანი Mercedes-Benz S-Class",
         eyebrow: "კორპორაციული და დიპლომატიური სერვისი",
         title: "კორპორაციული და დიპლომატიური Mercedes-Benz სერვისი თბილისში.",
         lede: "შექმნილია ასისტენტებისთვის, საელჩოებისთვის, საერთაშორისო ორგანიზაციებისა და 5-ვარსკვლავიანი სასტუმროებისთვის — პრიორიტეტული მიწოდება 2025–2026 შავი ავტოპარკით და ყოველთვიური ინვოისით GEL, USD ან EUR-ში.",

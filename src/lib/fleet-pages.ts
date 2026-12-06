@@ -94,9 +94,9 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           ka: "თბილისის საერთაშორისო აეროპორტში (TBS) დახვედრა",
         },
         alt: {
-          en: "Black Mercedes-Maybach S-Class rear three-quarter view at Tbilisi International Airport",
-          ru: "Чёрный Mercedes-Maybach S-Class сзади у терминала аэропорта Тбилиси",
-          ka: "შავი Mercedes-Maybach S-Class თბილისის საერთაშორისო აეროპორტთან",
+          en: "Black Mercedes-Maybach S-Class rear three-quarter exterior view",
+          ru: "Чёрный Mercedes-Maybach S-Class, вид сзади в три четверти",
+          ka: "შავი Mercedes-Maybach S-Class, უკანა ხედი",
         },
       },
       {
@@ -107,9 +107,9 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           ka: "სასტუმროსთან მომსახურება თბილისის ცენტრში",
         },
         alt: {
-          en: "Black Mercedes-Maybach S-Class parked outside a central Tbilisi hotel entrance",
-          ru: "Чёрный Mercedes-Maybach S-Class у входа в отель в центре Тбилиси",
-          ka: "შავი Mercedes-Maybach S-Class თბილისის ცენტრალური სასტუმროს შესასვლელთან",
+          en: "Black Mercedes-Maybach S-Class exterior view outside a building entrance",
+          ru: "Чёрный Mercedes-Maybach S-Class у входа в здание",
+          ka: "შავი Mercedes-Maybach S-Class შენობის შესასვლელთან",
         },
       },
     ],
@@ -124,7 +124,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Mercedes-Maybach S-Class Chauffeur Tbilisi | PrimeCarGeo",
         metaDescription:
           "Hire a black Mercedes-Maybach S-Class with private chauffeur in Tbilisi & Georgia. TBS airport transfer 750 GEL, hourly & full-day VIP charter.",
-        imageAlt: "Black 2026 Mercedes-Maybach S-Class parked in Tbilisi for private chauffeur service",
+        imageAlt: "Black 2026 Mercedes-Maybach S-Class sedan exterior",
         eyebrow: "Extended-Wheelbase Sedan · 2026",
         title: "Mercedes-Maybach S-Class with private chauffeur in Tbilisi & Georgia.",
         lede: "Extended-wheelbase 2026 Mercedes-Maybach S-Class with reclining rear seats, calf rests, and 24/7 dispatch for Tbilisi airport pickups, official visits, and full-day charters in Georgia.",
@@ -170,7 +170,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Аренда Mercedes-Maybach S-Class Тбилиси | PrimeCarGeo",
         metaDescription:
           "Заказ чёрного Mercedes-Maybach S-Class с водителем в Тбилиси и Грузии. Трансфер аэропорт TBS 750 GEL, почасовая и суточная аренда с шофёром.",
-        imageAlt: "Чёрный удлинённый седан Mercedes-Maybach S-Class 2026 года в Тбилиси",
+        imageAlt: "Чёрный седан Mercedes-Maybach S-Class 2026 года",
         eyebrow: "Удлинённый седан · 2026",
         title: "Mercedes-Maybach S-Class с личным водителем в Тбилиси и Грузии.",
         lede: "Удлинённый чёрный Mercedes-Maybach S-Class 2026 года с откидными задними креслами, подножками и круглосуточной подачей для встреч в аэропорту TBS, деловых визитов и поездок по Грузии.",
@@ -216,7 +216,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Mercedes-Maybach S-Class მძღოლით თბილისი | PrimeCarGeo",
         metaDescription:
           "დაიქირავეთ შავი Mercedes-Maybach S-Class პერსონალური მძღოლით თბილისსა და საქართველოში. TBS აეროპორტის ტრანსფერი 750 ₾, საათობრივი და დღიური სერვისი.",
-        imageAlt: "შავი 2026 Mercedes-Maybach S-Class თბილისში მძღოლის სერვისისთვის",
+        imageAlt: "შავი 2026 წლის Mercedes-Maybach S-Class სედანი",
         eyebrow: "გრძელი ბაზის სედანი · 2026",
         title: "Mercedes-Maybach S-Class პერსონალური მძღოლით თბილისსა და საქართველოში.",
         lede: "2026 წლის გაფართოებული Mercedes-Maybach S-Class უკანა გადასაწევი სავარძლებით, ფეხის საყრდენით და 24/7 მიწოდებით თბილისის აეროპორტისა და საქალაქთაშორისო მგზავრობისთვის.",
@@ -317,9 +317,9 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           ka: "გვერდითი პროფილი Maybach-ის დისკებით თბილისში",
         },
         alt: {
-          en: "Black Mercedes-Maybach EQS 680 SUV side profile with forged monoblock wheels in central Tbilisi",
-          ru: "Чёрный Mercedes-Maybach EQS 680 SUV в профиль в центре Тбилиси",
-          ka: "შავი Mercedes-Maybach EQS 680 SUV პროფილში თბილისის ცენტრში",
+          en: "Black Mercedes-Maybach EQS 680 SUV side profile with forged monoblock wheels",
+          ru: "Чёрный Mercedes-Maybach EQS 680 SUV, вид сбоку",
+          ka: "შავი Mercedes-Maybach EQS 680 SUV, გვერდითი ხედი",
         },
       },
       {
@@ -330,9 +330,9 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           ka: "ელექტრო Maybach EQS 680 უკანა ხედით თბილისში",
         },
         alt: {
-          en: "Black Mercedes-Maybach EQS 680 SUV rear view with illuminated light bar in Tbilisi",
-          ru: "Вид сзади на чёрный Mercedes-Maybach EQS 680 SUV в Тбилиси",
-          ka: "შავი Mercedes-Maybach EQS 680 SUV უკნიდან თბილისში",
+          en: "Black Mercedes-Maybach EQS 680 SUV rear view with illuminated light bar",
+          ru: "Чёрный Mercedes-Maybach EQS 680 SUV, вид сзади",
+          ka: "შავი Mercedes-Maybach EQS 680 SUV, უკანა ხედი",
         },
       },
     ],
@@ -347,7 +347,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Maybach EQS 680 SUV Chauffeur Georgia | PrimeCarGeo",
         metaDescription:
           "All-electric black Mercedes-Maybach EQS 680 SUV with private chauffeur in Tbilisi & Georgia. No engine noise, TBS transfer 750 GEL 24/7.",
-        imageAlt: "All-electric black 2026 Mercedes-Maybach EQS 680 SUV parked in Tbilisi",
+        imageAlt: "Black 2026 Mercedes-Maybach EQS 680 SUV exterior",
         eyebrow: "All-Electric SUV · 2026",
         title: "Mercedes-Maybach EQS 680 SUV with private chauffeur in Tbilisi & Georgia.",
         lede: "2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Higher SUV seating position with no engine noise for TBS pickups and Tbilisi meetings.",
@@ -393,7 +393,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Mercedes-Maybach EQS 680 SUV с водителем | PrimeCarGeo",
         metaDescription:
           "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV с водителем в Тбилиси и Грузии. Салон без шума двигателя, трансфер из аэропорта TBS 750 ₾.",
-        imageAlt: "Электрический чёрный внедорожник Mercedes-Maybach EQS 680 SUV 2026 года в Тбилиси",
+        imageAlt: "Чёрный электрический внедорожник Mercedes-Maybach EQS 680 SUV 2026 года",
         eyebrow: "Электрический SUV · 2026",
         title: "Mercedes-Maybach EQS 680 SUV с водителем в Тбилиси и Грузии.",
         lede: "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV 2026 года до 3 пассажиров и 3 чемоданов. Высокая посадка и ход без шума двигателя для встреч в аэропорту TBS и поездок по Тбилиси.",
@@ -439,7 +439,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Maybach EQS 680 SUV მძღოლით საქართველოში | PrimeCarGeo",
         metaDescription:
           "სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV პერსონალური მძღოლით თბილისსა და საქართველოში. VIP სალონი ძრავის ხმაურის გარეშე, TBS აეროპორტის ტრანსფერი 750 ₾.",
-        imageAlt: "შავი 2026 Mercedes-Maybach EQS 680 SUV ელექტრო ავტომობილი თბილისში",
+        imageAlt: "შავი 2026 წლის ელექტრო Mercedes-Maybach EQS 680 SUV",
         eyebrow: "ელექტრო SUV · 2026",
         title: "Mercedes-Maybach EQS 680 SUV მძღოლით თბილისსა და საქართველოში.",
         lede: "2026 წლის სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV 3 მგზავრამდე და 3 ჩემოდანზე. მაღალი პოზიცია და ძრავის ხმაურის გარეშე გადაადგილება თბილისში და TBS აეროპორტიდან.",
@@ -540,9 +540,9 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           ka: "შავი W223 სედანი თბილისში",
         },
         alt: {
-          en: "Black Mercedes-Benz S-Class W223 sedan front three-quarter view in Tbilisi",
-          ru: "Чёрный седан Mercedes-Benz S-Class W223 спереди в Тбилиси",
-          ka: "შავი Mercedes-Benz S-Class W223 სედანი წინიდან თბილისში",
+          en: "Black Mercedes-Benz S-Class W223 sedan front three-quarter view",
+          ru: "Чёрный седан Mercedes-Benz S-Class W223, вид спереди",
+          ka: "შავი Mercedes-Benz S-Class W223 სედანი, წინა ხედი",
         },
       },
       {
@@ -553,9 +553,9 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           ka: "უკანა ხედი თბილისში",
         },
         alt: {
-          en: "Black Mercedes-Benz S-Class W223 rear three-quarter view in Tbilisi",
-          ru: "Чёрный седан Mercedes-Benz S-Class W223 сзади в Тбилиси",
-          ka: "შავი Mercedes-Benz S-Class W223 სედანი უკნიდან თბილისში",
+          en: "Black Mercedes-Benz S-Class W223 sedan rear three-quarter view",
+          ru: "Чёрный седан Mercedes-Benz S-Class W223, вид сзади",
+          ka: "შავი Mercedes-Benz S-Class W223 სედანი, უკანა ხედი",
         },
       },
     ],
@@ -570,7 +570,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Mercedes-Benz S-Class Chauffeur Tbilisi | PrimeCarGeo",
         metaDescription:
           "Executive black Mercedes-Benz S-Class with private chauffeur in Tbilisi & Georgia. Ideal for diplomats & business travel, TBS transfer 500 GEL.",
-        imageAlt: "Black 2026 Mercedes-Benz S-Class executive sedan for Tbilisi chauffeur service",
+        imageAlt: "Black 2026 Mercedes-Benz S-Class sedan exterior",
         eyebrow: "Executive Sedan · 2026",
         title: "Mercedes-Benz S-Class with private chauffeur in Tbilisi & Georgia.",
         lede: "2026 black Mercedes-Benz S-Class for up to 3 passengers and 3 suitcases. Air suspension, quiet rear cabin, and 24/7 fixed-rate dispatch in Tbilisi and across Georgia.",
@@ -616,7 +616,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Аренда Mercedes-Benz S-Class с водителем | PrimeCarGeo",
         metaDescription:
           "Представительский чёрный Mercedes-Benz S-Class с водителем в Тбилиси и Грузии для деловых встреч и дипломатов. Трансфер аэропорт TBS — 500 GEL.",
-        imageAlt: "Чёрный представительский седан Mercedes-Benz S-Class 2026 года в Тбилиси",
+        imageAlt: "Чёрный седан Mercedes-Benz S-Class 2026 года",
         eyebrow: "Представительский седан · 2026",
         title: "Mercedes-Benz S-Class с водителем в Тбилиси и по всей Грузии.",
         lede: "Чёрный Mercedes-Benz S-Class 2026 года до 3 пассажиров и 3 чемоданов. Пневмоподвеска, тихий задний салон и фиксированные тарифы 24/7 в Тбилиси и по Грузии.",
@@ -662,7 +662,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Mercedes-Benz S-Class მძღოლით თბილისში | PrimeCarGeo",
         metaDescription:
           "წარმომადგენლობითი შავი Mercedes-Benz S-Class პერსონალური მძღოლით თბილისსა და საქართველოში. დიპლომატიური და ბიზნეს მგზავრობები, TBS ტრანსფერი 500 ₾.",
-        imageAlt: "შავი 2026 Mercedes-Benz S-Class სედანი თბილისში ბიზნეს მგზავრობისთვის",
+        imageAlt: "შავი 2026 წლის Mercedes-Benz S-Class სედანი",
         eyebrow: "ბიზნეს-კლასის სედანი · 2026",
         title: "Mercedes-Benz S-Class პერსონალური მძღოლით თბილისსა და საქართველოში.",
         lede: "2026 წლის შავი Mercedes-Benz S-Class 3 მგზავრამდე და 3 ჩემოდანზე. პნევმოდაკიდება, მშვიდი უკანა სალონი და 24/7 ფიქსირებული ტარიფები თბილისსა და საქართველოში.",
@@ -776,9 +776,9 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           ka: "შავი 2026 წლის V 300 d Exclusive თბილისში",
         },
         alt: {
-          en: "Black 2026 Mercedes-Benz V 300 d Exclusive parked in Tbilisi",
-          ru: "Чёрный минивэн Mercedes-Benz V 300 d Exclusive 2026 в Тбилиси",
-          ka: "შავი 2026 წლის Mercedes-Benz V 300 d Exclusive თბილისში",
+          en: "Black 2026 Mercedes-Benz V 300 d Exclusive side profile",
+          ru: "Чёрный минивэн Mercedes-Benz V 300 d Exclusive 2026, вид сбоку",
+          ka: "შავი 2026 წლის Mercedes-Benz V 300 d Exclusive, გვერდითი ხედი",
         },
       },
     ],
@@ -793,7 +793,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Mercedes-Benz V-Class Chauffeur Georgia | PrimeCarGeo",
         metaDescription:
           "Private black 7-seat Mercedes-Benz V-Class (2025 & 2026) with chauffeur in Tbilisi & Georgia. TBS transfer 350 GEL, Kazbegi & Kakheti tours.",
-        imageAlt: "Black 2026 facelift Mercedes-Benz V-Class 7-seat van for Tbilisi airport and mountain transfers",
+        imageAlt: "Black 2026 Mercedes-Benz V-Class minivan exterior",
         eyebrow: "2026 Facelift & 2025 Classic · Up to 7 Guests",
         title: "Mercedes-Benz V-Class (2025 & 2026) with chauffeur in Tbilisi & Georgia.",
         lede: "Two black 7-seat long-wheelbase V-Class vans (2026 facelift and 2025) for families, ski groups, wine tours, and delegations of up to 14 passengers.",
@@ -839,7 +839,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Аренда Mercedes-Benz V-Class с водителем | PrimeCarGeo",
         metaDescription:
           "Чёрный 7-местный Mercedes-Benz V-Class (2025 и 2026) с водителем в Тбилиси и Грузии. Трансфер аэропорт TBS 350 GEL, туры в Казбеги и Кахетию.",
-        imageAlt: "Чёрный минивэн Mercedes-Benz V-Class 2026 рестайлинг для поездок по Грузии",
+        imageAlt: "Чёрный минивэн Mercedes-Benz V-Class 2026 года",
         eyebrow: "Рестайлинг 2026 и Классика 2025 · До 7 мест",
         title: "Mercedes-Benz V-Class (2025 и 2026) с водителем в Тбилиси и Грузии.",
         lede: "Два чёрных длиннобазных минивэна V-Class (рестайлинг 2026 и модель 2025) по единому тарифу — для семей, горнолыжников, винных туров и делегаций до 14 гостей.",
@@ -885,7 +885,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         metaTitle: "Mercedes-Benz V-Class მძღოლით საქართველოში | PrimeCarGeo",
         metaDescription:
           "7-ადგილიანი შავი Mercedes-Benz V-Class (2025 და 2026) მძღოლით თბილისსა და საქართველოში. TBS ტრანსფერი 350 ₾, ყაზბეგისა და კახეთის ტურები.",
-        imageAlt: "შავი 2026 წლის განახლებული Mercedes-Benz V-Class 7-ადგილიანი მინივენი თბილისში",
+        imageAlt: "შავი 2026 წლის Mercedes-Benz V-Class მინივენი",
         eyebrow: "2026 რესტაილინგი და 2025 კლასიკა · 7 ადგილამდე",
         title: "Mercedes-Benz V-Class (2025 & 2026) მძღოლით თბილისსა და საქართველოში.",
         lede: "ორი იდენტური შავი 7-ადგილიანი V-Class ერთეული (2026 რესტაილინგი და 2025 მოდელი) ერთიან ტარიფად — ოჯახებისთვის, სათხილამურო ტურებისა და 14 სტუმრამდე დელეგაციებისთვის.",

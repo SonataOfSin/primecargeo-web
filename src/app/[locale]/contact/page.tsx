@@ -71,7 +71,7 @@ export async function generateMetadata({
           url: `${SITE_CONFIG.siteUrl}/images/hero-vclass.jpg`,
           width: 1920,
           height: 1080,
-          alt: title,
+          alt: getDictionary(locale).hero.imageAlt,
         },
       ],
     },
