@@ -1,58 +1,112 @@
-import type { Dictionary } from "@/lib/i18n";
+import type { Dictionary, Locale } from "@/lib/i18n";
 
 export function WhySection({
+  locale = "en",
+  eyebrow,
   title,
   items,
   protocolEyebrow,
   protocolSteps,
 }: {
+  locale?: Locale;
+  eyebrow?: string;
   title: string;
   items: Dictionary["why"]["items"];
   protocolEyebrow: string;
   protocolSteps: Dictionary["why"]["protocolSteps"];
 }) {
+  const isKa = locale === "ka";
+
   return (
     <section
       id="why"
-      className="border-t border-[#11100E]/12 bg-[var(--color-paper)] py-16 text-[var(--color-ink-dark)] sm:py-24"
+      className="bg-[var(--color-ink)] text-[var(--color-ink-light)]"
     >
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-        <h2 className="font-display text-3xl font-medium text-[var(--color-ink-dark)] sm:text-4xl">
-          {title}
-        </h2>
+      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
+        <div className="gold-rule" aria-hidden="true" />
+      </div>
 
-        <div className="mt-10 grid gap-8 border-t border-[#11100E]/15 pt-8 md:grid-cols-3">
+      <div className="mx-auto max-w-[var(--container-max)] px-6 py-20 sm:px-10 sm:py-[var(--section-py)]">
+        <div className="max-w-2xl">
+          {eyebrow && (
+            <p
+              className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
+                isKa ? "tracking-normal" : "uppercase tracking-[0.16em]"
+              }`}
+            >
+              {eyebrow}
+            </p>
+          )}
+          <h2
+            className={`font-display text-[var(--color-ink-light)] ${
+              eyebrow ? "mt-3" : ""
+            } ${
+              isKa
+                ? "font-light text-[30px] leading-[1.2] tracking-normal sm:text-[38px] lg:text-[44px]"
+                : "font-normal text-[40px] leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[54px]"
+            }`}
+          >
+            {title}
+          </h2>
+        </div>
+
+        {/* Service standards — 3-column editorial breakdown */}
+        <div className="mt-12 grid gap-8 border-t border-white/12 pt-8 md:grid-cols-3 md:gap-10">
           {items.map((item) => (
             <div key={item.title}>
-              <h3 className="font-display text-xl font-medium text-[var(--color-ink-dark)]">
+              <div
+                className="h-px w-8 bg-[var(--color-accent)]/60"
+                aria-hidden="true"
+              />
+              <h3 className="mt-4 text-[18px] font-medium text-[var(--color-ink-light)]">
                 {item.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[var(--color-ink-muted-light)]">
+              <p className="mt-2.5 text-[15px] leading-[1.6] font-light text-[var(--color-ink-secondary-dark)]">
                 {item.description}
               </p>
             </div>
           ))}
         </div>
 
-        <div className="mt-14 border border-[#11100E]/15 bg-[var(--color-ink)] p-6 text-[var(--color-ink-light)] sm:p-8">
-          <p className="text-xs font-medium text-[var(--color-accent-light)]">
+        {/* How It Works — numbered timeline cards with horizontal connector */}
+        <div className="mt-16 sm:mt-20">
+          <p
+            className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
+              isKa ? "tracking-normal" : "uppercase tracking-[0.16em]"
+            }`}
+          >
             {protocolEyebrow}
           </p>
-          <ol className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {protocolSteps.map((s) => (
-              <li key={s.step} className="border-t border-white/15 pt-4">
-                <span className="font-mono-tabular text-xs font-medium text-[var(--color-accent-light)]">
-                  {s.step}
-                </span>
-                <h3 className="mt-1.5 font-display text-lg font-medium text-[var(--color-ink-light)]">
-                  {s.title}
-                </h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)]">
-                  {s.detail}
-                </p>
-              </li>
-            ))}
-          </ol>
+
+          <div className="relative mt-8">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[44px] right-[12%] left-[12%] hidden h-px lg:block"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(191,152,80,0.2) 0%, rgba(191,152,80,0.6) 50%, rgba(191,152,80,0.2) 100%)",
+              }}
+            />
+
+            <ol className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {protocolSteps.map((s) => (
+                <li
+                  key={s.step}
+                  className="flex flex-col rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] p-6 transition-colors duration-200 hover:border-[var(--color-accent)]/35 motion-reduce:transition-none"
+                >
+                  <span className="font-mono-tabular flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-accent)]/50 bg-[var(--color-ink)] text-xs font-semibold text-[var(--color-accent-light)]">
+                    {s.step}
+                  </span>
+                  <h3 className="mt-5 text-[17px] font-medium text-[var(--color-ink-light)]">
+                    {s.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-[1.6] font-light text-[var(--color-ink-secondary-dark)]">
+                    {s.detail}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </div>
     </section>

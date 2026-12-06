@@ -9,6 +9,7 @@ import { useSiteState } from "./SiteStateProvider";
 
 export function DestinationsSection({
   locale,
+  eyebrow,
   title,
   subtitle,
   ctaLabel,
@@ -19,6 +20,7 @@ export function DestinationsSection({
   tourServiceLabel,
 }: {
   locale: Locale;
+  eyebrow?: string;
   title: string;
   subtitle: string;
   ctaLabel: string;
@@ -31,8 +33,12 @@ export function DestinationsSection({
   const { currency, rates, jumpToBooking } = useSiteState();
   const [activeIdx, setActiveIdx] = useState(0);
   const activeDest = items[activeIdx] || items[0];
+  const isKa = locale === "ka";
 
-  const routeLinkMap: Record<string, { slug: string; fromGel: number; label: Record<Locale, string> }> = {
+  const routeLinkMap: Record<
+    string,
+    { slug: string; fromGel: number; label: Record<Locale, string> }
+  > = {
     tbilisi: {
       slug: "tbilisi-airport-transfer",
       fromGel: lowestAirportGel,
@@ -86,44 +92,105 @@ export function DestinationsSection({
     return `${fromPrefix} ${money}`;
   };
 
+  const getDestAlt = (dest: Dictionary["destinations"]["items"][number]) =>
+    locale === "ru"
+      ? `${dest.name} — ${dest.tag}, трансфер с водителем по Грузии`
+      : locale === "ka"
+        ? `${dest.name} — ${dest.tag}, პერსონალური მძღოლის მარშრუტი საქართველოში`
+        : `${dest.name} — ${dest.tag} private chauffeur destination in Georgia`;
+
   return (
-    <section id="destinations" className="bg-[var(--color-ink)] py-16 text-[var(--color-ink-light)] sm:py-24">
-      <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-        <div className="mb-10 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-          <h2 className="font-display text-3xl font-medium text-[var(--color-ink-light)] sm:text-4xl">
-            {title}
-          </h2>
-          <p className="max-w-[52ch] text-sm text-[var(--color-ink-muted-dark)]">{subtitle}</p>
+    <section
+      id="destinations"
+      className="bg-[var(--color-ink)] text-[var(--color-ink-light)]"
+    >
+      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
+        <div className="gold-rule" aria-hidden="true" />
+      </div>
+
+      <div className="mx-auto max-w-[var(--container-max)] px-6 py-20 sm:px-10 sm:py-[var(--section-py)]">
+        <div className="mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div className="max-w-2xl">
+            {eyebrow && (
+              <p
+                className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
+                  isKa ? "tracking-normal" : "uppercase tracking-[0.16em]"
+                }`}
+              >
+                {eyebrow}
+              </p>
+            )}
+            <h2
+              className={`font-display text-[var(--color-ink-light)] ${
+                eyebrow ? "mt-3" : ""
+              } ${
+                isKa
+                  ? "font-light text-[30px] leading-[1.2] tracking-normal sm:text-[38px] lg:text-[44px]"
+                  : "font-normal text-[40px] leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[54px]"
+              }`}
+            >
+              {title}
+            </h2>
+          </div>
+          <p className="max-w-[52ch] text-[15px] leading-[1.6] font-light text-[var(--color-ink-muted-dark)]">
+            {subtitle}
+          </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
-          <div className="hidden lg:col-span-5 lg:block">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
+          {/* Preloaded zero-flash / zero-CLS photo stage (visible on both mobile & desktop) */}
+          <div className="lg:sticky lg:top-24 lg:col-span-6">
             {activeDest && (
-              <div className="overflow-hidden border border-white/15 bg-[var(--color-ink-elevated)]">
-                <div className="relative aspect-[4/3] w-full">
-                  <Image
-                    key={activeDest.id}
-                    src={activeDest.image}
-                    alt={
-                      locale === "ru"
-                        ? `${activeDest.name} — ${activeDest.tag}, трансфер с водителем по Грузии`
-                        : locale === "ka"
-                          ? `${activeDest.name} — ${activeDest.tag}, პერსონალური მძღოლის მარშრუტი საქართველოში`
-                          : `${activeDest.name} — ${activeDest.tag} private chauffeur destination in Georgia`
-                    }
-                    fill
-                    loading="eager"
-                    sizes="42vw"
-                    quality={80}
-                    className="object-cover"
-                  />
-                </div>
-                <div className="flex items-baseline justify-between gap-4 border-t border-white/12 px-5 py-4">
-                  <div>
-                    <p className="font-display text-xl text-[var(--color-ink-light)]">{activeDest.name}</p>
-                    <p className="text-xs text-[var(--color-ink-muted-dark)]">{activeDest.tag}</p>
+              <div
+                data-dest-stage="true"
+                className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] lg:aspect-[4/3]"
+              >
+                {items.map((dest, idx) => {
+                  const isCurrent = idx === activeIdx;
+                  return (
+                    <Image
+                      key={dest.id}
+                      src={dest.image}
+                      alt={getDestAlt(dest)}
+                      aria-hidden={!isCurrent}
+                      fill
+                      loading="eager"
+                      sizes="(max-width: 1024px) 100vw, 48vw"
+                      quality={80}
+                      className={`object-cover object-center transition-opacity duration-200 ease-out motion-reduce:transition-none ${
+                        isCurrent
+                          ? "opacity-100"
+                          : "pointer-events-none opacity-0"
+                      }`}
+                    />
+                  );
+                })}
+
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0"
+                  style={{
+                    background:
+                      "linear-gradient(180deg, rgba(13,12,10,0) 48%, rgba(13,12,10,0.86) 100%)",
+                  }}
+                />
+
+                <div
+                  aria-live="polite"
+                  className="pointer-events-none absolute right-4 bottom-4 left-4 flex items-end justify-between gap-4 rounded-[12px] border border-white/15 bg-[#0d0c0a]/85 px-4 py-3 backdrop-blur-md"
+                >
+                  <div className="min-w-0">
+                    <p
+                      data-dest-badge-name="true"
+                      className="truncate text-base font-medium text-[var(--color-ink-light)]"
+                    >
+                      {activeDest.name}
+                    </p>
+                    <p className="truncate text-xs text-[var(--color-ink-muted-dark)]">
+                      {activeDest.tag}
+                    </p>
                   </div>
-                  <p className="font-mono-tabular text-sm font-medium text-[var(--color-accent-light)]">
+                  <p className="font-mono-tabular shrink-0 text-sm font-medium text-[var(--color-accent-light)]">
                     {formatStartFare(routeLinkMap[activeDest.id]?.fromGel ?? 1350)}
                   </p>
                 </div>
@@ -131,7 +198,8 @@ export function DestinationsSection({
             )}
           </div>
 
-          <ul className="divide-y divide-white/12 border-y border-white/12 lg:col-span-7">
+          {/* Interactive route selector list: tap, hover, and keyboard focus */}
+          <ul className="divide-y divide-white/12 border-y border-white/12 lg:col-span-6">
             {items.map((dest, idx) => {
               const meta = routeLinkMap[dest.id];
               const isSelected = idx === activeIdx;
@@ -139,61 +207,63 @@ export function DestinationsSection({
                 <li
                   key={dest.id}
                   onMouseEnter={() => setActiveIdx(idx)}
-                  className={`py-5 transition-colors duration-150 ${
+                  className={`border-l-2 py-5 pr-4 pl-4 transition-colors duration-150 motion-reduce:transition-none ${
                     isSelected
-                      ? "border-l-2 border-l-[var(--color-accent-light)] bg-[var(--color-ink-elevated)]/70 pl-4 pr-3"
-                      : "border-l-2 border-l-transparent pl-4 pr-3"
+                      ? "border-l-[var(--color-accent)] bg-[var(--color-ink-elevated)]/80"
+                      : "border-l-transparent hover:bg-[var(--color-ink-elevated)]/40"
                   }`}
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <button
-                      type="button"
-                      aria-expanded={isSelected}
-                      onClick={() => setActiveIdx(idx)}
-                      className="inline-flex min-h-[44px] items-center text-left font-display text-xl font-medium text-[var(--color-ink-light)] hover:text-[var(--color-accent-light)] sm:text-2xl"
-                    >
-                      {dest.name}
-                    </button>
-                    <div className="font-mono-tabular flex items-baseline gap-3 text-xs sm:text-sm">
-                      <span className="text-[var(--color-ink-muted-dark)]">{dest.duration}</span>
+                  <button
+                    type="button"
+                    aria-pressed={isSelected}
+                    onClick={() => setActiveIdx(idx)}
+                    onFocus={() => setActiveIdx(idx)}
+                    onMouseEnter={() => setActiveIdx(idx)}
+                    className="flex min-h-[44px] w-full flex-wrap items-center justify-between gap-3 text-left"
+                  >
+                    <span className="inline-flex items-center gap-3">
+                      <span
+                        aria-hidden="true"
+                        className={`h-2 w-2 shrink-0 rounded-full transition-colors duration-150 motion-reduce:transition-none ${
+                          isSelected
+                            ? "bg-[var(--color-accent)]"
+                            : "bg-white/25"
+                        }`}
+                      />
+                      <span
+                        className={`text-[18px] font-medium transition-colors duration-150 motion-reduce:transition-none sm:text-[20px] ${
+                          isSelected
+                            ? "text-[var(--color-accent-light)]"
+                            : "text-[var(--color-ink-light)]"
+                        }`}
+                      >
+                        {dest.name}
+                      </span>
+                    </span>
+
+                    <span className="font-mono-tabular flex items-baseline gap-3 text-xs sm:text-sm">
+                      <span className="text-[var(--color-ink-muted-dark)]">
+                        {dest.duration}
+                      </span>
                       <span className="font-medium text-[var(--color-accent-light)]">
                         {formatStartFare(meta?.fromGel ?? 1350)}
                       </span>
-                    </div>
-                  </div>
+                    </span>
+                  </button>
 
-                  {isSelected && (
-                    <div className="mt-3 mb-3 overflow-hidden border border-white/15 bg-[var(--color-ink)] lg:hidden">
-                      <div className="relative aspect-[16/9] w-full">
-                        <Image
-                          src={dest.image}
-                          alt={
-                            locale === "ru"
-                              ? `${dest.name} — ${dest.tag}, трансфер с водителем по Грузии`
-                              : locale === "ka"
-                                ? `${dest.name} — ${dest.tag}, პერსონალური მძღოლის მარშრუტი საქართველოში`
-                                : `${dest.name} — ${dest.tag} private chauffeur destination in Georgia`
-                          }
-                          fill
-                          loading="eager"
-                          sizes="(max-width: 1024px) 100vw, 42vw"
-                          quality={80}
-                          className="object-cover"
-                        />
-                      </div>
-                    </div>
-                  )}
-
-                  <p className="mt-1.5 max-w-[58ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)]">
+                  <p className="mt-1.5 max-w-[58ch] pl-5 text-sm leading-[1.6] font-light text-[var(--color-ink-secondary-dark)]">
                     {dest.description}
                   </p>
 
-                  <div className="mt-2.5 flex flex-wrap items-center gap-5 text-xs">
+                  <div className="mt-2.5 flex flex-wrap items-center gap-5 pl-5 text-xs">
                     <button
                       type="button"
                       onClick={() =>
                         jumpToBooking({
-                          serviceType: dest.id === "tbilisi" ? airportServiceLabel : tourServiceLabel,
+                          serviceType:
+                            dest.id === "tbilisi"
+                              ? airportServiceLabel
+                              : tourServiceLabel,
                           pickup: dest.routeFrom,
                           dropoff: dest.routeTo,
                         })

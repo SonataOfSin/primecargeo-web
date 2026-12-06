@@ -183,6 +183,8 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
           />
 
           <PricingSection
+            locale={locale}
+            eyebrow={dict.pricing.eyebrow}
             title={dict.pricing.title}
             lede={dict.pricing.lede}
             note={dict.pricing.note}
@@ -210,6 +212,7 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
 
           <DestinationsSection
             locale={locale}
+            eyebrow={dict.destinations.eyebrow}
             title={dict.destinations.title}
             subtitle={dict.pricing.intercitySubtitle}
             ctaLabel={dict.destinations.cta}
@@ -228,6 +231,8 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
           />
 
           <WhySection
+            locale={locale}
+            eyebrow={dict.why.eyebrow}
             title={dict.why.title}
             items={dict.why.items}
             protocolEyebrow={dict.why.protocolEyebrow}
