@@ -3,6 +3,9 @@
   --color-ink: #0d0c0a;
   --color-ink-elevated: #161410;
   --color-ink-surface: #1e1b16;
+  --color-ink-rgb: 13, 12, 10;
+  --color-ink-elevated-rgb: 22, 20, 16;
+  --color-accent-rgb: 191, 152, 80;
   --color-paper: #f6f2eb;
   --color-paper-muted: #eae3d5;
 

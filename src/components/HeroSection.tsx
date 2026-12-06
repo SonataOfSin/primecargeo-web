@@ -48,14 +48,10 @@ export function HeroSection({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#0d0c0a] to-transparent lg:hidden"
-        />
-        <div
-          aria-hidden="true"
-          className="hidden lg:absolute lg:inset-0 lg:block"
+          className="absolute inset-x-0 bottom-0 h-20 lg:hidden"
           style={{
             background:
-              "linear-gradient(90deg, #0d0c0a 6%, rgba(13,12,10,0.92) 44%, rgba(13,12,10,0.45) 68%, rgba(13,12,10,0.22) 100%)",
+              "linear-gradient(to top, rgb(var(--color-ink-rgb)), transparent)",
           }}
         />
         <div
@@ -63,7 +59,15 @@ export function HeroSection({
           className="hidden lg:absolute lg:inset-0 lg:block"
           style={{
             background:
-              "linear-gradient(180deg, rgba(13,12,10,0.25) 0%, rgba(13,12,10,0) 25%, rgba(13,12,10,0.85) 100%)",
+              "linear-gradient(90deg, rgb(var(--color-ink-rgb)) 6%, rgba(var(--color-ink-rgb), 0.92) 44%, rgba(var(--color-ink-rgb), 0.45) 68%, rgba(var(--color-ink-rgb), 0.22) 100%)",
+          }}
+        />
+        <div
+          aria-hidden="true"
+          className="hidden lg:absolute lg:inset-0 lg:block"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(var(--color-ink-rgb), 0.25) 0%, rgba(var(--color-ink-rgb), 0) 25%, rgba(var(--color-ink-rgb), 0.85) 100%)",
           }}
         />
       </div>

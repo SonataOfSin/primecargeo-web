@@ -43,7 +43,7 @@ export function HeroQuickForm({
   return (
     <form
       onSubmit={handleQuickSubmit}
-      className="mt-5 rounded-[12px] border border-white/14 bg-[#161410]/90 p-4 backdrop-blur-sm sm:mt-7 sm:p-5"
+      className="mt-5 rounded-[12px] border border-white/14 bg-[rgba(var(--color-ink-elevated-rgb),0.9)] p-4 backdrop-blur-sm sm:mt-7 sm:p-5"
       aria-label={formAriaLabel}
     >
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-3.5">
