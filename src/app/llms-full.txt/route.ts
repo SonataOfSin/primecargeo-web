@@ -47,7 +47,7 @@ ${sections}`;
 
   const markdown = `# ${SITE_CONFIG.brandName} — Complete Chauffeur Fleet, Tariffs, Routes & FAQ
 
-> Private black Mercedes-Benz chauffeur service based in Tbilisi (${SITE_CONFIG.address.streetAddress}, ${SITE_CONFIG.address.postalCode}), operating 24/7 across Georgia. All prices are fixed per vehicle in Georgian Lari (GEL) and confirmed in writing before dispatch.
+> Private black Mercedes-Benz chauffeur service based in Tbilisi (${SITE_CONFIG.address.streetAddress}, ${SITE_CONFIG.address.postalCode}), operating 24/7 across Georgia. We offer fixed-rate Tbilisi Airport (TBS) transfers, hourly hire (3-hour minimum), and full-day charters (up to 9 hours) in Georgian Lari (GEL), with regional, KUT/BUS airport, and multi-day requests confirmed in writing before dispatch.
 
 ## Dispatch & Contact
 - **Website:** ${base}/en

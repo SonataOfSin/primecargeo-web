@@ -33,7 +33,7 @@ export async function GET() {
 
   const markdown = `# ${SITE_CONFIG.brandName}
 
-> Private black Mercedes-Benz chauffeur service in Tbilisi and nationwide across Georgia — 24/7 fixed-rate airport transfers (TBS, KUT, BUS), hourly executive hire, corporate delegations, and private Caucasus tours.
+> Private black Mercedes-Benz chauffeur service in Tbilisi and across Georgia — 24/7 fixed-rate Tbilisi Airport (TBS) transfers, hourly hire (3-hour minimum), and full-day charters (up to 9 hours), with regional, KUT/BUS airport, and multi-day requests confirmed in writing.
 
 ## Key Verified Facts
 - **Base & Coverage:** Tbilisi (${SITE_CONFIG.address.streetAddress}, ${SITE_CONFIG.address.postalCode}), Georgia (serving all regions nationwide: Kazbegi, Gudauri, Kakheti, Borjomi, Bakuriani, Batumi, Kutaisi, and Sarpi border)
@@ -62,13 +62,15 @@ ${routeLinks}
 - [English Home](${base}/en)
 - [Georgian Home (ქართული)](${base}/ka)
 - [Russian Home (Русский)](${base}/ru)
-- [About PrimeCarGeo & Safety Standards](${base}/en/about)
 - [24/7 Contact & Dispatch](${base}/en/contact)
-- [Terms of Service](${base}/en/terms)
-- [Privacy Policy](${base}/en/privacy)
 
 ## Extended Reference
 - [Full Machine-Readable Service Catalog & FAQ](${base}/llms-full.txt)
+
+## Optional
+- [About PrimeCarGeo & Safety Standards](${base}/en/about)
+- [Terms of Service](${base}/en/terms)
+- [Privacy Policy](${base}/en/privacy)
 `;
 
   return new NextResponse(markdown, {
