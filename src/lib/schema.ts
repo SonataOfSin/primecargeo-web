@@ -32,7 +32,7 @@ export function buildOrganizationSchema(settings: SiteSettings, vehicles?: Fleet
   const sameAs = getVerifiedSameAs(settings);
 
   return {
-    "@type": ["LocalBusiness", "AutomotiveBusiness"],
+    "@type": ["Organization", "LocalBusiness", "AutomotiveBusiness"],
     "@id": ORG_ID,
     name: SITE_CONFIG.brandName,
     alternateName: ["PrimeCarGeo", "Prime Car Service Georgia"],
