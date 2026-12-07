@@ -237,22 +237,26 @@ function migrateLegacyFleetCopy(db: DatabaseSync) {
       )`,
   ).run();
 
-  // Swap default seed images to real Drive vehicle photos without overwriting custom admin uploads.
+  // Swap default seed images to real vehicle showcase photos without overwriting custom admin uploads.
   db.prepare(
-    `UPDATE fleet SET image_url = '/images/fleet/maybach-s-class/exterior-front.jpg'
-     WHERE slug = 'mercedes-maybach-s-class-2026' AND image_url = '/images/fleet-maybach.jpg'`,
+    `UPDATE fleet SET image_url = '/images/fleet/maybach-s-class/showcase.jpg'
+     WHERE slug = 'mercedes-maybach-s-class-2026'
+       AND image_url IN ('/images/fleet-maybach.jpg', '/images/fleet/maybach-s-class/exterior-front.jpg')`,
   ).run();
   db.prepare(
-    `UPDATE fleet SET image_url = '/images/fleet/s-class/exterior-front.jpg'
-     WHERE slug = 'mercedes-benz-s-class-2026' AND image_url = '/images/fleet-sclass.jpg'`,
+    `UPDATE fleet SET image_url = '/images/fleet/s-class/showcase.jpg'
+     WHERE slug = 'mercedes-benz-s-class-2026'
+       AND image_url IN ('/images/fleet-sclass.jpg', '/images/fleet/s-class/exterior-front.jpg')`,
   ).run();
   db.prepare(
-    `UPDATE fleet SET image_url = '/images/fleet/v-class-2026/exterior-front.jpg'
-     WHERE slug = 'mercedes-benz-v-class-2026' AND image_url = '/images/fleet-vclass-2026.jpg'`,
+    `UPDATE fleet SET image_url = '/images/fleet/v-class-2026/showcase.jpg'
+     WHERE slug = 'mercedes-benz-v-class-2026'
+       AND image_url IN ('/images/fleet-vclass-2026.jpg', '/images/fleet/v-class-2026/exterior-front.jpg')`,
   ).run();
   db.prepare(
-    `UPDATE fleet SET image_url = '/images/fleet/v-class-2025/exterior-front.jpg'
-     WHERE slug = 'mercedes-benz-v-class-2025' AND image_url = '/images/fleet-vclass-2025.jpg'`,
+    `UPDATE fleet SET image_url = '/images/fleet/v-class-2025/showcase.jpg'
+     WHERE slug = 'mercedes-benz-v-class-2025'
+       AND image_url IN ('/images/fleet-vclass-2025.jpg', '/images/fleet/v-class-2025/exterior-front.jpg')`,
   ).run();
   db.prepare(
     `UPDATE fleet SET image_url = '/images/fleet/maybach-eqs/exterior-front.jpg'
@@ -311,7 +315,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 200,
       day_gel: 1500,
       extra_hour_gel: 150,
-      image_url: "/images/fleet/s-class/exterior-front.jpg",
+      image_url: "/images/fleet/s-class/showcase.jpg",
       description_en:
         "2026 black Mercedes-Benz S-Class for up to 3 guests and 3 suitcases. Quiet rear cabin for Tbilisi Airport pickups and city meetings.",
       description_ru:
@@ -336,7 +340,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 300,
       day_gel: 2500,
       extra_hour_gel: 250,
-      image_url: "/images/fleet/maybach-s-class/exterior-front.jpg",
+      image_url: "/images/fleet/maybach-s-class/showcase.jpg",
       description_en:
         "Extended-wheelbase 2026 Mercedes-Maybach S-Class with reclining rear lounge seats and footrests for up to 3 guests.",
       description_ru:
@@ -361,7 +365,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 200,
       day_gel: 1350,
       extra_hour_gel: 135,
-      image_url: "/images/fleet/v-class-2026/exterior-front.jpg",
+      image_url: "/images/fleet/v-class-2026/showcase.jpg",
       description_en:
         "Our newest 2026 facelift black V-Class with refreshed MBUX cockpit, ambient cabin lighting, and generous luggage bay — built for families, delegations, and mountain tours.",
       description_ru:
@@ -386,7 +390,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       hourly_gel: 200,
       day_gel: 1350,
       extra_hour_gel: 135,
-      image_url: "/images/fleet/v-class-2025/exterior-front.jpg",
+      image_url: "/images/fleet/v-class-2025/showcase.jpg",
       description_en:
         "Our second black 7-seat V-Class (2025 model year) offered at the exact same tariff — giving groups higher availability and allowing two-van convoys for delegations up to 14 guests.",
       description_ru:

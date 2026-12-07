@@ -40,7 +40,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-maybach-s-class",
     vehicleName: "Mercedes-Maybach S-Class",
-    image: "/images/fleet/maybach-s-class/exterior-front.jpg",
+    image: "/images/fleet/maybach-s-class/showcase.jpg",
     galleryHeading: {
       en: "Inside the Maybach",
       ru: "Салон Maybach",
@@ -486,7 +486,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-s-class",
     vehicleName: "Mercedes-Benz S-Class",
-    image: "/images/fleet/s-class/exterior-front.jpg",
+    image: "/images/fleet/s-class/showcase.jpg",
     galleryHeading: {
       en: "Inside the S-Class",
       ru: "Салон S-Class",
@@ -533,7 +533,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         },
       },
       {
-        src: "/images/fleet/s-class/exterior-front.jpg",
+        src: "/images/fleet/s-class/showcase.jpg",
         caption: {
           en: "Black W223 exterior in Tbilisi",
           ru: "Чёрный седан W223 в Тбилиси",
@@ -709,7 +709,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-v-class",
     vehicleName: "Mercedes-Benz V-Class",
-    image: "/images/fleet/v-class-2026/exterior-front.jpg",
+    image: "/images/fleet/v-class-2026/showcase.jpg",
     galleryHeading: {
       en: "Inside the V-Class",
       ru: "Салон V-Class",
