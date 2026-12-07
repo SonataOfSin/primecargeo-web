@@ -202,3 +202,19 @@ Applied the approved Russian replacements without modifying any other locales, p
 
 
 
+
+
+---
+
+## 4. December 7, 2026 — Editorial Blog Hub & Guides (`src/lib/blog-content.ts`, `src/lib/i18n.ts`)
+
+Please have a native Russian (RU) and native Georgian (KA) speaker proofread the newly added editorial hub and 4 trilingual guides:
+- **Navigation label (`src/lib/i18n.ts`)**: `nav.guides` → EN: `Guides` · RU: `Гиды` · KA: `გზამკვლევი`
+- **Blog Hub (`/[locale]/blog`)**:
+  - RU: `Практические гиды по поездкам по Грузии`
+  - KA: `საქართველოში მგზავრობის პრაქტიკული გზამკვლევი`
+- **4 Trilingual Guides (`src/lib/blog-content.ts`)**:
+  1. `/[locale]/blog/chauffeur-vs-transfer-apps-georgia` (RU: `Частный водитель Mercedes-Benz или GoTrip, Bolt и Daytrip в Грузии: сравнение 2026` · KA: `პერსონალური Mercedes-Benz მძღოლი თუ GoTrip, Bolt და Daytrip საქართველოში (2026)`)
+  2. `/[locale]/blog/georgia-tourism-tbilisi-airport-statistics` (RU: `Статистика туризма Грузии и пассажиропотока аэропорта Тбилиси (TBS) на 2026 год` · KA: `საქართველოს ტურიზმისა და თბილისის აეროპორტის (TBS) ოფიციალური სტატისტიკა (2026)`)
+  3. `/[locale]/blog/tbilisi-to-gudauri-winter-road-guide` (RU: `Из аэропорта Тбилиси (TBS) в Гудаури и Казбеги зимой: закон о шинах, перевалы и багаж` · KA: `TBS აეროპორტიდან გუდაურსა და ჯვრის უღელტეხილზე ზამთარში: კანონმდებლობა და ლოგისტიკა`)
+  4. `/[locale]/blog/kakheti-private-driver-wine-route-guide` (RU: `Как спланировать винный день в Кахетии с водителем: маршрут, законы и тайминг` · KA: `როგორ დავგეგმოთ ღვინის დღე კახეთში პერსონალური მძღოლით: მარშრუტები და კანონი`)

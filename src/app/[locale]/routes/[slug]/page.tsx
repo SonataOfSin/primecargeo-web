@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { LazyFloatingActions } from "@/components/LazyBelowFold";
 import { Navbar } from "@/components/Navbar";
 import { PriceText } from "@/components/SiteStateProvider";
+import { BLOG_ARTICLES, BLOG_INDEX_META } from "@/lib/blog-content";
 import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
 import { formatPaymentMethods, getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
@@ -87,6 +88,17 @@ export default async function RouteGuidePage({
   const vehicles = listFleet(false);
   const settings = getSiteSettings();
   const relatedRoutes = ROUTE_GUIDES.filter((g) => g.slug !== slug);
+  const matchingGuides = BLOG_ARTICLES.filter((a) =>
+    a.content.en.pillarLinks.some((pl) => pl.href === `/routes/${slug}`),
+  );
+  const relatedBlogArticles =
+    matchingGuides.length > 0 ? matchingGuides : BLOG_ARTICLES.slice(0, 2);
+  const relatedGuidesHeading =
+    locale === "ru"
+      ? "Практические гиды по маршруту"
+      : locale === "ka"
+        ? "პრაქტიკული გზამკვლევები ამ მარშრუტზე"
+        : "Practical Guides for This Route";
   const whatsappNumber = settings.whatsapp_number || SITE_CONFIG.whatsappNumber;
 
   const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
@@ -286,6 +298,42 @@ export default async function RouteGuidePage({
               </p>
             </div>
           </aside>
+        </section>
+
+        <section className="border-t border-white/10 bg-[var(--color-ink)] py-14">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <h2 className="font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
+              {relatedGuidesHeading}
+            </h2>
+            <div className="mt-6 grid gap-4 md:grid-cols-2">
+              {relatedBlogArticles.map((art) => {
+                const artCopy = art.content[locale];
+                return (
+                  <Link
+                    key={art.slug}
+                    href={`/${locale}/blog/${art.slug}`}
+                    className="group flex flex-col justify-between border border-white/15 bg-[var(--color-ink-elevated)] p-6 transition-colors hover:border-[var(--color-accent-light)]"
+                  >
+                    <div>
+                      <p className="text-xs font-medium text-[var(--color-accent-light)]">
+                        {artCopy.category}
+                      </p>
+                      <h3 className="mt-2 font-display text-xl text-[var(--color-ink-light)] group-hover:text-[var(--color-accent-light)]">
+                        {artCopy.headline}
+                      </h3>
+                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[var(--color-ink-muted-dark)]">
+                        {artCopy.answerFirst}
+                      </p>
+                    </div>
+                    <span className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[var(--color-accent-light)]">
+                      {BLOG_INDEX_META[locale].readArticleLabel}
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
         </section>
 
         <section className="border-t border-white/10 bg-[var(--color-ink-elevated)] py-16">

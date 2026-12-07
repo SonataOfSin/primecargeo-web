@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { BLOG_ARTICLES } from "@/lib/blog-content";
 import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
 import { ROUTE_GUIDES } from "@/lib/routes-content";
@@ -22,6 +23,10 @@ export async function GET() {
 
   const routeLinks = ROUTE_GUIDES.map(
     (g) => `- [${g.content.en.title}](${base}/en/routes/${g.slug}): ${g.content.en.metaDescription}`,
+  ).join("\n");
+
+  const blogLinks = BLOG_ARTICLES.map(
+    (a) => `- [${a.content.en.headline}](${base}/en/blog/${a.slug}): ${a.content.en.metaDescription}`,
   ).join("\n");
 
   const fleetPageLinks = [
@@ -57,6 +62,10 @@ ${fleetPageLinks}
 
 ## Route & Service Guides
 ${routeLinks}
+
+## Editorial Guides & Official Georgia Transport Data
+- [Georgia Chauffeur & Travel Guides Hub](${base}/en/blog): Trilingual practical guides, laws, and official airport statistics.
+${blogLinks}
 
 ## Pages & Multilingual Editions
 - [English Home](${base}/en)

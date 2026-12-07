@@ -1,0 +1,191 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { Footer } from "@/components/Footer";
+import { LazyFloatingActions } from "@/components/LazyBelowFold";
+import { Navbar } from "@/components/Navbar";
+import { BLOG_ARTICLES, BLOG_INDEX_META } from "@/lib/blog-content";
+import { SITE_CONFIG } from "@/lib/config";
+import { getSiteSettings } from "@/lib/db";
+import { getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
+import { buildBlogIndexSchema, serializeJsonLd } from "@/lib/schema";
+
+export const revalidate = 3600;
+
+export function generateStaticParams() {
+  return LOCALES.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) return {};
+  const meta = BLOG_INDEX_META[locale];
+  const url = `${SITE_CONFIG.siteUrl}/${locale}/blog`;
+
+  return {
+    title: meta.metaTitle,
+    description: meta.metaDescription,
+    alternates: {
+      canonical: url,
+      languages: {
+        en: `${SITE_CONFIG.siteUrl}/en/blog`,
+        ru: `${SITE_CONFIG.siteUrl}/ru/blog`,
+        ka: `${SITE_CONFIG.siteUrl}/ka/blog`,
+        "x-default": `${SITE_CONFIG.siteUrl}/en/blog`,
+      },
+    },
+    openGraph: {
+      type: "website",
+      locale: LOCALE_META[locale].ogLocale,
+      url,
+      siteName: SITE_CONFIG.brandName,
+      title: meta.metaTitle,
+      description: meta.metaDescription,
+      images: [
+        {
+          url: `${SITE_CONFIG.siteUrl}/images/hero-vclass.jpg`,
+          width: 1376,
+          height: 768,
+          alt: meta.heading,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: meta.metaTitle,
+      description: meta.metaDescription,
+      images: [`${SITE_CONFIG.siteUrl}/images/hero-vclass.jpg`],
+    },
+  };
+}
+
+export default async function BlogIndexPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) notFound();
+
+  const meta = BLOG_INDEX_META[locale];
+  const dict = getDictionary(locale);
+  const settings = getSiteSettings();
+  const jsonLd = buildBlogIndexSchema(locale, settings, meta.metaTitle, meta.metaDescription);
+  const whatsappNumber = settings.whatsapp_number || SITE_CONFIG.whatsappNumber;
+
+  return (
+    <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-ink-light)]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
+
+      <Navbar
+        locale={locale}
+        navLabels={dict.nav}
+        announcement={settings.announcement_enabled ? settings.announcement_text : undefined}
+        localeHrefPrefix="/blog"
+      />
+
+      <main id="main-content" tabIndex={-1}>
+        <section className="border-b border-white/10 py-14 sm:py-20">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <Link
+              href={`/${locale}`}
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[var(--color-accent-light)] hover:opacity-80"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              {dict.privacy.backHome}
+            </Link>
+
+            <h1 className="mt-5 max-w-3xl font-display text-4xl leading-[1.08] font-medium sm:text-5xl">
+              {meta.heading}
+            </h1>
+            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-lg">
+              {meta.lede}
+            </p>
+          </div>
+        </section>
+
+        <section className="py-16 sm:py-20">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+            <div className="grid gap-6 md:grid-cols-2">
+              {BLOG_ARTICLES.map((article, idx) => {
+                const copy = article.content[locale];
+                return (
+                  <article
+                    key={article.slug}
+                    className="group flex flex-col justify-between border border-white/15 bg-[var(--color-ink-elevated)] transition-colors duration-200 hover:border-[var(--color-accent-light)]"
+                  >
+                    <div>
+                      <Link
+                        href={`/${locale}/blog/${article.slug}`}
+                        className="relative block aspect-[16/9] overflow-hidden border-b border-white/10 bg-[var(--color-ink)]"
+                      >
+                        <Image
+                          src={article.image}
+                          alt={copy.imageAlt}
+                          fill
+                          priority={idx < 2}
+                          sizes="(max-width: 768px) 100vw, 50vw"
+                          quality={80}
+                          className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                        />
+                      </Link>
+                      <div className="p-6 sm:p-8">
+                        <div className="flex items-center justify-between gap-4 text-xs">
+                          <span className="font-medium text-[var(--color-accent-light)]">
+                            {copy.category}
+                          </span>
+                          <span className="font-mono-tabular text-[var(--color-ink-muted-dark)]">
+                            {copy.readingTime}
+                          </span>
+                        </div>
+                        <h2 className="mt-3 font-display text-2xl leading-snug font-medium text-[var(--color-ink-light)] sm:text-3xl">
+                          <Link
+                            href={`/${locale}/blog/${article.slug}`}
+                            className="hover:text-[var(--color-accent-light)]"
+                          >
+                            {copy.headline}
+                          </Link>
+                        </h2>
+                        <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-secondary-dark)]">
+                          {copy.answerFirst}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="border-t border-white/10 px-6 py-4 sm:px-8">
+                      <Link
+                        href={`/${locale}/blog/${article.slug}`}
+                        className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[var(--color-accent-light)] hover:opacity-80"
+                      >
+                        {meta.readArticleLabel}
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <Footer locale={locale} dict={dict} settings={settings} />
+      <LazyFloatingActions
+        reserveRideLabel={dict.nav.reserveRide}
+        bookNowLabel={dict.nav.bookNow}
+        quickAskText={dict.booking.whatsappTemplate.quickAsk}
+        whatsappNumber={whatsappNumber}
+        bookHref={`/${locale}#book`}
+      />
+    </div>
+  );
+}

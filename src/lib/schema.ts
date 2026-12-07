@@ -394,3 +394,86 @@ export function buildContactPageSchema(
     ],
   };
 }
+
+/** Build a connected @graph for the localized Blog index page. */
+export function buildBlogIndexSchema(
+  locale: Locale,
+  settings: SiteSettings,
+  title: string,
+  description: string,
+) {
+  const pageUrl = `${BASE_URL}/${locale}/blog`;
+  const homeLabel = locale === "ru" ? "Главная" : locale === "ka" ? "მთავარი" : "Home";
+  const blogLabel = locale === "ru" ? "Гиды и блог" : locale === "ka" ? "გზამკვლევი" : "Guides";
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(settings),
+      buildPrimaryServiceSchema(),
+      buildWebsiteSchema(locale),
+      buildWebPageSchema({
+        url: pageUrl,
+        name: title,
+        description,
+        locale,
+        type: "CollectionPage",
+      }),
+      buildBreadcrumbSchema([
+        { name: homeLabel, url: `${BASE_URL}/${locale}` },
+        { name: blogLabel, url: pageUrl },
+      ]),
+    ],
+  };
+}
+
+/** Build a connected @graph for a localized Blog Article page. */
+export function buildBlogArticleSchema(opts: {
+  locale: Locale;
+  slug: string;
+  title: string;
+  headline: string;
+  description: string;
+  image: string;
+  datePublished: string;
+  dateModified: string;
+  settings: SiteSettings;
+}) {
+  const pageUrl = `${BASE_URL}/${opts.locale}/blog/${opts.slug}`;
+  const homeLabel = opts.locale === "ru" ? "Главная" : opts.locale === "ka" ? "მთავარი" : "Home";
+  const blogLabel =
+    opts.locale === "ru" ? "Гиды и блог" : opts.locale === "ka" ? "გზამკვლევი" : "Guides";
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(opts.settings),
+      buildPrimaryServiceSchema(),
+      buildWebsiteSchema(opts.locale),
+      buildWebPageSchema({
+        url: pageUrl,
+        name: opts.title,
+        description: opts.description,
+        locale: opts.locale,
+      }),
+      {
+        "@type": "Article",
+        "@id": `${pageUrl}#article`,
+        headline: opts.headline,
+        description: opts.description,
+        image: `${BASE_URL}${opts.image}`,
+        datePublished: opts.datePublished,
+        dateModified: opts.dateModified,
+        inLanguage: opts.locale,
+        author: { "@id": ORG_ID },
+        publisher: { "@id": ORG_ID },
+        mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
+      },
+      buildBreadcrumbSchema([
+        { name: homeLabel, url: `${BASE_URL}/${opts.locale}` },
+        { name: blogLabel, url: `${BASE_URL}/${opts.locale}/blog` },
+        { name: opts.headline, url: pageUrl },
+      ]),
+    ],
+  };
+}

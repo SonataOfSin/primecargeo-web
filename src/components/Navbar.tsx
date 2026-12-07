@@ -40,6 +40,7 @@ export function Navbar({
     { href: `/${locale}#pricing`, label: navLabels.pricing },
     { href: `/${locale}#destinations`, label: navLabels.destinations },
     { href: `/${locale}#corporate`, label: navLabels.corporate },
+    { href: `/${locale}/blog`, label: navLabels.guides },
     { href: `/${locale}/about`, label: navLabels.about },
     { href: `/${locale}/contact`, label: navLabels.contact },
   ];

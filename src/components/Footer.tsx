@@ -135,6 +135,11 @@ export function Footer({
                   {dict.nav.pricing}
                 </Link>
               </li>
+              <li>
+                <Link prefetch={false} href={`/${locale}/blog`} className={linkClass}>
+                  {dict.nav.guides}
+                </Link>
+              </li>
             </ul>
           </div>
 

@@ -24,6 +24,7 @@ export interface Dictionary {
     services: string;
     pricing: string;
     corporate: string;
+    guides: string;
     about: string;
     contact: string;
     menuOpen: string;
@@ -300,6 +301,7 @@ const en: Dictionary = {
     services: "Services",
     pricing: "Rates",
     corporate: "Corporate",
+    guides: "Guides",
     about: "About",
     contact: "Contact",
     menuOpen: "Open navigation menu",
@@ -739,6 +741,7 @@ const ru: Dictionary = {
     services: "Услуги",
     pricing: "Тарифы",
     corporate: "Корпоративным",
+    guides: "Гиды",
     about: "О нас",
     contact: "Контакты",
     menuOpen: "Открыть меню",
@@ -1178,6 +1181,7 @@ const ka: Dictionary = {
     services: "სერვისები",
     pricing: "ტარიფები",
     corporate: "კორპორაციული",
+    guides: "გზამკვლევი",
     about: "ჩვენ შესახებ",
     contact: "კონტაქტი",
     menuOpen: "მენიუს გახსნა",

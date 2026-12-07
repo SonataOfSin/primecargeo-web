@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { BLOG_ARTICLES } from "@/lib/blog-content";
 import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
 import { getDictionary } from "@/lib/i18n";
@@ -45,6 +46,20 @@ ${sections}`;
     .map((item) => `### ${item.q}\n${item.a}`)
     .join("\n\n");
 
+  const blogDetails = BLOG_ARTICLES.map((a) => {
+    const c = a.content.en;
+    const sections = c.sections
+      .map((s) => `#### ${s.heading}\n${s.paragraphs.join("\n\n")}`)
+      .join("\n\n");
+    return `### ${c.headline}
+- **URL:** ${base}/en/blog/${a.slug}
+- **Georgian:** ${base}/ka/blog/${a.slug}
+- **Russian:** ${base}/ru/blog/${a.slug}
+- **Key Takeaway:** ${c.answerFirst}
+
+${sections}`;
+  }).join("\n\n---\n\n");
+
   const markdown = `# ${SITE_CONFIG.brandName} — Complete Chauffeur Fleet, Tariffs, Routes & FAQ
 
 > Private black Mercedes-Benz chauffeur service based in Tbilisi (${SITE_CONFIG.address.streetAddress}, ${SITE_CONFIG.address.postalCode}), operating 24/7 across Georgia. All prices are fixed per vehicle in Georgian Lari (GEL) and confirmed in writing before dispatch.
@@ -74,6 +89,12 @@ ${fleetDetails}
 ## Route & Destination Guides
 
 ${routeDetails}
+
+---
+
+## Editorial Guides, Comparisons & Sourced Georgia Tourism Statistics
+
+${blogDetails}
 
 ---
 

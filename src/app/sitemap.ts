@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { BLOG_ARTICLES } from "@/lib/blog-content";
 import { SITE_CONFIG } from "@/lib/config";
 import { LOCALES } from "@/lib/i18n";
 import { ROUTE_GUIDES } from "@/lib/routes-content";
@@ -10,8 +11,9 @@ const FLEET_SLUGS = [
   "mercedes-v-class",
 ] as const;
 
-const HOME_LAST_MOD = new Date("2026-12-01T00:00:00Z");
+const HOME_LAST_MOD = new Date("2026-12-07T00:00:00Z");
 const FLEET_LAST_MOD = new Date("2026-12-01T00:00:00Z");
+const BLOG_LAST_MOD = new Date("2026-12-07T00:00:00Z");
 const ABOUT_LAST_MOD = new Date("2026-12-01T00:00:00Z");
 const LEGAL_LAST_MOD = new Date("2026-11-29T00:00:00Z");
 
@@ -100,5 +102,45 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  return [...homeEntries, ...routeEntries, ...fleetEntries, ...aboutEntries, ...legalEntries];
+  const blogIndexEntries: MetadataRoute.Sitemap = LOCALES.map((locale) => ({
+    url: `${base}/${locale}/blog`,
+    lastModified: BLOG_LAST_MOD,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+    alternates: {
+      languages: {
+        en: `${base}/en/blog`,
+        ru: `${base}/ru/blog`,
+        ka: `${base}/ka/blog`,
+        "x-default": `${base}/en/blog`,
+      },
+    },
+  }));
+
+  const blogArticleEntries: MetadataRoute.Sitemap = BLOG_ARTICLES.flatMap((article) =>
+    LOCALES.map((locale) => ({
+      url: `${base}/${locale}/blog/${article.slug}`,
+      lastModified: new Date(article.dateModified),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: {
+        languages: {
+          en: `${base}/en/blog/${article.slug}`,
+          ru: `${base}/ru/blog/${article.slug}`,
+          ka: `${base}/ka/blog/${article.slug}`,
+          "x-default": `${base}/en/blog/${article.slug}`,
+        },
+      },
+    })),
+  );
+
+  return [
+    ...homeEntries,
+    ...routeEntries,
+    ...fleetEntries,
+    ...blogIndexEntries,
+    ...blogArticleEntries,
+    ...aboutEntries,
+    ...legalEntries,
+  ];
 }
