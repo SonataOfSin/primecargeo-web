@@ -43,7 +43,7 @@ export function HeroSection({
           priority
           fetchPriority="high"
           sizes="100vw"
-          quality={82}
+          quality={95}
           className="object-cover object-[50%_62%] lg:object-[72%_62%]"
         />
         <div

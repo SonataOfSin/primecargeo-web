@@ -15,9 +15,12 @@ const cspReportOnly = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  experimental: {
+    inlineCss: true,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
-    qualities: [75, 80, 82],
+    qualities: [75, 80, 82, 95],
     minimumCacheTTL: 31536000,
   },
   serverExternalPackages: ["nodemailer"],
