@@ -247,10 +247,15 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
     return (
       <div className="flex min-h-screen items-center justify-center bg-[var(--color-ink)] px-5 text-[var(--color-ink-light)]">
         <form onSubmit={handleLogin} className="w-full max-w-md border border-white/15 bg-[var(--color-ink-elevated)] p-8 sm:p-10">
-          <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-accent)]">
-            Staff access only
-          </p>
-          <h1 className="mt-2 font-display text-3xl text-[var(--color-ink-light)]">PrimeCarGeo Operations</h1>
+          <div className="flex items-center gap-3">
+            <span className="pcg-brand-mark" aria-hidden="true" />
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.24em] text-[var(--color-accent)]">
+                Staff access only
+              </p>
+              <h1 className="mt-1 font-display text-3xl text-[var(--color-ink-light)]">PrimeCarGeo Operations</h1>
+            </div>
+          </div>
 
           <div className="mt-6 space-y-4">
             <div>
@@ -318,11 +323,14 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
     <div className="min-h-screen bg-[var(--color-ink)] px-5 py-8 text-[var(--color-ink-light)] sm:px-8">
       <div className="mx-auto max-w-[1400px]">
         <header className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-6">
-          <div>
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent)]">
-              PrimeCarGeo Operations
-            </p>
-            <h1 className="mt-1 font-display text-3xl text-[var(--color-ink-light)]">Dispatch, Fleet & Site Control</h1>
+          <div className="flex items-center gap-3.5">
+            <span className="pcg-brand-mark" aria-hidden="true" />
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[var(--color-accent)]">
+                PrimeCarGeo Operations
+              </p>
+              <h1 className="mt-1 font-display text-3xl text-[var(--color-ink-light)]">Dispatch, Fleet & Site Control</h1>
+            </div>
           </div>
 
           <div className="flex items-center gap-3">
