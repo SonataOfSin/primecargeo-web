@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import type { Dictionary, Locale } from "@/lib/i18n";
+import { useSiteState } from "./SiteStateProvider";
 
 const DynamicCorporate = dynamic(
   () => import("./CorporateSection").then((m) => m.CorporateSection),
@@ -30,6 +31,8 @@ export function LazyContactSection(props: {
   contact: Dictionary["contact"];
   phoneDisplay: string;
   contactEmail: string;
+  whatsappNumber?: string;
+  whatsappLabel?: string;
 }) {
   return <DynamicContact {...props} />;
 }
@@ -41,19 +44,15 @@ export function LazyFloatingActions(props: {
   whatsappNumber: string;
   bookHref?: string;
 }) {
-  const [mounted, setMounted] = useState(false);
+  const { pastHero } = useSiteState();
+  const [hasMounted, setHasMounted] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      if (window.scrollY > 120) {
-        setMounted(true);
-      }
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (pastHero && !hasMounted) {
+      setHasMounted(true);
+    }
+  }, [pastHero, hasMounted]);
 
-  if (!mounted) return null;
+  if (!hasMounted) return null;
   return <DynamicFloating {...props} />;
 }

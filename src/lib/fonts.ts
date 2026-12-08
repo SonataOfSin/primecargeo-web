@@ -1,5 +1,6 @@
 import {
   EB_Garamond,
+  Instrument_Serif,
   Manrope,
   Noto_Sans,
   Noto_Sans_Georgian,
@@ -17,6 +18,15 @@ export const lariFont = localFont({
   declarations: [{ prop: "unicode-range", value: "U+20BE" }],
 });
 
+export const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: ["400"],
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-instrument-serif",
+  preload: false,
+});
+
 export const ebGaramond = EB_Garamond({
   subsets: ["latin", "cyrillic"],
   weight: ["400", "500"],
@@ -28,7 +38,7 @@ export const ebGaramond = EB_Garamond({
 
 export const manrope = Manrope({
   subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-manrope",
   preload: false,
@@ -36,7 +46,7 @@ export const manrope = Manrope({
 
 export const notoSerif = Noto_Serif({
   subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-noto-serif",
@@ -45,7 +55,7 @@ export const notoSerif = Noto_Serif({
 
 export const notoSans = Noto_Sans({
   subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-noto-sans",
   preload: false,
@@ -53,7 +63,7 @@ export const notoSans = Noto_Sans({
 
 export const notoSerifKa = Noto_Serif_Georgian({
   subsets: ["georgian"],
-  weight: ["300", "400", "500"],
+  weight: ["400", "500", "600"],
   display: "swap",
   variable: "--font-noto-serif-ka",
   preload: false,
@@ -61,7 +71,7 @@ export const notoSerifKa = Noto_Serif_Georgian({
 
 export const notoSansKa = Noto_Sans_Georgian({
   subsets: ["georgian"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-noto-sans-ka",
   preload: false,

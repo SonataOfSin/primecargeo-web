@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { Check, ChevronDown, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronDown, MessageCircle } from "lucide-react";
 import { LOCATION_SUGGESTIONS } from "@/lib/config";
 import { formatMoney } from "@/lib/currency";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -357,83 +357,43 @@ export function BookingSection({
   }
 
   const isKa = locale === "ka";
-  const labelClass = `mb-2 block text-[11px] font-medium text-[var(--color-accent-light)] ${
-    isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
+  const fieldLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#5f6a57] ${
+    isKa ? "tracking-normal" : "tracking-[0.05em]"
   }`;
-  const focusControlClass =
-    "focus:border-[var(--color-accent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent-light)]";
+  const inputBaseClass =
+    "w-full min-w-0 rounded-[12px] border bg-[#f5f6ef] px-3.5 text-base sm:text-sm text-[var(--color-ink-dark)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#7a8275] focus:border-[#4d6620] focus:shadow-[0_0_0_3px_rgba(158,182,94,0.2)]";
 
   return (
     <section
       id="book"
-      className="bg-[var(--color-ink)] text-[var(--color-ink-light)]"
+      className="pcg-section bg-[var(--color-cream)] text-[var(--color-ink-dark)]"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
-        <div className="gold-rule" aria-hidden="true" />
-      </div>
-
-      <div className="mx-auto max-w-[var(--container-max)] px-6 py-20 sm:px-10 sm:py-[var(--section-py)]">
-        <div className="mb-10 grid gap-5 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p
-              className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
-                isKa ? "tracking-normal" : "uppercase tracking-[0.16em]"
-              }`}
-            >
-              {booking.eyebrow}
-            </p>
+      <div className="pcg-container">
+        <div className="mb-12 grid items-end gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)] lg:gap-16">
+          <div data-reveal="">
+            <p className="pcg-eyebrow">{booking.eyebrow}</p>
             <h2
-              className={`mt-3 font-display text-[var(--color-ink-light)] ${
+              className={`font-display mt-4 font-semibold text-[var(--color-ink-dark)] ${
                 isKa
-                  ? "font-light text-[30px] leading-[1.2] tracking-normal sm:text-[38px] lg:text-[44px]"
-                  : "font-normal text-[40px] leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[54px]"
+                  ? "text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"
+                  : "text-[32px] leading-[1.08] tracking-[-0.045em] sm:text-[46px]"
               }`}
             >
               {booking.title}
             </h2>
           </div>
-          <p className="max-w-[58ch] text-[15px] leading-[1.6] font-light text-[var(--color-ink-muted-dark)] lg:col-span-5">
+          <p
+            data-reveal=""
+            className="text-[16px] leading-[1.8] text-[var(--color-ink-muted-light)]"
+          >
             {booking.lede}
           </p>
         </div>
 
-        <div className="overflow-hidden rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)]">
-          <ol className="grid grid-cols-3 border-b border-white/12">
-            {[
-              { n: 1 as const, label: booking.steps.journey },
-              { n: 2 as const, label: booking.steps.vehicle },
-              { n: 3 as const, label: booking.steps.details },
-            ].map((item) => {
-              const active = step === item.n && !submittedName;
-              const done = step > item.n || Boolean(submittedName);
-              const canJump = item.n < step && !submittedName;
-              return (
-                <li key={item.n} className="border-r border-white/12 last:border-r-0">
-                  <button
-                    type="button"
-                    disabled={!canJump}
-                    aria-current={active ? "step" : undefined}
-                    onClick={() => canJump && setStep(item.n)}
-                    className={`flex min-h-[54px] w-full flex-col items-start justify-center gap-0.5 px-3 py-3 text-left transition-colors duration-150 motion-reduce:transition-none sm:flex-row sm:items-center sm:justify-start sm:gap-3 sm:px-7 sm:py-4 ${
-                      active
-                        ? "border-b-2 border-b-[var(--color-accent)] bg-[var(--color-ink-surface)] text-[var(--color-ink-light)]"
-                        : done
-                          ? "text-[var(--color-accent-light)] hover:bg-white/5"
-                          : "text-[var(--color-ink-dim-dark)]"
-                    }`}
-                  >
-                    <span className="font-mono-tabular text-xs font-medium">
-                      {String(item.n).padStart(2, "0")}
-                    </span>
-                    <span className="text-xs font-medium sm:text-sm">
-                      {item.label}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-
+        <div
+          data-reveal=""
+          className="rounded-[28px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] sm:p-9"
+        >
           <datalist id="primecar-locations">
             {LOCATION_SUGGESTIONS.map((loc) => (
               <option key={loc} value={loc} />
@@ -441,41 +401,33 @@ export function BookingSection({
           </datalist>
 
           {submittedName ? (
-            <div className="p-6 sm:p-12" role="status" aria-live="polite">
-              <div className="mb-6 flex h-12 w-12 items-center justify-center rounded-full border border-[var(--color-accent)] text-[var(--color-accent-light)]">
-                <Check className="h-5 w-5" aria-hidden="true" />
+            <div className="mx-auto max-w-[580px] py-6 text-center" role="status" aria-live="polite">
+              <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-ink)]">
+                <Check className="h-6 w-6" aria-hidden="true" />
               </div>
               <p
-                className={`text-xs font-medium text-[var(--color-accent-light)] ${
+                className={`text-xs font-extrabold text-[var(--color-accent-on-light)] ${
                   isKa ? "tracking-normal" : "uppercase tracking-[0.14em]"
                 }`}
               >
                 {booking.success.title}
               </p>
-              <h3
-                className={`mt-2 font-display text-[var(--color-ink-light)] ${
-                  isKa
-                    ? "font-light text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"
-                    : "font-normal text-[40px] leading-[1.1] tracking-[-0.02em]"
-                }`}
-              >
+              <h3 className="font-display mt-2 text-[28px] font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-[34px]">
                 {booking.success.thankYou} {submittedName}.
               </h3>
-              <p className="mt-4 max-w-[60ch] text-sm leading-relaxed font-light text-[var(--color-ink-secondary-dark)] sm:text-base">
+              <p className="mt-3 text-sm leading-[1.75] text-[var(--color-ink-muted-light)]">
                 {booking.success.body}
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-4">
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
                 <a
                   href={buildWhatsAppUrl()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`btn-primary inline-flex h-12 items-center gap-2.5 px-7 text-[13px] font-semibold ${
-                    isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
-                  }`}
+                  className="btn-whatsapp min-h-[48px] px-6 text-[13px]"
                 >
                   <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                  {booking.buttons.continueWhatsapp}
+                  <span>{booking.buttons.continueWhatsapp}</span>
                 </a>
                 <button
                   type="button"
@@ -486,633 +438,659 @@ export function BookingSection({
                     setNotes("");
                     setToast("");
                   }}
-                  className="inline-flex h-12 items-center rounded-[var(--radius-btn)] border border-white/35 bg-transparent px-7 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)] motion-reduce:transition-none"
+                  className="btn-outline min-h-[48px] px-6 text-[13px]"
                 >
                   {booking.buttons.newRequest}
                 </button>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} noValidate className="p-6 sm:p-10">
-              {step === 1 && (
-                <div className="space-y-5">
-                  {hasChosenVehicle && selectedVehicle && (
-                    <div className="flex flex-wrap items-center justify-between gap-2 rounded-[var(--radius-input)] border border-[var(--color-accent)]/40 bg-[var(--color-ink)] px-4 py-3 text-xs">
-                      <span className="text-[var(--color-ink-muted-dark)]">
-                        {booking.summary.vehicle}:{" "}
-                        <strong className="font-medium text-[var(--color-accent-light)]">
-                          {vehicleDisplayName}
-                        </strong>
-                      </span>
-                      <span className="font-mono-tabular text-[var(--color-ink-secondary-dark)]">
-                        {selectedVehicle.passengers} {paxLabel},{" "}
-                        {selectedVehicle.luggage} {bagsLabel}
-                      </span>
-                    </div>
-                  )}
-                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                    <div>
-                      <label htmlFor="book-service" className={labelClass}>
-                        {booking.fields.service}
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="book-service"
-                          name="serviceType"
-                          value={serviceType}
-                          onChange={(e) => setServiceType(e.target.value)}
-                          className={`custom-select h-12 w-full appearance-none rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] pr-10 pl-3.5 text-base leading-normal text-[var(--color-ink-light)] transition-colors duration-200 motion-reduce:transition-none sm:text-sm ${focusControlClass}`}
-                        >
-                          {serviceOptions.map((opt) => (
-                            <option key={opt.key} value={opt.label}>
-                              {opt.label}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown
-                          aria-hidden="true"
-                          className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-muted-dark)]"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label htmlFor="book-pickup" className={labelClass}>
-                        {booking.fields.from}
-                      </label>
-                      <input
-                        id="book-pickup"
-                        name="pickup"
-                        type="text"
-                        autoComplete="off"
-                        list="primecar-locations"
-                        aria-invalid={errorField === "pickup"}
-                        aria-describedby={
-                          errorField === "pickup" ? "booking-form-error" : undefined
-                        }
-                        value={pickup}
-                        onChange={(e) => {
-                          setPickup(e.target.value);
-                          if (errorField === "pickup") setErrorField("");
-                        }}
-                        placeholder={`${booking.fields.fromDefault}…`}
-                        className={`h-12 w-full rounded-[var(--radius-input)] border bg-[var(--color-ink)] px-3.5 text-base text-[var(--color-ink-light)] transition-colors duration-200 placeholder:text-[var(--color-ink-dim-dark)] motion-reduce:transition-none sm:text-sm ${focusControlClass} ${
-                          errorField === "pickup"
-                            ? "border-[var(--color-error)] ring-1 ring-[var(--color-error)]/60"
-                            : "border-white/20"
+            <>
+              <ol className="mb-7 grid grid-cols-3 gap-2 sm:gap-3">
+                {[
+                  { n: 1 as const, label: booking.steps.journey },
+                  { n: 2 as const, label: booking.steps.vehicle },
+                  { n: 3 as const, label: booking.steps.details },
+                ].map((item) => {
+                  const active = step === item.n;
+                  const done = step > item.n;
+                  const canJump = item.n < step;
+                  return (
+                    <li key={item.n}>
+                      <button
+                        type="button"
+                        disabled={!canJump && !active}
+                        aria-current={active ? "step" : undefined}
+                        onClick={() => canJump && setStep(item.n)}
+                        className={`flex w-full flex-col items-start gap-2 rounded-[14px] border p-3 text-left text-xs font-extrabold transition-colors duration-200 sm:flex-row sm:items-center sm:gap-3 sm:px-4 sm:py-3 sm:text-sm ${
+                          active
+                            ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white"
+                            : done
+                              ? "border-[var(--color-line)] bg-[#f7f8f2] text-[var(--color-ink-dark)] hover:border-[#b9c4a8]"
+                              : "border-[var(--color-line)] bg-[#f7f8f2] text-[#6d7766]"
                         }`}
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="book-dropoff" className={labelClass}>
-                        {booking.fields.to}
-                      </label>
-                      <input
-                        id="book-dropoff"
-                        name="dropoff"
-                        type="text"
-                        autoComplete="off"
-                        list="primecar-locations"
-                        aria-invalid={errorField === "dropoff"}
-                        aria-describedby={
-                          errorField === "dropoff" ? "booking-form-error" : undefined
-                        }
-                        value={dropoff}
-                        onChange={(e) => {
-                          setDropoff(e.target.value);
-                          if (errorField === "dropoff") setErrorField("");
-                        }}
-                        placeholder={`${booking.fields.toDefault}…`}
-                        className={`h-12 w-full rounded-[var(--radius-input)] border bg-[var(--color-ink)] px-3.5 text-base text-[var(--color-ink-light)] transition-colors duration-200 placeholder:text-[var(--color-ink-dim-dark)] motion-reduce:transition-none sm:text-sm ${focusControlClass} ${
-                          errorField === "dropoff"
-                            ? "border-[var(--color-error)] ring-1 ring-[var(--color-error)]/60"
-                            : "border-white/20"
-                        }`}
-                      />
-                    </div>
-
-                    <div>
-                      <label htmlFor="book-datetime" className={labelClass}>
-                        {booking.fields.date}
-                      </label>
-                      <input
-                        id="book-datetime"
-                        name="pickupDatetime"
-                        type="datetime-local"
-                        required
-                        aria-invalid={errorField === "date"}
-                        aria-describedby={
-                          errorField === "date" ? "booking-form-error" : undefined
-                        }
-                        value={pickupDatetime}
-                        onChange={(e) => {
-                          setPickupDatetime(e.target.value);
-                          if (errorField === "date") {
-                            setErrorField("");
-                            setError("");
-                          }
-                        }}
-                        className={`h-12 w-full rounded-[var(--radius-input)] border bg-[var(--color-ink)] px-3.5 text-base text-[var(--color-ink-light)] transition-colors duration-200 [color-scheme:dark] motion-reduce:transition-none sm:text-sm ${focusControlClass} ${
-                          errorField === "date"
-                            ? "border-[var(--color-error)] ring-1 ring-[var(--color-error)]/60"
-                            : "border-white/20"
-                        }`}
-                      />
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {step === 2 && (
-                <div className="space-y-6">
-                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-                    <div className="lg:col-span-2">
-                      <label htmlFor="book-vehicle" className={labelClass}>
-                        {booking.fields.vehicle}
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="book-vehicle"
-                          name="vehicleId"
-                          value={vehicleId}
-                          onChange={(e) => {
-                            setVehicleId(Number(e.target.value));
-                            setHasChosenVehicle(true);
-                          }}
-                          className={`custom-select h-12 w-full appearance-none rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] pr-10 pl-3.5 text-base leading-normal text-[var(--color-ink-light)] transition-colors duration-200 motion-reduce:transition-none sm:text-sm ${focusControlClass}`}
+                      >
+                        <span
+                          className={`font-mono-tabular grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-extrabold ${
+                            active || done
+                              ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
+                              : "bg-[#e6eadc] text-[#55604e]"
+                          }`}
                         >
-                          {vehicles.map((v) => (
-                            <option key={v.id} value={v.id}>
-                              {v.year} {v.name} — {formatVehicleOptionRate(v)} (
-                              {v.passengers} {paxLabel}, {v.luggage} {bagsLabel})
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown
-                          aria-hidden="true"
-                          className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-muted-dark)]"
-                        />
-                      </div>
-                    </div>
+                          {done ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : `0${item.n}`}
+                        </span>
+                        <span className="leading-tight">{item.label}</span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ol>
 
-                    <div>
-                      <label htmlFor="book-passengers" className={labelClass}>
-                        {booking.fields.passengers}
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="book-passengers"
-                          name="passengers"
-                          value={passengers}
-                          onChange={(e) => setPassengers(Number(e.target.value))}
-                          className={`custom-select h-12 w-full appearance-none rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] pr-10 pl-3.5 text-base leading-normal text-[var(--color-ink-light)] transition-colors duration-200 motion-reduce:transition-none sm:text-sm ${focusControlClass}`}
-                        >
-                          {[1, 2, 3, 4, 5, 6, 7].map((n) => (
-                            <option key={n} value={n}>
-                              {n}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown
-                          aria-hidden="true"
-                          className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-muted-dark)]"
-                        />
+              <form onSubmit={handleSubmit} noValidate aria-label={booking.title}>
+                {step === 1 && (
+                  <div className="space-y-4">
+                    {hasChosenVehicle && selectedVehicle && (
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[var(--color-line)] bg-[#f5f6ef] px-4 py-2.5 text-xs">
+                        <span className="text-[var(--color-ink-muted-light)]">
+                          {booking.summary.vehicle}:{" "}
+                          <strong className="font-bold text-[var(--color-ink-dark)]">
+                            {vehicleDisplayName}
+                          </strong>
+                        </span>
+                        <span className="font-mono-tabular text-[var(--color-ink-muted-light)]">
+                          {selectedVehicle.passengers} {paxLabel}, {selectedVehicle.luggage} {bagsLabel}
+                        </span>
                       </div>
-                    </div>
+                    )}
 
-                    <div>
-                      <label htmlFor="book-luggage" className={labelClass}>
-                        {booking.fields.luggage}
-                      </label>
-                      <div className="relative">
-                        <select
-                          id="book-luggage"
-                          name="luggage"
-                          value={luggage}
-                          onChange={(e) => setLuggage(Number(e.target.value))}
-                          className={`custom-select h-12 w-full appearance-none rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] pr-10 pl-3.5 text-base leading-normal text-[var(--color-ink-light)] transition-colors duration-200 motion-reduce:transition-none sm:text-sm ${focusControlClass}`}
-                        >
-                          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-                            <option key={n} value={n}>
-                              {n}
-                            </option>
-                          ))}
-                        </select>
-                        <ChevronDown
-                          aria-hidden="true"
-                          className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-muted-dark)]"
-                        />
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3 lg:items-center">
-                    {isHourlySelected && (
+                    <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[1fr_1.15fr_1.15fr_1.1fr]">
                       <div>
-                        <label htmlFor="book-hours" className={labelClass}>
-                          {durationLabel}
+                        <label htmlFor="book-service" className={fieldLabelClass}>
+                          {booking.fields.service}
                         </label>
                         <div className="relative">
                           <select
-                            id="book-hours"
-                            name="hours"
-                            value={hours}
-                            onChange={(e) => setHours(Number(e.target.value))}
-                            className={`custom-select h-12 w-full appearance-none rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] pr-10 pl-3.5 text-base leading-normal text-[var(--color-ink-light)] transition-colors duration-200 motion-reduce:transition-none sm:text-sm ${focusControlClass}`}
+                            id="book-service"
+                            name="serviceType"
+                            value={serviceType}
+                            onChange={(e) => setServiceType(e.target.value)}
+                            className={`custom-select h-12 border-[var(--color-line)] pr-9 ${inputBaseClass}`}
                           >
-                            {[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((h) => (
-                              <option key={h} value={h}>
-                                {h} {hourUnit}
+                            {serviceOptions.map((opt) => (
+                              <option key={opt.key} value={opt.label}>
+                                {opt.label}
                               </option>
                             ))}
                           </select>
                           <ChevronDown
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-muted-dark)]"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#5f6a57]"
                           />
                         </div>
                       </div>
-                    )}
 
-                    <div>
-                      <label htmlFor="book-flight" className={labelClass}>
-                        {booking.fields.flight}
-                      </label>
-                      <input
-                        id="book-flight"
-                        name="flightNumber"
-                        type="text"
-                        autoComplete="off"
-                        spellCheck={false}
-                        maxLength={20}
-                        value={flightNumber}
-                        onChange={(e) => setFlightNumber(e.target.value)}
-                        placeholder={booking.fields.flightPh}
-                        className={`h-12 w-full rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] px-3.5 text-base text-[var(--color-ink-light)] transition-colors duration-200 placeholder:text-[var(--color-ink-dim-dark)] motion-reduce:transition-none sm:text-sm ${focusControlClass}`}
-                      />
-                    </div>
-
-                    <label
-                      htmlFor="book-meetgreet"
-                      className="mt-2 flex min-h-[44px] cursor-pointer items-center gap-3 text-sm text-[var(--color-ink-secondary-dark)] md:mt-6"
-                    >
-                      <input
-                        id="book-meetgreet"
-                        name="meetAndGreet"
-                        type="checkbox"
-                        checked={meetAndGreet}
-                        onChange={(e) => setMeetAndGreet(e.target.checked)}
-                        className="h-4 w-4 shrink-0 accent-[var(--color-accent)]"
-                      />
-                      <span>{booking.fields.meetGreet}</span>
-                    </label>
-                  </div>
-
-                  <div className="flex flex-wrap items-center justify-between gap-4 rounded-[12px] border border-[var(--color-accent)]/35 bg-[var(--color-ink)] px-5 py-4">
-                    <div>
-                      <p className="text-xs font-medium text-[var(--color-accent-light)]">
-                        {booking.summary.estimatedRate}
-                      </p>
-                      <p className="mt-0.5 text-xs text-[var(--color-ink-muted-dark)]">
-                        {perVehicleBadge}
-                      </p>
-                    </div>
-                    <p className="font-mono-tabular text-xl font-medium text-[var(--color-accent-light)] sm:text-2xl">
-                      {referenceTariffText}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {step === 3 && (
-                <div className="grid gap-8 lg:grid-cols-12">
-                  <div className="grid gap-5 sm:grid-cols-2 lg:col-span-7">
-                    <div className="sm:col-span-2">
-                      <label
-                        htmlFor="book-for-guest"
-                        className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[var(--radius-input)] border border-white/12 bg-[var(--color-ink)] px-4 py-3 text-sm text-[var(--color-ink-secondary-dark)] sm:text-xs"
-                      >
-                        <input
-                          id="book-for-guest"
-                          name="bookingForGuest"
-                          type="checkbox"
-                          checked={bookingForGuest}
-                          onChange={(e) => setBookingForGuest(e.target.checked)}
-                          className="h-4 w-4 shrink-0 accent-[var(--color-accent)]"
-                        />
-                        <span>{eaLabel}</span>
-                      </label>
-                    </div>
-
-                    {bookingForGuest && (
-                      <div className="sm:col-span-2">
-                        <label htmlFor="book-guest-name" className={labelClass}>
-                          {guestNameLabel}
+                      <div>
+                        <label htmlFor="book-pickup" className={fieldLabelClass}>
+                          {booking.fields.from} <span className="text-[#a1401f]">*</span>
                         </label>
                         <input
-                          id="book-guest-name"
-                          name="guestName"
+                          id="book-pickup"
+                          name="pickup"
                           type="text"
                           autoComplete="off"
-                          value={guestName}
-                          onChange={(e) => setGuestName(e.target.value)}
-                          className={`h-12 w-full rounded-[var(--radius-input)] border border-[var(--color-accent)]/40 bg-[var(--color-ink)] px-3.5 text-base text-[var(--color-ink-light)] transition-colors duration-200 motion-reduce:transition-none sm:text-sm ${focusControlClass}`}
+                          list="primecar-locations"
+                          aria-invalid={errorField === "pickup"}
+                          aria-describedby={errorField === "pickup" ? "booking-form-error" : undefined}
+                          value={pickup}
+                          onChange={(e) => {
+                            setPickup(e.target.value);
+                            if (errorField === "pickup") setErrorField("");
+                          }}
+                          placeholder={`${booking.fields.fromDefault}…`}
+                          className={`h-12 ${inputBaseClass} ${
+                            errorField === "pickup" ? "border-[#c2553a]" : "border-[#d9dfd0]"
+                          }`}
                         />
                       </div>
-                    )}
 
-                    <div>
-                      <label htmlFor="book-fullname" className={labelClass}>
-                        {booking.fields.fullName} *
-                      </label>
-                      <input
-                        id="book-fullname"
-                        name="fullName"
-                        type="text"
-                        autoComplete="name"
-                        required
-                        aria-invalid={errorField === "fullName"}
-                        aria-describedby={
-                          errorField === "fullName" ? "booking-form-error" : undefined
-                        }
-                        value={fullName}
-                        onChange={(e) => {
-                          setFullName(e.target.value);
-                          if (errorField === "fullName") setErrorField("");
-                        }}
-                        className={`h-12 w-full rounded-[var(--radius-input)] border bg-[var(--color-ink)] px-3.5 text-base text-[var(--color-ink-light)] transition-colors duration-200 motion-reduce:transition-none sm:text-sm ${focusControlClass} ${
-                          errorField === "fullName"
-                            ? "border-[var(--color-error)] ring-1 ring-[var(--color-error)]/60"
-                            : "border-white/20"
-                        }`}
-                      />
+                      <div>
+                        <label htmlFor="book-dropoff" className={fieldLabelClass}>
+                          {booking.fields.to} <span className="text-[#a1401f]">*</span>
+                        </label>
+                        <input
+                          id="book-dropoff"
+                          name="dropoff"
+                          type="text"
+                          autoComplete="off"
+                          list="primecar-locations"
+                          aria-invalid={errorField === "dropoff"}
+                          aria-describedby={errorField === "dropoff" ? "booking-form-error" : undefined}
+                          value={dropoff}
+                          onChange={(e) => {
+                            setDropoff(e.target.value);
+                            if (errorField === "dropoff") setErrorField("");
+                          }}
+                          placeholder={`${booking.fields.toDefault}…`}
+                          className={`h-12 ${inputBaseClass} ${
+                            errorField === "dropoff" ? "border-[#c2553a]" : "border-[#d9dfd0]"
+                          }`}
+                        />
+                      </div>
+
+                      <div>
+                        <label htmlFor="book-datetime" className={fieldLabelClass}>
+                          {booking.fields.date} <span className="text-[#a1401f]">*</span>
+                        </label>
+                        <input
+                          id="book-datetime"
+                          name="pickupDatetime"
+                          type="datetime-local"
+                          required
+                          aria-invalid={errorField === "date"}
+                          aria-describedby={errorField === "date" ? "booking-form-error" : undefined}
+                          value={pickupDatetime}
+                          onChange={(e) => {
+                            setPickupDatetime(e.target.value);
+                            if (errorField === "date") {
+                              setErrorField("");
+                              setError("");
+                            }
+                          }}
+                          className={`h-12 [color-scheme:light] ${inputBaseClass} ${
+                            errorField === "date" ? "border-[#c2553a]" : "border-[#d9dfd0]"
+                          }`}
+                        />
+                      </div>
                     </div>
-
-                    <div>
-                      <label htmlFor="book-phone" className={labelClass}>
-                        {booking.fields.phone} *
-                      </label>
-                      <input
-                        id="book-phone"
-                        name="phone"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        required
-                        aria-invalid={errorField === "phone"}
-                        aria-describedby={
-                          errorField === "phone" ? "booking-form-error" : undefined
-                        }
-                        value={phone}
-                        onChange={(e) => {
-                          setPhone(e.target.value);
-                          if (errorField === "phone") setErrorField("");
-                        }}
-                        placeholder="+995 …"
-                        className={`h-12 w-full rounded-[var(--radius-input)] border bg-[var(--color-ink)] px-3.5 text-base text-[var(--color-ink-light)] transition-colors duration-200 placeholder:text-[var(--color-ink-dim-dark)] motion-reduce:transition-none sm:text-sm ${focusControlClass} ${
-                          errorField === "phone"
-                            ? "border-[var(--color-error)] ring-1 ring-[var(--color-error)]/60"
-                            : "border-white/20"
-                        }`}
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2">
-                      <label htmlFor="book-email" className={labelClass}>
-                        {booking.fields.email}
-                      </label>
-                      <input
-                        id="book-email"
-                        name="email"
-                        type="email"
-                        inputMode="email"
-                        autoComplete="email"
-                        spellCheck={false}
-                        aria-invalid={errorField === "email"}
-                        aria-describedby={
-                          errorField === "email" ? "booking-form-error" : undefined
-                        }
-                        value={email}
-                        onChange={(e) => {
-                          setEmail(e.target.value);
-                          if (errorField === "email") setErrorField("");
-                        }}
-                        className={`h-12 w-full rounded-[var(--radius-input)] border bg-[var(--color-ink)] px-3.5 text-base text-[var(--color-ink-light)] transition-colors duration-200 motion-reduce:transition-none sm:text-sm ${focusControlClass} ${
-                          errorField === "email"
-                            ? "border-[var(--color-error)] ring-1 ring-[var(--color-error)]/60"
-                            : "border-white/20"
-                        }`}
-                      />
-                    </div>
-
-                    <div className="sm:col-span-2">
-                      <label htmlFor="book-notes" className={labelClass}>
-                        {booking.fields.notes}
-                      </label>
-                      <textarea
-                        id="book-notes"
-                        name="notes"
-                        rows={3}
-                        maxLength={1000}
-                        value={notes}
-                        onChange={(e) => setNotes(e.target.value)}
-                        placeholder={booking.fields.notesPh}
-                        className={`w-full rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] p-3.5 text-base text-[var(--color-ink-light)] transition-colors duration-200 placeholder:text-[var(--color-ink-dim-dark)] motion-reduce:transition-none sm:text-sm ${focusControlClass}`}
-                      />
-                    </div>
-
-                    <p className="sm:col-span-2 text-xs leading-relaxed text-[var(--color-ink-dim-dark)]">
-                      {locale === "ru" ? (
-                        <>
-                          Отправляя заявку, вы соглашаетесь с{" "}
-                          <Link
-                            prefetch={false}
-                            href={`/${locale}/privacy`}
-                            className="text-[var(--color-accent-light)] underline underline-offset-2"
-                          >
-                            Политикой конфиденциальности
-                          </Link>{" "}
-                          и{" "}
-                          <Link
-                            prefetch={false}
-                            href={`/${locale}/terms`}
-                            className="text-[var(--color-accent-light)] underline underline-offset-2"
-                          >
-                            Условиями обслуживания
-                          </Link>
-                          .
-                        </>
-                      ) : locale === "ka" ? (
-                        <>
-                          მოთხოვნის გაგზავნით ეთანხმებით{" "}
-                          <Link
-                            prefetch={false}
-                            href={`/${locale}/privacy`}
-                            className="text-[var(--color-accent-light)] underline underline-offset-2"
-                          >
-                            კონფიდენციალურობის პოლიტიკას
-                          </Link>{" "}
-                          და{" "}
-                          <Link
-                            prefetch={false}
-                            href={`/${locale}/terms`}
-                            className="text-[var(--color-accent-light)] underline underline-offset-2"
-                          >
-                            მომსახურების პირობებს
-                          </Link>
-                          .
-                        </>
-                      ) : (
-                        <>
-                          By sending a request, you acknowledge our{" "}
-                          <Link
-                            prefetch={false}
-                            href={`/${locale}/privacy`}
-                            className="text-[var(--color-accent-light)] underline underline-offset-2"
-                          >
-                            Privacy Policy
-                          </Link>{" "}
-                          and{" "}
-                          <Link
-                            prefetch={false}
-                            href={`/${locale}/terms`}
-                            className="text-[var(--color-accent-light)] underline underline-offset-2"
-                          >
-                            Terms of Service
-                          </Link>
-                          .
-                        </>
-                      )}
-                    </p>
                   </div>
+                )}
 
-                  <div className="rounded-[12px] border border-white/12 bg-[var(--color-ink)] p-6 lg:col-span-5">
-                    <p
-                      className={`text-xs font-medium text-[var(--color-accent-light)] ${
-                        isKa ? "tracking-normal" : "uppercase tracking-[0.12em]"
-                      }`}
+                {step === 2 && (
+                  <div className="space-y-5">
+                    <div
+                      className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5"
+                      role="radiogroup"
+                      aria-label={booking.fields.vehicle}
                     >
-                      {booking.summary.title}
-                    </p>
-                    <dl className="mt-5 space-y-3.5 text-sm">
-                      <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
-                        <dt className="text-[var(--color-ink-muted-dark)]">
-                          {booking.summary.route}
-                        </dt>
-                        <dd className="text-right text-[var(--color-ink-light)]">
-                          {pickup} → {dropoff}
-                        </dd>
+                      {vehicles.map((v) => {
+                        const selected = vehicleId === v.id;
+                        return (
+                          <label
+                            key={v.id}
+                            className={`relative flex cursor-pointer flex-col gap-1 rounded-[16px] border p-4 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 ${
+                              selected
+                                ? "border-[var(--color-ink)] bg-white shadow-[inset_0_0_0_1px_var(--color-ink)]"
+                                : "border-[#d9dfd0] bg-[#f7f8f2] hover:border-[#b9c4a8]"
+                            }`}
+                          >
+                            <input
+                              type="radio"
+                              name="vehicleId"
+                              checked={selected}
+                              onChange={() => {
+                                setVehicleId(v.id);
+                                setHasChosenVehicle(true);
+                                setPassengers((p) => Math.min(p, v.passengers));
+                                setLuggage((l) => Math.min(l, v.luggage));
+                              }}
+                              className="absolute top-3.5 right-3.5 h-4 w-4 accent-[#4d6620]"
+                            />
+                            <span className="font-mono-tabular text-[11px] font-extrabold tracking-[0.08em] text-[#5e6e54]">
+                              {v.year}
+                            </span>
+                            <strong className="pr-5 text-sm leading-snug font-bold text-[var(--color-ink-dark)]">
+                              {v.name}
+                            </strong>
+                            <small className="mb-2 text-xs text-[var(--color-ink-muted-light)]">
+                              {v.passengers} {paxLabel} · {v.luggage} {bagsLabel}
+                            </small>
+                            <span className="font-mono-tabular mt-auto text-sm font-extrabold text-[var(--color-ink-dark)]">
+                              {formatVehicleOptionRate(v)}
+                            </span>
+                          </label>
+                        );
+                      })}
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      <div>
+                        <label htmlFor="book-passengers" className={fieldLabelClass}>
+                          {booking.fields.passengers}
+                        </label>
+                        <div className="relative">
+                          <select
+                            id="book-passengers"
+                            name="passengers"
+                            value={passengers}
+                            onChange={(e) => setPassengers(Number(e.target.value))}
+                            className={`custom-select h-12 border-[#d9dfd0] pr-9 ${inputBaseClass}`}
+                          >
+                            {[1, 2, 3, 4, 5, 6, 7].map((n) => (
+                              <option key={n} value={n}>
+                                {n}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown
+                            aria-hidden="true"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#5f6a57]"
+                          />
+                        </div>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
-                        <dt className="text-[var(--color-ink-muted-dark)]">
-                          {booking.summary.when}
-                        </dt>
-                        <dd className="font-mono-tabular text-right text-[var(--color-ink-light)]">
-                          {pickupDatetime.replace("T", " ")}
-                        </dd>
+
+                      <div>
+                        <label htmlFor="book-luggage" className={fieldLabelClass}>
+                          {booking.fields.luggage}
+                        </label>
+                        <div className="relative">
+                          <select
+                            id="book-luggage"
+                            name="luggage"
+                            value={luggage}
+                            onChange={(e) => setLuggage(Number(e.target.value))}
+                            className={`custom-select h-12 border-[#d9dfd0] pr-9 ${inputBaseClass}`}
+                          >
+                            {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                              <option key={n} value={n}>
+                                {n}
+                              </option>
+                            ))}
+                          </select>
+                          <ChevronDown
+                            aria-hidden="true"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#5f6a57]"
+                          />
+                        </div>
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
-                        <dt className="text-[var(--color-ink-muted-dark)]">
-                          {booking.summary.vehicle}
-                        </dt>
-                        <dd className="text-right text-[var(--color-ink-light)]">
-                          {vehicleDisplayName}
-                        </dd>
+
+                      {isHourlySelected && (
+                        <div>
+                          <label htmlFor="book-hours" className={fieldLabelClass}>
+                            {durationLabel}
+                          </label>
+                          <div className="relative">
+                            <select
+                              id="book-hours"
+                              name="hours"
+                              value={hours}
+                              onChange={(e) => setHours(Number(e.target.value))}
+                              className={`custom-select h-12 border-[#d9dfd0] pr-9 ${inputBaseClass}`}
+                            >
+                              {[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((h) => (
+                                <option key={h} value={h}>
+                                  {h} {hourUnit}
+                                </option>
+                              ))}
+                            </select>
+                            <ChevronDown
+                              aria-hidden="true"
+                              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#5f6a57]"
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:items-end">
+                      <div>
+                        <label htmlFor="book-flight" className={fieldLabelClass}>
+                          {booking.fields.flight}
+                        </label>
+                        <input
+                          id="book-flight"
+                          name="flightNumber"
+                          type="text"
+                          autoComplete="off"
+                          spellCheck={false}
+                          maxLength={20}
+                          value={flightNumber}
+                          onChange={(e) => setFlightNumber(e.target.value)}
+                          placeholder={booking.fields.flightPh}
+                          className={`h-12 border-[#d9dfd0] ${inputBaseClass}`}
+                        />
                       </div>
-                      <div className="flex justify-between gap-4 border-b border-white/10 pb-3">
-                        <dt className="text-[var(--color-ink-muted-dark)]">
-                          {booking.summary.party}
-                        </dt>
-                        <dd className="font-mono-tabular text-right text-[var(--color-ink-light)]">
-                          {passengers}&nbsp;{booking.summary.paxUnit}, {luggage}
-                          &nbsp;{booking.summary.bagsUnit}
-                        </dd>
-                      </div>
-                      <div className="flex justify-between gap-4 pt-1">
-                        <dt className="text-[var(--color-ink-muted-dark)]">
+
+                      <label
+                        htmlFor="book-meetgreet"
+                        className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[12px] border border-[#d9dfd0] bg-[#f5f6ef] px-3.5 py-2.5 text-[13px] font-semibold text-[var(--color-ink-dark)]"
+                      >
+                        <input
+                          id="book-meetgreet"
+                          name="meetAndGreet"
+                          type="checkbox"
+                          checked={meetAndGreet}
+                          onChange={(e) => setMeetAndGreet(e.target.checked)}
+                          className="h-4 w-4 shrink-0 accent-[#4d6620]"
+                        />
+                        <span>{booking.fields.meetGreet}</span>
+                      </label>
+                    </div>
+
+                    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[16px] bg-[var(--color-ink-elevated)] px-5 py-4 text-white">
+                      <div>
+                        <p className="text-xs font-bold text-[var(--color-accent)]">
                           {booking.summary.estimatedRate}
-                        </dt>
-                        <dd className="font-mono-tabular text-right font-medium text-[var(--color-accent-light)]">
-                          {referenceTariffText}
-                        </dd>
+                        </p>
+                        <p className="mt-0.5 text-xs text-[var(--color-ink-muted-dark)]">
+                          {perVehicleBadge}
+                        </p>
                       </div>
-                    </dl>
+                      <p className="font-mono-tabular text-lg font-bold text-white sm:text-xl">
+                        {referenceTariffText}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {error && (
-                <p
-                  id="booking-form-error"
-                  role="alert"
-                  aria-live="polite"
-                  className="mt-5 rounded-[var(--radius-input)] border border-[var(--color-error)]/60 bg-[var(--color-error-bg)] px-4 py-3 text-sm font-medium text-[var(--color-error-text)]"
-                >
-                  {error}
-                </p>
-              )}
+                {step === 3 && (
+                  <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1.45fr)_minmax(260px,0.85fr)]">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div className="sm:col-span-2">
+                        <label
+                          htmlFor="book-for-guest"
+                          className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[12px] border border-[#d9dfd0] bg-[#f5f6ef] px-4 py-2.5 text-xs font-semibold text-[var(--color-ink-dark)]"
+                        >
+                          <input
+                            id="book-for-guest"
+                            name="bookingForGuest"
+                            type="checkbox"
+                            checked={bookingForGuest}
+                            onChange={(e) => setBookingForGuest(e.target.checked)}
+                            className="h-4 w-4 shrink-0 accent-[#4d6620]"
+                          />
+                          <span>{eaLabel}</span>
+                        </label>
+                      </div>
 
-              {toast && (
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className="mt-5 rounded-[var(--radius-input)] border border-[var(--color-accent)]/40 bg-[var(--color-ink)] px-4 py-3 text-sm text-[var(--color-ink-secondary-dark)]"
-                >
-                  {toast}
-                </p>
-              )}
+                      {bookingForGuest && (
+                        <div className="sm:col-span-2">
+                          <label htmlFor="book-guest-name" className={fieldLabelClass}>
+                            {guestNameLabel}
+                          </label>
+                          <input
+                            id="book-guest-name"
+                            name="guestName"
+                            type="text"
+                            autoComplete="off"
+                            value={guestName}
+                            onChange={(e) => setGuestName(e.target.value)}
+                            className={`h-12 border-[#d9dfd0] ${inputBaseClass}`}
+                          />
+                        </div>
+                      )}
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
-                <button
-                  type="button"
-                  onClick={handleWhatsAppBooking}
-                  className="inline-flex h-12 items-center gap-2.5 rounded-[var(--radius-btn)] border border-white/35 bg-transparent px-5 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)] motion-reduce:transition-none sm:px-6"
-                >
-                  <MessageCircle
-                    className="h-4 w-4 text-[var(--color-accent)]"
-                    aria-hidden="true"
-                  />
-                  {booking.buttons.whatsapp}
-                </button>
+                      <div>
+                        <label htmlFor="book-fullname" className={fieldLabelClass}>
+                          {booking.fields.fullName} <span className="text-[#a1401f]">*</span>
+                        </label>
+                        <input
+                          id="book-fullname"
+                          name="fullName"
+                          type="text"
+                          autoComplete="name"
+                          required
+                          aria-invalid={errorField === "fullName"}
+                          aria-describedby={errorField === "fullName" ? "booking-form-error" : undefined}
+                          value={fullName}
+                          onChange={(e) => {
+                            setFullName(e.target.value);
+                            if (errorField === "fullName") setErrorField("");
+                          }}
+                          className={`h-12 ${inputBaseClass} ${
+                            errorField === "fullName" ? "border-[#c2553a]" : "border-[#d9dfd0]"
+                          }`}
+                        />
+                      </div>
 
-                <div className="flex items-center gap-3">
+                      <div>
+                        <label htmlFor="book-phone" className={fieldLabelClass}>
+                          {booking.fields.phone} <span className="text-[#a1401f]">*</span>
+                        </label>
+                        <input
+                          id="book-phone"
+                          name="phone"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          required
+                          aria-invalid={errorField === "phone"}
+                          aria-describedby={errorField === "phone" ? "booking-form-error" : undefined}
+                          value={phone}
+                          onChange={(e) => {
+                            setPhone(e.target.value);
+                            if (errorField === "phone") setErrorField("");
+                          }}
+                          placeholder="+995 …"
+                          className={`h-12 ${inputBaseClass} ${
+                            errorField === "phone" ? "border-[#c2553a]" : "border-[#d9dfd0]"
+                          }`}
+                        />
+                      </div>
+
+                      <div className="sm:col-span-2">
+                        <label htmlFor="book-email" className={fieldLabelClass}>
+                          {booking.fields.email}
+                        </label>
+                        <input
+                          id="book-email"
+                          name="email"
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          spellCheck={false}
+                          aria-invalid={errorField === "email"}
+                          aria-describedby={errorField === "email" ? "booking-form-error" : undefined}
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            if (errorField === "email") setErrorField("");
+                          }}
+                          className={`h-12 ${inputBaseClass} ${
+                            errorField === "email" ? "border-[#c2553a]" : "border-[#d9dfd0]"
+                          }`}
+                        />
+                      </div>
+
+                      <div className="sm:col-span-2">
+                        <label htmlFor="book-notes" className={fieldLabelClass}>
+                          {booking.fields.notes}
+                        </label>
+                        <textarea
+                          id="book-notes"
+                          name="notes"
+                          rows={3}
+                          maxLength={1000}
+                          value={notes}
+                          onChange={(e) => setNotes(e.target.value)}
+                          placeholder={booking.fields.notesPh}
+                          className={`min-h-[96px] border-[#d9dfd0] py-3 ${inputBaseClass}`}
+                        />
+                      </div>
+
+                      <p className="sm:col-span-2 text-xs leading-relaxed text-[var(--color-ink-muted-light)]">
+                        {locale === "ru" ? (
+                          <>
+                            Отправляя заявку, вы соглашаетесь с{" "}
+                            <Link
+                              prefetch={false}
+                              href={`/${locale}/privacy`}
+                              className="font-semibold text-[var(--color-accent-on-light)] underline underline-offset-2"
+                            >
+                              Политикой конфиденциальности
+                            </Link>{" "}
+                            и{" "}
+                            <Link
+                              prefetch={false}
+                              href={`/${locale}/terms`}
+                              className="font-semibold text-[var(--color-accent-on-light)] underline underline-offset-2"
+                            >
+                              Условиями обслуживания
+                            </Link>
+                            .
+                          </>
+                        ) : locale === "ka" ? (
+                          <>
+                            მოთხოვნის გაგზავნით ეთანხმებით{" "}
+                            <Link
+                              prefetch={false}
+                              href={`/${locale}/privacy`}
+                              className="font-semibold text-[var(--color-accent-on-light)] underline underline-offset-2"
+                            >
+                              კონფიდენციალურობის პოლიტიკას
+                            </Link>{" "}
+                            და{" "}
+                            <Link
+                              prefetch={false}
+                              href={`/${locale}/terms`}
+                              className="font-semibold text-[var(--color-accent-on-light)] underline underline-offset-2"
+                            >
+                              მომსახურების პირობებს
+                            </Link>
+                            .
+                          </>
+                        ) : (
+                          <>
+                            By sending a request, you acknowledge our{" "}
+                            <Link
+                              prefetch={false}
+                              href={`/${locale}/privacy`}
+                              className="font-semibold text-[var(--color-accent-on-light)] underline underline-offset-2"
+                            >
+                              Privacy Policy
+                            </Link>{" "}
+                            and{" "}
+                            <Link
+                              prefetch={false}
+                              href={`/${locale}/terms`}
+                              className="font-semibold text-[var(--color-accent-on-light)] underline underline-offset-2"
+                            >
+                              Terms of Service
+                            </Link>
+                            .
+                          </>
+                        )}
+                      </p>
+                    </div>
+
+                    <aside
+                      className="rounded-[18px] bg-[var(--color-ink-elevated)] p-6 text-white"
+                      aria-label={booking.summary.title}
+                    >
+                      <h3 className="mb-3 text-base font-bold tracking-[-0.02em] text-white">
+                        {booking.summary.title}
+                      </h3>
+                      <dl className="divide-y divide-[var(--color-line-dark)]">
+                        <div className="py-2.5">
+                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#93a089]">
+                            {booking.summary.route}
+                          </dt>
+                          <dd className="mt-1 text-[13px] font-semibold text-white">
+                            {pickup} → {dropoff}
+                          </dd>
+                        </div>
+                        <div className="py-2.5">
+                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#93a089]">
+                            {booking.summary.when}
+                          </dt>
+                          <dd className="font-mono-tabular mt-1 text-[13px] font-semibold text-white">
+                            {pickupDatetime.replace("T", " ")}
+                          </dd>
+                        </div>
+                        <div className="py-2.5">
+                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#93a089]">
+                            {booking.summary.vehicle}
+                          </dt>
+                          <dd className="mt-1 text-[13px] font-semibold text-white">
+                            {vehicleDisplayName}
+                          </dd>
+                        </div>
+                        <div className="py-2.5">
+                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#93a089]">
+                            {booking.summary.party}
+                          </dt>
+                          <dd className="font-mono-tabular mt-1 text-[13px] font-semibold text-white">
+                            {passengers} {booking.summary.paxUnit} · {luggage} {booking.summary.bagsUnit}
+                          </dd>
+                        </div>
+                        <div className="pt-2.5">
+                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#93a089]">
+                            {booking.summary.estimatedRate}
+                          </dt>
+                          <dd className="font-mono-tabular mt-1 text-sm font-bold text-[var(--color-accent)]">
+                            {referenceTariffText}
+                          </dd>
+                        </div>
+                      </dl>
+                    </aside>
+                  </div>
+                )}
+
+                {error && (
+                  <p
+                    id="booking-form-error"
+                    role="alert"
+                    aria-live="polite"
+                    className="mt-4 rounded-[12px] border border-[#c2553a]/40 bg-[#fdf3f0] px-4 py-3 text-sm font-semibold text-[#8c2d17]"
+                  >
+                    {error}
+                  </p>
+                )}
+
+                {toast && (
+                  <p
+                    role="status"
+                    aria-live="polite"
+                    className="mt-4 rounded-[12px] border border-[var(--color-line)] bg-[#f5f6ef] px-4 py-3 text-sm font-semibold text-[var(--color-ink-dark)]"
+                  >
+                    {toast}
+                  </p>
+                )}
+
+                <div className="mt-7 flex flex-wrap items-center gap-3 border-t border-[var(--color-line)] pt-6">
                   {step > 1 && (
                     <button
                       type="button"
                       onClick={() => setStep((s) => (s === 3 ? 2 : 1))}
-                      className="inline-flex h-12 items-center rounded-[var(--radius-btn)] border border-white/35 bg-transparent px-5 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-150 hover:border-white/55 motion-reduce:transition-none sm:px-6"
+                      className="btn-outline min-h-[48px] px-5 text-[13px]"
                     >
-                      {booking.buttons.back}
+                      <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+                      <span>{booking.buttons.back}</span>
                     </button>
                   )}
+
+                  <button
+                    type="button"
+                    onClick={handleWhatsAppBooking}
+                    className="btn-outline min-h-[48px] px-5 text-[13px] sm:ml-auto"
+                  >
+                    <MessageCircle className="h-4 w-4 text-[var(--color-whatsapp)]" aria-hidden="true" />
+                    <span>{booking.buttons.whatsapp}</span>
+                  </button>
 
                   {step < 3 ? (
                     <button
                       key="booking-continue"
                       type="button"
                       onClick={handleContinue}
-                      className={`btn-primary inline-flex h-12 items-center px-7 text-[13px] font-semibold sm:px-8 ${
-                        isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
-                      }`}
+                      className="btn-dark min-h-[48px] px-6 text-[13px]"
                     >
-                      {booking.buttons.continue}
+                      <span>{booking.buttons.continue}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   ) : (
                     <button
                       key="booking-submit"
                       type="submit"
                       disabled={submitting}
-                      className={`btn-primary inline-flex h-12 items-center px-7 text-[13px] font-semibold disabled:opacity-60 sm:px-8 ${
-                        isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
-                      }`}
+                      className="btn-dark min-h-[48px] px-6 text-[13px] disabled:opacity-60"
                     >
-                      {submitting ? booking.buttons.sending : booking.buttons.send}
+                      <span>{submitting ? booking.buttons.sending : booking.buttons.send}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   )}
                 </div>
-              </div>
-            </form>
+              </form>
+            </>
           )}
         </div>
       </div>

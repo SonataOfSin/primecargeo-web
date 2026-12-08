@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { SITE_CONFIG } from "@/lib/config";
-import { ebGaramond, lariFont, manrope } from "@/lib/fonts";
+import { ebGaramond, instrumentSerif, lariFont, manrope } from "@/lib/fonts";
 import "./globals.css";
 
 export const viewport: Viewport = {
-  themeColor: "#0A140E",
+  themeColor: "#0E150F",
   width: "device-width",
   initialScale: 1,
 };
@@ -26,9 +26,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${lariFont.variable} ${ebGaramond.variable} ${manrope.variable}`}
+      className={`${lariFont.variable} ${instrumentSerif.variable} ${ebGaramond.variable} ${manrope.variable}`}
     >
-      <body className="bg-[var(--color-ink)] text-[var(--color-ink-light)] antialiased">
+      <body className="bg-[var(--color-paper)] text-[var(--color-ink-dark)] antialiased">
         {children}
       </body>
     </html>

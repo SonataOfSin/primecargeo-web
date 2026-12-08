@@ -55,24 +55,24 @@ export function FleetGallery({
   return (
     <section
       data-gallery="true"
-      className="border-b border-white/10 bg-[var(--color-ink)] py-12 sm:py-16"
+      className="border-b border-[var(--color-line)] bg-[var(--color-paper)] py-12 text-[var(--color-ink-dark)] sm:py-16"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
+      <div className="pcg-container">
         <div className="mb-6 flex items-baseline justify-between gap-4">
-          <h2 className="text-2xl font-medium tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-3xl">
+          <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
             {heading}
           </h2>
           <span
             data-gallery-counter="true"
-            className="font-mono-tabular text-xs text-[var(--color-accent-light)]"
+            className="font-mono-tabular text-xs font-bold text-[#55604e]"
           >
             {String(activeIndex + 1).padStart(2, "0")} /{" "}
             {String(items.length).padStart(2, "0")}
           </span>
         </div>
 
-        <figure className="grid overflow-hidden rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] lg:grid-cols-12">
-          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-ink)] lg:col-span-8">
+        <figure className="grid overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-white lg:grid-cols-12">
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-cream)] lg:col-span-8">
             <Image
               key={current.src}
               src={current.src}
@@ -83,21 +83,21 @@ export function FleetGallery({
               quality={82}
               className="object-cover"
             />
-            <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 z-10 rounded-[8px] border border-white/15 bg-[rgba(var(--color-ink-rgb),0.85)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-light)] backdrop-blur-md">
+            <span className="font-mono-tabular pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-full bg-[#0e150f]/90 px-3.5 py-1.5 text-xs font-bold text-white">
               {vehicleName}
             </span>
           </div>
 
-          <figcaption className="flex flex-col justify-between gap-6 border-t border-white/12 p-5 sm:p-6 lg:col-span-4 lg:border-t-0 lg:border-l">
-            <p className="text-sm leading-relaxed text-[var(--color-ink-light)] sm:text-base">
+          <figcaption className="flex flex-col justify-between gap-6 border-t border-[var(--color-line)] bg-[#f7f8f2] p-6 sm:p-7 lg:col-span-4 lg:border-t-0 lg:border-l">
+            <p className="text-sm leading-[1.7] font-medium text-[var(--color-ink-dark)] sm:text-base">
               {current.caption}
             </p>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5">
               <button
                 type="button"
                 onClick={goPrev}
                 aria-label={prevLabel}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-btn)] border border-white/15 bg-[var(--color-ink)] text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)]"
+                className="btn-outline h-11 w-11 p-0"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -105,7 +105,7 @@ export function FleetGallery({
                 type="button"
                 onClick={goNext}
                 aria-label={nextLabel}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-btn)] border border-white/15 bg-[var(--color-ink)] text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)]"
+                className="btn-outline h-11 w-11 p-0"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -127,10 +127,10 @@ export function FleetGallery({
                 onClick={() => setActiveIndex(idx)}
                 aria-pressed={isSelected}
                 aria-label={`${viewPrefix} ${idx + 1}: ${item.caption}`}
-                className={`relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-input)] border bg-[var(--color-ink-elevated)] transition-colors duration-150 ${
+                className={`relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border bg-[var(--color-cream)] transition-[border-color,opacity] duration-150 ${
                   isSelected
-                    ? "border-[var(--color-accent-light)]"
-                    : "border-white/15 opacity-70 hover:border-white/40 hover:opacity-100"
+                    ? "border-[var(--color-ink)] ring-1 ring-[var(--color-ink)] opacity-100"
+                    : "border-[var(--color-line)] opacity-70 hover:border-[#8d9a83] hover:opacity-100"
                 }`}
               >
                 <Image

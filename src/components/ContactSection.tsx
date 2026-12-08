@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, MapPin, Phone } from "lucide-react";
-import { parsePhoneNumbers } from "@/lib/config";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 export function ContactSection({
@@ -10,12 +10,16 @@ export function ContactSection({
   contact,
   phoneDisplay,
   contactEmail,
+  whatsappNumber = SITE_CONFIG.whatsappNumber,
+  whatsappLabel = "WhatsApp Concierge",
   headingAs = "h2",
 }: {
   locale: Locale;
   contact: Dictionary["contact"];
   phoneDisplay: string;
   contactEmail: string;
+  whatsappNumber?: string;
+  whatsappLabel?: string;
   headingAs?: "h1" | "h2";
 }) {
   const [fullName, setFullName] = useState("");
@@ -54,84 +58,94 @@ export function ContactSection({
     }
   }
 
+  const isKa = locale === "ka";
+  const waHref = `https://wa.me/${whatsappNumber}`;
+  const headingClass = `font-display mt-4 font-semibold text-white ${
+    isKa
+      ? "text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"
+      : "text-[32px] leading-[1.08] tracking-[-0.045em] sm:text-[46px]"
+  }`;
+  const darkLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#aeb9a6] ${
+    isKa ? "tracking-normal" : "tracking-[0.05em]"
+  }`;
+  const darkInputClass =
+    "w-full min-w-0 rounded-[12px] border border-white/14 bg-white/[0.05] px-3.5 text-base sm:text-sm text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#7d8a75] [color-scheme:dark] focus:border-[var(--color-accent)]";
+
   return (
-    <section id="contact" className="border-t border-white/10 bg-[var(--color-onyx)] py-16 text-[var(--color-ink-light)] sm:py-24">
-      <div className="mx-auto grid max-w-[1280px] gap-12 px-4 sm:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+    <section
+      id="contact"
+      className="pcg-section bg-[var(--color-night)] text-white"
+    >
+      <div className="pcg-container grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div data-reveal="">
+          <p className="pcg-eyebrow pcg-eyebrow--light">{contact.eyebrow}</p>
           {headingAs === "h1" ? (
-            <h1 className="font-display text-3xl leading-[1.12] font-medium text-[var(--color-ink-light)] sm:text-4xl">
-              {contact.title}
-            </h1>
+            <h1 className={headingClass}>{contact.title}</h1>
           ) : (
-            <h2 className="font-display text-3xl leading-[1.12] font-medium text-[var(--color-ink-light)] sm:text-4xl">
-              {contact.title}
-            </h2>
+            <h2 className={headingClass}>{contact.title}</h2>
           )}
 
-          <div className="mt-10 space-y-6 border-t border-white/10 pt-8 text-sm">
-            <div className="flex items-start gap-4">
-              <Phone className="mt-0.5 h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
-              <div>
-                <p className="text-xs text-[var(--color-ink-muted-dark)]">
-                  {contact.label247}
-                </p>
-                <div className="mt-1 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  {parsePhoneNumbers(phoneDisplay).map((phoneItem, idx) => (
-                    <span key={phoneItem.href} className="inline-flex items-baseline gap-3">
-                      {idx > 0 && (
-                        <span className="text-[var(--color-ink-dim-dark)]" aria-hidden="true">
-                          /
-                        </span>
-                      )}
-                      <a
-                        href={phoneItem.href}
-                        className="font-mono-tabular inline-flex min-h-[44px] items-center whitespace-nowrap text-lg text-[var(--color-ink-light)] transition-colors duration-150 hover:text-[var(--color-accent-light)] sm:text-xl"
-                      >
-                        {phoneItem.display}
-                      </a>
-                    </span>
-                  ))}
-                </div>
-              </div>
+          <dl className="my-8 grid gap-5">
+            <div>
+              <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#93a089]">
+                {contact.label247}
+              </dt>
+              <dd className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-[18px] font-bold tracking-[-0.02em] sm:text-[19px]">
+                {parsePhoneNumbers(phoneDisplay).map((phoneItem) => (
+                  <a
+                    key={phoneItem.href}
+                    href={phoneItem.href}
+                    className="font-mono-tabular border-b border-white/25 pb-0.5 whitespace-nowrap transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
+                  >
+                    {phoneItem.display}
+                  </a>
+                ))}
+              </dd>
             </div>
 
-            <div className="flex items-start gap-4">
-              <Mail className="mt-0.5 h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
-              <div>
-                <p className="text-xs text-[var(--color-ink-muted-dark)]">
-                  {contact.labelEmail}
-                </p>
+            <div>
+              <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#93a089]">
+                {contact.labelEmail}
+              </dt>
+              <dd className="mt-1.5 text-[18px] font-bold tracking-[-0.02em] sm:text-[19px]">
                 <a
                   href={`mailto:${contactEmail}`}
-                  className="mt-1 inline-flex min-h-[44px] items-center break-all text-base text-[var(--color-ink-light)] transition-colors duration-150 hover:text-[var(--color-accent-light)]"
+                  className="border-b border-white/25 pb-0.5 break-all transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent)]"
                 >
                   {contactEmail}
                 </a>
-              </div>
+              </dd>
             </div>
 
-            <div className="flex items-start gap-4">
-              <MapPin className="mt-0.5 h-4 w-4 text-[var(--color-gold)]" aria-hidden="true" />
-              <div>
-                <p className="text-xs text-[var(--color-ink-muted-dark)]">
-                  {contact.labelBased}
-                </p>
-                <p className="mt-1 text-base text-[var(--color-ink-secondary-dark)]">{contact.basedValue}</p>
-              </div>
+            <div>
+              <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#93a089]">
+                {contact.labelBased}
+              </dt>
+              <dd className="mt-1.5 text-[18px] font-bold tracking-[-0.02em] text-white/90 sm:text-[19px]">
+                {contact.basedValue}
+              </dd>
             </div>
-          </div>
+          </dl>
+
+          <a
+            href={waHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary min-h-[48px] px-6 text-[13px]"
+          >
+            <MessageCircle className="h-[18px] w-[18px]" aria-hidden="true" />
+            <span>{whatsappLabel}</span>
+          </a>
         </div>
 
         <form
+          data-reveal=""
           onSubmit={handleSubmit}
-          className="grid gap-5 border border-white/15 bg-[var(--color-onyx-elevated)] p-6 sm:grid-cols-2 sm:p-10 lg:col-span-7"
+          className="grid grid-cols-1 gap-4 rounded-[26px] border border-[var(--color-line-dark)] bg-[var(--color-ink-elevated)] p-6 sm:grid-cols-2 sm:p-9"
         >
           <div>
-            <label
-              htmlFor="concierge-name"
-              className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
-            >
-              {contact.fields.name} *
+            <label htmlFor="concierge-name" className={darkLabelClass}>
+              {contact.fields.name} <span className="text-[var(--color-accent)]">*</span>
             </label>
             <input
               id="concierge-name"
@@ -141,16 +155,13 @@ export function ContactSection({
               required
               value={fullName}
               onChange={(e) => setFullName(e.target.value)}
-              className="h-12 w-full border border-white/15 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
+              className={`h-12 ${darkInputClass}`}
             />
           </div>
 
           <div>
-            <label
-              htmlFor="concierge-email"
-              className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
-            >
-              {contact.fields.email} *
+            <label htmlFor="concierge-email" className={darkLabelClass}>
+              {contact.fields.email} <span className="text-[var(--color-accent)]">*</span>
             </label>
             <input
               id="concierge-email"
@@ -162,15 +173,12 @@ export function ContactSection({
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="h-12 w-full border border-white/15 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
+              className={`h-12 ${darkInputClass}`}
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label
-              htmlFor="concierge-phone"
-              className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
-            >
+            <label htmlFor="concierge-phone" className={darkLabelClass}>
               {contact.fields.phone}
             </label>
             <input
@@ -181,16 +189,13 @@ export function ContactSection({
               autoComplete="tel"
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
-              className="h-12 w-full border border-white/15 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
+              className={`h-12 ${darkInputClass}`}
             />
           </div>
 
           <div className="sm:col-span-2">
-            <label
-              htmlFor="concierge-journey"
-              className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
-            >
-              {contact.fields.journey} *
+            <label htmlFor="concierge-journey" className={darkLabelClass}>
+              {contact.fields.journey} <span className="text-[var(--color-accent)]">*</span>
             </label>
             <textarea
               id="concierge-journey"
@@ -200,7 +205,7 @@ export function ContactSection({
               value={journey}
               onChange={(e) => setJourney(e.target.value)}
               placeholder={contact.fields.journeyPh}
-              className="w-full border border-white/15 bg-[var(--color-onyx)] p-3.5 text-sm text-[var(--color-ink-light)] placeholder:text-[var(--color-ink-dim-dark)] focus:border-[var(--color-gold)]"
+              className={`min-h-[112px] py-3 ${darkInputClass}`}
             />
           </div>
 
@@ -208,10 +213,10 @@ export function ContactSection({
             <p
               role={statusMsg.ok ? "status" : "alert"}
               aria-live="polite"
-              className={`sm:col-span-2 border-l-2 pl-3 text-sm ${
+              className={`sm:col-span-2 rounded-[12px] border px-4 py-3 text-sm font-medium ${
                 statusMsg.ok
-                  ? "border-[var(--color-gold)] text-[var(--color-ink-secondary-dark)]"
-                  : "border-[var(--color-error)] text-[var(--color-error-text)]"
+                  ? "border-[var(--color-accent)]/40 bg-white/[0.04] text-[#dfe6d9]"
+                  : "border-[var(--color-error)]/60 bg-[var(--color-error-bg)] text-[var(--color-error-text)]"
               }`}
             >
               {statusMsg.text}
@@ -222,9 +227,10 @@ export function ContactSection({
             <button
               type="submit"
               disabled={submitting}
-              className="btn-gold h-12 w-full px-8 text-sm font-medium disabled:opacity-60 sm:w-auto"
+              className="btn-primary min-h-[48px] w-full px-6 text-[13px] disabled:opacity-60"
             >
-              {submitting ? contact.sending : contact.send}
+              <span>{submitting ? contact.sending : contact.send}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </form>

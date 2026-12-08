@@ -20,94 +20,74 @@ export function WhySection({
   return (
     <section
       id="why"
-      className="bg-[var(--color-ink)] text-[var(--color-ink-light)]"
+      className="pcg-section bg-[var(--color-night)] text-white"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
-        <div className="gold-rule" aria-hidden="true" />
-      </div>
-
-      <div className="mx-auto max-w-[var(--container-max)] px-6 py-20 sm:px-10 sm:py-[var(--section-py)]">
-        <div className="max-w-2xl">
-          {eyebrow && (
-            <p
-              className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
-                isKa ? "tracking-normal" : "uppercase tracking-[0.16em]"
-              }`}
-            >
-              {eyebrow}
-            </p>
-          )}
+      <div className="pcg-container">
+        <div data-reveal="" className="mb-12 max-w-[860px]">
+          {eyebrow && <p className="pcg-eyebrow pcg-eyebrow--light">{eyebrow}</p>}
           <h2
-            className={`font-display text-[var(--color-ink-light)] ${
-              eyebrow ? "mt-3" : ""
+            className={`font-display font-semibold text-white ${
+              eyebrow ? "mt-4" : ""
             } ${
               isKa
-                ? "font-light text-[30px] leading-[1.2] tracking-normal sm:text-[38px] lg:text-[44px]"
-                : "font-normal text-[40px] leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[54px]"
+                ? "text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"
+                : "text-[32px] leading-[1.08] tracking-[-0.045em] sm:text-[46px]"
             }`}
           >
             {title}
           </h2>
         </div>
 
-        {/* Service standards — 3-column editorial breakdown */}
-        <div className="mt-12 grid gap-8 border-t border-white/12 pt-8 md:grid-cols-3 md:gap-10">
-          {items.map((item) => (
-            <div key={item.title}>
-              <div
-                className="h-px w-8 bg-[var(--color-accent)]/60"
-                aria-hidden="true"
-              />
-              <h3 className="mt-4 text-[18px] font-medium text-[var(--color-ink-light)]">
+        {/* Hairline-divided editorial standards (no icon-in-square boxes) */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-10">
+          {items.map((item, idx) => (
+            <article
+              key={item.title}
+              data-reveal=""
+              className="border-t border-white/15 pt-6"
+            >
+              <span className="font-mono-tabular block text-xs font-extrabold tracking-[0.12em] text-[var(--color-accent)]">
+                0{idx + 1}
+              </span>
+              <h3 className="mt-4 text-[20px] leading-[1.3] font-bold tracking-[-0.03em] text-white">
                 {item.title}
               </h3>
-              <p className="mt-2.5 text-[15px] leading-[1.6] font-light text-[var(--color-ink-secondary-dark)]">
+              <p className="mt-2.5 text-sm leading-[1.75] text-[#a9b5a1]">
                 {item.description}
               </p>
-            </div>
+            </article>
           ))}
         </div>
 
-        {/* How It Works — numbered timeline cards with horizontal connector */}
-        <div className="mt-16 sm:mt-20">
-          <p
-            className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
-              isKa ? "tracking-normal" : "uppercase tracking-[0.16em]"
-            }`}
-          >
-            {protocolEyebrow}
-          </p>
+        {/* 4-step dispatch timeline */}
+        <h3
+          data-reveal=""
+          className={`mt-16 mb-7 text-[11px] font-extrabold text-[#bec9b7] ${
+            isKa ? "tracking-[0.06em]" : "uppercase tracking-[0.18em]"
+          }`}
+        >
+          {protocolEyebrow}
+        </h3>
 
-          <div className="relative mt-8">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute top-[44px] right-[12%] left-[12%] hidden h-px lg:block"
-              style={{
-                background:
-                  "linear-gradient(90deg, rgba(var(--color-accent-rgb), 0.2) 0%, rgba(var(--color-accent-rgb), 0.6) 50%, rgba(var(--color-accent-rgb), 0.2) 100%)",
-              }}
-            />
-
-            <ol className="relative grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-              {protocolSteps.map((s) => (
-                <li
-                  key={s.step}
-                  className="flex flex-col rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] p-6 transition-colors duration-200 hover:border-[var(--color-accent)]/35 motion-reduce:transition-none"
-                >
-                  <span className="font-mono-tabular flex h-10 w-10 items-center justify-center rounded-full border border-[var(--color-accent)]/50 bg-[var(--color-ink)] text-xs font-semibold text-[var(--color-accent-light)]">
-                    {s.step}
-                  </span>
-                  <h3 className="mt-5 text-[17px] font-medium text-[var(--color-ink-light)]">
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-[1.6] font-light text-[var(--color-ink-secondary-dark)]">
-                    {s.detail}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
+        <ol className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {protocolSteps.map((s) => (
+            <li
+              key={s.step}
+              data-reveal=""
+              className="border-t border-white/20 pt-5"
+            >
+              <span className="font-mono-tabular text-xs font-extrabold tracking-[0.12em] text-[var(--color-accent)]">
+                {s.step}
+              </span>
+              <h4 className="mt-6 text-[18px] leading-[1.3] font-bold tracking-[-0.03em] text-white">
+                {s.title}
+              </h4>
+              <p className="mt-2 text-[13px] leading-[1.75] text-[#a9b5a1]">
+                {s.detail}
+              </p>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

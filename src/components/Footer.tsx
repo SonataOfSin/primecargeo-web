@@ -34,41 +34,44 @@ export function Footer({
         ? "კონტაქტი და დისპეტჩერი"
         : "Contact & Dispatch";
 
-  const headingClass = `text-[11px] font-semibold text-[var(--color-accent-light)] ${
-    isKa ? "tracking-normal" : "uppercase tracking-[0.16em]"
+  const headingClass = `text-[11px] font-extrabold text-[#dbe3d4] ${
+    isKa ? "tracking-normal" : "uppercase tracking-[0.14em]"
   }`;
 
   const linkClass =
-    "inline-flex min-h-[44px] items-center transition-colors duration-150 hover:text-[var(--color-accent-light)] motion-reduce:transition-none";
+    "inline-flex min-h-[36px] items-center text-[13px] text-[#94a18b] transition-colors duration-200 hover:text-[var(--color-accent)]";
 
   return (
-    <footer className="bg-[var(--color-ink)] pb-32 text-[var(--color-ink-light)] md:pb-16">
-      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
-        <div className="gold-rule" aria-hidden="true" />
-      </div>
-
-      <div className="mx-auto max-w-[var(--container-max)] px-6 pt-16 sm:px-10 sm:pt-20">
-        <div className="grid gap-10 border-b border-white/10 pb-12 sm:grid-cols-2 lg:grid-cols-12">
-          <div className="sm:col-span-2 lg:col-span-4">
-            <span
+    <footer className="border-t border-[var(--color-line-dark)] bg-[var(--color-night)] pb-24 text-white md:pb-8">
+      <div className="pcg-container">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 py-14 sm:py-18 lg:grid-cols-[1.5fr_1fr_1fr_1fr] lg:gap-12">
+          <div className="col-span-2 lg:col-span-1">
+            <Link
+              href={`/${locale}`}
+              prefetch={false}
               translate="no"
-              className="text-2xl font-semibold tracking-[-0.02em] text-[var(--color-ink-light)]"
+              className="inline-flex items-center gap-2.5"
+              aria-label="PrimeCarGeo — Home"
             >
-              PrimeCar<span className="text-[var(--color-accent)]">Geo</span>
-            </span>
-            <p className="mt-4 max-w-[42ch] text-sm leading-[1.6] font-light text-[var(--color-ink-muted-dark)]">
+              <span className="pcg-brand-mark" aria-hidden="true" />
+              <span className="font-serif-editorial text-[25px] leading-none text-white">
+                PrimeCar<span className="text-[var(--color-accent)]">Geo</span>
+              </span>
+            </Link>
+
+            <p className="mt-5 max-w-[320px] text-[13px] leading-[1.75] text-[#8f9d86]">
               {dict.footer.tagline}
             </p>
 
             {socialLinks.length > 0 && (
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div className="mt-5 flex flex-wrap gap-2.5">
                 {socialLinks.map((s) => (
                   <a
                     key={s.name}
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center rounded-[var(--radius-btn)] border border-white/15 px-4 text-xs text-[var(--color-ink-secondary-dark)] transition-colors duration-150 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)] motion-reduce:transition-none"
+                    className="inline-flex min-h-[36px] items-center rounded-full border border-[var(--color-line-dark)] px-3.5 text-xs font-bold text-[#b5c0ab] transition-colors duration-200 hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)]"
                   >
                     {s.name}
                   </a>
@@ -77,9 +80,9 @@ export function Footer({
             )}
           </div>
 
-          <div className="lg:col-span-2">
-            <p className={headingClass}>{dict.footer.explore}</p>
-            <ul className="mt-3 space-y-0.5 text-sm text-[var(--color-ink-secondary-dark)]">
+          <nav aria-label={dict.footer.explore}>
+            <h2 className={headingClass}>{dict.footer.explore}</h2>
+            <ul className="mt-3.5 space-y-1">
               <li>
                 <Link prefetch={false} href={`/${locale}#fleet`} className={linkClass}>
                   {dict.nav.fleet}
@@ -141,28 +144,21 @@ export function Footer({
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
-          <div className="lg:col-span-3">
-            <p className={headingClass}>{dict.footer.contact}</p>
-            <ul className="mt-3 space-y-1 text-sm text-[var(--color-ink-secondary-dark)]">
-              <li className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                {parsePhoneNumbers(settings.phone_display).map((phoneItem, idx) => (
-                  <span key={phoneItem.href} className="inline-flex items-center gap-2.5">
-                    {idx > 0 && (
-                      <span className="text-[var(--color-ink-dim-dark)]" aria-hidden="true">
-                        /
-                      </span>
-                    )}
-                    <a
-                      href={phoneItem.href}
-                      className={`font-mono-tabular whitespace-nowrap ${linkClass}`}
-                    >
-                      {phoneItem.display}
-                    </a>
-                  </span>
-                ))}
-              </li>
+          <div>
+            <h2 className={headingClass}>{dict.footer.contact}</h2>
+            <ul className="mt-3.5 space-y-1.5">
+              {parsePhoneNumbers(settings.phone_display).map((phoneItem) => (
+                <li key={phoneItem.href}>
+                  <a
+                    href={phoneItem.href}
+                    className={`font-mono-tabular whitespace-nowrap ${linkClass}`}
+                  >
+                    {phoneItem.display}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a
                   href={`mailto:${settings.contact_email}`}
@@ -171,15 +167,13 @@ export function Footer({
                   {settings.contact_email}
                 </a>
               </li>
-              <li className="pt-1 text-[var(--color-ink-muted-dark)]">
-                {dict.footer.based}
-              </li>
+              <li className="pt-1 text-[13px] text-[#94a18b]">{dict.footer.based}</li>
             </ul>
           </div>
 
-          <div className="sm:col-span-2 lg:col-span-3">
-            <p className={headingClass}>{dict.footer.legal}</p>
-            <ul className="mt-3 space-y-0.5 text-sm text-[var(--color-ink-secondary-dark)]">
+          <nav aria-label={dict.footer.legal}>
+            <h2 className={headingClass}>{dict.footer.legal}</h2>
+            <ul className="mt-3.5 space-y-1">
               <li>
                 <Link prefetch={false} href={`/${locale}/about`} className={linkClass}>
                   {dict.nav.about}
@@ -201,14 +195,15 @@ export function Footer({
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
         </div>
 
-        <div className="flex flex-col justify-between gap-3 pt-8 text-xs text-[var(--color-ink-dim-dark)] sm:flex-row">
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-[var(--color-line-dark)] py-6 text-xs text-[#7d8b74]">
           <p>
             © {year} <span translate="no">{SITE_CONFIG.brandName}</span>.{" "}
             {dict.footer.rights}
           </p>
+          <p>{dict.contact.basedValue}</p>
         </div>
       </div>
     </footer>

@@ -1,20 +1,28 @@
 :root {
-  /* Core Palette — Option A: Exact Prism Lux Measured Palette */
-  --color-ink: #0a140e;
-  --color-ink-elevated: #14241d;
-  --color-ink-surface: #1a2e26;
-  --color-ink-rgb: 10, 20, 14;
-  --color-ink-elevated-rgb: 20, 36, 29;
-  --color-accent-rgb: 201, 148, 74;
-  --color-paper: #faf5ee;
-  --color-paper-muted: #f0e8dc;
+  /* Core Palette — Dark Pine / Warm Paper / Lime Editorial System */
+  --color-night: #0e150f;
+  --color-ink: #111712;
+  --color-ink-elevated: #1a231c;
+  --color-ink-surface: #1e2820;
+  --color-ink-rgb: 14, 21, 15;
+  --color-ink-elevated-rgb: 26, 35, 28;
+  --color-paper: #fbfbf7;
+  --color-cream: #f2f3eb;
+  --color-cream-deep: #e8ebdf;
+  --color-sage: #f0f2e9;
+  --color-paper-muted: #f2f3eb;
+  --color-line: #dde1d5;
+  --color-line-dark: rgba(255, 255, 255, 0.11);
 
-  /* Prism Lux Gold Accent */
-  --color-accent: #c9944a;
-  --color-accent-hover: #b8833a;
-  --color-accent-light: #c9944a;
-  --color-accent-dark: #8c6228;
-  --color-accent-on-light: #8c6228;
+  /* Single Accent (Lime on dark; WCAG AA deep olive on light) */
+  --color-accent: #d8ef7b;
+  --color-accent-hover: #e2f79b;
+  --color-accent-light: #d8ef7b;
+  --color-accent-dark: #4d6620;
+  --color-accent-on-light: #4d6620;
+  --color-accent-rgb: 216, 239, 123;
+  --color-whatsapp: #1f8f57;
+  --color-whatsapp-hover: #187548;
 
   /* Backward-compatible semantic aliases */
   --color-onyx: var(--color-ink);
@@ -29,24 +37,25 @@
 
   /* Text Contrast Tokens */
   --color-ink-light: #ffffff;
-  --color-ink-secondary-dark: rgba(255, 255, 255, 0.75);
-  --color-ink-muted-dark: rgba(255, 255, 255, 0.55);
-  --color-ink-dim-dark: rgba(255, 255, 255, 0.50);
-  --color-ink-dark: #1a1208;
-  --color-ink-muted-light: #4a4238;
+  --color-ink-secondary-dark: #cfd8c8;
+  --color-ink-muted-dark: #9da996;
+  --color-ink-dim-dark: #7d8b74;
+  --color-ink-dark: #111712;
+  --color-ink-muted-light: #525a50;
 
   /* Semantic Status */
   --color-error: #e05c5c;
   --color-error-bg: #2a1414;
   --color-error-text: #f59b9b;
 
-  /* Typography — Candidate C: EB Garamond (display >= 40px) + Manrope (body), Noto Georgian for KA + U+20BE (₾) */
-  --font-display: var(--font-lari), var(--font-eb-garamond), Georgia, serif;
+  /* Typography */
   --font-body: var(--font-lari), var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-lari), var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-lari), var(--font-instrument-serif), var(--font-eb-garamond), Georgia, serif;
   --font-mono: var(--font-body);
-  --tracking-display: -0.025em;
+  --tracking-display: -0.04em;
 
-  /* 8px Spacing Grid & Prism Lux Container Rhythm */
+  /* 8px Spacing Grid & Container Rhythm */
   --space-1: 0.5rem;   /* 8px */
   --space-2: 1rem;     /* 16px */
   --space-3: 1.5rem;   /* 24px */
@@ -55,30 +64,36 @@
   --space-8: 4rem;     /* 64px */
   --space-12: 6rem;    /* 96px */
   --space-16: 8rem;    /* 128px */
-  --container-max: 1360px;
+  --container-max: 1280px;
   --container-wide: 1440px;
   --section-py: 7rem;        /* 112px */
   --gutter-desktop: 2.5rem;  /* 40px */
-  --gutter-mobile: 1.5rem;   /* 24px */
+  --gutter-mobile: 1.25rem;  /* 20px */
 
-  /* Borders & Geometry */
+  /* Borders, Radius & Shadows */
   --radius-none: 0px;
-  --radius-sm: 4px;
-  --radius-btn: 4px;
-  --radius-input: 8px;
-  --radius-card: 16px;
-  --border-hairline-dark: 1px solid rgba(255, 255, 255, 0.14);
-  --border-hairline-light: 1px solid rgba(26, 18, 8, 0.14);
-  --border-accent: 1px solid rgba(201, 148, 74, 0.45);
+  --radius-sm: 8px;
+  --radius-btn: 999px;
+  --radius-input: 12px;
+  --radius-card: 24px;
+  --shadow-soft: 0 18px 60px rgba(17, 23, 18, 0.08);
+  --border-hairline-dark: 1px solid rgba(255, 255, 255, 0.11);
+  --border-hairline-light: 1px solid var(--color-line);
+  --border-accent: 1px solid rgba(216, 239, 123, 0.45);
   --border-gold: var(--border-accent);
 
-  /* Functional Motion (150–200ms ease-out) */
+  /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-base: 200ms;
+  --duration-fast: 180ms;
+  --duration-base: 260ms;
+}
+
+[lang="ru"] {
+  --font-serif: var(--font-lari), var(--font-eb-garamond), Georgia, serif;
 }
 
 [lang="ka"] {
-  --font-display: var(--font-lari), var(--font-noto-serif-ka), var(--font-noto-serif), Georgia, serif;
-  --font-body: var(--font-lari), var(--font-noto-sans-ka), var(--font-noto-sans), system-ui, -apple-system, sans-serif;
+  --font-display: var(--font-lari), var(--font-noto-sans-ka), var(--font-noto-sans), system-ui, sans-serif;
+  --font-body: var(--font-lari), var(--font-noto-sans-ka), var(--font-noto-sans), system-ui, sans-serif;
+  --font-serif: var(--font-lari), var(--font-noto-serif-ka), var(--font-noto-serif), Georgia, serif;
 }

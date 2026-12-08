@@ -117,7 +117,7 @@ export default async function RouteGuidePage({
   const jsonLd = buildRouteServiceSchema(locale, guide, settings, vehicles);
 
   return (
-    <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-ink-light)]">
+    <div className="pcg-shell">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
@@ -131,53 +131,44 @@ export default async function RouteGuidePage({
       />
 
       <main id="main-content" tabIndex={-1}>
-        <section className="relative overflow-hidden border-b border-white/10 py-14 sm:py-20">
-          <Image
-            src={guide.image}
-            alt={copy.imageAlt}
-            fill
-            priority
-            sizes="100vw"
-            quality={80}
-            className="object-cover opacity-40"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-ink)] via-[var(--color-ink)]/85 to-[var(--color-ink)]/45" />
-
-          <div className="relative mx-auto max-w-[1280px] px-4 sm:px-8">
+        <section className="border-b border-[var(--color-line)] bg-[var(--color-cream)] pt-[112px] pb-12 sm:pt-[140px] sm:pb-16">
+          <div className="pcg-container">
             <Link
               href={`/${locale}#destinations`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[var(--color-accent-light)] hover:opacity-80"
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#55604e] transition-colors hover:text-[var(--color-ink-dark)]"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {allRoutesLabel}
             </Link>
 
-            <p className="mt-6 text-xs font-medium text-[var(--color-accent-light)]">
-              {copy.eyebrow}
-            </p>
-            <h1 className="mt-3 max-w-3xl font-display text-3xl leading-[1.1] font-medium sm:text-5xl">
+            <p className="pcg-eyebrow mt-5">{copy.eyebrow}</p>
+            <h1 className="font-display mt-4 max-w-3xl text-3xl leading-[1.06] font-semibold tracking-[-0.04em] text-[var(--color-ink-dark)] sm:text-5xl">
               {copy.title}
             </h1>
-            <p className="mt-4 max-w-[64ch] text-base leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-lg">
+            <p className="mt-4 max-w-[64ch] text-base leading-[1.75] text-[var(--color-ink-muted-light)] sm:text-lg">
               {copy.lede}
             </p>
 
-            <div className="mt-8 grid border border-white/15 bg-[var(--color-ink-elevated)]/95 sm:grid-cols-3">
+            <div className="mt-8 grid overflow-hidden rounded-[18px] border border-[var(--color-line)] bg-white sm:grid-cols-3">
               {copy.facts.map((fact, idx) => (
                 <div
                   key={fact.label}
-                  className={`p-5 ${idx < 2 ? "border-b border-white/10 sm:border-r sm:border-b-0" : ""}`}
+                  className={`p-5 ${idx < 2 ? "border-b border-[var(--color-line)] sm:border-r sm:border-b-0" : ""}`}
                 >
-                  <p className="text-xs font-medium text-[var(--color-accent-light)]">{fact.label}</p>
-                  <p className="mt-1.5 text-sm text-[var(--color-ink-light)]">{fact.value}</p>
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#5e6e54]">
+                    {fact.label}
+                  </p>
+                  <p className="mt-1.5 text-sm font-semibold text-[var(--color-ink-dark)]">
+                    {fact.value}
+                  </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-4">
+            <div className="mt-6 flex flex-wrap gap-3.5">
               <Link
                 href={`/${locale}#book`}
-                className="btn-primary inline-flex h-12 items-center px-8 text-sm font-medium"
+                className="btn-dark min-h-[48px] px-7 text-[13px]"
               >
                 {copy.ctaLabel}
               </Link>
@@ -185,44 +176,56 @@ export default async function RouteGuidePage({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 border border-white/25 bg-[var(--color-ink)]/80 px-6 text-sm font-medium text-[var(--color-ink-light)] transition-colors hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)]"
+                className="btn-whatsapp min-h-[48px] px-6 text-[13px]"
               >
-                <MessageCircle className="h-4 w-4 text-[var(--color-accent-light)]" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span translate="no">WhatsApp</span>
               </a>
+            </div>
+
+            <div className="relative mt-8 aspect-[16/8] overflow-hidden rounded-[22px] border border-[var(--color-line)] bg-white">
+              <Image
+                src={guide.image}
+                alt={copy.imageAlt}
+                fill
+                priority
+                sizes="(max-width: 1280px) 100vw, 1200px"
+                quality={82}
+                className="object-cover"
+              />
             </div>
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-[1280px] gap-12 px-4 py-16 sm:px-8 sm:py-20 lg:grid-cols-12">
+        <section className="pcg-container grid gap-12 py-14 sm:py-20 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-7">
             {copy.sections.map((sec) => (
-              <article key={sec.heading} className="border-b border-white/10 pb-8">
-                <h2 className="font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
+              <article key={sec.heading} className="border-b border-[var(--color-line)] pb-8">
+                <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                   {sec.heading}
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
+                <p className="mt-4 text-base leading-[1.8] text-[#3f483b]">
                   {sec.body}
                 </p>
               </article>
             ))}
 
-            <section className="border-b border-white/10 pb-10">
-              <h2 className="font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
+            <section className="border-b border-[var(--color-line)] pb-10">
+              <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                 {copy.itineraryHeading}
               </h2>
-              <ol className="mt-6 divide-y divide-white/10 border-l-2 border-l-[var(--color-accent)] pl-5">
+              <ol className="mt-6 divide-y divide-[var(--color-line)] border-l-2 border-l-[var(--color-accent-on-light)] pl-5">
                 {copy.itinerary.map((item, idx) => (
                   <li key={item.stop} className="py-4 first:pt-1 last:pb-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="font-display text-lg font-medium text-[var(--color-ink-light)] sm:text-xl">
+                      <span className="font-display text-lg font-semibold text-[var(--color-ink-dark)] sm:text-xl">
                         {String(idx + 1).padStart(2, "0")}. {item.stop}
                       </span>
-                      <span className="font-mono-tabular text-xs text-[var(--color-accent-light)]">
+                      <span className="font-mono-tabular text-xs font-bold text-[var(--color-accent-on-light)]">
                         {item.timing}
                       </span>
                     </div>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[var(--color-ink-muted-dark)]">
+                    <p className="mt-1.5 text-sm leading-[1.7] text-[var(--color-ink-muted-light)]">
                       {item.detail}
                     </p>
                   </li>
@@ -231,23 +234,23 @@ export default async function RouteGuidePage({
             </section>
 
             <section>
-              <h2 className="font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
+              <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                 {copy.faqHeading}
               </h2>
-              <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+              <div className="mt-6 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
                 {copy.faqs.map((faq) => (
                   <div key={faq.q} className="py-5">
-                    <h3 className="text-base font-medium text-[var(--color-ink-light)]">{faq.q}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted-dark)]">{faq.a}</p>
+                    <h3 className="text-base font-bold text-[var(--color-ink-dark)]">{faq.q}</h3>
+                    <p className="mt-2 text-sm leading-[1.8] text-[var(--color-ink-muted-light)]">{faq.a}</p>
                   </div>
                 ))}
               </div>
             </section>
 
-            <div className="flex flex-wrap gap-4 pt-2">
+            <div className="flex flex-wrap gap-3.5 pt-2">
               <Link
                 href={`/${locale}#book`}
-                className="btn-primary inline-flex h-12 items-center px-8 text-sm font-medium"
+                className="btn-dark min-h-[48px] px-7 text-[13px]"
               >
                 {copy.ctaLabel}
               </Link>
@@ -255,20 +258,20 @@ export default async function RouteGuidePage({
                 href={waHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-12 items-center gap-2 border border-white/25 px-6 text-sm font-medium text-[var(--color-ink-light)] transition-colors hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)]"
+                className="btn-whatsapp min-h-[48px] px-6 text-[13px]"
               >
-                <MessageCircle className="h-4 w-4 text-[var(--color-accent-light)]" aria-hidden="true" />
+                <MessageCircle className="h-4 w-4" aria-hidden="true" />
                 <span translate="no">WhatsApp</span>
               </a>
             </div>
           </div>
 
           <aside className="lg:col-span-5">
-            <div className="sticky top-24 border border-white/15 bg-[var(--color-ink-elevated)] p-6 sm:p-8">
-              <p className="text-xs font-medium text-[var(--color-accent-light)]">
+            <div className="sticky top-28 rounded-[22px] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)] sm:p-8">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
                 {dict.pricing.eyebrow}
               </p>
-              <div className="mt-5 divide-y divide-white/10 border-t border-white/10">
+              <div className="mt-4 divide-y divide-[var(--color-line)] border-t border-[var(--color-line)]">
                 {vehicles.map((v) => {
                   const category =
                     locale === "ru" ? v.category_ru : locale === "ka" ? v.category_ka : v.category_en;
@@ -276,57 +279,57 @@ export default async function RouteGuidePage({
                     <div key={v.id} className="py-4">
                       <div className="flex items-baseline justify-between gap-2">
                         <div>
-                          <p className="font-display text-xl text-[var(--color-ink-light)]">
+                          <p className="font-display text-lg font-bold text-[var(--color-ink-dark)]">
                             {v.year} {v.name}
                           </p>
-                          <p className="text-xs text-[var(--color-ink-muted-dark)]">{category}</p>
+                          <p className="text-xs text-[var(--color-ink-muted-light)]">{category}</p>
                         </div>
-                        <span className="font-mono-tabular shrink-0 text-xs text-[var(--color-ink-muted-dark)]">
+                        <span className="font-mono-tabular shrink-0 text-xs font-semibold text-[#55604e]">
                           {v.passengers} {dict.fleet.pax} · {v.luggage} {dict.fleet.bags}
                         </span>
                       </div>
-                      <p className="font-mono-tabular mt-1.5 text-xs text-[var(--color-ink-secondary-dark)]">
-                        TBS: <span className="text-[var(--color-accent-light)]"><PriceText gel={v.airport_gel} /></span> · {dict.fleet.dayLabel}:{" "}
+                      <p className="font-mono-tabular mt-1.5 text-xs font-semibold text-[#3f483b]">
+                        TBS: <span className="text-[var(--color-accent-on-light)]"><PriceText gel={v.airport_gel} /></span> · {dict.fleet.dayLabel}:{" "}
                         <PriceText gel={v.day_gel} /> · +<PriceText gel={v.extra_hour_gel} />/{hourUnit}
                       </p>
                     </div>
                   );
                 })}
               </div>
-              <p className="mt-4 text-xs text-[var(--color-ink-dim-dark)]">
+              <p className="mt-4 text-xs leading-relaxed text-[var(--color-ink-muted-light)]">
                 {formatPaymentMethods(settings.payment_methods, locale)} · {settings.phone_display}
               </p>
             </div>
           </aside>
         </section>
 
-        <section className="border-t border-white/10 bg-[var(--color-ink)] py-14">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-            <h2 className="font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
+        <section className="border-t border-[var(--color-line)] bg-[var(--color-cream)] py-14">
+          <div className="pcg-container">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
               {relatedGuidesHeading}
             </h2>
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="mt-6 grid gap-5 md:grid-cols-2">
               {relatedBlogArticles.map((art) => {
                 const artCopy = art.content[locale];
                 return (
                   <Link
                     key={art.slug}
                     href={`/${locale}/blog/${art.slug}`}
-                    className="group flex flex-col justify-between border border-white/15 bg-[var(--color-ink-elevated)] p-6 transition-colors hover:border-[var(--color-accent-light)]"
+                    className="group flex flex-col justify-between rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper)] p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#9ab65a] hover:shadow-[var(--shadow-soft)]"
                   >
                     <div>
-                      <p className="text-xs font-medium text-[var(--color-accent-light)]">
+                      <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#5e6e54]">
                         {artCopy.category}
                       </p>
-                      <h3 className="mt-2 font-display text-xl text-[var(--color-ink-light)] group-hover:text-[var(--color-accent-light)]">
+                      <h3 className="font-display mt-2 text-xl font-bold text-[var(--color-ink-dark)]">
                         {artCopy.headline}
                       </h3>
-                      <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[var(--color-ink-muted-dark)]">
+                      <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[var(--color-ink-muted-light)]">
                         {artCopy.answerFirst}
                       </p>
                     </div>
-                    <span className="mt-4 inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[var(--color-accent-light)]">
-                      {BLOG_INDEX_META[locale].readArticleLabel}
+                    <span className="pcg-link-arrow mt-4 w-fit text-[var(--color-ink-dark)]">
+                      <span>{BLOG_INDEX_META[locale].readArticleLabel}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </span>
                   </Link>
@@ -336,30 +339,30 @@ export default async function RouteGuidePage({
           </div>
         </section>
 
-        <section className="border-t border-white/10 bg-[var(--color-ink-elevated)] py-16">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-            <h2 className="font-display text-3xl font-medium text-[var(--color-ink-light)]">
+        <section className="border-t border-[var(--color-line)] bg-[var(--color-paper)] py-16">
+          <div className="pcg-container">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
               {relatedHeading}
             </h2>
-            <ul className="mt-8 divide-y divide-white/12 border-y border-white/12">
+            <ul className="mt-6 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
               {relatedRoutes.map((rel) => {
                 const relCopy = rel.content[locale];
                 return (
                   <li key={rel.slug}>
                     <Link
                       href={`/${locale}/routes/${rel.slug}`}
-                      className="group flex min-h-[56px] flex-wrap items-center justify-between gap-4 py-4 transition-colors"
+                      className="group flex min-h-[56px] flex-wrap items-center justify-between gap-4 py-5 transition-colors"
                     >
                       <div>
-                        <p className="text-xs font-medium text-[var(--color-accent-light)]">
+                        <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#5e6e54]">
                           {relCopy.eyebrow}
                         </p>
-                        <h3 className="mt-1 font-display text-xl text-[var(--color-ink-light)] group-hover:text-[var(--color-accent-light)]">
+                        <h3 className="font-display mt-1 text-xl font-bold text-[var(--color-ink-dark)] group-hover:text-[var(--color-accent-on-light)]">
                           {relCopy.title}
                         </h3>
                       </div>
-                      <span className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[var(--color-accent-light)]">
-                        {relCopy.ctaLabel}
+                      <span className="pcg-link-arrow text-[var(--color-ink-dark)]">
+                        <span>{relCopy.ctaLabel}</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </span>
                     </Link>

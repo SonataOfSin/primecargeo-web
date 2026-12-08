@@ -183,32 +183,36 @@ export default async function TermsPage({
           };
 
   return (
-    <main className="min-h-screen bg-[var(--color-onyx)] px-4 py-16 text-[var(--color-ink-light)] sm:px-8 sm:py-20">
-      <div className="mx-auto max-w-3xl">
-        <Link
-          href={`/${locale}`}
-          className="inline-flex min-h-[44px] items-center border border-white/20 px-4 py-2 text-[11px] uppercase tracking-[0.18em] text-[var(--color-gold)] transition-colors duration-200 hover:border-[var(--color-gold)]"
-        >
-          ← {dict.privacy.backHome}
-        </Link>
+    <main className="pcg-shell">
+      <section className="border-b border-[var(--color-line)] bg-[var(--color-cream)] py-14 sm:py-20">
+        <div className="pcg-narrow">
+          <Link
+            href={`/${locale}`}
+            className="btn-outline min-h-[42px] px-4 text-xs"
+          >
+            ← {dict.privacy.backHome}
+          </Link>
 
-        <h1 className="mt-10 font-display text-4xl font-normal text-[var(--color-ink-light)] sm:text-6xl">
-          {copy.heading}
-        </h1>
-        <p className="mt-3 font-mono-tabular text-xs uppercase tracking-[0.14em] text-[var(--color-ink-muted-dark)]">
-          {copy.updated}
-        </p>
+          <h1 className="font-display mt-8 text-3xl font-semibold tracking-[-0.04em] text-[var(--color-ink-dark)] sm:text-5xl">
+            {copy.heading}
+          </h1>
+          <p className="font-mono-tabular mt-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#66715f]">
+            {copy.updated}
+          </p>
+        </div>
+      </section>
 
-        <div className="mt-8 border border-[var(--color-accent-light)]/35 bg-[var(--color-onyx-elevated)] p-5 text-sm leading-relaxed text-[var(--color-ink-secondary-dark)]">
-          <p className="font-mono-tabular text-xs uppercase tracking-[0.14em] text-[var(--color-gold)]">
+      <div className="pcg-narrow py-12 sm:py-16">
+        <div className="rounded-[18px] border border-[var(--color-line)] bg-[#f7f8f2] p-6 text-sm leading-relaxed text-[#3f483b]">
+          <p className="font-mono-tabular text-xs font-extrabold uppercase tracking-[0.14em] text-[#5e6e54]">
             {copy.operatorTitle}
           </p>
           <ul className="mt-3 space-y-1.5 text-xs sm:text-sm">
             <li>
-              {copy.serviceLabel}: <strong className="font-medium text-[var(--color-ink-light)]">{copy.serviceValue}</strong>
+              {copy.serviceLabel}: <strong className="font-bold text-[var(--color-ink-dark)]">{copy.serviceValue}</strong>
             </li>
             <li>
-              {copy.baseLabel}: <strong className="font-medium text-[var(--color-ink-light)]">{copy.baseValue}</strong>
+              {copy.baseLabel}: <strong className="font-bold text-[var(--color-ink-dark)]">{copy.baseValue}</strong>
             </li>
             <li>
               {copy.contactLabel}:{" "}
@@ -216,47 +220,49 @@ export default async function TermsPage({
                 {parsePhoneNumbers(settings.phone_display).map((phoneItem, idx) => (
                   <span key={phoneItem.href} className="inline-flex items-center gap-2">
                     {idx > 0 && (
-                      <span className="text-[var(--color-ink-dim-dark)]" aria-hidden="true">
+                      <span className="text-[#8d9a83]" aria-hidden="true">
                         ·
                       </span>
                     )}
-                    <a href={phoneItem.href} className="font-mono-tabular whitespace-nowrap text-[var(--color-gold)] hover:underline">
+                    <a href={phoneItem.href} className="font-mono-tabular font-semibold whitespace-nowrap text-[var(--color-accent-on-light)] hover:underline">
                       {phoneItem.display}
                     </a>
                   </span>
                 ))}
-                <span className="text-[var(--color-ink-dim-dark)]" aria-hidden="true">
+                <span className="text-[#8d9a83]" aria-hidden="true">
                   ·
                 </span>
-                <a href={`mailto:${settings.contact_email}`} className="text-[var(--color-gold)] hover:underline">
+                <a href={`mailto:${settings.contact_email}`} className="font-semibold text-[var(--color-accent-on-light)] hover:underline">
                   {settings.contact_email}
                 </a>
               </span>
             </li>
             <li>
-              {copy.lawLabel}: <strong className="font-medium text-[var(--color-ink-light)]">{copy.lawValue}</strong>
+              {copy.lawLabel}: <strong className="font-bold text-[var(--color-ink-dark)]">{copy.lawValue}</strong>
             </li>
           </ul>
         </div>
 
-        <div className="mt-12 space-y-8 border-t border-white/15 pt-10">
+        <div className="mt-10 space-y-8 border-t border-[var(--color-line)] pt-10">
           {copy.sections.map((section) => (
             <section key={section.heading}>
-              <h2 className="font-display text-2xl text-[var(--color-gold)]">{section.heading}</h2>
-              <p className="mt-3 max-w-[68ch] text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
+              <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)]">
+                {section.heading}
+              </h2>
+              <p className="mt-3 max-w-[68ch] text-base leading-[1.8] text-[#3f483b]">
                 {section.body}
               </p>
             </section>
           ))}
 
-          <section className="border-t border-white/10 pt-8 text-xs text-[var(--color-ink-dim-dark)]">
+          <section className="border-t border-[var(--color-line)] pt-8 text-xs font-semibold text-[#55604e]">
             <p>
               {copy.seeAlso}{" "}
-              <Link href={`/${locale}/privacy`} className="text-[var(--color-gold)] underline underline-offset-4">
+              <Link href={`/${locale}/privacy`} className="text-[var(--color-accent-on-light)] underline underline-offset-4">
                 {copy.privacyLink}
               </Link>{" "}
               ·{" "}
-              <Link href={`/${locale}/contact`} className="text-[var(--color-gold)] underline underline-offset-4">
+              <Link href={`/${locale}/contact`} className="text-[var(--color-accent-on-light)] underline underline-offset-4">
                 {copy.contactLink}
               </Link>
             </p>

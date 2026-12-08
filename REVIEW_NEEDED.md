@@ -15,7 +15,7 @@ No facts, reviews, awards, years in business, or guarantees were invented during
 4. **Corporate invoicing & currencies**:
    - Corporate section states "Monthly consolidated invoicing in GEL, USD, or EUR" and "within one business day." Please confirm your Georgian legal entity issues USD/EUR invoices for foreign corporate clients (or clarify if billed in GEL equivalent per NBG rate).
 5. **Client testimonials / partner logos**:
-   - `SITE_CONFIG.showReviews` is `false` and no reviews/logos were added (per guardrails). If you later collect 3–5 verified Google/TripAdvisor reviews or hotel partner permissions, they can be added to the Operations section.
+   - `SITE_CONFIG.showReviews` is `true` and the 3 verified written 5.0-star Google Maps reviews (from 6 total Google reviews on the PrimeCarGeo listing, without profile images) are now published in `ReviewsSection` (`src/lib/reviews.ts`). No partner logos or unverified testimonials were added.
 
 ---
 

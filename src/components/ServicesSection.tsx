@@ -73,45 +73,34 @@ export function ServicesSection({
   return (
     <section
       id="services"
-      className="bg-[var(--color-ink)] text-[var(--color-ink-light)]"
+      className="pcg-section bg-[var(--color-cream)] text-[var(--color-ink-dark)]"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
-        <div className="gold-rule" aria-hidden="true" />
-      </div>
-
-      <div className="mx-auto max-w-[var(--container-max)] px-6 py-20 sm:px-10 sm:py-[var(--section-py)]">
-        <div className="max-w-2xl">
-          {eyebrow && (
-            <p
-              className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
-                isKa ? "tracking-normal" : "uppercase tracking-[0.16em]"
-              }`}
-            >
-              {eyebrow}
-            </p>
-          )}
+      <div className="pcg-container">
+        <div data-reveal="" className="mb-12 max-w-[860px]">
+          {eyebrow && <p className="pcg-eyebrow">{eyebrow}</p>}
           <h2
-            className={`font-display text-[var(--color-ink-light)] ${
-              eyebrow ? "mt-3" : ""
+            className={`font-display font-semibold text-[var(--color-ink-dark)] ${
+              eyebrow ? "mt-4" : ""
             } ${
               isKa
-                ? "font-light text-[30px] leading-[1.2] tracking-normal sm:text-[38px] lg:text-[44px]"
-                : "font-normal text-[40px] leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[54px]"
+                ? "text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"
+                : "text-[32px] leading-[1.08] tracking-[-0.045em] sm:text-[46px]"
             }`}
           >
             {title}
           </h2>
         </div>
 
-        <ul className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((svc) => {
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((svc, idx) => {
             const photo = SERVICE_PHOTOS[svc.id] ?? SERVICE_PHOTOS.airport;
             return (
               <li
                 key={svc.id}
-                className="group flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] transition-colors duration-200 hover:border-[var(--color-accent)]/40"
+                data-reveal=""
+                className="group relative flex flex-col rounded-[24px] border border-[var(--color-line)] bg-[var(--color-paper)] p-3.5 pb-6 transition-[transform,box-shadow] duration-300 ease-[var(--ease-out)] hover:-translate-y-1.5 hover:shadow-[var(--shadow-soft)]"
               >
-                <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--color-ink-surface)]">
+                <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#dde1d5]">
                   <Image
                     src={photo.src}
                     alt={photo.alt[locale]}
@@ -119,25 +108,19 @@ export function ServicesSection({
                     loading="lazy"
                     sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     quality={80}
-                    className="object-cover object-center transition-transform duration-300 ease-out group-hover:scale-105"
+                    className="object-cover object-center transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]"
                   />
+                  <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 rounded-full bg-[#0e150f]/90 px-2.5 py-1 text-[11px] font-extrabold tracking-[0.08em] text-white">
+                    0{idx + 1}
+                  </span>
                 </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <h3
-                    className={`text-[12px] font-semibold text-[var(--color-accent)] ${
-                      isKa ? "tracking-normal" : "uppercase tracking-[0.14em]"
-                    }`}
-                  >
-                    {svc.title}
-                  </h3>
-                  <div
-                    className="my-3 h-px w-10 bg-[var(--color-accent)]/60"
-                    aria-hidden="true"
-                  />
-                  <p className="text-[15px] leading-[1.6] font-light text-[var(--color-ink-secondary-dark)]">
-                    {svc.description}
-                  </p>
-                </div>
+
+                <h3 className="px-2.5 text-[20px] leading-snug font-bold tracking-[-0.03em] text-[var(--color-ink-dark)]">
+                  {svc.title}
+                </h3>
+                <p className="mt-2 px-2.5 text-sm leading-[1.7] text-[var(--color-ink-muted-light)]">
+                  {svc.description}
+                </p>
               </li>
             );
           })}

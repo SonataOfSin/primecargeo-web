@@ -163,7 +163,7 @@ export default async function AboutPage({
   const whatsappNumber = settings.whatsapp_number || SITE_CONFIG.whatsappNumber;
 
   return (
-    <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-ink-light)]">
+    <div className="pcg-shell">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
@@ -177,36 +177,38 @@ export default async function AboutPage({
       />
 
       <main id="main-content" tabIndex={-1}>
-        <section className="border-b border-white/10 py-14 sm:py-20">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+        <section className="border-b border-[var(--color-line)] bg-[var(--color-cream)] pt-[112px] pb-12 sm:pt-[140px] sm:pb-16">
+          <div className="pcg-container">
             <Link
               href={`/${locale}`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[var(--color-accent-light)] hover:opacity-80"
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#55604e] transition-colors hover:text-[var(--color-ink-dark)]"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {dict.privacy.backHome}
             </Link>
 
-            <p className="mt-6 text-xs font-medium text-[var(--color-accent-light)]">
-              {copy.eyebrow}
-            </p>
-            <h1 className="mt-3 max-w-4xl font-display text-4xl leading-[1.08] font-medium sm:text-5xl">
+            <p className="pcg-eyebrow mt-5">{copy.eyebrow}</p>
+            <h1 className="font-display mt-4 max-w-4xl text-3xl leading-[1.06] font-semibold tracking-[-0.04em] text-[var(--color-ink-dark)] sm:text-5xl">
               {copy.title}
             </h1>
-            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-lg">
+            <p className="mt-5 max-w-[65ch] text-base leading-[1.75] text-[var(--color-ink-muted-light)] sm:text-lg">
               {copy.lede}
             </p>
+          </div>
+        </section>
 
-            <ul className="mt-10 divide-y divide-white/12 border-y border-white/12">
+        <section className="border-b border-[var(--color-line)] py-14 sm:py-16">
+          <div className="pcg-container">
+            <ul className="divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
               {copy.pillars.map((pillar) => (
                 <li key={pillar.heading} className="grid gap-3 py-6 md:grid-cols-12 md:gap-8">
                   <div className="flex items-start gap-3 md:col-span-5">
-                    <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent-light)]" aria-hidden="true" />
-                    <h2 className="font-display text-xl font-medium text-[var(--color-ink-light)] sm:text-2xl">
+                    <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent-on-light)]" aria-hidden="true" />
+                    <h2 className="font-display text-xl font-semibold text-[var(--color-ink-dark)] sm:text-2xl">
                       {pillar.heading}
                     </h2>
                   </div>
-                  <p className="text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] md:col-span-7 sm:text-[15px]">
+                  <p className="text-sm leading-[1.75] text-[#3f483b] md:col-span-7 sm:text-base">
                     {pillar.body}
                   </p>
                 </li>
@@ -215,9 +217,9 @@ export default async function AboutPage({
           </div>
         </section>
 
-        <section className="border-b border-white/10 py-16">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-            <h2 className="font-display text-3xl font-medium text-[var(--color-ink-light)]">
+        <section className="border-b border-[var(--color-line)] bg-[var(--color-cream)] py-16">
+          <div className="pcg-container">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
               {copy.galleryHeading}
             </h2>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -225,23 +227,23 @@ export default async function AboutPage({
                 <Link
                   key={item.slug}
                   href={`/${locale}/fleet/${item.slug}`}
-                  className="group border border-white/15 bg-[var(--color-ink-elevated)] transition-colors hover:border-[var(--color-accent-light)]"
+                  className="group overflow-hidden rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper)] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-[#9ab65a] hover:shadow-[var(--shadow-soft)]"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-cream)]">
                     <Image
                       src={item.image}
                       alt={item.content[locale].imageAlt}
                       fill
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
                       quality={80}
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.03]"
                     />
                   </div>
-                  <div className="p-4">
-                    <h3 className="font-display text-xl text-[var(--color-ink-light)] group-hover:text-[var(--color-accent-light)]">
+                  <div className="p-5">
+                    <h3 className="font-display text-xl font-bold text-[var(--color-ink-dark)]">
                       {item.vehicleName}
                     </h3>
-                    <p className="font-mono-tabular mt-1 text-xs text-[var(--color-accent-light)]">
+                    <p className="font-mono-tabular mt-1.5 text-xs font-bold text-[var(--color-accent-on-light)]">
                       TBS: <PriceText gel={item.airportGel} /> · <PriceText gel={item.dayGel} />{dict.pricing.perDaySuffix}
                     </p>
                   </div>
@@ -252,23 +254,23 @@ export default async function AboutPage({
         </section>
 
         <section className="py-16">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-            <div className="border border-white/15 bg-[var(--color-ink-elevated)] p-6 sm:p-10">
-              <h2 className="font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
+          <div className="pcg-container">
+            <div className="rounded-[24px] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)] sm:p-10">
+              <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                 {copy.legalHeading}
               </h2>
-              <div className="mt-6 grid gap-6 text-sm text-[var(--color-ink-secondary-dark)] sm:grid-cols-3">
+              <div className="mt-6 grid gap-6 text-sm text-[#3f483b] sm:grid-cols-3">
                 <div>
-                  <p className="text-xs font-medium text-[var(--color-accent-light)]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
                     {addressHeading}
                   </p>
-                  <p className="mt-2">
+                  <p className="mt-2 font-semibold text-[var(--color-ink-dark)]">
                     {SITE_CONFIG.brandName} · {SITE_CONFIG.address.streetAddress},{" "}
                     {SITE_CONFIG.address.addressLocality} {SITE_CONFIG.address.postalCode}, Georgia
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-[var(--color-accent-light)]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
                     {dict.contact.label247}
                   </p>
                   <div className="mt-1 space-y-1">
@@ -276,7 +278,7 @@ export default async function AboutPage({
                       <a
                         key={p.href}
                         href={p.href}
-                        className="font-mono-tabular inline-flex min-h-[44px] items-center hover:text-[var(--color-accent-light)]"
+                        className="font-mono-tabular inline-flex min-h-[40px] items-center font-bold text-[var(--color-ink-dark)] hover:text-[var(--color-accent-on-light)]"
                       >
                         {p.display}
                       </a>
@@ -284,12 +286,12 @@ export default async function AboutPage({
                   </div>
                 </div>
                 <div>
-                  <p className="text-xs font-medium text-[var(--color-accent-light)]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
                     {dict.contact.labelEmail}
                   </p>
                   <a
                     href={`mailto:${settings.contact_email}`}
-                    className="mt-1 inline-flex min-h-[44px] items-center text-[var(--color-accent-light)] hover:underline"
+                    className="mt-1 inline-flex min-h-[40px] items-center font-bold text-[var(--color-accent-on-light)] hover:underline"
                   >
                     {settings.contact_email}
                   </a>

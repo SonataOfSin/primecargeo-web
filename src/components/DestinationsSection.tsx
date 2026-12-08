@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { formatMoney } from "@/lib/currency";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { useSiteState } from "./SiteStateProvider";
@@ -69,46 +70,26 @@ export function DestinationsSection({
     tbilisi: {
       slug: "tbilisi-airport-transfer",
       fromGel: lowestAirportGel,
-      label: {
-        en: "Route guide",
-        ru: "Гид по маршруту",
-        ka: "მარშრუტის გიდი",
-      },
+      label: { en: "Route guide", ru: "Гид по маршруту", ka: "მარშრუტის გიდი" },
     },
     kazbegi: {
       slug: "kazbegi-gudauri-chauffeur",
       fromGel: 1350,
-      label: {
-        en: "Route guide",
-        ru: "Гид по маршруту",
-        ka: "მარშრუტის გიდი",
-      },
+      label: { en: "Route guide", ru: "Гид по маршруту", ka: "მარშრუტის გიდი" },
     },
     kakheti: {
       slug: "kakheti-wine-tour-chauffeur",
       fromGel: 1350,
-      label: {
-        en: "Route guide",
-        ru: "Гид по маршруту",
-        ka: "მარშრუტის გიდი",
-      },
+      label: { en: "Route guide", ru: "Гид по маршруту", ka: "მარშრუტის გიდი" },
     },
     borjomi: {
       slug: "borjomi-bakuriani-chauffeur",
       fromGel: 1350,
-      label: {
-        en: "Route guide",
-        ru: "Гид по маршруту",
-        ka: "მარშრუტის გიდი",
-      },
+      label: { en: "Route guide", ru: "Гид по маршруту", ka: "მარშრუტის გიდი" },
     },
     batumi: {
       slug: "batumi-multi-day-tours",
-      label: {
-        en: "Route guide",
-        ru: "Гид по маршруту",
-        ka: "მარშრუტის გიდი",
-      },
+      label: { en: "Route guide", ru: "Гид по маршруту", ka: "მარშრუტის გიდი" },
     },
   };
 
@@ -158,48 +139,39 @@ export function DestinationsSection({
     <section
       ref={sectionRef}
       id="destinations"
-      className="bg-[var(--color-ink)] text-[var(--color-ink-light)]"
+      className="pcg-section bg-[var(--color-paper)] text-[var(--color-ink-dark)]"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
-        <div className="gold-rule" aria-hidden="true" />
-      </div>
-
-      <div className="mx-auto max-w-[var(--container-max)] px-6 py-20 sm:px-10 sm:py-[var(--section-py)]">
-        <div className="mb-12 flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            {eyebrow && (
-              <p
-                className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
-                  isKa ? "tracking-normal" : "uppercase tracking-[0.16em]"
-                }`}
-              >
-                {eyebrow}
-              </p>
-            )}
+      <div className="pcg-container">
+        <div className="mb-12 grid items-end gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)] lg:gap-16">
+          <div data-reveal="">
+            {eyebrow && <p className="pcg-eyebrow">{eyebrow}</p>}
             <h2
-              className={`font-display text-[var(--color-ink-light)] ${
-                eyebrow ? "mt-3" : ""
+              className={`font-display font-semibold text-[var(--color-ink-dark)] ${
+                eyebrow ? "mt-4" : ""
               } ${
                 isKa
-                  ? "font-light text-[30px] leading-[1.2] tracking-normal sm:text-[38px] lg:text-[44px]"
-                  : "font-normal text-[40px] leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[54px]"
+                  ? "text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"
+                  : "text-[32px] leading-[1.08] tracking-[-0.045em] sm:text-[46px]"
               }`}
             >
               {title}
             </h2>
           </div>
-          <p className="max-w-[52ch] text-[15px] leading-[1.6] font-light text-[var(--color-ink-muted-dark)]">
+          <p data-reveal="" className="text-[16px] leading-[1.8] text-[var(--color-ink-muted-light)]">
             {subtitle}
           </p>
         </div>
 
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-12">
-          {/* Preloaded zero-flash / zero-CLS photo stage (visible on both mobile & desktop) */}
-          <div className="lg:sticky lg:top-24 lg:col-span-6">
+        <div
+          data-reveal=""
+          className="grid items-stretch gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10"
+        >
+          {/* Sticky photo stage */}
+          <div className="lg:sticky lg:top-24 lg:self-start">
             {activeDest && (
               <div
                 data-dest-stage="true"
-                className="relative aspect-[16/10] w-full overflow-hidden rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] lg:aspect-[4/3]"
+                className="relative min-h-[300px] overflow-hidden rounded-[26px] bg-[#cdd3c5] sm:min-h-[380px] lg:min-h-[520px]"
               >
                 {items.map((dest, idx) => {
                   const isCurrent = idx === activeIdx;
@@ -213,12 +185,10 @@ export function DestinationsSection({
                       aria-hidden={!isCurrent}
                       fill
                       loading={idx === 0 ? "lazy" : "eager"}
-                      sizes="(max-width: 640px) calc(100vw - 48px), (max-width: 1024px) calc(100vw - 80px), 576px"
+                      sizes="(max-width: 1024px) 100vw, 560px"
                       quality={80}
-                      className={`object-cover object-center transition-opacity duration-200 ease-out motion-reduce:transition-none ${
-                        isCurrent
-                          ? "opacity-100"
-                          : "pointer-events-none opacity-0"
+                      className={`object-cover object-center transition-opacity duration-300 ease-out ${
+                        isCurrent ? "opacity-100" : "pointer-events-none opacity-0"
                       }`}
                     />
                   );
@@ -229,117 +199,101 @@ export function DestinationsSection({
                   className="pointer-events-none absolute inset-0"
                   style={{
                     background:
-                      "linear-gradient(180deg, rgba(var(--color-ink-rgb), 0) 48%, rgba(var(--color-ink-rgb), 0.86) 100%)",
+                      "linear-gradient(180deg, rgba(7, 13, 9, 0) 44%, rgba(7, 13, 9, 0.82) 100%)",
                   }}
                 />
 
                 <div
                   aria-live="polite"
-                  className="pointer-events-none absolute right-4 bottom-4 left-4 flex items-end justify-between gap-4 rounded-[12px] border border-white/15 bg-[rgba(var(--color-ink-rgb),0.85)] px-4 py-3 backdrop-blur-md"
+                  className="pointer-events-none absolute inset-x-5 bottom-5 z-10 flex flex-col items-start justify-between gap-3 text-white sm:inset-x-7 sm:bottom-6 sm:flex-row sm:items-end"
                 >
-                  <div className="min-w-0">
-                    <p
+                  <div>
+                    <small className="block text-[11px] font-extrabold uppercase tracking-[0.12em] text-[var(--color-accent)]">
+                      {activeDest.tag}
+                    </small>
+                    <strong
                       data-dest-badge-name="true"
-                      className="truncate text-base font-medium text-[var(--color-ink-light)]"
+                      className="font-display block text-[26px] leading-[1.1] font-semibold tracking-[-0.04em] sm:text-[34px]"
                     >
                       {activeDest.name}
-                    </p>
-                    <p className="truncate text-xs text-[var(--color-ink-muted-dark)]">
-                      {activeDest.tag}
-                    </p>
+                    </strong>
                   </div>
-                  <p className="font-mono-tabular shrink-0 text-sm font-medium text-[var(--color-accent-light)]">
+                  <span className="font-mono-tabular shrink-0 rounded-full border border-white/25 bg-[#0e150f]/92 px-3.5 py-2 text-[13px] font-extrabold whitespace-nowrap text-white">
                     {formatStartFare(routeLinkMap[activeDest.id]?.fromGel)}
-                  </p>
+                  </span>
                 </div>
               </div>
             )}
           </div>
 
-          {/* Interactive route selector list: tap, hover, and keyboard focus */}
-          <ul className="divide-y divide-white/12 border-y border-white/12 lg:col-span-6">
+          <ul className="border-t border-[var(--color-line)]">
             {items.map((dest, idx) => {
               const meta = routeLinkMap[dest.id];
-              const isSelected = idx === activeIdx;
+              const isOpen = activeIdx === idx;
               return (
-                <li
-                  key={dest.id}
-                  onMouseEnter={() => selectDestination(idx)}
-                  className={`border-l-2 py-5 pr-4 pl-4 transition-colors duration-150 motion-reduce:transition-none ${
-                    isSelected
-                      ? "border-l-[var(--color-accent)] bg-[var(--color-ink-elevated)]/80"
-                      : "border-l-transparent hover:bg-[var(--color-ink-elevated)]/40"
-                  }`}
-                >
+                <li key={dest.id} className="border-b border-[var(--color-line)]">
                   <button
                     type="button"
-                    aria-pressed={isSelected}
+                    aria-expanded={isOpen}
                     onClick={() => selectDestination(idx)}
-                    onFocus={() => selectDestination(idx)}
-                    onMouseEnter={() => selectDestination(idx)}
-                    className="flex min-h-[44px] w-full flex-wrap items-center justify-between gap-3 text-left"
+                    className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-5 text-left transition-colors duration-150"
                   >
-                    <span className="inline-flex items-center gap-3">
-                      <span
-                        aria-hidden="true"
-                        className={`h-2 w-2 shrink-0 rounded-full transition-colors duration-150 motion-reduce:transition-none ${
-                          isSelected
-                            ? "bg-[var(--color-accent)]"
-                            : "bg-white/25"
-                        }`}
-                      />
-                      <span
-                        className={`text-[18px] font-medium transition-colors duration-150 motion-reduce:transition-none sm:text-[20px] ${
-                          isSelected
-                            ? "text-[var(--color-accent-light)]"
-                            : "text-[var(--color-ink-light)]"
+                    <span className="font-mono-tabular text-[11px] font-extrabold tracking-[0.1em] text-[#7c896c]">
+                      0{idx + 1}
+                    </span>
+                    <span className="min-w-0">
+                      <strong
+                        className={`block text-[18px] leading-snug font-bold tracking-[-0.03em] transition-colors duration-150 sm:text-[20px] ${
+                          isOpen
+                            ? "text-[var(--color-accent-on-light)]"
+                            : "text-[var(--color-ink-dark)] hover:text-[var(--color-accent-on-light)]"
                         }`}
                       >
                         {dest.name}
-                      </span>
-                    </span>
-
-                    <span className="font-mono-tabular flex items-baseline gap-3 text-xs sm:text-sm">
-                      <span className="text-[var(--color-ink-muted-dark)]">
+                      </strong>
+                      <small className="block text-xs text-[var(--color-ink-muted-light)]">
                         {dest.duration}
-                      </span>
-                      <span className="font-medium text-[var(--color-accent-light)]">
-                        {formatStartFare(meta?.fromGel)}
-                      </span>
+                      </small>
+                    </span>
+                    <span className="font-mono-tabular text-xs font-extrabold whitespace-nowrap text-[var(--color-ink-dark)] sm:text-sm">
+                      {formatStartFare(meta?.fromGel)}
                     </span>
                   </button>
 
-                  <p className="mt-1.5 max-w-[58ch] pl-5 text-sm leading-[1.6] font-light text-[var(--color-ink-secondary-dark)]">
-                    {dest.description}
-                  </p>
-
-                  <div className="mt-2.5 flex flex-wrap items-center gap-5 pl-5 text-xs">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        jumpToBooking({
-                          serviceType:
-                            dest.id === "tbilisi"
-                              ? airportServiceLabel
-                              : tourServiceLabel,
-                          pickup: dest.routeFrom,
-                          dropoff: dest.routeTo,
-                        })
-                      }
-                      className="inline-flex min-h-[44px] items-center font-medium text-[var(--color-accent-light)] underline underline-offset-4 hover:text-[var(--color-ink-light)]"
-                    >
-                      {ctaLabel}
-                    </button>
-                    {meta && (
-                      <Link
-                        prefetch={false}
-                        href={`/${locale}/routes/${meta.slug}`}
-                        className="inline-flex min-h-[44px] items-center text-[var(--color-ink-muted-dark)] underline underline-offset-4 hover:text-[var(--color-ink-light)]"
-                      >
-                        {meta.label[locale]}
-                      </Link>
-                    )}
-                  </div>
+                  {isOpen && (
+                    <div className="pcg-fade-up pb-6 pl-0 sm:pl-9">
+                      <p className="mb-4 max-w-[48ch] text-sm leading-[1.75] text-[var(--color-ink-muted-light)]">
+                        {dest.description}
+                      </p>
+                      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            jumpToBooking({
+                              serviceType:
+                                dest.id === "tbilisi" ? airportServiceLabel : tourServiceLabel,
+                              pickup: dest.routeFrom,
+                              dropoff: dest.routeTo,
+                            })
+                          }
+                          className="btn-dark min-h-[40px] px-4 text-xs"
+                        >
+                          <span>{ctaLabel}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        </button>
+                        {meta && (
+                          <Link
+                            prefetch={false}
+                            href={`/${locale}/routes/${meta.slug}`}
+                            className="pcg-link-arrow text-[var(--color-ink-dark)]"
+                          >
+                            <span>{meta.label[locale]}</span>
+                            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+                  )}
                 </li>
               );
             })}

@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowUpRight, Calendar, Clock, CreditCard, Shield } from "lucide-react";
 import { formatMoney, type CurrencyCode } from "@/lib/currency";
 import type { Dictionary, Locale } from "@/lib/i18n";
 import { useSiteState } from "./SiteStateProvider";
@@ -54,144 +55,139 @@ export function PricingSection({
 }) {
   const { currency, rates, setCurrency, jumpToBooking } = useSiteState();
   const isKa = locale === "ka";
+  const policyIcons = [Shield, Clock, CreditCard, Calendar];
 
   return (
     <section
       id="pricing"
-      className="bg-[var(--color-ink)] text-[var(--color-ink-light)]"
+      className="pcg-section bg-[var(--color-paper)] text-[var(--color-ink-dark)]"
     >
-      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
-        <div className="gold-rule" aria-hidden="true" />
-      </div>
-
-      <div className="mx-auto max-w-[var(--container-max)] px-6 py-20 sm:px-10 sm:py-[var(--section-py)]">
-        <div className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            {eyebrow && (
-              <p
-                className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
-                  isKa ? "tracking-normal" : "uppercase tracking-[0.16em]"
-                }`}
-              >
-                {eyebrow}
-              </p>
-            )}
+      <div className="pcg-container">
+        <div className="mb-12 grid items-end gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)] lg:gap-16">
+          <div data-reveal="">
+            {eyebrow && <p className="pcg-eyebrow">{eyebrow}</p>}
             <h2
-              className={`font-display text-[var(--color-ink-light)] ${
-                eyebrow ? "mt-3" : ""
+              className={`font-display font-semibold text-[var(--color-ink-dark)] ${
+                eyebrow ? "mt-4" : ""
               } ${
                 isKa
-                  ? "font-light text-[30px] leading-[1.2] tracking-normal sm:text-[38px] lg:text-[44px]"
-                  : "font-normal text-[40px] leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[54px]"
+                  ? "text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"
+                  : "text-[32px] leading-[1.08] tracking-[-0.045em] sm:text-[46px]"
               }`}
             >
               {title}
             </h2>
-            <p className="mt-3 max-w-[58ch] text-[15px] leading-[1.6] font-light text-[var(--color-ink-secondary-dark)]">
-              {lede}
-            </p>
           </div>
 
-          <div className="flex flex-col items-start gap-2 lg:items-end">
-            <div
-              translate="no"
-              className="flex overflow-hidden rounded-[var(--radius-btn)] border border-white/15 bg-[var(--color-ink-elevated)]"
-              role="group"
-              aria-label={currencyLabel}
-            >
-              {(["GEL", "USD", "EUR"] as CurrencyCode[]).map((code) => (
-                <button
-                  key={code}
-                  type="button"
-                  aria-pressed={currency === code}
-                  onClick={() => setCurrency(code)}
-                  className={`font-mono-tabular min-h-[44px] min-w-[52px] px-4 py-2 text-xs font-medium transition-colors duration-150 motion-reduce:transition-none ${
-                    currency === code
-                      ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
-                      : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
-                  }`}
-                >
-                  {code}
-                </button>
-              ))}
+          <div data-reveal="" className="grid gap-4">
+            <p className="text-[16px] leading-[1.8] text-[var(--color-ink-muted-light)]">
+              {lede}
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <div
+                translate="no"
+                className="inline-flex items-center rounded-full border border-[#d3d9ca] bg-white p-[3px]"
+                role="group"
+                aria-label={currencyLabel}
+              >
+                {(["GEL", "USD", "EUR"] as CurrencyCode[]).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    aria-pressed={currency === code}
+                    onClick={() => setCurrency(code)}
+                    className={`font-mono-tabular min-h-[36px] min-w-[44px] rounded-full px-3 text-[11px] font-extrabold transition-colors duration-200 ${
+                      currency === code
+                        ? "bg-[var(--color-ink)] text-white"
+                        : "text-[#5f6959] hover:text-[var(--color-ink)]"
+                    }`}
+                  >
+                    {code}
+                  </button>
+                ))}
+              </div>
+              {currency !== "GEL" && (
+                <small className="text-xs text-[#66715f]">
+                  {rates.isLive
+                    ? `${liveRatePrefix} · ${rates.updatedAt}`
+                    : fallbackRateNote}
+                </small>
+              )}
             </div>
-            <span className="text-xs text-[var(--color-ink-muted-dark)]">
-              {rates.isLive
-                ? `${liveRatePrefix} (${rates.updatedAt})`
-                : fallbackRateNote}
-            </span>
           </div>
         </div>
 
-        {/* Desktop tariff table (fixed GEL + live Frankfurter conversion) */}
-        <div className="hidden overflow-hidden rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] md:block">
+        {/* Desktop tariff table */}
+        <div
+          data-reveal=""
+          className="hidden overflow-x-auto rounded-[22px] border border-[var(--color-line)] bg-white md:block"
+        >
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr
-                className={`border-b border-white/12 bg-[var(--color-ink-surface)] text-[11px] font-medium text-[var(--color-accent-light)] ${
-                  isKa ? "tracking-normal" : "uppercase tracking-[0.1em]"
-                }`}
-              >
-                <th scope="col" className="px-6 py-4 font-medium">
+              <tr className="border-b border-[var(--color-line)] bg-[#f5f6ef] text-[11px] font-extrabold tracking-[0.06em] text-[#55604e]">
+                <th scope="col" className="px-5 py-4 whitespace-nowrap">
                   {columns.vehicle}
                 </th>
-                <th scope="col" className="px-4 py-4 font-medium">
+                <th scope="col" className="px-4 py-4 whitespace-nowrap">
                   {columns.guests}
                 </th>
-                <th scope="col" className="px-4 py-4 font-medium">
+                <th scope="col" className="px-4 py-4 whitespace-nowrap">
                   {columns.luggage}
                 </th>
-                <th scope="col" className="px-4 py-4 font-medium">
+                <th scope="col" className="px-4 py-4 whitespace-nowrap">
                   {columns.airport}
                 </th>
-                <th scope="col" className="px-4 py-4 font-medium">
+                <th scope="col" className="px-4 py-4 whitespace-nowrap">
                   {columns.hourly}
                 </th>
-                <th scope="col" className="px-4 py-4 font-medium">
+                <th scope="col" className="px-4 py-4 whitespace-nowrap">
                   {columns.fullDay}
                 </th>
-                <th scope="col" className="px-6 py-4 font-medium">
+                <th scope="col" className="px-4 py-4 whitespace-nowrap">
                   {columns.extraHour}
+                </th>
+                <th scope="col" className="px-5 py-4 text-right whitespace-nowrap">
+                  {columns.action}
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/10">
+            <tbody className="divide-y divide-[var(--color-line)]">
               {vehicles.map((v) => (
-                <tr
-                  key={v.id}
-                  className="transition-colors duration-150 hover:bg-white/[0.03] motion-reduce:transition-none"
-                >
-                  <td className="px-6 py-4">
+                <tr key={v.id} className="transition-colors duration-150 hover:bg-[#fafbf5]">
+                  <th scope="row" className="px-5 py-4.5 text-left font-bold text-[var(--color-ink-dark)]">
+                    <span className="block text-[15px] tracking-[-0.02em]">
+                      {v.year} {v.name}
+                    </span>
+                    <small className="mt-0.5 block text-[11px] font-bold tracking-[0.04em] text-[#5e6e54]">
+                      {v.category}
+                    </small>
+                  </th>
+                  <td className="font-mono-tabular px-4 py-4.5 font-semibold whitespace-nowrap">
+                    {v.passengers}
+                  </td>
+                  <td className="font-mono-tabular px-4 py-4.5 font-semibold whitespace-nowrap">
+                    {v.luggage}
+                  </td>
+                  <td className="font-mono-tabular px-4 py-4.5 font-bold whitespace-nowrap text-[var(--color-accent-on-light)]">
+                    {formatMoney(v.airport_gel, currency, rates)}
+                  </td>
+                  <td className="font-mono-tabular px-4 py-4.5 font-semibold whitespace-nowrap">
+                    {formatMoney(v.hourly_gel, currency, rates)}
+                  </td>
+                  <td className="font-mono-tabular px-4 py-4.5 font-bold whitespace-nowrap">
+                    {formatMoney(v.day_gel, currency, rates)}
+                  </td>
+                  <td className="font-mono-tabular px-4 py-4.5 font-semibold whitespace-nowrap text-[var(--color-ink-muted-light)]">
+                    {formatMoney(v.extra_hour_gel, currency, rates)}
+                  </td>
+                  <td className="px-5 py-4.5 text-right whitespace-nowrap">
                     <button
                       type="button"
                       onClick={() => jumpToBooking({ vehicleId: v.id })}
-                      className="text-left transition-colors duration-150 hover:text-[var(--color-accent-light)] motion-reduce:transition-none"
+                      className="btn-outline min-h-[38px] px-4 text-xs"
                     >
-                      <span className="block text-[15px] font-medium text-[var(--color-ink-light)]">
-                        {v.year} {v.name}
-                      </span>
-                      <span className="mt-0.5 block text-xs text-[var(--color-ink-muted-dark)]">
-                        {v.category}
-                      </span>
+                      {requestVehicleLabel}
                     </button>
-                  </td>
-                  <td className="font-mono-tabular px-4 py-4 text-[var(--color-ink-muted-dark)]">
-                    {v.passengers}
-                  </td>
-                  <td className="font-mono-tabular px-4 py-4 text-[var(--color-ink-muted-dark)]">
-                    {v.luggage}
-                  </td>
-                  <td className="font-mono-tabular px-4 py-4 font-medium text-[var(--color-accent-light)]">
-                    {formatMoney(v.airport_gel, currency, rates)}
-                  </td>
-                  <td className="font-mono-tabular px-4 py-4 text-[var(--color-ink-light)]">
-                    {formatMoney(v.hourly_gel, currency, rates)}
-                  </td>
-                  <td className="font-mono-tabular px-4 py-4 font-medium text-[var(--color-ink-light)]">
-                    {formatMoney(v.day_gel, currency, rates)}
-                  </td>
-                  <td className="font-mono-tabular px-6 py-4 text-[var(--color-ink-muted-dark)]">
-                    {formatMoney(v.extra_hour_gel, currency, rates)}
                   </td>
                 </tr>
               ))}
@@ -199,95 +195,88 @@ export function PricingSection({
           </table>
         </div>
 
-        {/* Mobile 390px stacked tariff rows */}
-        <div className="divide-y divide-white/10 overflow-hidden rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] md:hidden">
+        {/* Mobile 390px stacked vehicle tariff cards */}
+        <div className="space-y-3.5 md:hidden">
           {vehicles.map((v) => (
-            <div key={v.id} className="p-5">
-              <div className="flex items-baseline justify-between gap-2">
-                <div>
-                  <p className="text-[16px] font-medium text-[var(--color-ink-light)]">
-                    {v.year} {v.name}
-                  </p>
-                  <p className="font-mono-tabular mt-0.5 text-xs text-[var(--color-ink-muted-dark)]">
-                    {v.passengers} {paxLabel} · {v.luggage} {bagsLabel}
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => jumpToBooking({ vehicleId: v.id })}
-                  className="inline-flex min-h-[44px] shrink-0 items-center text-xs font-medium text-[var(--color-accent-light)] underline underline-offset-4"
-                >
-                  {requestVehicleLabel}
-                </button>
-              </div>
-              <dl className="font-mono-tabular mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-white/10 pt-3 text-xs">
-                <div className="flex items-baseline justify-between gap-2">
-                  <dt className="text-[var(--color-ink-muted-dark)]">
-                    {columns.airport}
-                  </dt>
-                  <dd className="shrink-0 whitespace-nowrap font-medium text-[var(--color-accent-light)]">
+            <div
+              key={v.id}
+              className="rounded-[20px] border border-[var(--color-line)] bg-white p-5"
+            >
+              <p className="text-[17px] font-bold tracking-[-0.02em] text-[var(--color-ink-dark)]">
+                {v.year} {v.name}
+              </p>
+              <p className="font-mono-tabular mt-0.5 mb-3 text-xs font-semibold text-[#5e6e54]">
+                {v.category} · {v.passengers} {paxLabel}, {v.luggage} {bagsLabel}
+              </p>
+              <dl className="divide-y divide-[var(--color-line)] border-t border-[var(--color-line)] text-sm">
+                <div className="flex items-center justify-between gap-4 py-2.5">
+                  <dt className="font-semibold text-[var(--color-ink-muted-light)]">{columns.airport}</dt>
+                  <dd className="font-mono-tabular font-bold text-[var(--color-accent-on-light)]">
                     {formatMoney(v.airport_gel, currency, rates)}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-2">
-                  <dt className="text-[var(--color-ink-muted-dark)]">
-                    {columns.hourly}
-                  </dt>
-                  <dd className="shrink-0 whitespace-nowrap text-[var(--color-ink-light)]">
+                <div className="flex items-center justify-between gap-4 py-2.5">
+                  <dt className="font-semibold text-[var(--color-ink-muted-light)]">{columns.hourly}</dt>
+                  <dd className="font-mono-tabular font-semibold">
                     {formatMoney(v.hourly_gel, currency, rates)}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-2">
-                  <dt className="text-[var(--color-ink-muted-dark)]">
-                    {columns.fullDay}
-                  </dt>
-                  <dd className="shrink-0 whitespace-nowrap font-medium text-[var(--color-ink-light)]">
+                <div className="flex items-center justify-between gap-4 py-2.5">
+                  <dt className="font-semibold text-[var(--color-ink-muted-light)]">{columns.fullDay}</dt>
+                  <dd className="font-mono-tabular font-bold">
                     {formatMoney(v.day_gel, currency, rates)}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-2">
-                  <dt className="text-[var(--color-ink-muted-dark)]">
-                    {columns.extraHour}
-                  </dt>
-                  <dd className="shrink-0 whitespace-nowrap text-[var(--color-ink-muted-dark)]">
+                <div className="flex items-center justify-between gap-4 py-2.5">
+                  <dt className="font-semibold text-[var(--color-ink-muted-light)]">{columns.extraHour}</dt>
+                  <dd className="font-mono-tabular font-semibold text-[var(--color-ink-muted-light)]">
                     {formatMoney(v.extra_hour_gel, currency, rates)}
                   </dd>
                 </div>
               </dl>
+              <button
+                type="button"
+                onClick={() => jumpToBooking({ vehicleId: v.id })}
+                className="btn-outline mt-3 min-h-[42px] w-full text-xs"
+              >
+                {requestVehicleLabel}
+              </button>
             </div>
           ))}
         </div>
 
-        {/* Single primary CTA + concise overtime rule beneath table */}
-        <div className="mt-7 flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-          <div className="max-w-[65ch] space-y-1.5 text-xs leading-relaxed text-[var(--color-ink-muted-dark)]">
+        <div
+          data-reveal=""
+          className="mt-7 flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center"
+        >
+          <div className="max-w-[760px] space-y-2 text-[13px] leading-[1.75] text-[var(--color-ink-muted-light)]">
             {tariffExplainer.map((line) => (
               <p key={line}>{line}</p>
             ))}
             <p>{note}</p>
           </div>
-          <a
-            href="#book"
-            className={`btn-primary inline-flex h-12 shrink-0 items-center justify-center px-7 text-[13px] font-semibold ${
-              isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
-            }`}
-          >
-            {reserveRideLabel}
+          <a href="#book" className="btn-dark min-h-[48px] shrink-0 px-6 text-[13px]">
+            <span>{reserveRideLabel}</span>
+            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </a>
         </div>
 
-        {/* Good to Know policy summary */}
-        <dl className="mt-10 grid gap-6 rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] p-6 sm:grid-cols-2 sm:p-8 lg:grid-cols-4">
-          {policyItems.map((item) => (
-            <div key={item.title}>
-              <dt className="text-xs font-semibold text-[var(--color-accent-light)]">
-                {item.title}
-              </dt>
-              <dd className="mt-2 text-xs leading-relaxed text-[var(--color-ink-secondary-dark)]">
-                {item.body}
-              </dd>
-            </div>
-          ))}
+        {/* Hairline-divided editorial policy strip (no boxed cards so page stays crisp) */}
+        <dl className="mt-12 grid grid-cols-1 gap-8 border-t border-[var(--color-line)] pt-9 sm:grid-cols-2 lg:grid-cols-4">
+          {policyItems.map((item, idx) => {
+            const PolicyIcon = policyIcons[idx % policyIcons.length];
+            return (
+              <div key={item.title} data-reveal="">
+                <PolicyIcon className="mb-3.5 h-5 w-5 text-[var(--color-accent-on-light)]" aria-hidden="true" />
+                <dt className="text-[15px] leading-snug font-bold tracking-[-0.02em] text-[var(--color-ink-dark)]">
+                  {item.title}
+                </dt>
+                <dd className="mt-2 text-[13px] leading-[1.7] text-[var(--color-ink-muted-light)]">
+                  {item.body}
+                </dd>
+              </div>
+            );
+          })}
         </dl>
       </div>
     </section>

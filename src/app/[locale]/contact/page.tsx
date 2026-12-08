@@ -122,8 +122,10 @@ export default async function ContactPage({
             privacy: "Privacy Policy",
           };
 
+  const whatsappNumber = settings.whatsapp_number || SITE_CONFIG.whatsappNumber;
+
   return (
-    <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-ink-light)]">
+    <div className="pcg-shell">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(contactSchema) }}
@@ -135,37 +137,49 @@ export default async function ContactPage({
         localeHrefPrefix="/contact"
       />
       <main id="main-content" tabIndex={-1}>
-        <div className="mx-auto max-w-[1280px] px-4 pt-10 sm:px-8">
-          <Link
-            href={`/${locale}`}
-            className="inline-flex min-h-[44px] items-center border border-white/20 px-4 py-2 text-xs font-medium text-[var(--color-accent-light)] transition-colors duration-200 hover:border-[var(--color-accent-light)]"
-          >
-            ← {dict.privacy.backHome}
-          </Link>
+        <section className="border-b border-[var(--color-line)] bg-[var(--color-cream)] pt-[112px] pb-10 sm:pt-[140px] sm:pb-12">
+          <div className="pcg-container">
+            <Link
+              href={`/${locale}`}
+              className="btn-outline min-h-[42px] px-4 text-xs"
+            >
+              ← {dict.privacy.backHome}
+            </Link>
 
-          <div className="mt-6 flex flex-col justify-between gap-4 border border-[var(--color-accent-light)]/30 bg-[var(--color-ink-elevated)] p-6 text-sm text-[var(--color-ink-secondary-dark)] sm:flex-row sm:items-center">
-            <div>
-              <p className="text-xs font-medium text-[var(--color-accent-light)]">
-                {notice.eyebrow}
-              </p>
-              <p className="mt-2 max-w-[70ch] leading-relaxed">{notice.summary}</p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-4 text-xs">
-              <Link href={`/${locale}/terms`} className="inline-flex min-h-[44px] items-center text-[var(--color-accent-light)] underline underline-offset-4">
-                {notice.terms}
-              </Link>
-              <Link href={`/${locale}/privacy`} className="inline-flex min-h-[44px] items-center text-[var(--color-accent-light)] underline underline-offset-4">
-                {notice.privacy}
-              </Link>
+            <div className="mt-6 flex flex-col justify-between gap-4 rounded-[20px] border border-[var(--color-line)] bg-white p-6 text-sm text-[var(--color-ink-muted-light)] sm:flex-row sm:items-center">
+              <div>
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
+                  {notice.eyebrow}
+                </p>
+                <p className="mt-2 max-w-[70ch] leading-relaxed text-[var(--color-ink-dark)]">
+                  {notice.summary}
+                </p>
+              </div>
+              <div className="flex shrink-0 flex-wrap gap-4 text-xs font-bold">
+                <Link
+                  href={`/${locale}/terms`}
+                  className="inline-flex min-h-[40px] items-center text-[var(--color-accent-on-light)] underline underline-offset-4"
+                >
+                  {notice.terms}
+                </Link>
+                <Link
+                  href={`/${locale}/privacy`}
+                  className="inline-flex min-h-[40px] items-center text-[var(--color-accent-on-light)] underline underline-offset-4"
+                >
+                  {notice.privacy}
+                </Link>
+              </div>
             </div>
           </div>
-        </div>
+        </section>
 
         <ContactSection
           locale={locale}
           contact={dict.contact}
           phoneDisplay={settings.phone_display}
           contactEmail={settings.contact_email}
+          whatsappNumber={whatsappNumber}
+          whatsappLabel={dict.nav.whatsappConcierge}
           headingAs="h1"
         />
       </main>

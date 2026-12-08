@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MessageCircle } from "lucide-react";
+import { ArrowRight, CheckCircle2, MapPin, MessageCircle, Route } from "lucide-react";
 import type { Locale } from "@/lib/i18n";
 import { useSiteState } from "./SiteStateProvider";
 
@@ -14,6 +14,7 @@ interface HeroQuickFormProps {
   reserveLabel: string;
   formAriaLabel: string;
   whatsappHref: string;
+  heroNote: string;
 }
 
 export function HeroQuickForm({
@@ -25,6 +26,7 @@ export function HeroQuickForm({
   reserveLabel,
   formAriaLabel,
   whatsappHref,
+  heroNote,
 }: HeroQuickFormProps) {
   const { jumpToBooking } = useSiteState();
   const [pickup, setPickup] = useState(defaultFrom);
@@ -41,72 +43,80 @@ export function HeroQuickForm({
   }
 
   return (
-    <form
-      onSubmit={handleQuickSubmit}
-      className="mt-5 rounded-[12px] border border-white/14 bg-[rgba(var(--color-ink-elevated-rgb),0.9)] p-4 backdrop-blur-sm sm:mt-7 sm:p-5"
-      aria-label={formAriaLabel}
-    >
-      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2 lg:gap-3.5">
-        <div>
-          <label
-            htmlFor="hero-pickup"
-            className={`mb-1.5 block text-[11px] font-medium text-[var(--color-accent-light)] ${
-              isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
-            }`}
-          >
-            {fromLabel}
-          </label>
-          <input
-            id="hero-pickup"
-            type="text"
-            value={pickup}
-            onChange={(e) => setPickup(e.target.value)}
-            className="h-11 w-full rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] px-3.5 text-sm text-[var(--color-ink-light)] transition-colors duration-200 focus:border-[var(--color-accent)]"
-          />
-        </div>
+    <>
+      <form
+        onSubmit={handleQuickSubmit}
+        className="mt-7 grid grid-cols-1 gap-1 rounded-[20px] border border-white/50 bg-[var(--color-paper)] p-2 text-[var(--color-ink-dark)] shadow-[0_24px_60px_rgba(0,0,0,0.3)] sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto]"
+        aria-label={formAriaLabel}
+      >
+        <label className="flex min-w-0 items-center gap-3 border-b border-[var(--color-line)] px-3.5 py-2.5 sm:border-r sm:border-b-0">
+          <MapPin className="h-[18px] w-[18px] shrink-0 text-[#6e7868]" aria-hidden="true" />
+          <span className="flex min-w-0 w-full flex-col">
+            <span
+              className={`text-[10px] font-extrabold text-[#667060] ${
+                isKa ? "tracking-normal" : "uppercase tracking-[0.12em]"
+              }`}
+            >
+              {fromLabel}
+            </span>
+            <input
+              id="hero-pickup"
+              type="text"
+              list="primecar-locations"
+              autoComplete="off"
+              value={pickup}
+              onChange={(e) => setPickup(e.target.value)}
+              className="w-full min-w-0 truncate bg-transparent py-0.5 text-sm font-bold text-[var(--color-ink-dark)] outline-none"
+            />
+          </span>
+        </label>
 
-        <div>
-          <label
-            htmlFor="hero-dropoff"
-            className={`mb-1.5 block text-[11px] font-medium text-[var(--color-accent-light)] ${
-              isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
-            }`}
-          >
-            {toLabel}
-          </label>
-          <input
-            id="hero-dropoff"
-            type="text"
-            value={dropoff}
-            onChange={(e) => setDropoff(e.target.value)}
-            className="h-11 w-full rounded-[var(--radius-input)] border border-white/20 bg-[var(--color-ink)] px-3.5 text-sm text-[var(--color-ink-light)] transition-colors duration-200 focus:border-[var(--color-accent)]"
-          />
-        </div>
-      </div>
+        <label className="flex min-w-0 items-center gap-3 border-b border-[var(--color-line)] px-3.5 py-2.5 sm:border-b-0">
+          <Route className="h-[18px] w-[18px] shrink-0 text-[#6e7868]" aria-hidden="true" />
+          <span className="flex min-w-0 w-full flex-col">
+            <span
+              className={`text-[10px] font-extrabold text-[#667060] ${
+                isKa ? "tracking-normal" : "uppercase tracking-[0.12em]"
+              }`}
+            >
+              {toLabel}
+            </span>
+            <input
+              id="hero-dropoff"
+              type="text"
+              list="primecar-locations"
+              autoComplete="off"
+              value={dropoff}
+              onChange={(e) => setDropoff(e.target.value)}
+              className="w-full min-w-0 truncate bg-transparent py-0.5 text-sm font-bold text-[var(--color-ink-dark)] outline-none"
+            />
+          </span>
+        </label>
 
-      <div className="mt-3.5 grid grid-cols-1 gap-2.5 sm:mt-4 sm:grid-cols-2 sm:gap-3">
         <button
           type="submit"
-          className={`btn-primary flex h-12 w-full items-center justify-center whitespace-nowrap px-4 text-[13px] font-semibold ${
-            isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
-          }`}
+          className="btn-primary min-h-[52px] rounded-[14px] px-5 text-[13px] whitespace-nowrap sm:col-span-2 lg:col-span-1"
         >
-          {reserveLabel}
+          <span>{reserveLabel}</span>
+          <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </button>
+      </form>
 
+      <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-3">
         <a
           href={whatsappHref}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex h-12 w-full items-center justify-center gap-2 whitespace-nowrap rounded-[var(--radius-btn)] border border-white/35 bg-transparent px-4 text-[13px] font-medium text-[var(--color-ink-light)] transition-colors duration-200 hover:border-[var(--color-accent)] hover:text-[var(--color-accent-light)]"
+          className="btn-ghost min-h-[46px] px-5 text-[13px]"
         >
-          <MessageCircle
-            className="h-4 w-4 shrink-0 text-[var(--color-accent)]"
-            aria-hidden="true"
-          />
+          <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" />
           <span translate="no">WhatsApp</span>
         </a>
+        <p className="flex items-center gap-2 text-[13px] text-white/75">
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
+          <span>{heroNote}</span>
+        </p>
       </div>
-    </form>
+    </>
   );
 }

@@ -29,7 +29,7 @@ export const SITE_CONFIG = {
     latitude: 41.7151,
     longitude: 44.8271,
   },
-  showReviews: false,
+  showReviews: true,
 } as const;
 
 export const LOCATION_SUGGESTIONS = [

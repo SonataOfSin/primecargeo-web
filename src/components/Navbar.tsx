@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/config";
 import type { CurrencyCode } from "@/lib/currency";
 import { LOCALES, LOCALE_META, type Dictionary, type Locale } from "@/lib/i18n";
 import { useSiteState } from "./SiteStateProvider";
@@ -22,11 +23,24 @@ export function Navbar({
   announcement,
   localeHrefPrefix = "",
 }: NavbarProps) {
-  const { currency, setCurrency } = useSiteState();
+  const { currency, setCurrency, headerSolid, activeSection } = useSiteState();
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const logoHref = localeHrefPrefix ? `/${locale}` : "#top";
-  const bookHref = localeHrefPrefix ? `/${locale}#book` : "#book";
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setMobileOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen]);
+
+  const isInnerPage = Boolean(localeHrefPrefix);
+  const solid = isInnerPage || headerSolid || mobileOpen;
+
+  const logoHref = isInnerPage ? `/${locale}` : "#top";
+  const bookHref = isInnerPage ? `/${locale}#book` : "#book";
+  const whatsappHref = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
 
   const skipText =
     locale === "ru"
@@ -36,44 +50,101 @@ export function Navbar({
         : "Skip to main content";
 
   const links = [
-    { href: `/${locale}#fleet`, label: navLabels.fleet },
-    { href: `/${locale}#pricing`, label: navLabels.pricing },
-    { href: `/${locale}#destinations`, label: navLabels.destinations },
-    { href: `/${locale}#corporate`, label: navLabels.corporate },
-    { href: `/${locale}/blog`, label: navLabels.guides },
-    { href: `/${locale}/about`, label: navLabels.about },
-    { href: `/${locale}/contact`, label: navLabels.contact },
+    {
+      href: `/${locale}#fleet`,
+      label: navLabels.fleet,
+      active: !isInnerPage && activeSection === "fleet",
+    },
+    {
+      href: `/${locale}#pricing`,
+      label: navLabels.pricing,
+      active: !isInnerPage && activeSection === "pricing",
+    },
+    {
+      href: `/${locale}#destinations`,
+      label: navLabels.destinations,
+      active: !isInnerPage && activeSection === "destinations",
+    },
+    {
+      href: `/${locale}#corporate`,
+      label: navLabels.corporate,
+      active: !isInnerPage && activeSection === "corporate",
+    },
+    {
+      href: `/${locale}/blog`,
+      label: navLabels.guides,
+      active: localeHrefPrefix.startsWith("/blog"),
+    },
+    {
+      href: `/${locale}/about`,
+      label: navLabels.about,
+      active: localeHrefPrefix === "/about",
+    },
+    {
+      href: `/${locale}/contact`,
+      label: navLabels.contact,
+      active: localeHrefPrefix === "/contact" || (!isInnerPage && activeSection === "contact"),
+    },
   ];
 
   const isKa = locale === "ka";
+  const segmentedGroupClass = solid
+    ? "inline-flex items-center rounded-full border border-[#d3d9ca] bg-white p-[3px]"
+    : "inline-flex items-center rounded-full border border-white/22 bg-white/[0.06] p-[3px]";
+
+  const segmentedBtnClass = (isActive: boolean) => {
+    if (solid) {
+      return isActive
+        ? "bg-[var(--color-ink)] text-white"
+        : "text-[#5f6959] hover:text-[var(--color-ink)]";
+    }
+    return isActive
+      ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
+      : "text-white/75 hover:text-white";
+  };
 
   return (
     <>
       <a href="#main-content" className="skip-link">
         {skipText}
       </a>
-      <header className="sticky top-0 z-50 border-b border-white/10 bg-[var(--color-ink)]/95 backdrop-blur-md">
+
+      <header
+        className={`fixed inset-x-0 top-0 z-[100] border-b transition-[background-color,color,border-color,box-shadow] duration-300 ease-[var(--ease-out)] ${
+          solid
+            ? "border-[rgba(17,23,18,0.08)] bg-[var(--color-paper)] text-[var(--color-ink-dark)] shadow-[0_10px_36px_rgba(17,23,18,0.06)]"
+            : "border-transparent bg-transparent text-white"
+        }`}
+      >
         {announcement && (
-          <div className="border-b border-white/10 bg-[var(--color-ink-elevated)] px-4 py-2 text-center text-xs text-[var(--color-ink-secondary-dark)]">
+          <div className="border-b border-white/10 bg-[var(--color-night)] px-4 py-1.5 text-center text-xs text-[var(--color-ink-secondary-dark)]">
             {announcement}
           </div>
         )}
 
-        <div className="mx-auto flex h-[70px] max-w-[var(--container-max)] items-center justify-between gap-4 px-5 sm:h-[78px] sm:px-10">
+        <div className="pcg-container flex h-[68px] items-center justify-between gap-4 sm:h-[78px]">
           <Link
             href={logoHref}
             prefetch={false}
             translate="no"
-            className="flex min-h-[44px] shrink-0 items-center"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5"
             aria-label="PrimeCarGeo — Home"
           >
-            <span className="text-xl font-semibold tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-2xl">
-              PrimeCar<span className="text-[var(--color-accent)]">Geo</span>
+            <span className="pcg-brand-mark" aria-hidden="true" />
+            <span className="font-serif-editorial text-[24px] leading-none sm:text-[26px]">
+              PrimeCar
+              <span
+                className={
+                  solid ? "text-[var(--color-accent-on-light)]" : "text-[var(--color-accent)]"
+                }
+              >
+                Geo
+              </span>
             </span>
           </Link>
 
           <nav
-            className="hidden items-center gap-4 xl:flex 2xl:gap-6"
+            className="pcg-desktop-nav ml-auto"
             aria-label="Primary navigation"
           >
             {links.map((item) => (
@@ -81,17 +152,26 @@ export function Navbar({
                 key={item.href}
                 href={item.href}
                 prefetch={false}
-                className="inline-flex min-h-[44px] items-center whitespace-nowrap text-[13px] font-normal text-[var(--color-ink-secondary-dark)] transition-colors duration-150 hover:text-[var(--color-ink-light)]"
+                aria-current={item.active ? "page" : undefined}
+                className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap text-[13px] font-bold transition-opacity duration-200 ${
+                  item.active ? "opacity-100" : "opacity-80 hover:opacity-100"
+                }`}
               >
-                {item.label}
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 bottom-2 h-px bg-current transition-transform duration-300 ease-[var(--ease-out)] ${
+                    item.active ? "origin-left scale-x-100" : "origin-right scale-x-0"
+                  }`}
+                />
               </Link>
             ))}
           </nav>
 
-          <div className="hidden items-center gap-2.5 xl:flex 2xl:gap-3">
+          <div className="pcg-nav-desktop-actions">
             <div
               translate="no"
-              className="flex items-center overflow-hidden rounded-[var(--radius-btn)] border border-white/15 bg-[var(--color-ink-elevated)]"
+              className={segmentedGroupClass}
               role="group"
               aria-label={navLabels.currencyNote}
             >
@@ -101,11 +181,9 @@ export function Navbar({
                   type="button"
                   aria-pressed={currency === code}
                   onClick={() => setCurrency(code)}
-                  className={`font-mono-tabular min-h-[44px] min-w-[44px] px-2.5 text-xs font-medium transition-colors duration-150 ${
-                    currency === code
-                      ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
-                      : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
-                  }`}
+                  className={`font-mono-tabular min-h-[34px] min-w-[38px] rounded-full px-2.5 text-[11px] font-extrabold transition-colors duration-200 ${segmentedBtnClass(
+                    currency === code,
+                  )}`}
                 >
                   {code}
                 </button>
@@ -114,7 +192,7 @@ export function Navbar({
 
             <div
               translate="no"
-              className="flex items-center overflow-hidden rounded-[var(--radius-btn)] border border-white/15"
+              className={segmentedGroupClass}
               role="group"
               aria-label="Language"
             >
@@ -124,11 +202,9 @@ export function Navbar({
                   href={`/${loc}${localeHrefPrefix}`}
                   prefetch={false}
                   aria-current={locale === loc ? "page" : undefined}
-                  className={`font-mono-tabular inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2.5 text-xs font-medium uppercase transition-colors duration-150 ${
-                    locale === loc
-                      ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
-                      : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
-                  }`}
+                  className={`font-mono-tabular inline-flex min-h-[34px] min-w-[36px] items-center justify-center rounded-full px-2.5 text-[11px] font-extrabold uppercase transition-colors duration-200 ${segmentedBtnClass(
+                    locale === loc,
+                  )}`}
                 >
                   {LOCALE_META[loc].short}
                 </Link>
@@ -138,18 +214,18 @@ export function Navbar({
             <Link
               href={bookHref}
               prefetch={false}
-              className={`btn-primary inline-flex min-h-[44px] items-center px-5 text-[12px] font-semibold whitespace-nowrap ${
-                isKa ? "tracking-normal" : "uppercase tracking-[0.1em]"
+              className={`btn-primary min-h-[42px] px-[18px] text-[12px] whitespace-nowrap ${
+                isKa ? "tracking-normal" : ""
               }`}
             >
               {navLabels.bookNow}
             </Link>
           </div>
 
-          <div className="flex items-center gap-2 xl:hidden">
+          <div className="pcg-menu-toggle ml-auto items-center gap-2">
             <div
               translate="no"
-              className="hidden items-center overflow-hidden rounded-[var(--radius-btn)] border border-white/15 bg-[var(--color-ink-elevated)] md:flex"
+              className={`${segmentedGroupClass} hidden md:inline-flex`}
               role="group"
               aria-label={navLabels.currencyNote}
             >
@@ -159,11 +235,9 @@ export function Navbar({
                   type="button"
                   aria-pressed={currency === code}
                   onClick={() => setCurrency(code)}
-                  className={`font-mono-tabular min-h-[44px] min-w-[44px] px-2.5 text-xs font-medium transition-colors duration-150 ${
-                    currency === code
-                      ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
-                      : "text-[var(--color-ink-muted-dark)] hover:text-[var(--color-ink-light)]"
-                  }`}
+                  className={`font-mono-tabular min-h-[36px] min-w-[38px] rounded-full px-2.5 text-[11px] font-extrabold transition-colors duration-200 ${segmentedBtnClass(
+                    currency === code,
+                  )}`}
                 >
                   {code}
                 </button>
@@ -172,7 +246,7 @@ export function Navbar({
 
             <div
               translate="no"
-              className="flex items-center overflow-hidden rounded-[var(--radius-btn)] border border-white/15"
+              className={segmentedGroupClass}
               role="group"
               aria-label="Language"
             >
@@ -182,11 +256,9 @@ export function Navbar({
                   href={`/${loc}${localeHrefPrefix}`}
                   prefetch={false}
                   aria-current={locale === loc ? "page" : undefined}
-                  className={`font-mono-tabular inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-xs font-medium uppercase ${
-                    locale === loc
-                      ? "bg-[var(--color-paper)] text-[var(--color-ink)]"
-                      : "text-[var(--color-ink-muted-dark)]"
-                  }`}
+                  className={`font-mono-tabular inline-flex min-h-[36px] min-w-[34px] items-center justify-center rounded-full px-2 text-[11px] font-extrabold uppercase transition-colors duration-200 ${segmentedBtnClass(
+                    locale === loc,
+                  )}`}
                 >
                   {LOCALE_META[loc].short}
                 </Link>
@@ -196,7 +268,11 @@ export function Navbar({
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-[var(--radius-btn)] border border-white/15 text-[var(--color-ink-light)]"
+              className={`inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border transition-colors duration-200 ${
+                solid
+                  ? "border-[var(--color-ink-dark)]/25 text-[var(--color-ink-dark)]"
+                  : "border-white/35 text-white"
+              }`}
               aria-label={mobileOpen ? navLabels.menuClose : navLabels.menuOpen}
               aria-expanded={mobileOpen}
               aria-controls="mobile-nav-drawer"
@@ -213,29 +289,30 @@ export function Navbar({
         {mobileOpen && (
           <div
             id="mobile-nav-drawer"
-            className="overscroll-contain border-t border-white/15 bg-[var(--color-ink)] px-5 py-5 sm:px-10 xl:hidden"
+            className="overscroll-contain max-h-[calc(100vh-68px)] overflow-y-auto border-t border-[var(--color-line)] bg-[var(--color-paper)] px-5 pt-2 pb-6 text-[var(--color-ink-dark)] shadow-[0_30px_60px_rgba(17,23,18,0.12)] sm:px-8"
           >
-            <nav className="flex flex-col" aria-label="Mobile navigation">
+            <nav className="grid pb-4" aria-label="Mobile navigation">
               {links.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   prefetch={false}
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center border-b border-white/10 text-base font-normal text-[var(--color-ink-light)]"
+                  className="flex min-h-[48px] items-center justify-between border-b border-[var(--color-line)] py-3.5 text-[17px] font-semibold tracking-[-0.015em]"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <ArrowUpRight className="h-4 w-4 text-[var(--color-ink-muted-light)]" aria-hidden="true" />
                 </Link>
               ))}
             </nav>
 
-            <div className="mt-5 flex items-center justify-between gap-4">
-              <span className="text-xs text-[var(--color-ink-muted-dark)]">
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs font-semibold text-[var(--color-ink-muted-light)]">
                 {navLabels.currencyNote}
               </span>
               <div
                 translate="no"
-                className="flex items-center overflow-hidden rounded-[var(--radius-btn)] border border-white/15 bg-[var(--color-ink-elevated)]"
+                className="inline-flex items-center rounded-full border border-[#d3d9ca] bg-white p-[3px]"
               >
                 {CURRENCIES.map((code) => (
                   <button
@@ -243,10 +320,10 @@ export function Navbar({
                     type="button"
                     aria-pressed={currency === code}
                     onClick={() => setCurrency(code)}
-                    className={`font-mono-tabular min-h-[44px] px-4 text-xs font-medium ${
+                    className={`font-mono-tabular min-h-[38px] min-w-[44px] rounded-full px-3 text-xs font-extrabold ${
                       currency === code
-                        ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
-                        : "text-[var(--color-ink-muted-dark)]"
+                        ? "bg-[var(--color-ink)] text-white"
+                        : "text-[#5f6959]"
                     }`}
                   >
                     {code}
@@ -255,16 +332,27 @@ export function Navbar({
               </div>
             </div>
 
-            <Link
-              href={bookHref}
-              prefetch={false}
-              onClick={() => setMobileOpen(false)}
-              className={`btn-primary mt-5 flex h-12 w-full items-center justify-center text-sm font-semibold ${
-                isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
-              }`}
-            >
-              {navLabels.reserveRide}
-            </Link>
+            <div className="grid gap-2.5">
+              <Link
+                href={bookHref}
+                prefetch={false}
+                onClick={() => setMobileOpen(false)}
+                className="btn-dark flex h-12 w-full items-center justify-center text-sm"
+              >
+                <span>{navLabels.reserveRide}</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <a
+                href={whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setMobileOpen(false)}
+                className="btn-outline flex h-12 w-full items-center justify-center gap-2 text-sm"
+              >
+                <MessageCircle className="h-4 w-4 text-[var(--color-whatsapp)]" aria-hidden="true" />
+                <span>{navLabels.whatsappConcierge}</span>
+              </a>
+            </div>
           </div>
         )}
       </header>

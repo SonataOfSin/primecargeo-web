@@ -80,7 +80,7 @@ export default async function BlogIndexPage({
   const whatsappNumber = settings.whatsapp_number || SITE_CONFIG.whatsappNumber;
 
   return (
-    <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-ink-light)]">
+    <div className="pcg-shell">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
@@ -94,39 +94,39 @@ export default async function BlogIndexPage({
       />
 
       <main id="main-content" tabIndex={-1}>
-        <section className="border-b border-white/10 py-14 sm:py-20">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+        <section className="border-b border-[var(--color-line)] bg-[var(--color-cream)] pt-[112px] pb-12 sm:pt-[140px] sm:pb-16">
+          <div className="pcg-container">
             <Link
               href={`/${locale}`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[var(--color-accent-light)] hover:opacity-80"
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#55604e] transition-colors hover:text-[var(--color-ink-dark)]"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {dict.privacy.backHome}
             </Link>
 
-            <h1 className="mt-5 max-w-3xl font-display text-4xl leading-[1.08] font-medium sm:text-5xl">
+            <h1 className="font-display mt-4 max-w-3xl text-3xl leading-[1.06] font-semibold tracking-[-0.04em] text-[var(--color-ink-dark)] sm:text-5xl">
               {meta.heading}
             </h1>
-            <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-lg">
+            <p className="mt-5 max-w-[65ch] text-base leading-[1.75] text-[var(--color-ink-muted-light)] sm:text-lg">
               {meta.lede}
             </p>
           </div>
         </section>
 
-        <section className="py-16 sm:py-20">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+        <section className="py-14 sm:py-20">
+          <div className="pcg-container">
             <div className="grid gap-6 md:grid-cols-2">
               {BLOG_ARTICLES.map((article, idx) => {
                 const copy = article.content[locale];
                 return (
                   <article
                     key={article.slug}
-                    className="group flex flex-col justify-between border border-white/15 bg-[var(--color-ink-elevated)] transition-colors duration-200 hover:border-[var(--color-accent-light)]"
+                    className="group flex flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-white transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-[#9ab65a] hover:shadow-[var(--shadow-soft)]"
                   >
                     <div>
                       <Link
                         href={`/${locale}/blog/${article.slug}`}
-                        className="relative block aspect-[16/9] overflow-hidden border-b border-white/10 bg-[var(--color-ink)]"
+                        className="relative block aspect-[16/9] overflow-hidden border-b border-[var(--color-line)] bg-[var(--color-cream)]"
                       >
                         <Image
                           src={article.image}
@@ -135,38 +135,38 @@ export default async function BlogIndexPage({
                           priority={idx < 2}
                           sizes="(max-width: 768px) 100vw, 50vw"
                           quality={80}
-                          className="object-cover transition-transform duration-200 group-hover:scale-[1.02]"
+                          className="object-cover transition-transform duration-500 ease-[var(--ease-out)] group-hover:scale-[1.03]"
                         />
                       </Link>
                       <div className="p-6 sm:p-8">
                         <div className="flex items-center justify-between gap-4 text-xs">
-                          <span className="font-medium text-[var(--color-accent-light)]">
+                          <span className="font-extrabold uppercase tracking-[0.08em] text-[#5e6e54]">
                             {copy.category}
                           </span>
-                          <span className="font-mono-tabular text-[var(--color-ink-muted-dark)]">
+                          <span className="font-mono-tabular font-semibold text-[var(--color-ink-muted-light)]">
                             {copy.readingTime}
                           </span>
                         </div>
-                        <h2 className="mt-3 font-display text-2xl leading-snug font-medium text-[var(--color-ink-light)] sm:text-3xl">
+                        <h2 className="font-display mt-3 text-2xl leading-snug font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                           <Link
                             href={`/${locale}/blog/${article.slug}`}
-                            className="hover:text-[var(--color-accent-light)]"
+                            className="hover:text-[var(--color-accent-on-light)]"
                           >
                             {copy.headline}
                           </Link>
                         </h2>
-                        <p className="mt-3 text-sm leading-relaxed text-[var(--color-ink-secondary-dark)]">
+                        <p className="mt-3 text-sm leading-[1.75] text-[var(--color-ink-muted-light)]">
                           {copy.answerFirst}
                         </p>
                       </div>
                     </div>
 
-                    <div className="border-t border-white/10 px-6 py-4 sm:px-8">
+                    <div className="border-t border-[var(--color-line)] px-6 py-4 sm:px-8">
                       <Link
                         href={`/${locale}/blog/${article.slug}`}
-                        className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[var(--color-accent-light)] hover:opacity-80"
+                        className="pcg-link-arrow text-[var(--color-ink-dark)]"
                       >
-                        {meta.readArticleLabel}
+                        <span>{meta.readArticleLabel}</span>
                         <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                       </Link>
                     </div>

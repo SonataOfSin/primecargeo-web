@@ -15,6 +15,8 @@ import {
 } from "./LazyBelowFold";
 import { Navbar } from "./Navbar";
 import { PricingSection, type PricingVehicleSummary } from "./PricingSection";
+import { ProofStrip } from "./ProofStrip";
+import { ReviewsSection } from "./ReviewsSection";
 import { ServicesSection } from "./ServicesSection";
 import { WhySection } from "./WhySection";
 
@@ -138,130 +140,157 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
             },
           ];
 
+  const proofStats = [
+    { value: "24/7", label: dict.contact.label247 },
+    { value: "TBS · KUT · BUS", label: dict.airport.rateCardTitle },
+    { value: "60′", label: policyItems[1].title },
+    { value: "EN · RU · KA", label: dict.why.items[2].title },
+  ];
+
   return (
-      <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-ink-light)]">
-        <Navbar
+    <div className="pcg-shell">
+      <Navbar
+        locale={locale}
+        navLabels={dict.nav}
+        announcement={settings.announcement_enabled ? settings.announcement_text : undefined}
+      />
+
+      <main id="main-content" tabIndex={-1}>
+        <HeroSection
           locale={locale}
-          navLabels={dict.nav}
-          announcement={settings.announcement_enabled ? settings.announcement_text : undefined}
+          dict={dict}
+          lowestAirportGel={lowestAirportGel}
+          whatsappHref={heroWhatsappHref}
+          airportWaitTitle={policyItems[1].title}
         />
 
-        <main id="main-content" tabIndex={-1}>
-          <HeroSection
-            locale={locale}
-            dict={dict}
-            lowestAirportGel={lowestAirportGel}
-            whatsappHref={heroWhatsappHref}
-          />
+        <ProofStrip
+          summaryTitle={policyItems[0].title}
+          summaryNote={dict.fleet.indicativeNote}
+          stats={proofStats}
+        />
 
-          <BookingSection
-            locale={locale}
-            booking={dict.booking}
-            paxLabel={dict.fleet.pax}
-            bagsLabel={dict.fleet.bags}
-            fleetDayHours={dict.fleet.dayHours}
-            perDaySuffix={dict.pricing.perDaySuffix}
-            airportOneWay={dict.airport.oneWay}
-            vehicles={bookingVehicles}
-            whatsappNumber={whatsappNumber}
-          />
-
-          <FleetShowroom
-            locale={locale}
-            title={dict.fleet.title}
-            lede={dict.fleet.lede}
-            selectModelLabel={dict.fleet.selectModel}
-            paxLabel={dict.fleet.pax}
-            bagsLabel={dict.fleet.bags}
-            partyLabel={dict.booking.summary.party}
-            airportLabel={dict.fleet.airportLabel}
-            dayLabel={dict.fleet.dayLabel}
-            dayHoursLabel={dict.fleet.dayHours}
-            requestVehicleLabel={dict.fleet.requestVehicle}
-            seeAllRatesLabel={dict.fleet.seeAllRates}
-            vehicles={localizedFleet}
-          />
-
-          <PricingSection
-            locale={locale}
-            eyebrow={dict.pricing.eyebrow}
-            title={dict.pricing.title}
-            lede={dict.pricing.lede}
-            note={dict.pricing.note}
-            liveRatePrefix={dict.pricing.liveRatePrefix}
-            fallbackRateNote={dict.pricing.fallbackRateNote}
-            currencyLabel={dict.nav.currencyNote}
-            columns={dict.pricing.columns}
-            tariffExplainer={dict.pricing.tariffExplainer}
-            reserveRideLabel={dict.nav.reserveRide}
-            requestVehicleLabel={dict.fleet.requestVehicle}
-            paxLabel={dict.fleet.pax}
-            bagsLabel={dict.fleet.bags}
-            vehicles={pricingVehicles}
-            policyItems={policyItems}
-          />
-
-          <AirportSection
-            airport={dict.airport}
-            airportServiceLabel={dict.booking.services.airport}
-            defaultFrom={dict.booking.fields.fromDefault}
-            defaultTo={dict.booking.fields.toDefault}
-            lowestAirportGel={lowestAirportGel}
-            highestAirportGel={highestAirportGel}
-          />
-
-          <DestinationsSection
-            locale={locale}
-            eyebrow={dict.destinations.eyebrow}
-            title={dict.destinations.title}
-            subtitle={dict.pricing.intercitySubtitle}
-            ctaLabel={dict.destinations.cta}
-            fromPrefix={dict.pricing.fromPrefix}
-            items={dict.destinations.items}
-            lowestAirportGel={lowestAirportGel}
-            airportServiceLabel={dict.booking.services.airport}
-            tourServiceLabel={dict.booking.services.tour}
-          />
-
-          <ServicesSection
-            locale={locale}
-            eyebrow={dict.services.eyebrow}
-            title={dict.services.title}
-            items={dict.services.items}
-          />
-
-          <WhySection
-            locale={locale}
-            eyebrow={dict.why.eyebrow}
-            title={dict.why.title}
-            items={dict.why.items}
-            protocolEyebrow={dict.why.protocolEyebrow}
-            protocolSteps={dict.why.protocolSteps}
-          />
-
-          <LazyCorporateSection
-            locale={locale}
-            corporate={dict.corporate}
-            newRequestLabel={dict.booking.buttons.newRequest}
-          />
-
-          <FaqSection title={dict.faq.title} items={dict.faq.items} />
-
-          <LazyContactSection
-            locale={locale}
-            contact={dict.contact}
-            phoneDisplay={settings.phone_display}
-            contactEmail={settings.contact_email}
-          />
-        </main>
-
-        <Footer locale={locale} dict={dict} settings={settings} />
-        <LazyFloatingActions
-          reserveRideLabel={dict.nav.reserveRide}
-          bookNowLabel={dict.nav.bookNow}
-          quickAskText={dict.booking.whatsappTemplate.quickAsk}
+        <BookingSection
+          locale={locale}
+          booking={dict.booking}
+          paxLabel={dict.fleet.pax}
+          bagsLabel={dict.fleet.bags}
+          fleetDayHours={dict.fleet.dayHours}
+          perDaySuffix={dict.pricing.perDaySuffix}
+          airportOneWay={dict.airport.oneWay}
+          vehicles={bookingVehicles}
           whatsappNumber={whatsappNumber}
         />
-      </div>
+
+        <FleetShowroom
+          locale={locale}
+          eyebrowLabel={dict.nav.fleet}
+          title={dict.fleet.title}
+          lede={dict.fleet.lede}
+          selectModelLabel={dict.fleet.selectModel}
+          paxLabel={dict.fleet.pax}
+          bagsLabel={dict.fleet.bags}
+          partyLabel={dict.booking.summary.party}
+          airportLabel={dict.fleet.airportLabel}
+          dayLabel={dict.fleet.dayLabel}
+          dayHoursLabel={dict.fleet.dayHours}
+          requestVehicleLabel={dict.fleet.requestVehicle}
+          seeAllRatesLabel={dict.fleet.seeAllRates}
+          vehicles={localizedFleet}
+        />
+
+        <PricingSection
+          locale={locale}
+          eyebrow={dict.pricing.eyebrow}
+          title={dict.pricing.title}
+          lede={dict.pricing.lede}
+          note={dict.pricing.note}
+          liveRatePrefix={dict.pricing.liveRatePrefix}
+          fallbackRateNote={dict.pricing.fallbackRateNote}
+          currencyLabel={dict.nav.currencyNote}
+          columns={dict.pricing.columns}
+          tariffExplainer={dict.pricing.tariffExplainer}
+          reserveRideLabel={dict.nav.reserveRide}
+          requestVehicleLabel={dict.fleet.requestVehicle}
+          paxLabel={dict.fleet.pax}
+          bagsLabel={dict.fleet.bags}
+          vehicles={pricingVehicles}
+          policyItems={policyItems}
+        />
+
+        <AirportSection
+          locale={locale}
+          eyebrowLabel={dict.nav.airport}
+          heroAlt={dict.hero.imageAlt}
+          airport={dict.airport}
+          airportServiceLabel={dict.booking.services.airport}
+          defaultFrom={dict.booking.fields.fromDefault}
+          defaultTo={dict.booking.fields.toDefault}
+          lowestAirportGel={lowestAirportGel}
+          highestAirportGel={highestAirportGel}
+        />
+
+        <DestinationsSection
+          locale={locale}
+          eyebrow={dict.destinations.eyebrow}
+          title={dict.destinations.title}
+          subtitle={dict.pricing.intercitySubtitle}
+          ctaLabel={dict.destinations.cta}
+          fromPrefix={dict.pricing.fromPrefix}
+          items={dict.destinations.items}
+          lowestAirportGel={lowestAirportGel}
+          airportServiceLabel={dict.booking.services.airport}
+          tourServiceLabel={dict.booking.services.tour}
+        />
+
+        <ServicesSection
+          locale={locale}
+          eyebrow={dict.services.eyebrow}
+          title={dict.services.title}
+          items={dict.services.items}
+        />
+
+        <WhySection
+          locale={locale}
+          eyebrow={dict.why.eyebrow}
+          title={dict.why.title}
+          items={dict.why.items}
+          protocolEyebrow={dict.why.protocolEyebrow}
+          protocolSteps={dict.why.protocolSteps}
+        />
+
+        <LazyCorporateSection
+          locale={locale}
+          corporate={dict.corporate}
+          newRequestLabel={dict.booking.buttons.newRequest}
+        />
+
+        <ReviewsSection locale={locale} />
+
+        <FaqSection
+          locale={locale}
+          title={dict.faq.title}
+          items={dict.faq.items}
+          contactCtaLabel={dict.contact.title}
+        />
+
+        <LazyContactSection
+          locale={locale}
+          contact={dict.contact}
+          phoneDisplay={settings.phone_display}
+          contactEmail={settings.contact_email}
+          whatsappNumber={whatsappNumber}
+          whatsappLabel={dict.nav.whatsappConcierge}
+        />
+      </main>
+
+      <Footer locale={locale} dict={dict} settings={settings} />
+      <LazyFloatingActions
+        reserveRideLabel={dict.nav.reserveRide}
+        bookNowLabel={dict.nav.bookNow}
+        quickAskText={dict.booking.whatsappTemplate.quickAsk}
+        whatsappNumber={whatsappNumber}
+      />
+    </div>
   );
 }

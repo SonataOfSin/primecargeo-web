@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { formatMoney } from "@/lib/currency";
 import type { Locale } from "@/lib/i18n";
 import { useSiteState } from "./SiteStateProvider";
@@ -31,6 +32,7 @@ export interface LocalizedFleetItem {
 
 interface FleetShowroomProps {
   locale: Locale;
+  eyebrowLabel: string;
   title: string;
   lede: string;
   selectModelLabel: string;
@@ -47,6 +49,7 @@ interface FleetShowroomProps {
 
 export function FleetShowroom({
   locale,
+  eyebrowLabel,
   title,
   lede,
   selectModelLabel,
@@ -62,208 +65,201 @@ export function FleetShowroom({
 }: FleetShowroomProps) {
   const { currency, rates, jumpToBooking } = useSiteState();
   const [activeIndex, setActiveIndex] = useState(0);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const active = vehicles[activeIndex] || vehicles[0];
 
   if (!active) return null;
 
   const isKa = locale === "ka";
+  const detailsLabel =
+    locale === "ru"
+      ? "Подробнее об автомобиле"
+      : locale === "ka"
+        ? "ავტომობილის დეტალები"
+        : "Vehicle details";
+
+  const onTabKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    const step =
+      event.key === "ArrowRight" || event.key === "ArrowDown"
+        ? 1
+        : event.key === "ArrowLeft" || event.key === "ArrowUp"
+          ? -1
+          : 0;
+    if (!step) return;
+    event.preventDefault();
+    const next = (activeIndex + step + vehicles.length) % vehicles.length;
+    setActiveIndex(next);
+    tabRefs.current[next]?.focus();
+  };
 
   return (
-    <section
-      id="fleet"
-      className="bg-[var(--color-ink)] text-[var(--color-ink-light)]"
-    >
-      <div className="mx-auto max-w-[var(--container-max)] px-6 sm:px-10">
-        <div className="gold-rule" aria-hidden="true" />
-      </div>
-
-      <div className="mx-auto max-w-[var(--container-max)] px-6 py-20 sm:px-10 sm:py-[var(--section-py)]">
-        <div className="mb-10 grid gap-5 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
+    <section id="fleet" className="pcg-section bg-[var(--color-ink)] text-white">
+      <div className="pcg-container">
+        <div className="mb-12 grid items-end gap-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(280px,0.75fr)] lg:gap-16">
+          <div data-reveal="">
+            <p className="pcg-eyebrow pcg-eyebrow--light">{eyebrowLabel}</p>
             <h2
-              className={`font-display text-[var(--color-ink-light)] ${
+              className={`font-display mt-4 font-semibold text-white ${
                 isKa
-                  ? "font-light text-[30px] leading-[1.2] tracking-normal sm:text-[38px] lg:text-[44px]"
-                  : "font-normal text-[40px] leading-[1.08] tracking-[-0.02em] sm:text-[48px] lg:text-[54px]"
+                  ? "text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"
+                  : "text-[32px] leading-[1.08] tracking-[-0.045em] sm:text-[46px]"
               }`}
             >
               {title}
             </h2>
           </div>
-          <p className="max-w-[54ch] text-[15px] leading-[1.6] font-light text-[var(--color-ink-muted-dark)] lg:col-span-5">
+          <p data-reveal="" className="text-[16px] leading-[1.8] text-[var(--color-ink-muted-dark)]">
             {lede}
           </p>
         </div>
 
-        {/* Compact 5-vehicle selector bar */}
         <div
-          className="mb-5 grid grid-cols-2 gap-px overflow-hidden rounded-[12px] border border-white/12 bg-white/10 md:grid-cols-5"
-          role="tablist"
-          aria-label={selectModelLabel}
+          data-reveal=""
+          className="grid items-start gap-6 lg:grid-cols-[330px_minmax(0,1fr)]"
         >
-          {vehicles.map((vehicle, idx) => {
-            const isSelected = idx === activeIndex;
-            const spanOddLastOnMobile =
-              idx === vehicles.length - 1 && vehicles.length % 2 === 1
-                ? "col-span-2 md:col-span-1"
-                : "";
-            return (
-              <button
-                key={vehicle.id}
-                id={`fleet-tab-${vehicle.id}`}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                aria-controls={`fleet-panel-${vehicle.id}`}
-                onClick={() => setActiveIndex(idx)}
-                className={`flex min-h-[68px] min-w-0 flex-col justify-between p-4 text-left transition-colors duration-150 ${spanOddLastOnMobile} ${
-                  isSelected
-                    ? "border-t-2 border-t-[var(--color-accent)] bg-[var(--color-ink-surface)]"
-                    : "border-t-2 border-t-transparent bg-[var(--color-ink-elevated)] hover:bg-[var(--color-ink-surface)]/70"
-                }`}
-              >
-                <p className="text-[14px] leading-snug font-medium text-[var(--color-ink-light)]">
-                  {vehicle.name}
-                </p>
-                <p className="font-mono-tabular mt-1.5 text-xs text-[var(--color-ink-muted-dark)]">
-                  <span>{vehicle.year}</span>
-                  {" · "}
-                  <span>
-                    {vehicle.passengers} {paxLabel}, {vehicle.luggage} {bagsLabel}
+          <div
+            className="grid grid-flow-col auto-cols-[minmax(230px,1fr)] gap-2 overflow-x-auto pb-2 lg:grid-flow-row lg:auto-cols-auto lg:overflow-visible lg:pb-0"
+            role="tablist"
+            aria-label={selectModelLabel}
+            aria-orientation="vertical"
+            onKeyDown={onTabKeyDown}
+          >
+            {vehicles.map((vehicle, idx) => {
+              const isSelected = idx === activeIndex;
+              return (
+                <button
+                  key={vehicle.id}
+                  ref={(node) => {
+                    tabRefs.current[idx] = node;
+                  }}
+                  id={`fleet-tab-${vehicle.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-controls={`fleet-panel-${vehicle.id}`}
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => setActiveIndex(idx)}
+                  className={`grid grid-cols-[auto_1fr] items-center gap-x-3.5 rounded-[16px] border px-4 py-4 text-left transition-[background-color,border-color] duration-200 ${
+                    isSelected
+                      ? "border-[var(--color-accent)] bg-[rgba(216,239,123,0.08)]"
+                      : "border-[var(--color-line-dark)] bg-transparent hover:border-[rgba(216,239,123,0.35)]"
+                  }`}
+                >
+                  <span
+                    className={`font-mono-tabular row-span-2 text-[11px] font-extrabold tracking-[0.1em] ${
+                      isSelected ? "text-[var(--color-accent)]" : "text-[#7f8d74]"
+                    }`}
+                  >
+                    0{idx + 1}
                   </span>
-                </p>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Single large editorial vehicle stage */}
-        <div
-          id={`fleet-panel-${active.id}`}
-          role="tabpanel"
-          aria-labelledby={`fleet-tab-${active.id}`}
-          className="grid overflow-hidden rounded-[var(--radius-card)] border border-white/12 bg-[var(--color-ink-elevated)] lg:grid-cols-12"
-        >
-          <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-ink)] lg:col-span-7 lg:aspect-auto lg:min-h-[500px]">
-            <Image
-              key={active.id}
-              src={active.image_url}
-              alt={
-                locale === "ru"
-                  ? `Чёрный ${active.year} ${active.name}`
-                  : locale === "ka"
-                    ? `შავი ${active.year} ${active.name}`
-                    : `Black ${active.year} ${active.name}`
-              }
-              fill
-              loading="eager"
-              sizes="(max-width: 1024px) 100vw, 740px"
-              quality={80}
-              className="object-cover object-center"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0"
-              style={{
-                background:
-                  "linear-gradient(180deg, rgba(var(--color-ink-rgb), 0) 60%, rgba(var(--color-ink-rgb), 0.6) 100%)",
-              }}
-            />
-            <span className="font-mono-tabular pointer-events-none absolute bottom-4 left-4 z-10 rounded-[8px] border border-white/15 bg-[rgba(var(--color-ink-rgb),0.85)] px-3.5 py-1.5 text-xs font-medium text-[var(--color-ink-light)] backdrop-blur-md">
-              {active.year} · {active.name}
-            </span>
+                  <strong className="text-[15px] leading-snug font-bold tracking-[-0.02em] text-white">
+                    {vehicle.name}
+                  </strong>
+                  <small className="text-xs text-[#96a38c]">
+                    {vehicle.year} · {vehicle.passengers} {paxLabel}, {vehicle.luggage} {bagsLabel}
+                  </small>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex flex-col justify-between border-t border-white/12 p-6 sm:p-8 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-10">
-            <div>
-              <p
-                className={`font-mono-tabular text-[11px] font-medium text-[var(--color-accent-light)] ${
-                  isKa ? "tracking-normal" : "uppercase tracking-[0.14em]"
-                }`}
-              >
+          <div
+            key={active.id}
+            id={`fleet-panel-${active.id}`}
+            role="tabpanel"
+            aria-labelledby={`fleet-tab-${active.id}`}
+            className="pcg-fade-up overflow-hidden rounded-[24px] border border-[var(--color-line-dark)] bg-[var(--color-ink-elevated)]"
+          >
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#273028] sm:aspect-[16/8.6]">
+              <Image
+                src={active.image_url}
+                alt={
+                  locale === "ru"
+                    ? `Чёрный ${active.year} ${active.name}`
+                    : locale === "ka"
+                      ? `შავი ${active.year} ${active.name}`
+                      : `Black ${active.year} ${active.name}`
+                }
+                fill
+                loading="lazy"
+                sizes="(max-width: 1024px) 100vw, 840px"
+                quality={80}
+                className="object-cover object-center"
+              />
+              <span className="font-mono-tabular pointer-events-none absolute top-4 left-4 rounded-full bg-[var(--color-accent)] px-3.5 py-1.5 text-[11px] font-extrabold tracking-[0.06em] text-[var(--color-ink)]">
                 {active.year} · {active.category}
-              </p>
+              </span>
+            </div>
 
-              <h3 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-[var(--color-ink-light)] sm:text-[28px]">
+            <div className="p-6 sm:p-8">
+              <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-[28px]">
                 {active.name}
               </h3>
-
-              <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.6] font-light text-[var(--color-ink-secondary-dark)]">
+              <p className="mt-2.5 max-w-[64ch] text-sm leading-[1.75] text-[#a9b5a1]">
                 {active.description}
               </p>
 
-              <dl className="mt-6 divide-y divide-white/10 border-y border-white/10 text-sm">
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="text-[var(--color-ink-muted-dark)]">
+              <dl className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-[14px] border border-[var(--color-line-dark)] bg-[var(--color-line-dark)] sm:grid-cols-3">
+                <div className="bg-[var(--color-ink-surface)] px-4 py-3.5">
+                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8d9a83]">
                     {partyLabel}
                   </dt>
-                  <dd className="font-mono-tabular text-[var(--color-ink-light)]">
+                  <dd className="font-mono-tabular mt-1 text-base font-bold text-white">
                     {active.passengers} {paxLabel} · {active.luggage} {bagsLabel}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="text-[var(--color-ink-muted-dark)]">
+                <div className="bg-[var(--color-ink-surface)] px-4 py-3.5">
+                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8d9a83]">
                     {airportLabel}
                   </dt>
-                  <dd className="font-mono-tabular font-medium text-[var(--color-accent-light)]">
+                  <dd className="font-mono-tabular mt-1 text-base font-bold text-[var(--color-accent)]">
                     {formatMoney(active.airport_gel, currency, rates)}
                   </dd>
                 </div>
-                <div className="flex items-baseline justify-between gap-4 py-3">
-                  <dt className="text-[var(--color-ink-muted-dark)]">
+                <div className="bg-[var(--color-ink-surface)] px-4 py-3.5">
+                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8d9a83]">
                     {dayLabel} ({dayHoursLabel})
                   </dt>
-                  <dd className="font-mono-tabular font-medium text-[var(--color-ink-light)]">
+                  <dd className="font-mono-tabular mt-1 text-base font-bold text-white">
                     {formatMoney(active.day_gel, currency, rates)}
                   </dd>
                 </div>
               </dl>
 
               {active.highlights.length > 0 && (
-                <ul className="mt-5 space-y-2 text-sm text-[var(--color-ink-secondary-dark)]">
+                <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
                   {active.highlights.map((item) => (
-                    <li key={item} className="flex items-baseline gap-2.5">
-                      <span
-                        className="text-[var(--color-accent)]"
-                        aria-hidden="true"
-                      >
-                        —
-                      </span>
+                    <li key={item} className="flex items-center gap-2 text-[13px] text-[#cfd8c8]">
+                      <Check className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
               )}
-            </div>
 
-            <div className="mt-8 pt-2">
-              <button
-                type="button"
-                onClick={() => jumpToBooking({ vehicleId: active.id })}
-                className={`btn-primary flex h-12 w-full items-center justify-center text-[13px] font-semibold ${
-                  isKa ? "tracking-normal" : "uppercase tracking-[0.08em]"
-                }`}
-              >
-                {requestVehicleLabel}
-              </button>
-
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+                <button
+                  type="button"
+                  onClick={() => jumpToBooking({ vehicleId: active.id })}
+                  className="btn-primary min-h-[48px] px-6 text-[13px]"
+                >
+                  <span>{requestVehicleLabel}</span>
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </button>
                 <Link
                   prefetch={false}
                   href={`/${locale}/fleet/${getFleetPageSlug(active.slug)}`}
-                  className="inline-flex min-h-[44px] items-center text-[var(--color-accent-light)] underline underline-offset-4 hover:text-[var(--color-ink-light)]"
+                  className="pcg-link-arrow text-[#d5ddcf] hover:text-white"
                 >
-                  {locale === "ru"
-                    ? `Подробнее о ${active.name}`
-                    : locale === "ka"
-                      ? `${active.name}-ის დეტალები`
-                      : `${active.name} details`}
+                  <span>{detailsLabel}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
                 <a
                   href="#pricing"
-                  className="inline-flex min-h-[44px] items-center text-[var(--color-ink-secondary-dark)] underline underline-offset-4 hover:text-[var(--color-ink-light)]"
+                  className="pcg-link-arrow text-[#d5ddcf] hover:text-white"
                 >
-                  {seeAllRatesLabel}
+                  <span>{seeAllRatesLabel}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </a>
               </div>
             </div>

@@ -131,7 +131,7 @@ export default async function FleetModelPage({
         : "Popular Routes with This Vehicle";
 
   return (
-    <div className="min-h-screen bg-[var(--color-ink)] text-[var(--color-ink-light)]">
+    <div className="pcg-shell">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
@@ -145,43 +145,41 @@ export default async function FleetModelPage({
       />
 
       <main id="main-content" tabIndex={-1}>
-        <section className="border-b border-white/10 py-12 sm:py-16">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
+        <section className="border-b border-[var(--color-line)] bg-[var(--color-cream)] pt-[112px] pb-12 sm:pt-[140px] sm:pb-16">
+          <div className="pcg-container">
             <Link
               href={`/${locale}#fleet`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-medium text-[var(--color-accent-light)] hover:opacity-80"
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#55604e] transition-colors hover:text-[var(--color-ink-dark)]"
             >
-              <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+              <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {allVehiclesLabel}
             </Link>
 
-            <div className="mt-6 grid items-center gap-10 lg:grid-cols-12">
+            <div className="mt-5 grid items-center gap-10 lg:grid-cols-12">
               <div className="lg:col-span-6">
-                <p className="text-xs font-medium text-[var(--color-accent-light)]">
-                  {copy.eyebrow}
-                </p>
-                <h1 className="mt-3 font-display text-3xl leading-[1.1] font-medium sm:text-5xl">
+                <p className="pcg-eyebrow">{copy.eyebrow}</p>
+                <h1 className="font-display mt-4 text-3xl leading-[1.06] font-semibold tracking-[-0.04em] text-[var(--color-ink-dark)] sm:text-5xl">
                   {copy.title}
                 </h1>
-                <p className="mt-5 text-base leading-relaxed text-[var(--color-ink-secondary-dark)]">
+                <p className="mt-5 text-base leading-[1.75] text-[var(--color-ink-muted-light)]">
                   {copy.lede}
                 </p>
 
-                <div className="font-mono-tabular mt-6 flex flex-wrap items-center gap-6 border-y border-white/10 py-4 text-xs text-[var(--color-ink-secondary-dark)]">
-                  <span className="inline-flex items-center gap-2">
-                    <Users className="h-4 w-4 text-[var(--color-accent-light)]" aria-hidden="true" />
+                <div className="mt-6 flex flex-wrap gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-paper)] px-3.5 py-1.5 text-xs font-bold text-[#55604e]">
+                    <Users className="h-3.5 w-3.5 text-[var(--color-accent-on-light)]" aria-hidden="true" />
                     {fleet.passengers} {dict.fleet.pax}
                   </span>
-                  <span className="inline-flex items-center gap-2">
-                    <Briefcase className="h-4 w-4 text-[var(--color-accent-light)]" aria-hidden="true" />
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-paper)] px-3.5 py-1.5 text-xs font-bold text-[#55604e]">
+                    <Briefcase className="h-3.5 w-3.5 text-[var(--color-accent-on-light)]" aria-hidden="true" />
                     {fleet.luggage} {dict.fleet.bags}
                   </span>
                 </div>
 
-                <div className="mt-8 flex flex-wrap gap-4">
+                <div className="mt-8 flex flex-wrap gap-3.5">
                   <Link
                     href={`/${locale}#book`}
-                    className="btn-primary inline-flex h-12 items-center px-8 text-sm font-medium"
+                    className="btn-dark min-h-[48px] px-7 text-[13px]"
                   >
                     {copy.ctaLabel}
                   </Link>
@@ -189,15 +187,15 @@ export default async function FleetModelPage({
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex h-12 items-center gap-2 border border-white/25 px-6 text-sm font-medium text-[var(--color-ink-light)] transition-colors hover:border-[var(--color-accent-light)] hover:text-[var(--color-accent-light)]"
+                    className="btn-whatsapp min-h-[48px] px-6 text-[13px]"
                   >
-                    <MessageCircle className="h-4 w-4 text-[var(--color-accent-light)]" aria-hidden="true" />
+                    <MessageCircle className="h-4 w-4" aria-hidden="true" />
                     <span translate="no">WhatsApp</span>
                   </a>
                 </div>
               </div>
 
-              <div className="relative aspect-[16/10] overflow-hidden border border-white/15 bg-[var(--color-ink-elevated)] lg:col-span-6">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] border border-[var(--color-line)] bg-white lg:col-span-6">
                 <Image
                   src={fleet.image}
                   alt={copy.imageAlt}
@@ -207,22 +205,24 @@ export default async function FleetModelPage({
                   quality={82}
                   className="object-cover"
                 />
-                <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 z-10 border border-white/15 bg-[var(--color-ink)] px-3 py-1.5 text-xs font-medium text-[var(--color-ink-light)]">
+                <span className="font-mono-tabular pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-full bg-[#0e150f]/90 px-3.5 py-1.5 text-xs font-bold text-white">
                   {fleet.vehicleName}
                 </span>
               </div>
             </div>
 
-            <div className="mt-12 grid border border-white/15 bg-[var(--color-ink-elevated)] sm:grid-cols-3">
+            <div className="mt-10 grid overflow-hidden rounded-[18px] border border-[var(--color-line)] bg-white sm:grid-cols-3">
               {copy.specs.map((spec, idx) => (
                 <div
                   key={spec.label}
-                  className={`p-5 ${idx < 2 ? "border-b border-white/10 sm:border-r sm:border-b-0" : ""}`}
+                  className={`p-5 ${idx < 2 ? "border-b border-[var(--color-line)] sm:border-r sm:border-b-0" : ""}`}
                 >
-                  <p className="text-xs font-medium text-[var(--color-accent-light)]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#5e6e54]">
                     {spec.label}
                   </p>
-                  <p className="mt-1.5 text-sm text-[var(--color-ink-light)]">{spec.value}</p>
+                  <p className="mt-1.5 text-sm font-semibold text-[var(--color-ink-dark)]">
+                    {spec.value}
+                  </p>
                 </div>
               ))}
             </div>
@@ -240,42 +240,42 @@ export default async function FleetModelPage({
           }))}
         />
 
-        <section className="mx-auto grid max-w-[1280px] gap-12 px-4 py-16 sm:px-8 lg:grid-cols-12">
+        <section className="pcg-container grid gap-12 py-14 sm:py-20 lg:grid-cols-12">
           <div className="space-y-10 lg:col-span-7">
             {copy.sections.map((sec) => (
-              <article key={sec.heading} className="border-b border-white/10 pb-8">
-                <h2 className="font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
+              <article key={sec.heading} className="border-b border-[var(--color-line)] pb-8">
+                <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                   {sec.heading}
                 </h2>
-                <p className="mt-4 text-sm leading-relaxed text-[var(--color-ink-secondary-dark)] sm:text-base">
+                <p className="mt-4 text-base leading-[1.8] text-[#3f483b]">
                   {sec.body}
                 </p>
               </article>
             ))}
 
             <div>
-              <h2 className="font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
+              <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                 {copy.idealForHeading}
               </h2>
               <ul className="mt-5 space-y-3">
                 {copy.idealFor.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-sm text-[var(--color-ink-secondary-dark)] sm:text-base">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent-light)]" aria-hidden="true" />
+                  <li key={item} className="flex items-start gap-3 text-base font-medium text-[#3f483b]">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent-on-light)]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="border-t border-white/10 pt-8">
-              <h2 className="font-display text-2xl font-medium text-[var(--color-ink-light)] sm:text-3xl">
+            <div className="border-t border-[var(--color-line)] pt-8">
+              <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                 FAQ
               </h2>
-              <div className="mt-5 divide-y divide-white/10 border-y border-white/10">
+              <div className="mt-5 divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
                 {copy.faqs.map((faq) => (
-                  <div key={faq.q} className="py-4">
-                    <h3 className="text-base font-medium text-[var(--color-ink-light)]">{faq.q}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-muted-dark)]">
+                  <div key={faq.q} className="py-5">
+                    <h3 className="text-base font-bold text-[var(--color-ink-dark)]">{faq.q}</h3>
+                    <p className="mt-2 text-sm leading-[1.8] text-[var(--color-ink-muted-light)]">
                       {faq.a}
                     </p>
                   </div>
@@ -284,57 +284,57 @@ export default async function FleetModelPage({
             </div>
           </div>
 
-          <aside className="space-y-8 lg:col-span-5">
-            <div className="border border-white/15 bg-[var(--color-ink-elevated)] p-6 sm:p-8">
-              <p className="text-xs font-medium text-[var(--color-accent-light)]">
+          <aside className="space-y-6 lg:col-span-5">
+            <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)] sm:p-8">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
                 {tariffHeading}
               </p>
-              <dl className="mt-5 divide-y divide-white/10 border-t border-white/10 text-sm">
+              <dl className="mt-4 divide-y divide-[var(--color-line)] border-t border-[var(--color-line)] text-sm">
                 <div className="flex justify-between py-3.5">
-                  <dt className="text-[var(--color-ink-muted-dark)]">{dict.fleet.airportLabel}</dt>
-                  <dd className="font-mono-tabular font-medium text-[var(--color-accent-light)]">
+                  <dt className="text-[var(--color-ink-muted-light)]">{dict.fleet.airportLabel}</dt>
+                  <dd className="font-mono-tabular font-bold text-[var(--color-accent-on-light)]">
                     <PriceText gel={fleet.airportGel} />
                   </dd>
                 </div>
                 <div className="flex justify-between py-3.5">
-                  <dt className="text-[var(--color-ink-muted-dark)]">{dict.pricing.columns.hourly}</dt>
-                  <dd className="font-mono-tabular text-[var(--color-ink-light)]">
+                  <dt className="text-[var(--color-ink-muted-light)]">{dict.pricing.columns.hourly}</dt>
+                  <dd className="font-mono-tabular font-semibold text-[var(--color-ink-dark)]">
                     <PriceText gel={fleet.hourlyGel} />/{hourUnit}
                   </dd>
                 </div>
                 <div className="flex justify-between py-3.5">
-                  <dt className="text-[var(--color-ink-muted-dark)]">
+                  <dt className="text-[var(--color-ink-muted-light)]">
                     {dict.fleet.dayLabel} ({dict.fleet.dayHours})
                   </dt>
-                  <dd className="font-mono-tabular text-[var(--color-ink-light)]">
+                  <dd className="font-mono-tabular font-bold text-[var(--color-ink-dark)]">
                     <PriceText gel={fleet.dayGel} />
                   </dd>
                 </div>
                 <div className="flex justify-between py-3.5">
-                  <dt className="text-[var(--color-ink-muted-dark)]">{dict.pricing.columns.extraHour}</dt>
-                  <dd className="font-mono-tabular text-[var(--color-ink-light)]">
+                  <dt className="text-[var(--color-ink-muted-light)]">{dict.pricing.columns.extraHour}</dt>
+                  <dd className="font-mono-tabular font-semibold text-[var(--color-ink-dark)]">
                     +<PriceText gel={fleet.extraHourGel} />/{hourUnit}
                   </dd>
                 </div>
               </dl>
-              <p className="mt-4 text-xs text-[var(--color-ink-dim-dark)]">
+              <p className="mt-4 text-xs leading-relaxed text-[var(--color-ink-muted-light)]">
                 {formatPaymentMethods(settings.payment_methods, locale)} · {settings.phone_display}
               </p>
             </div>
 
-            <div className="border border-white/15 bg-[var(--color-ink-elevated)] p-6">
-              <p className="text-xs font-medium text-[var(--color-accent-light)]">
+            <div className="rounded-[22px] border border-[var(--color-line)] bg-[#f7f8f2] p-6">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
                 {routesHeading}
               </p>
-              <ul className="mt-4 divide-y divide-white/10 border-y border-white/10">
+              <ul className="mt-4 grid gap-2.5">
                 {topRoutes.map((route) => (
                   <li key={route.slug}>
                     <Link
                       href={`/${locale}/routes/${route.slug}`}
-                      className="flex min-h-[44px] items-center justify-between gap-3 py-3 text-xs text-[var(--color-ink-secondary-dark)] transition-colors hover:text-[var(--color-accent-light)]"
+                      className="flex min-h-[46px] items-center justify-between gap-3 rounded-[14px] border border-[var(--color-line)] bg-white px-4 py-3 text-sm font-bold text-[var(--color-ink-dark)] transition-[border-color,transform] duration-200 hover:translate-x-1 hover:border-[#9ab65a]"
                     >
                       <span>{route.content[locale].title}</span>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </Link>
                   </li>
                 ))}
@@ -343,9 +343,9 @@ export default async function FleetModelPage({
           </aside>
         </section>
 
-        <section className="border-t border-white/10 bg-[var(--color-ink-elevated)] py-16">
-          <div className="mx-auto max-w-[1280px] px-4 sm:px-8">
-            <h2 className="font-display text-3xl font-medium text-[var(--color-ink-light)]">
+        <section className="border-t border-[var(--color-line)] bg-[var(--color-cream)] py-16">
+          <div className="pcg-container">
+            <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
               {otherFleetHeading}
             </h2>
             <div className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -353,15 +353,15 @@ export default async function FleetModelPage({
                 <Link
                   key={other.slug}
                   href={`/${locale}/fleet/${other.slug}`}
-                  className="group border border-white/15 bg-[var(--color-ink)] p-6 transition-colors hover:border-[var(--color-accent-light)]"
+                  className="group rounded-[20px] border border-[var(--color-line)] bg-[var(--color-paper)] p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#9ab65a] hover:shadow-[var(--shadow-soft)]"
                 >
-                  <p className="font-mono-tabular text-xs text-[var(--color-accent-light)]">
+                  <p className="font-mono-tabular text-xs font-bold text-[var(--color-accent-on-light)]">
                     TBS: <PriceText gel={other.airportGel} /> · {other.passengers} {dict.fleet.pax}
                   </p>
-                  <h3 className="mt-2 font-display text-2xl text-[var(--color-ink-light)] group-hover:text-[var(--color-accent-light)]">
+                  <h3 className="font-display mt-2 text-2xl font-semibold text-[var(--color-ink-dark)]">
                     {other.vehicleName}
                   </h3>
-                  <p className="mt-2 text-xs text-[var(--color-ink-muted-dark)]">
+                  <p className="mt-2 text-xs font-medium text-[var(--color-ink-muted-light)]">
                     {other.content[locale].eyebrow}
                   </p>
                 </Link>

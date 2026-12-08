@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { FALLBACK_RATES, formatMoney, type CurrencyCode, type ExchangeRates } from "@/lib/currency";
 import type { Locale } from "@/lib/i18n";
 
@@ -26,6 +27,9 @@ interface SiteStateContextValue {
   setCurrency: (next: CurrencyCode) => void;
   prefill: BookingPrefill | null;
   jumpToBooking: (next: Omit<BookingPrefill, "nonce">) => void;
+  headerSolid: boolean;
+  pastHero: boolean;
+  activeSection: string;
 }
 
 const SiteStateContext = createContext<SiteStateContextValue | null>(null);
@@ -37,9 +41,13 @@ export function SiteStateProvider({
   locale: Locale;
   children: ReactNode;
 }) {
+  const pathname = usePathname();
   const [currency, setCurrencyState] = useState<CurrencyCode>("GEL");
   const [rates, setRates] = useState<ExchangeRates>(FALLBACK_RATES);
   const [prefill, setPrefill] = useState<BookingPrefill | null>(null);
+  const [headerSolid, setHeaderSolid] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
   const fetchedRatesRef = useRef(false);
 
   const loadRatesIfNeeded = useCallback(() => {
@@ -66,6 +74,96 @@ export function SiteStateProvider({
     }
   }, [locale, loadRatesIfNeeded]);
 
+  /* Single rAF-throttled passive scroll listener shared by header & floating actions */
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      const y = window.scrollY;
+      const nextSolid = y > 24;
+      const nextPastHero = y > 520;
+      setHeaderSolid((prev) => (prev === nextSolid ? prev : nextSolid));
+      setPastHero((prev) => (prev === nextPastHero ? prev : nextPastHero));
+      frame = 0;
+    };
+    const onScroll = () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
+
+  /* Single IntersectionObserver for scroll-reveal & active homepage nav section */
+  useEffect(() => {
+    const items = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)"),
+    );
+    const reduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let revealObserver: IntersectionObserver | null = null;
+    if (reduced || typeof IntersectionObserver === "undefined") {
+      items.forEach((el) => el.classList.add("is-visible"));
+    } else if (items.length > 0) {
+      document.documentElement.classList.add("pcg-reveal-init");
+      const vh = window.innerHeight;
+      const toObserve: HTMLElement[] = [];
+      for (const el of items) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96) {
+          el.classList.add("is-visible");
+        } else {
+          toObserve.push(el);
+        }
+      }
+      if (toObserve.length > 0) {
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                revealObserver?.unobserve(entry.target);
+              }
+            }
+          },
+          { threshold: 0.08, rootMargin: "0px 0px -30px" },
+        );
+        toObserve.forEach((el) => revealObserver?.observe(el));
+      }
+    }
+
+    let sectionObserver: IntersectionObserver | null = null;
+    const isHome = pathname === `/${locale}` || pathname === `/${locale}/` || pathname === "/";
+    if (isHome && typeof IntersectionObserver !== "undefined") {
+      const sections = document.querySelectorAll<HTMLElement>("main section[id]");
+      if (sections.length > 0) {
+        sectionObserver = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                setActiveSection(entry.target.id);
+              }
+            }
+          },
+          { rootMargin: "-25% 0px -65%", threshold: 0 },
+        );
+        sections.forEach((sec) => sectionObserver?.observe(sec));
+      }
+    } else {
+      setActiveSection("");
+    }
+
+    return () => {
+      revealObserver?.disconnect();
+      sectionObserver?.disconnect();
+    };
+  }, [pathname, locale]);
+
   const setCurrency = useCallback(
     (next: CurrencyCode) => {
       setCurrencyState(next);
@@ -84,11 +182,22 @@ export function SiteStateProvider({
   const jumpToBooking = useCallback((next: Omit<BookingPrefill, "nonce">) => {
     setPrefill({ ...next, nonce: Date.now() });
     const el = document.getElementById("book");
-    if (el) el.scrollIntoView({ behavior: "smooth" });
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
   return (
-    <SiteStateContext.Provider value={{ currency, rates, setCurrency, prefill, jumpToBooking }}>
+    <SiteStateContext.Provider
+      value={{
+        currency,
+        rates,
+        setCurrency,
+        prefill,
+        jumpToBooking,
+        headerSolid,
+        pastHero,
+        activeSection,
+      }}
+    >
       {children}
     </SiteStateContext.Provider>
   );

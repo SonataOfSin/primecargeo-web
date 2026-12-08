@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
 import type { Dictionary, Locale } from "@/lib/i18n";
 
 export function CorporateSection({
@@ -59,21 +60,44 @@ export function CorporateSection({
     }
   }
 
+  const isKa = locale === "ka";
+  const fieldLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#5f6a57] ${
+    isKa ? "tracking-normal" : "tracking-[0.05em]"
+  }`;
+  const inputClass =
+    "w-full min-w-0 rounded-[12px] border border-[#d9dfd0] bg-[#f5f6ef] px-3.5 text-base sm:text-sm text-[var(--color-ink-dark)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#7a8275] focus:border-[#4d6620] focus:shadow-[0_0_0_3px_rgba(158,182,94,0.2)]";
+
   return (
-    <section id="corporate" className="bg-[var(--color-onyx)] py-16 text-[var(--color-ink-light)] sm:py-24">
-      <div className="mx-auto grid max-w-[1280px] gap-12 px-4 sm:px-8 lg:grid-cols-12">
-        <div className="lg:col-span-5">
-          <h2 className="font-display text-3xl leading-[1.12] font-medium text-[var(--color-ink-light)] sm:text-4xl">
+    <section
+      id="corporate"
+      className="pcg-section bg-[var(--color-paper)] text-[var(--color-ink-dark)]"
+    >
+      <div className="pcg-container grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div data-reveal="">
+          <p className="pcg-eyebrow">{corporate.eyebrow}</p>
+          <h2
+            className={`font-display mt-4 font-semibold text-[var(--color-ink-dark)] ${
+              isKa
+                ? "text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"
+                : "text-[32px] leading-[1.08] tracking-[-0.045em] sm:text-[46px]"
+            }`}
+          >
             {corporate.title}
           </h2>
-          <p className="mt-5 max-w-[58ch] text-sm leading-relaxed text-[var(--color-ink-muted-dark)] sm:text-base">
+          <p className="mt-5 max-w-[54ch] text-[16px] leading-[1.8] text-[var(--color-ink-muted-light)]">
             {corporate.lede}
           </p>
 
-          <ul className="mt-8 space-y-3 border-t border-white/10 pt-6">
+          <ul className="my-7 grid gap-3">
             {corporate.points.map((point) => (
-              <li key={point} className="flex items-center gap-3.5 text-sm text-[var(--color-ink-secondary-dark)]">
-                <span className="h-px w-3 shrink-0 bg-[var(--color-gold)]" aria-hidden="true" />
+              <li
+                key={point}
+                className="flex items-start gap-2.5 text-sm font-semibold leading-[1.5] text-[var(--color-ink-dark)]"
+              >
+                <CheckCircle2
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--color-accent-on-light)]"
+                  aria-hidden="true"
+                />
                 <span>{point}</span>
               </li>
             ))}
@@ -82,41 +106,47 @@ export function CorporateSection({
           <Link
             prefetch={false}
             href={`/${locale}/routes/corporate-chauffeur-tbilisi`}
-            className="mt-6 inline-flex min-h-[44px] items-center text-sm text-[var(--color-gold)] underline underline-offset-4 transition-opacity duration-150 hover:opacity-80"
+            className="pcg-link-arrow text-[var(--color-ink-dark)]"
           >
-            {locale === "ru"
-              ? "Подробнее о корпоративном обслуживании"
-              : locale === "ka"
-                ? "ვრცლად კორპორაციული სერვისის შესახებ"
-                : "Read corporate & diplomatic brief"}
+            <span>
+              {locale === "ru"
+                ? "Подробнее о корпоративном обслуживании"
+                : locale === "ka"
+                  ? "ვრცლად კორპორაციული სერვისის შესახებ"
+                  : "Read corporate & diplomatic brief"}
+            </span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <div className="border border-white/15 bg-[var(--color-onyx-elevated)] p-6 sm:p-10 lg:col-span-7">
+        <div
+          data-reveal=""
+          className="rounded-[26px] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)] sm:p-9"
+        >
           {done ? (
-            <div className="py-8" role="status" aria-live="polite">
-              <p className="text-xs font-medium text-[var(--color-gold)]">
+            <div className="py-6 text-center" role="status" aria-live="polite">
+              <div className="mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full bg-[var(--color-accent)] text-[var(--color-ink)]">
+                <Check className="h-6 w-6" aria-hidden="true" />
+              </div>
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[var(--color-accent-on-light)]">
                 {corporate.successTitle}
               </p>
-              <p className="mt-3 font-display text-3xl text-[var(--color-ink-light)]">
+              <h3 className="font-display mt-2 text-2xl font-semibold text-[var(--color-ink-dark)] sm:text-3xl">
                 {corporate.successBody}
-              </p>
+              </h3>
               <button
                 type="button"
                 onClick={() => setDone(false)}
-                className="mt-6 min-h-[44px] border border-white/20 px-5 py-2.5 text-sm font-normal text-[var(--color-ink-light)] transition-colors duration-150 hover:border-[var(--color-gold)]"
+                className="btn-outline mt-6 min-h-[44px] px-6 text-xs"
               >
                 {newRequestLabel}
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="grid gap-5 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
-                <label
-                  htmlFor="corp-company"
-                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
-                >
-                  {corporate.fields.company} *
+                <label htmlFor="corp-company" className={fieldLabelClass}>
+                  {corporate.fields.company} <span className="text-[#a1401f]">*</span>
                 </label>
                 <input
                   id="corp-company"
@@ -126,16 +156,13 @@ export function CorporateSection({
                   required
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="h-12 w-full border border-white/15 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
+                  className={`h-12 ${inputClass}`}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="corp-contact-name"
-                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
-                >
-                  {corporate.fields.contactName} *
+                <label htmlFor="corp-contact-name" className={fieldLabelClass}>
+                  {corporate.fields.contactName} <span className="text-[#a1401f]">*</span>
                 </label>
                 <input
                   id="corp-contact-name"
@@ -145,16 +172,13 @@ export function CorporateSection({
                   required
                   value={contactName}
                   onChange={(e) => setContactName(e.target.value)}
-                  className="h-12 w-full border border-white/15 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
+                  className={`h-12 ${inputClass}`}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="corp-work-email"
-                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
-                >
-                  {corporate.fields.workEmail} *
+                <label htmlFor="corp-work-email" className={fieldLabelClass}>
+                  {corporate.fields.workEmail} <span className="text-[#a1401f]">*</span>
                 </label>
                 <input
                   id="corp-work-email"
@@ -166,15 +190,12 @@ export function CorporateSection({
                   required
                   value={workEmail}
                   onChange={(e) => setWorkEmail(e.target.value)}
-                  className="h-12 w-full border border-white/15 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
+                  className={`h-12 ${inputClass}`}
                 />
               </div>
 
               <div>
-                <label
-                  htmlFor="corp-phone"
-                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
-                >
+                <label htmlFor="corp-phone" className={fieldLabelClass}>
                   {corporate.fields.phone}
                 </label>
                 <input
@@ -185,15 +206,12 @@ export function CorporateSection({
                   autoComplete="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="h-12 w-full border border-white/15 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
+                  className={`h-12 ${inputClass}`}
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="corp-monthly-rides"
-                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
-                >
+                <label htmlFor="corp-monthly-rides" className={fieldLabelClass}>
                   {corporate.fields.monthlyRides}
                 </label>
                 <input
@@ -203,15 +221,12 @@ export function CorporateSection({
                   autoComplete="off"
                   value={monthlyRides}
                   onChange={(e) => setMonthlyRides(e.target.value)}
-                  className="h-12 w-full border border-white/15 bg-[var(--color-onyx)] px-3.5 text-sm text-[var(--color-ink-light)] focus:border-[var(--color-gold)]"
+                  className={`h-12 ${inputClass}`}
                 />
               </div>
 
               <div className="sm:col-span-2">
-                <label
-                  htmlFor="corp-requirements"
-                  className="mb-2 block text-xs font-medium text-[var(--color-ink-secondary-dark)]"
-                >
+                <label htmlFor="corp-requirements" className={fieldLabelClass}>
                   {corporate.fields.requirements}
                 </label>
                 <textarea
@@ -221,7 +236,7 @@ export function CorporateSection({
                   value={requirements}
                   onChange={(e) => setRequirements(e.target.value)}
                   placeholder={corporate.fields.requirementsPh}
-                  className="w-full border border-white/15 bg-[var(--color-onyx)] p-3.5 text-sm text-[var(--color-ink-light)] placeholder:text-[var(--color-ink-dim-dark)] focus:border-[var(--color-gold)]"
+                  className={`min-h-[96px] py-3 ${inputClass}`}
                 />
               </div>
 
@@ -229,7 +244,7 @@ export function CorporateSection({
                 <p
                   role="alert"
                   aria-live="polite"
-                  className="sm:col-span-2 border-l-2 border-[var(--color-error)] pl-3 text-sm text-[var(--color-error-text)]"
+                  className="sm:col-span-2 rounded-[12px] border border-[#c2553a]/40 bg-[#fdf3f0] px-4 py-3 text-sm font-semibold text-[#8c2d17]"
                 >
                   {error}
                 </p>
@@ -239,9 +254,10 @@ export function CorporateSection({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="btn-gold h-12 w-full px-8 text-sm font-medium disabled:opacity-60 sm:w-auto"
+                  className="btn-dark min-h-[48px] w-full px-6 text-[13px] disabled:opacity-60"
                 >
-                  {submitting ? corporate.submitting : corporate.submit}
+                  <span>{submitting ? corporate.submitting : corporate.submit}</span>
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
             </form>
