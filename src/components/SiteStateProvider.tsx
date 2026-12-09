@@ -107,33 +107,57 @@ export function SiteStateProvider({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let revealObserver: IntersectionObserver | null = null;
+    let mutationObserver: MutationObserver | null = null;
+    const observed = new WeakSet<HTMLElement>();
+
+    const registerReveal = (el: HTMLElement) => {
+      if (el.classList.contains("is-visible") || observed.has(el)) return;
+      if (reduced || !revealObserver) {
+        el.classList.add("is-visible");
+        return;
+      }
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.96) {
+        el.classList.add("is-visible");
+      } else {
+        observed.add(el);
+        revealObserver.observe(el);
+      }
+    };
+
     if (reduced || typeof IntersectionObserver === "undefined") {
       items.forEach((el) => el.classList.add("is-visible"));
-    } else if (items.length > 0) {
+    } else {
       document.documentElement.classList.add("pcg-reveal-init");
-      const vh = window.innerHeight;
-      const toObserve: HTMLElement[] = [];
-      for (const el of items) {
-        const rect = el.getBoundingClientRect();
-        if (rect.top < vh * 0.96) {
-          el.classList.add("is-visible");
-        } else {
-          toObserve.push(el);
-        }
-      }
-      if (toObserve.length > 0) {
-        revealObserver = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                revealObserver?.unobserve(entry.target);
-              }
+      revealObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver?.unobserve(entry.target);
             }
-          },
-          { threshold: 0.08, rootMargin: "0px 0px -30px" },
-        );
-        toObserve.forEach((el) => revealObserver?.observe(el));
+          }
+        },
+        { threshold: 0.08, rootMargin: "0px 0px -30px" },
+      );
+      items.forEach(registerReveal);
+
+      if (typeof MutationObserver !== "undefined") {
+        const root = document.getElementById("main-content") ?? document.body;
+        mutationObserver = new MutationObserver((mutations) => {
+          for (const mutation of mutations) {
+            for (const node of mutation.addedNodes) {
+              if (!(node instanceof HTMLElement)) continue;
+              if (node.matches("[data-reveal]:not(.is-visible)")) {
+                registerReveal(node);
+              }
+              node
+                .querySelectorAll<HTMLElement>("[data-reveal]:not(.is-visible)")
+                .forEach(registerReveal);
+            }
+          }
+        });
+        mutationObserver.observe(root, { childList: true, subtree: true });
       }
     }
 
@@ -159,6 +183,7 @@ export function SiteStateProvider({
     }
 
     return () => {
+      mutationObserver?.disconnect();
       revealObserver?.disconnect();
       sectionObserver?.disconnect();
     };

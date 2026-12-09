@@ -88,9 +88,12 @@ export function Navbar({
   ];
 
   const isKa = locale === "ka";
-  const segmentedGroupClass = solid
-    ? "inline-flex items-center rounded-full border border-[#d3d9ca] bg-white p-[3px]"
-    : "inline-flex items-center rounded-full border border-white/22 bg-white/[0.06] p-[3px]";
+  const languageLabel =
+    locale === "ru" ? "Язык" : locale === "ka" ? "ენა" : "Language";
+  const segmentedGroupBase = solid
+    ? "items-center rounded-full border border-[#d3d9ca] bg-white p-[3px]"
+    : "items-center rounded-full border border-white/22 bg-white/[0.06] p-[3px]";
+  const segmentedGroupClass = `inline-flex ${segmentedGroupBase}`;
 
   const segmentedBtnClass = (isActive: boolean) => {
     if (solid) {
@@ -122,16 +125,16 @@ export function Navbar({
           </div>
         )}
 
-        <div className="pcg-container flex h-[68px] items-center justify-between gap-4 sm:h-[78px]">
+        <div className="pcg-container flex h-[68px] items-center justify-between gap-2 sm:h-[78px] sm:gap-4">
           <Link
             href={logoHref}
             prefetch={false}
             translate="no"
-            className="inline-flex min-h-[44px] shrink-0 items-center gap-2.5"
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 sm:gap-2.5"
             aria-label="PrimeCarGeo — Home"
           >
             <span className="pcg-brand-mark" aria-hidden="true" />
-            <span className="font-serif-editorial text-[24px] leading-none sm:text-[26px]">
+            <span className="font-serif-editorial text-[20px] leading-none sm:text-[26px]">
               PrimeCar
               <span
                 className={
@@ -222,10 +225,10 @@ export function Navbar({
             </Link>
           </div>
 
-          <div className="pcg-menu-toggle ml-auto items-center gap-2">
+          <div className="pcg-menu-toggle ml-auto shrink-0 items-center gap-1.5 sm:gap-2">
             <div
               translate="no"
-              className={`${segmentedGroupClass} hidden md:inline-flex`}
+              className={`hidden md:inline-flex ${segmentedGroupBase}`}
               role="group"
               aria-label={navLabels.currencyNote}
             >
@@ -256,7 +259,7 @@ export function Navbar({
                   href={`/${loc}${localeHrefPrefix}`}
                   prefetch={false}
                   aria-current={locale === loc ? "page" : undefined}
-                  className={`font-mono-tabular inline-flex min-h-[36px] min-w-[34px] items-center justify-center rounded-full px-2 text-[11px] font-extrabold uppercase transition-colors duration-200 ${segmentedBtnClass(
+                  className={`font-mono-tabular inline-flex min-h-[34px] min-w-[28px] items-center justify-center rounded-full px-1.5 text-[11px] font-extrabold uppercase transition-colors duration-200 sm:min-h-[36px] sm:min-w-[34px] sm:px-2 ${segmentedBtnClass(
                     locale === loc,
                   )}`}
                 >
@@ -268,7 +271,7 @@ export function Navbar({
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className={`inline-flex h-[42px] w-[42px] items-center justify-center rounded-full border transition-colors duration-200 ${
+              className={`inline-flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full border transition-colors duration-200 sm:h-[42px] sm:w-[42px] ${
                 solid
                   ? "border-[var(--color-ink-dark)]/25 text-[var(--color-ink-dark)]"
                   : "border-white/35 text-white"
@@ -305,6 +308,35 @@ export function Navbar({
                 </Link>
               ))}
             </nav>
+
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+              <span className="text-xs font-semibold text-[var(--color-ink-muted-light)]">
+                {languageLabel}
+              </span>
+              <div
+                translate="no"
+                role="group"
+                aria-label={languageLabel}
+                className="inline-flex items-center rounded-full border border-[#d3d9ca] bg-white p-[3px]"
+              >
+                {LOCALES.map((loc) => (
+                  <Link
+                    key={loc}
+                    href={`/${loc}${localeHrefPrefix}`}
+                    prefetch={false}
+                    aria-current={locale === loc ? "page" : undefined}
+                    onClick={() => setMobileOpen(false)}
+                    className={`font-mono-tabular inline-flex min-h-[38px] min-w-[44px] items-center justify-center rounded-full px-3 text-xs font-extrabold uppercase ${
+                      locale === loc
+                        ? "bg-[var(--color-ink)] text-white"
+                        : "text-[#5f6959]"
+                    }`}
+                  >
+                    {LOCALE_META[loc].short}
+                  </Link>
+                ))}
+              </div>
+            </div>
 
             <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
               <span className="text-xs font-semibold text-[var(--color-ink-muted-light)]">
