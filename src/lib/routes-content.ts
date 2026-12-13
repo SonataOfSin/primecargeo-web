@@ -40,7 +40,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         facts: [
           { label: "Distance & drive time", value: "17–22 km · 25–35 min to central Tbilisi" },
           { label: "Complimentary wait", value: "60 minutes after actual flight landing" },
-          { label: "Fixed TBS tariffs", value: "350 ₾ V-Class · 500 ₾ S-Class · 750 ₾ Maybach" },
+          { label: "Fixed TBS tariffs", value: "350–400 ₾ V-Class · 500 ₾ S-Class · 800 ₾ Maybach" },
         ],
         sections: [
           {
@@ -49,7 +49,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
           },
           {
             heading: "Transparent fixed fares across every Tbilisi neighborhood",
-            body: "Every central and outer district in Tbilisi shares the exact same flat per-vehicle airport fare with fuel, airport parking, and luggage assistance included: 350 ₾ for the 2025 or 2026 Mercedes-Benz V-Class (up to 7 passengers and 7 suitcases), 500 ₾ for the Mercedes-Benz S-Class (up to 3 passengers), and 750 ₾ for the Mercedes-Maybach S-Class or all-electric Mercedes-Maybach EQS 680 SUV. Whether your drop-off is in Old Tbilisi, Sololaki, Rustaveli Avenue, Vera, Vake, Saburtalo, Chugureti, or Ambassadori/Biltmore/Stamba/Rooms hotels, the confirmed price never changes for late-night arrivals or rush-hour traffic.",
+            body: "Every central and outer district in Tbilisi shares the exact same flat per-vehicle airport fare with fuel, airport parking, and luggage assistance included: 350 ₾ for the 2025 or 400 ₾ for the 2026 Mercedes-Benz V-Class (up to 7 passengers and 7 suitcases), 500 ₾ for the Mercedes-Benz S-Class (up to 3 passengers), and 800 ₾ for the Mercedes-Maybach S-Class or all-electric Mercedes-Maybach EQS 680 SUV. Whether your drop-off is in Old Tbilisi, Sololaki, Rustaveli Avenue, Vera, Vake, Saburtalo, Chugureti, or Ambassadori/Biltmore/Stamba/Rooms hotels, the confirmed price never changes for late-night arrivals or rush-hour traffic.",
           },
           {
             heading: "Direct onward regional transfers straight from TBS terminal",
@@ -99,7 +99,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         facts: [
           { label: "Расстояние и время", value: "17–22 км · 25–35 мин до центра Тбилиси" },
           { label: "Бесплатное ожидание", value: "60 минут после фактической посадки" },
-          { label: "Фиксированный тариф", value: "350 ₾ V-Class · 500 ₾ S-Class · 750 ₾ Maybach" },
+          { label: "Фиксированный тариф", value: "350–400 ₾ V-Class · 500 ₾ S-Class · 800 ₾ Maybach" },
         ],
         sections: [
           {
@@ -108,7 +108,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
           },
           {
             heading: "Единый прозрачный тариф для любого района Тбилиси",
-            body: "Старый город, Сололаки, проспект Руставели, Вера, Ваке, Сабуртало, Чугурети и все пятизвёздочные отели (Biltmore, Stamba, Rooms, Radisson, Paragraph Freedom Square) обслуживаются по единой фиксированной стоимости за автомобиль целиком: 350 ₾ за Mercedes-Benz V-Class 2025/2026 (до 7 гостей и 7 чемоданов), 500 ₾ за S-Class (до 3 гостей) и 750 ₾ за Maybach S-Class или электрический Maybach EQS 680 SUV.",
+            body: "Старый город, Сололаки, проспект Руставели, Вера, Ваке, Сабуртало, Чугурети и все пятизвёздочные отели (Biltmore, Stamba, Rooms, Radisson, Paragraph Freedom Square) обслуживаются по единой фиксированной стоимости за автомобиль целиком: 350 ₾ за Mercedes-Benz V-Class 2025 или 400 ₾ за V-Class 2026 (до 7 гостей и 7 чемоданов), 500 ₾ за S-Class (до 3 гостей) и 800 ₾ за Maybach S-Class или электрический Maybach EQS 680 SUV.",
           },
           {
             heading: "Прямой выезд из терминала TBS в Кахетию, Гудаури и Казбеги",
@@ -158,7 +158,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
         facts: [
           { label: "მანძილი და დრო", value: "17–22 კმ · 25–35 წთ ცენტრამდე" },
           { label: "უფასო ლოდინი", value: "60 წუთი რეალური დაშვების შემდეგ" },
-          { label: "ფიქსირებული ფასი", value: "350 ₾ V-Class · 500 ₾ S-Class · 750 ₾ Maybach" },
+          { label: "ფიქსირებული ფასი", value: "350–400 ₾ V-Class · 500 ₾ S-Class · 800 ₾ Maybach" },
         ],
         sections: [
           {
@@ -167,7 +167,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
           },
           {
             heading: "ერთიანი ტარიფი თბილისის ყველა უბანში",
-            body: "ძველი თბილისი, სოლოლაკი, რუსთაველის გამზირი, ვერა, ვაკე, საბურთალო, ჩუღურეთი და ყველა 5-ვარსკვლავიანი სასტუმრო (Paragraph Freedom Square, Biltmore, Stamba, Rooms) სარგებლობს ერთიანი ფიქსირებული ტარიფით: 350 ₾ Mercedes-Benz V-Class (7 მგზავრამდე და 7 ჩემოდანი), 500 ₾ S-Class (3 მგზავრამდე) და 750 ₾ Maybach S-Class ან ელექტრო Maybach EQS 680 SUV.",
+            body: "ძველი თბილისი, სოლოლაკი, რუსთაველის გამზირი, ვერა, ვაკე, საბურთალო, ჩუღურეთი და ყველა 5-ვარსკვლავიანი სასტუმრო (Paragraph Freedom Square, Biltmore, Stamba, Rooms) სარგებლობს ერთიანი ფიქსირებული ტარიფით: 350 ₾ Mercedes-Benz V-Class 2025 ან 400 ₾ V-Class 2026 (7 მგზავრამდე და 7 ჩემოდანი), 500 ₾ S-Class (3 მგზავრამდე) და 800 ₾ Maybach S-Class ან ელექტრო Maybach EQS 680 SUV.",
           },
           {
             heading: "პირდაპირი ტრანსფერი აეროპორტიდან რეგიონებში",

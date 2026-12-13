@@ -192,6 +192,7 @@ export function getDb(): DatabaseSync {
   seedFleetIfEmpty(db);
   migrateDefaultVClassDifferentiation(db);
   migrateLegacyFleetCopy(db);
+  migrateDefaultAirportTariffs(db);
   dbInstance = db;
   return db;
 }
@@ -262,6 +263,19 @@ function migrateLegacyFleetCopy(db: DatabaseSync) {
     `UPDATE fleet SET image_url = '/images/fleet/maybach-eqs/exterior-front-v2.jpg'
      WHERE slug = 'mercedes-maybach-eqs-680-suv-2026'
        AND image_url IN ('/images/fleet-maybach-eqs.jpg', '/images/fleet/maybach-eqs/exterior-front.jpg')`,
+  ).run();
+}
+
+function migrateDefaultAirportTariffs(db: DatabaseSync) {
+  db.prepare(
+    `UPDATE fleet SET airport_gel = 800
+     WHERE slug IN ('mercedes-maybach-s-class-2026', 'mercedes-maybach-eqs-680-suv-2026')
+       AND airport_gel = 750`,
+  ).run();
+  db.prepare(
+    `UPDATE fleet SET airport_gel = 400
+     WHERE slug = 'mercedes-benz-v-class-2026'
+       AND airport_gel = 350`,
   ).run();
 }
 
@@ -337,7 +351,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       category_ka: "მაიბახი",
       passengers: 3,
       luggage: 3,
-      airport_gel: 750,
+      airport_gel: 800,
       hourly_gel: 300,
       day_gel: 2500,
       extra_hour_gel: 250,
@@ -362,7 +376,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       category_ka: "2026 რესტაილინგი",
       passengers: 7,
       luggage: 7,
-      airport_gel: 350,
+      airport_gel: 400,
       hourly_gel: 200,
       day_gel: 1350,
       extra_hour_gel: 135,
@@ -424,7 +438,7 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       category_ka: "ელექტრო ფლაგმანი",
       passengers: 3,
       luggage: 3,
-      airport_gel: 750,
+      airport_gel: 800,
       hourly_gel: 300,
       day_gel: 2500,
       extra_hour_gel: 250,

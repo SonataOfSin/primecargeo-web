@@ -115,7 +115,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
     ],
     passengers: 3,
     luggage: 3,
-    airportGel: 750,
+    airportGel: 800,
     hourlyGel: 300,
     dayGel: 2500,
     extraHourGel: 250,
@@ -123,14 +123,14 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       en: {
         metaTitle: "Mercedes-Maybach S-Class Chauffeur Tbilisi | PrimeCarGeo",
         metaDescription:
-          "Hire a black Mercedes-Maybach S-Class with private chauffeur in Tbilisi & Georgia. TBS airport transfer 750 GEL, hourly & full-day VIP charter.",
+          "Hire a black Mercedes-Maybach S-Class with private chauffeur in Tbilisi & Georgia. TBS airport transfer 800 GEL, hourly & full-day VIP charter.",
         imageAlt: "Black 2026 Mercedes-Maybach S-Class sedan exterior",
         eyebrow: "Extended-Wheelbase Sedan · 2026",
         title: "Mercedes-Maybach S-Class with private chauffeur in Tbilisi & Georgia.",
         lede: "Extended-wheelbase 2026 Mercedes-Maybach S-Class with reclining rear seats, calf rests, and 24/7 dispatch for Tbilisi airport pickups, official visits, and full-day charters in Georgia.",
         specs: [
           { label: "Cabin capacity", value: "Up to 3 passengers · 3 standard suitcases" },
-          { label: "TBS Airport transfer", value: "750 ₾ fixed per vehicle (60-min free wait)" },
+          { label: "TBS Airport transfer", value: "800 ₾ fixed per vehicle (60-min free wait)" },
           { label: "Hourly / Full day", value: "300 ₾/h (3h min) · 2,500 ₾/day (up to 9h)" },
         ],
         sections: [
@@ -145,7 +145,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         idealForHeading: "Common bookings for the Maybach S-Class",
         idealFor: [
-          "Tbilisi International Airport (TBS) meet-and-greet transfers (750 ₾)",
+          "Tbilisi International Airport (TBS) meet-and-greet transfers (800 ₾)",
           "Executive schedules and embassy protocol in Tbilisi (300 ₾/h)",
           "Full-day Kakheti wine estate and Borjomi charters (2,500 ₾/day)",
           "Private evening pickups for weddings, dinners, and formal events",
@@ -169,14 +169,14 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       ru: {
         metaTitle: "Аренда Mercedes-Maybach S-Class Тбилиси | PrimeCarGeo",
         metaDescription:
-          "Заказ чёрного Mercedes-Maybach S-Class с водителем в Тбилиси и Грузии. Трансфер аэропорт TBS 750 GEL, почасовая и суточная аренда с шофёром.",
+          "Заказ чёрного Mercedes-Maybach S-Class с водителем в Тбилиси и Грузии. Трансфер аэропорт TBS 800 GEL, почасовая и суточная аренда с шофёром.",
         imageAlt: "Чёрный седан Mercedes-Maybach S-Class 2026 года",
         eyebrow: "Удлинённый седан · 2026",
         title: "Mercedes-Maybach S-Class с личным водителем в Тбилиси и Грузии.",
         lede: "Удлинённый чёрный Mercedes-Maybach S-Class 2026 года с откидными задними креслами, подножками и круглосуточной подачей для встреч в аэропорту TBS, деловых визитов и поездок по Грузии.",
         specs: [
           { label: "Вместимость", value: "До 3 пассажиров · 3 стандартных чемодана" },
-          { label: "Аэропорт TBS", value: "750 ₾ за авто (60 мин бесплатного ожидания)" },
+          { label: "Аэропорт TBS", value: "800 ₾ за авто (60 мин бесплатного ожидания)" },
           { label: "Почасово / Полный день", value: "300 ₾/ч (от 3 ч) · 2 500 ₾/день (до 9 ч)" },
         ],
         sections: [
@@ -191,7 +191,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         idealForHeading: "Основные задачи для Maybach S-Class",
         idealFor: [
-          "Встреча с табличкой и трансфер из аэропорта Тбилиси (TBS) — 750 ₾",
+          "Встреча с табличкой и трансфер из аэропорта Тбилиси (TBS) — 800 ₾",
           "Почасовая работа на встречах и дипломатических визитах — 300 ₾/ч",
           "Дневные выезды на винодельни Кахетии и в Боржоми — 2 500 ₾/день",
           "Подача на приёмы, гала-ужины и частные мероприятия",
@@ -215,14 +215,14 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       ka: {
         metaTitle: "Mercedes-Maybach S-Class მძღოლით თბილისი | PrimeCarGeo",
         metaDescription:
-          "დაიქირავეთ შავი Mercedes-Maybach S-Class პერსონალური მძღოლით თბილისსა და საქართველოში. TBS აეროპორტის ტრანსფერი 750 ₾, საათობრივი და დღიური სერვისი.",
+          "დაიქირავეთ შავი Mercedes-Maybach S-Class პერსონალური მძღოლით თბილისსა და საქართველოში. TBS აეროპორტის ტრანსფერი 800 ₾, საათობრივი და დღიური სერვისი.",
         imageAlt: "შავი 2026 წლის Mercedes-Maybach S-Class სედანი",
         eyebrow: "გრძელი ბაზის სედანი · 2026",
         title: "Mercedes-Maybach S-Class პერსონალური მძღოლით თბილისსა და საქართველოში.",
         lede: "2026 წლის გაფართოებული Mercedes-Maybach S-Class უკანა გადასაწევი სავარძლებით, ფეხის საყრდენით და 24/7 მიწოდებით თბილისის აეროპორტისა და საქალაქთაშორისო მგზავრობისთვის.",
         specs: [
           { label: "ტევადობა", value: "3 მგზავრამდე · 3 სტანდარტული ჩემოდანი" },
-          { label: "TBS აეროპორტი", value: "750 ₾ ფიქსირებული (60 წთ უფასო ლოდინი)" },
+          { label: "TBS აეროპორტი", value: "800 ₾ ფიქსირებული (60 წთ უფასო ლოდინი)" },
           { label: "საათობრივი / სრული დღე", value: "300 ₾/სთ (მინ. 3 სთ) · 2,500 ₾/დღე (9 სთ)" },
         ],
         sections: [
@@ -237,7 +237,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         idealForHeading: "ძირითადი მიმართულებები Maybach S-Class-ით",
         idealFor: [
-          "TBS აეროპორტში სახელობითი აბრით დახვედრა — 750 ₾",
+          "TBS აეროპორტში სახელობითი აბრით დახვედრა — 800 ₾",
           "საქმიანი შეხვედრები და საელჩოების პროტოკოლი — 300 ₾/სთ",
           "კერძო მგზავრობები კახეთსა და ბორჯომში — 2,500 ₾/დღე",
           "ოფიციალური მიღებები და საღამოს ღონისძიებები",
@@ -338,7 +338,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
     ],
     passengers: 3,
     luggage: 3,
-    airportGel: 750,
+    airportGel: 800,
     hourlyGel: 300,
     dayGel: 2500,
     extraHourGel: 250,
@@ -346,14 +346,14 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       en: {
         metaTitle: "Maybach EQS 680 SUV Chauffeur Georgia | PrimeCarGeo",
         metaDescription:
-          "All-electric black Mercedes-Maybach EQS 680 SUV with private chauffeur in Tbilisi & Georgia. No engine noise, TBS transfer 750 GEL 24/7.",
+          "All-electric black Mercedes-Maybach EQS 680 SUV with private chauffeur in Tbilisi & Georgia. No engine noise, TBS transfer 800 GEL 24/7.",
         imageAlt: "Black 2026 Mercedes-Maybach EQS 680 SUV exterior",
         eyebrow: "All-Electric SUV · 2026",
         title: "Mercedes-Maybach EQS 680 SUV with private chauffeur in Tbilisi & Georgia.",
         lede: "2026 all-electric Mercedes-Maybach EQS 680 SUV in black for up to 3 guests and 3 suitcases. Higher SUV seating position with no engine noise for TBS pickups and Tbilisi meetings.",
         specs: [
           { label: "Cabin capacity", value: "Up to 3 passengers · 3 standard suitcases" },
-          { label: "TBS Airport transfer", value: "750 ₾ fixed per vehicle (60-min free wait)" },
+          { label: "TBS Airport transfer", value: "800 ₾ fixed per vehicle (60-min free wait)" },
           { label: "Hourly / Full day", value: "300 ₾/h (3h min) · 2,500 ₾/day (up to 9h)" },
         ],
         sections: [
@@ -368,7 +368,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         idealForHeading: "Common bookings for the Maybach EQS 680 SUV",
         idealFor: [
-          "All-electric Tbilisi Airport (TBS) pickups (750 ₾)",
+          "All-electric Tbilisi Airport (TBS) pickups (800 ₾)",
           "Tbilisi city schedules with easier SUV entry height (300 ₾/h)",
           "Corporate summits and international agency delegations with EV requirements",
           "Quiet day trips to Mtskheta and Kakheti (2,500 ₾/day)",
@@ -380,7 +380,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           },
           {
             q: "How does the EQS 680 SUV tariff compare to the Maybach S-Class?",
-            a: "Both Maybach models share the same rates: 750 ₾ TBS Airport, 300 ₾/h hourly (3h min), and 2,500 ₾ Full Day.",
+            a: "Both Maybach models share the same rates: 800 ₾ TBS Airport, 300 ₾/h hourly (3h min), and 2,500 ₾ Full Day.",
           },
           {
             q: "What amenities are inside the rear cabin?",
@@ -392,14 +392,14 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       ru: {
         metaTitle: "Mercedes-Maybach EQS 680 SUV с водителем | PrimeCarGeo",
         metaDescription:
-          "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV с водителем в Тбилиси и Грузии. Салон без шума двигателя, трансфер из аэропорта TBS 750 ₾.",
+          "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV с водителем в Тбилиси и Грузии. Салон без шума двигателя, трансфер из аэропорта TBS 800 ₾.",
         imageAlt: "Чёрный электрический внедорожник Mercedes-Maybach EQS 680 SUV 2026 года",
         eyebrow: "Электрический SUV · 2026",
         title: "Mercedes-Maybach EQS 680 SUV с водителем в Тбилиси и Грузии.",
         lede: "Полностью электрический чёрный Mercedes-Maybach EQS 680 SUV 2026 года до 3 пассажиров и 3 чемоданов. Высокая посадка и ход без шума двигателя для встреч в аэропорту TBS и поездок по Тбилиси.",
         specs: [
           { label: "Вместимость", value: "До 3 пассажиров · 3 стандартных чемодана" },
-          { label: "Аэропорт TBS", value: "750 ₾ за авто (60 мин ожидания)" },
+          { label: "Аэропорт TBS", value: "800 ₾ за авто (60 мин ожидания)" },
           { label: "Почасово / Полный день", value: "300 ₾/ч (от 3 ч) · 2 500 ₾/день (до 9 ч)" },
         ],
         sections: [
@@ -414,7 +414,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         idealForHeading: "Основные задачи для Maybach EQS 680 SUV",
         idealFor: [
-          "Тихие трансферы из аэропорта Тбилиси TBS без выхлопа — 750 ₾",
+          "Тихие трансферы из аэропорта Тбилиси TBS без выхлопа — 800 ₾",
           "Деловые поездки по Тбилиси с высокой посадкой SUV — 300 ₾/ч",
           "Международные форумы и компании с требованиями по ESG",
           "Дневные выезды в Мцхету и Кахетию — 2 500 ₾/день",
@@ -426,7 +426,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           },
           {
             q: "Отличается ли цена от Maybach S-Class?",
-            a: "Нет, оба автомобиля Maybach работают по единым тарифам: 750 ₾ TBS, 300 ₾/ч и 2 500 ₾ полный день.",
+            a: "Нет, оба автомобиля Maybach работают по единым тарифам: 800 ₾ TBS, 300 ₾/ч и 2 500 ₾ полный день.",
           },
           {
             q: "Что предусмотрено в салоне?",
@@ -438,14 +438,14 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       ka: {
         metaTitle: "Maybach EQS 680 SUV მძღოლით საქართველოში | PrimeCarGeo",
         metaDescription:
-          "სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV პერსონალური მძღოლით თბილისსა და საქართველოში. VIP სალონი ძრავის ხმაურის გარეშე, TBS აეროპორტის ტრანსფერი 750 ₾.",
+          "სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV პერსონალური მძღოლით თბილისსა და საქართველოში. VIP სალონი ძრავის ხმაურის გარეშე, TBS აეროპორტის ტრანსფერი 800 ₾.",
         imageAlt: "შავი 2026 წლის ელექტრო Mercedes-Maybach EQS 680 SUV",
         eyebrow: "ელექტრო SUV · 2026",
         title: "Mercedes-Maybach EQS 680 SUV მძღოლით თბილისსა და საქართველოში.",
         lede: "2026 წლის სრულად ელექტრო შავი Mercedes-Maybach EQS 680 SUV 3 მგზავრამდე და 3 ჩემოდანზე. მაღალი პოზიცია და ძრავის ხმაურის გარეშე გადაადგილება თბილისში და TBS აეროპორტიდან.",
         specs: [
           { label: "ტევადობა", value: "3 მგზავრამდე · 3 სტანდარტული ჩემოდანი" },
-          { label: "TBS აეროპორტი", value: "750 ₾ ფიქსირებული (60 წთ ლოდინი)" },
+          { label: "TBS აეროპორტი", value: "800 ₾ ფიქსირებული (60 წთ ლოდინი)" },
           { label: "საათობრივი / სრული დღე", value: "300 ₾/სთ (მინ. 3 სთ) · 2,500 ₾/დღე (9 სთ)" },
         ],
         sections: [
@@ -460,7 +460,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         idealForHeading: "ძირითადი მიმართულებები Maybach EQS 680 SUV-ით",
         idealFor: [
-          "ელექტრო ტრანსფერები TBS აეროპორტიდან (ძრავის ხმაურის გარეშე) — 750 ₾",
+          "ელექტრო ტრანსფერები TBS აეროპორტიდან (ძრავის ხმაურის გარეშე) — 800 ₾",
           "საქმიანი შეხვედრები თბილისში მაღალი SUV ჩასხდომით — 300 ₾/სთ",
           "საერთაშორისო დელეგაციები და ESG მოთხოვნების მქონე კომპანიები",
           "დღიური გასვლები მცხეთასა და კახეთში — 2,500 ₾/დღე",
@@ -472,7 +472,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           },
           {
             q: "განსხვავდება თუ არა ფასი Maybach S-Class-ისგან?",
-            a: "არა, ორივე Maybach ერთიანი ტარიფით მუშაობს: 750 ₾ TBS, 300 ₾/სთ, 2,500 ₾ სრული დღე.",
+            a: "არა, ორივე Maybach ერთიანი ტარიფით მუშაობს: 800 ₾ TBS, 300 ₾/სთ, 2,500 ₾ სრული დღე.",
           },
           {
             q: "რა სერვისებია სალონში?",
@@ -603,7 +603,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           },
           {
             q: "How does the S-Class differ from the Maybach S-Class?",
-            a: "The S-Class is our core executive sedan (500 ₾ TBS / 1,500 ₾ day). The Maybach S-Class adds an extended rear wheelbase and reclining calf rests (750 ₾ TBS / 2,500 ₾ day).",
+            a: "The S-Class is our core executive sedan (500 ₾ TBS / 1,500 ₾ day). The Maybach S-Class adds an extended rear wheelbase and reclining calf rests (800 ₾ TBS / 2,500 ₾ day).",
           },
           {
             q: "Can we book the S-Class for a Tbilisi to Kazbegi or Batumi trip?",
@@ -649,7 +649,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           },
           {
             q: "В чём разница между S-Class и Maybach S-Class?",
-            a: "S-Class — классический представительский седан (500 ₾ TBS / 1 500 ₾ день). У Maybach удлинённая база и откидные задние кресла с подножками (750 ₾ TBS / 2 500 ₾ день).",
+            a: "S-Class — классический представительский седан (500 ₾ TBS / 1 500 ₾ день). У Maybach удлинённая база и откидные задние кресла с подножками (800 ₾ TBS / 2 500 ₾ день).",
           },
           {
             q: "Подходит ли S-Class для поездки в Казбеги или Батуми?",
@@ -695,7 +695,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
           },
           {
             q: "რით განსხვავდება S-Class Maybach S-Class-ისგან?",
-            a: "S-Class არის ბიზნეს-სედანი (500 ₾ TBS), ხოლო Maybach გთავაზობთ გაფართოებულ ლაუნჯ-სალონს ფეხის საყრდენით (750 ₾ TBS).",
+            a: "S-Class არის ბიზნეს-სედანი (500 ₾ TBS), ხოლო Maybach გთავაზობთ გაფართოებულ ლაუნჯ-სალონს ფეხის საყრდენით (800 ₾ TBS).",
           },
           {
             q: "შეიძლება თუ არა S-Class-ით ყაზბეგში ან ბათუმში მგზავრობა?",
@@ -792,20 +792,20 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       en: {
         metaTitle: "Mercedes-Benz V-Class Chauffeur Georgia | PrimeCarGeo",
         metaDescription:
-          "Private black 7-seat Mercedes-Benz V-Class (2025 & 2026) with chauffeur in Tbilisi & Georgia. TBS transfer 350 GEL, Kazbegi & Kakheti tours.",
+          "Private black 7-seat Mercedes-Benz V-Class (2025 & 2026) with chauffeur in Tbilisi & Georgia. TBS transfer from 350 GEL (400 GEL for 2026), Kazbegi & Kakheti tours.",
         imageAlt: "Black 2026 Mercedes-Benz V-Class minivan exterior",
         eyebrow: "2026 Facelift & 2025 Classic · Up to 7 Guests",
         title: "Mercedes-Benz V-Class (2025 & 2026) with chauffeur in Tbilisi & Georgia.",
         lede: "Two black 7-seat long-wheelbase V-Class vans (2026 facelift and 2025) for families, ski groups, wine tours, and delegations of up to 14 passengers.",
         specs: [
           { label: "Cabin capacity", value: "Up to 7 passengers · 7 large suitcases" },
-          { label: "TBS Airport transfer", value: "350 ₾ fixed per van (60-min free wait)" },
+          { label: "TBS Airport transfer", value: "350 ₾ (2025) · 400 ₾ (2026) fixed per van (60-min free wait)" },
           { label: "Hourly / Full day", value: "200 ₾/h (3h min) · 1,350 ₾/day (up to 9h)" },
         ],
         sections: [
           {
             heading: "Two matching black V-Class units: 2026 facelift and 2025",
-            body: "We run a 2026 facelift V-Class (MBUX dual-screen cockpit and ambient lighting) alongside a 2025 V-Class at the exact same tariff (350 ₾ TBS / 1,350 ₾ Full Day). Two units improve peak-date availability and let groups of 8 to 14 guests book both vans together.",
+            body: "We run a 2026 facelift V-Class (MBUX dual-screen cockpit and ambient lighting; 400 ₾ TBS) alongside a 2025 V-Class (350 ₾ TBS), both at 1,350 ₾ Full Day. Two units improve peak-date availability and let groups of 8 to 14 guests book both vans together.",
           },
           {
             heading: "Built for Gudauri ski gear, Kakheti wineries, and family travel",
@@ -814,7 +814,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         idealForHeading: "Common bookings for the Mercedes-Benz V-Class",
         idealFor: [
-          "Family and group Tbilisi Airport (TBS) transfers up to 7 pax (350 ₾)",
+          "Family and group Tbilisi Airport (TBS) transfers up to 7 pax (350 ₾ 2025 / 400 ₾ 2026)",
           "Winter ski transfers to Gudauri and Bakuriani with ski equipment",
           "Full-day Kazbegi, Kakheti wine, and Borjomi private group trips (1,350 ₾)",
           "Two-van corporate or wedding groups up to 14 passengers",
@@ -822,7 +822,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         faqs: [
           {
             q: "Can we request the 2026 facelift V-Class specifically?",
-            a: "Yes. Both the 2026 facelift and 2025 classic units share the same fixed rates, and you can select your preferred model year directly in our booking form.",
+            a: "Yes. You can select either the 2026 facelift (400 ₾ TBS) or 2025 classic (350 ₾ TBS) directly in our booking form; hourly (200 ₾/h) and full-day (1,350 ₾) rates are identical.",
           },
           {
             q: "Will 7 passengers with 7 big suitcases fit in one V-Class?",
@@ -838,20 +838,20 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       ru: {
         metaTitle: "Аренда Mercedes-Benz V-Class с водителем | PrimeCarGeo",
         metaDescription:
-          "Чёрный 7-местный Mercedes-Benz V-Class (2025 и 2026) с водителем в Тбилиси и Грузии. Трансфер аэропорт TBS 350 GEL, туры в Казбеги и Кахетию.",
+          "Чёрный 7-местный Mercedes-Benz V-Class (2025 и 2026) с водителем в Тбилиси и Грузии. Трансфер аэропорт TBS 350–400 GEL, туры в Казбеги и Кахетию.",
         imageAlt: "Чёрный минивэн Mercedes-Benz V-Class 2026 года",
         eyebrow: "Рестайлинг 2026 и Классика 2025 · До 7 мест",
         title: "Mercedes-Benz V-Class (2025 и 2026) с водителем в Тбилиси и Грузии.",
-        lede: "Два чёрных длиннобазных минивэна V-Class (рестайлинг 2026 и модель 2025) по единому тарифу — для семей, горнолыжников, винных туров и делегаций до 14 гостей.",
+        lede: "Два чёрных длиннобазных минивэна V-Class (рестайлинг 2026 и модель 2025) — для семей, горнолыжников, винных туров и делегаций до 14 гостей.",
         specs: [
           { label: "Вместимость", value: "До 7 пассажиров · 7 больших чемоданов" },
-          { label: "Аэропорт TBS", value: "350 ₾ за авто (60 мин бесплатного ожидания)" },
+          { label: "Аэропорт TBS", value: "350 ₾ (2025) · 400 ₾ (2026) за авто (60 мин бесплатного ожидания)" },
           { label: "Почасово / Полный день", value: "200 ₾/ч (от 3 ч) · 1 350 ₾/день (до 9 ч)" },
         ],
         sections: [
           {
-            heading: "Два чёрных борта — рестайлинг 2026 и классика 2025 по одной цене",
-            body: "В парке два собственных чёрных V-Class по идентичным тарифам (350 ₾ аэропорт TBS / 1 350 ₾ полный день). Это повышает шансы наличия машины в пиковые даты и позволяет обслуживать группы до 14 гостей двумя минивэнами.",
+            heading: "Два чёрных борта — рестайлинг 2026 и классика 2025",
+            body: "В парке два собственных чёрных V-Class: модель 2025 (350 ₾ аэропорт TBS) и рестайлинг 2026 (400 ₾ аэропорт TBS), полный день — 1 350 ₾ для обеих моделей. Это повышает шансы наличия машины в пиковые даты и позволяет обслуживать группы до 14 гостей двумя минивэнами.",
           },
           {
             heading: "Для поездок в Гудаури, Казбеги, Кахетию и с детьми",
@@ -860,7 +860,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         idealForHeading: "Для каких поездок выбирают V-Class",
         idealFor: [
-          "Трансферы из аэропорта Тбилиси (TBS) для семей и групп — 350 ₾",
+          "Трансферы из аэропорта Тбилиси (TBS) для семей и групп — 350 ₾ (2025) / 400 ₾ (2026)",
           "Зимние горнолыжные поездки в Гудаури и Бакуриани со снаряжением",
           "Однодневные туры в Казбеги, Кахетию и Боржоми — 1 350 ₾/день",
           "Корпоративные и свадебные группы до 14 человек на двух авто",
@@ -868,7 +868,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         faqs: [
           {
             q: "Можно ли выбрать конкретно рестайлинг 2026 года?",
-            a: "Да, при бронировании на сайте вы можете выбрать именно V-Class 2026 или V-Class 2025 по одной цене.",
+            a: "Да, при бронировании на сайте вы можете выбрать именно V-Class 2026 (400 ₾ TBS) или V-Class 2025 (350 ₾ TBS); почасовая (200 ₾/ч) и суточная (1 350 ₾) ставки одинаковы.",
           },
           {
             q: "Поместятся ли 7 человек и 7 больших чемоданов?",
@@ -884,20 +884,20 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       ka: {
         metaTitle: "Mercedes-Benz V-Class მძღოლით საქართველოში | PrimeCarGeo",
         metaDescription:
-          "7-ადგილიანი შავი Mercedes-Benz V-Class (2025 და 2026) მძღოლით თბილისსა და საქართველოში. TBS ტრანსფერი 350 ₾, ყაზბეგისა და კახეთის ტურები.",
+          "7-ადგილიანი შავი Mercedes-Benz V-Class (2025 და 2026) მძღოლით თბილისსა და საქართველოში. TBS ტრანსფერი 350–400 ₾, ყაზბეგისა და კახეთის ტურები.",
         imageAlt: "შავი 2026 წლის Mercedes-Benz V-Class მინივენი",
         eyebrow: "2026 რესტაილინგი და 2025 კლასიკა · 7 ადგილამდე",
         title: "Mercedes-Benz V-Class (2025 & 2026) მძღოლით თბილისსა და საქართველოში.",
-        lede: "ორი იდენტური შავი 7-ადგილიანი V-Class ერთეული (2026 რესტაილინგი და 2025 მოდელი) ერთიან ტარიფად — ოჯახებისთვის, სათხილამურო ტურებისა და 14 სტუმრამდე დელეგაციებისთვის.",
+        lede: "ორი შავი 7-ადგილიანი V-Class ერთეული (2026 რესტაილინგი და 2025 მოდელი) — ოჯახებისთვის, სათხილამურო ტურებისა და 14 სტუმრამდე დელეგაციებისთვის.",
         specs: [
           { label: "ტევადობა", value: "7 მგზავრამდე · 7 დიდი ჩემოდანი" },
-          { label: "TBS აეროპორტი", value: "350 ₾ ფიქსირებული (60 წთ ლოდინი)" },
+          { label: "TBS აეროპორტი", value: "350 ₾ (2025) · 400 ₾ (2026) ფიქსირებული (60 წთ ლოდინი)" },
           { label: "საათობრივი / სრული დღე", value: "200 ₾/სთ (მინ. 3 სთ) · 1,350 ₾/დღე (9 სთ)" },
         ],
         sections: [
           {
-            heading: "ორი შავი V-Class ერთიანი ფასით",
-            body: "2026 წლის განახლებული V-Class და 2025 წლის მოდელი ხელმისაწვდომია ერთსა და იმავე ფიქსირებულ ტარიფად (350 ₾ TBS / 1,350 ₾ დღე), რაც უზრუნველყოფს მაღალ ხელმისაწვდომობასა და 14 სტუმრამდე ჯგუფების მომსახურებას.",
+            heading: "ორი შავი V-Class — 2026 რესტაილინგი და 2025 კლასიკა",
+            body: "ავტოპარკშია 2025 წლის V-Class (350 ₾ TBS) და 2026 წლის განახლებული V-Class (400 ₾ TBS), ორივეს სრული დღის ტარიფია 1,350 ₾ — რაც უზრუნველყოფს მაღალ ხელმისაწვდომობასა და 14 სტუმრამდე ჯგუფების მომსახურებას.",
           },
           {
             heading: "გუდაურის, ყაზბეგის, კახეთისა და საოჯახო მგზავრობებისთვის",
@@ -906,7 +906,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         ],
         idealForHeading: "რისთვის ირჩევენ V-Class-ს",
         idealFor: [
-          "საოჯახო და ჯგუფური TBS აეროპორტის ტრანსფერები — 350 ₾",
+          "საოჯახო და ჯგუფური TBS აეროპორტის ტრანსფერები — 350 ₾ (2025) / 400 ₾ (2026)",
           "ზამთრის მგზავრობები გუდაურსა და ბაკურიანში თხილამურებით",
           "დღიური ტურები ყაზბეგში, კახეთსა და ბორჯომში — 1,350 ₾",
           "ორ-მანქანიანი კორპორაციული კორტეჟი 14 სტუმრამდე",

@@ -95,7 +95,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           rows: [
             ["Fleet model years", "2025 to 2026 black Mercedes-Benz only", "Mixed owner cars (often 2010 to 2018)", "Mixed economy & comfort sedans"],
             ["TBS Airport meet & greet", "Inside arrivals with name sign + 60 min wait", "Varies by individual driver", "Curbside pickup after landing"],
-            ["TBS to central Tbilisi fare", "350 GEL (V-Class) to 750 GEL (Maybach)", "Approx. 60 to 120 GEL depending on car", "Approx. 25 to 55 GEL (dynamic surge)"],
+            ["TBS to central Tbilisi fare", "350–400 GEL (V-Class) to 800 GEL (Maybach)", "Approx. 60 to 120 GEL depending on car", "Approx. 25 to 55 GEL (dynamic surge)"],
             ["Full-day intercity charter", "1,350 GEL (V-Class, up to 9h) to 2,500 GEL", "Approx. 250 to 550 GEL depending on route", "Not designed for multi-stop day tours"],
             ["Corporate & embassy billing", "Monthly invoice in GEL, USD, or EUR", "Cash to driver or card per trip", "In-app card receipt per ride"],
           ],
@@ -112,7 +112,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
             heading: "When does a dedicated 2025 to 2026 Mercedes-Benz fleet make sense?",
             paragraphs: [
               "Overnight flights into Tbilisi International Airport (TBS) frequently land between 01:30 and 05:00 AM. Families arriving with 6 suitcases or ski bags, visiting executives, and embassy guests need a confirmed vehicle waiting at customs exit regardless of flight delays. Every PrimeCarGeo pickup tracks your flight live and includes 60 minutes of complimentary waiting time after touchdown.",
-              "You also know the exact vehicle before you board your flight: a 2026 or 2025 7-seat black Mercedes-Benz V-Class (350 GEL TBS transfer), a 2026 Mercedes-Benz S-Class (500 GEL), or a 2026 Mercedes-Maybach S-Class or all-electric Maybach EQS 680 SUV (750 GEL).",
+              "You also know the exact vehicle before you board your flight: a 2025 (350 GEL) or 2026 (400 GEL) 7-seat black Mercedes-Benz V-Class, a 2026 Mercedes-Benz S-Class (500 GEL), or a 2026 Mercedes-Maybach S-Class or all-electric Maybach EQS 680 SUV (800 GEL).",
             ],
           },
           {
@@ -126,11 +126,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         faqs: [
           {
             q: "Why does a Mercedes-Benz V-Class airport transfer cost 350 GEL compared to a 30 GEL app taxi?",
-            a: "The 350 GEL fixed rate covers a 2025 or 2026 7-passenger black Mercedes-Benz V-Class, airport terminal parking, arrivals hall meet-and-greet with a name sign, live flight monitoring, 60 minutes of free post-landing wait time, and luggage handling for up to 7 large suitcases.",
+            a: "The 350 GEL (2025) / 400 GEL (2026) fixed rate covers a 7-passenger black Mercedes-Benz V-Class, airport terminal parking, arrivals hall meet-and-greet with a name sign, live flight monitoring, 60 minutes of free post-landing wait time, and luggage handling for up to 7 large suitcases.",
           },
           {
             q: "Can we book two identical black vans for a 12-person group?",
-            a: "Yes. We operate both a 2026 facelift black V-Class and a 2025 black V-Class at the same fixed tariff (350 GEL TBS airport, 1,350 GEL full day up to 9 hours).",
+            a: "Yes. We operate both a 2026 facelift black V-Class (400 GEL TBS airport) and a 2025 black V-Class (350 GEL TBS airport); both share the same 1,350 GEL full-day rate (up to 9 hours).",
           },
           {
             q: "Do you offer written fare confirmation before dispatch?",
@@ -161,7 +161,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           rows: [
             ["Автопарк и год выпуска", "Только чёрные Mercedes-Benz 2025-2026", "Личные авто водителей (часто 2010-2018)", "Седаны эконом и комфорт класса"],
             ["Встреча в аэропорту TBS", "В зале прилёта с табличкой + 60 мин ожидания", "Зависит от конкретного водителя", "Подача к выходу после вызова"],
-            ["Тариф TBS → центр Тбилиси", "350–750 GEL (V-Class – Maybach)", "Около 60-120 GEL в зависимости от авто", "Около 25-55 GEL (динамический спрос)"],
+            ["Тариф TBS → центр Тбилиси", "350–800 GEL (V-Class – Maybach)", "Около 60-120 GEL в зависимости от авто", "Около 25-55 GEL (динамический спрос)"],
             ["Полный день по регионам", "1 350–2 500 GEL (до 9 часов)", "Около 250-550 GEL по маршруту", "Не рассчитано на дневные туры"],
             ["Оплата для компаний", "Ежемесячный счёт в GEL, USD или EUR", "Наличными водителю или картой за рейс", "Чек в приложении за поездку"],
           ],
@@ -178,7 +178,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
             heading: "Когда оправдан собственный автопарк чёрных Mercedes-Benz 2025-2026 годов?",
             paragraphs: [
               "Большинство международных рейсов прилетают в аэропорт Тбилиси (TBS) ночью между 01:30 и 05:00. Семьям с детьми и чемоданами, руководителям компаний и дипломатическим гостям нужна гарантированная машина у выхода из таможенной зоны даже при двухчасовой задержке самолёта. Диспетчерская PrimeCarGeo отслеживает посадку онлайн и включает 60 минут бесплатного ожидания.",
-              "Модель и тариф фиксируются письменно до вылета: 7-местный Mercedes-Benz V-Class 2025 или 2026 года (350 GEL из TBS), представительский S-Class 2026 года (500 GEL) либо флагманские Maybach S-Class и электрический Maybach EQS 680 SUV (750 GEL).",
+              "Модель и тариф фиксируются письменно до вылета: 7-местный Mercedes-Benz V-Class 2025 (350 GEL) или 2026 года (400 GEL из TBS), представительский S-Class 2026 года (500 GEL) либо флагманские Maybach S-Class и электрический Maybach EQS 680 SUV (800 GEL).",
             ],
           },
           {
@@ -192,11 +192,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         faqs: [
           {
             q: "Почему трансфер из аэропорта на V-Class стоит 350 GEL против 30-40 GEL в такси?",
-            a: "В фиксированные 350 GEL входят чёрный 7-местный Mercedes-Benz V-Class 2025 или 2026 года, парковка у терминала, встреча с именной табличкой в зале прилёта, отслеживание рейса, 60 минут ожидания после приземления и помощь с 7 чемоданами.",
+            a: "В фиксированные 350 GEL (2025) / 400 GEL (2026) входят чёрный 7-местный Mercedes-Benz V-Class, парковка у терминала, встреча с именной табличкой в зале прилёта, отслеживание рейса, 60 минут ожидания после приземления и помощь с 7 чемоданами.",
           },
           {
             q: "Можно ли заказать сразу два одинаковых чёрных минивэна?",
-            a: "Да. В парке работают два собственных чёрных V-Class (рестайлинг 2026 и модель 2025) по единой цене: 350 GEL аэропорт TBS и 1 350 GEL за полный день до 9 часов.",
+            a: "Да. В парке работают два собственных чёрных V-Class: модель 2025 (350 GEL аэропорт TBS) и рестайлинг 2026 (400 GEL аэропорт TBS); полный день до 9 часов — 1 350 GEL для обеих моделей.",
           },
           {
             q: "Как подтверждается бронь перед вылетом?",
@@ -227,7 +227,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
           rows: [
             ["ავტოპარკი და წელი", "მხოლოდ 2025-2026 შავი Mercedes-Benz", "მძღოლების პირადი მანქანები (ხშირად 2010-2018)", "ეკონომ და კომფორტ კლასის სედანები"],
             ["TBS აეროპორტში დახვედრა", "ჩამოსვლის დარბაზში აბრით + 60 წთ ლოდინი", "დამოკიდებულია კონკრეტულ მძღოლზე", "გამოძახება ტერმინალიდან გამოსვლისას"],
-            ["TBS → თბილისის ცენტრი", "350–750 GEL (V-Class – Maybach)", "დაახლ. 60-120 GEL მანქანის მიხედვით", "დაახლ. 25-55 GEL (ცვალებადი ტარიფი)"],
+            ["TBS → თბილისის ცენტრი", "350–800 GEL (V-Class – Maybach)", "დაახლ. 60-120 GEL მანქანის მიხედვით", "დაახლ. 25-55 GEL (ცვალებადი ტარიფი)"],
             ["სრული დღე რეგიონებში", "1,350–2,500 GEL (9 საათამდე)", "დაახლ. 250-550 GEL მარშრუტის მიხედვით", "არ არის გათვლილი დღიურ ტურებზე"],
             ["კორპორაციული გადახდა", "ყოველთვიური ინვოისი GEL, USD ან EUR-ში", "ნაღდი ანგარიშსწორება ან ბარათი", "აპლიკაციის ქვითარი თითო მგზავრობაზე"],
           ],
@@ -244,7 +244,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
             heading: "როდის არის საჭირო 2025-2026 წლების Mercedes-Benz-ის სერვისი?",
             paragraphs: [
               "თბილისის საერთაშორისო აეროპორტში (TBS) რეისების დიდი ნაწილი ღამის 01:30-დან 05:00 საათამდე ეშვება. ოჯახებს დიდი ბარგით, ბიზნეს სტუმრებსა და დიპლომატიურ დელეგაციებს სჭირდებათ წინასწარ დადასტურებული ავტომობილი, რომელიც რეისის დაგვიანების შემთხვევაშიც დარბაზში ელოდებათ. PrimeCarGeo-ს ტარიფში შედის რეისის ლაივ კონტროლი და 60 წუთი უფასო ლოდინი დაშვების შემდეგ.",
-              "გაფრენამდე ზუსტად იცით მოდელი და ფიქსირებული ფასი: 7-ადგილიანი შავი Mercedes-Benz V-Class (350 GEL), 2026 წლის S-Class (500 GEL) ან ფლაგმანური Maybach S-Class და ელექტრო Maybach EQS 680 SUV (750 GEL).",
+              "გაფრენამდე ზუსტად იცით მოდელი და ფიქსირებული ფასი: 7-ადგილიანი შავი Mercedes-Benz V-Class 2025 (350 GEL) ან 2026 (400 GEL), 2026 წლის S-Class (500 GEL) ან ფლაგმანური Maybach S-Class და ელექტრო Maybach EQS 680 SUV (800 GEL).",
             ],
           },
           {
@@ -258,11 +258,11 @@ export const BLOG_ARTICLES: BlogArticle[] = [
         faqs: [
           {
             q: "რატომ ღირს V-Class აეროპორტის ტრანსფერი 350 GEL ჩვეულებრივ ტაქსთან შედარებით?",
-            a: "350 GEL მოიცავს 2025 ან 2026 წლის 7-ადგილიან შავ Mercedes-Benz V-Class-ს, აეროპორტის პარკინგს, დარბაზში სახელობითი აბრით დახვედრას, რეისის მონიტორინგს, 60-წუთიან უფასო ლოდინსა და 7 დიდი ჩემოდნის ტრანსპორტირებას.",
+            a: "350 GEL (2025) / 400 GEL (2026) მოიცავს 7-ადგილიან შავ Mercedes-Benz V-Class-ს, აეროპორტის პარკინგს, დარბაზში სახელობითი აბრით დახვედრას, რეისის მონიტორინგს, 60-წუთიან უფასო ლოდინსა და 7 დიდი ჩემოდნის ტრანსპორტირებას.",
           },
           {
             q: "შესაძლებელია ორი ერთნაირი შავი V-Class-ის დაჯავშნა ერთდროულად?",
-            a: "დიახ. ავტოპარკშია როგორც 2026 წლის განახლებული, ისე 2025 წლის შავი V-Class ერთიანი ფიქსირებული ტარიფით (350 GEL აეროპორტი, 1,350 GEL სრული დღე 9 საათამდე).",
+            a: "დიახ. ავტოპარკშია 2025 წლის V-Class (350 GEL აეროპორტი) და 2026 წლის განახლებული V-Class (400 GEL აეროპორტი); ორივეს სრული დღის ტარიფია 1,350 GEL (9 საათამდე).",
           },
           {
             q: "როგორ ხდება ჯავშნის წინასწარი დადასტურება?",

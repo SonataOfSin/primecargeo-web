@@ -33,7 +33,7 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
     : 350;
   const highestAirportGel = initialVehicles.length
     ? Math.max(...initialVehicles.map((v) => v.airport_gel))
-    : 750;
+    : 800;
   const whatsappNumber = settings.whatsapp_number || SITE_CONFIG.whatsappNumber;
   const heroWhatsappHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     dict.booking.whatsappTemplate.quickAsk,
