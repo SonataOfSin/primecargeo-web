@@ -40,7 +40,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-maybach-s-class",
     vehicleName: "Mercedes-Maybach S-Class",
-    image: "/images/fleet/maybach-s-class/showcase.jpg",
+    image: "/images/fleet/maybach-s-class/showcase-v2.jpg",
     galleryHeading: {
       en: "Inside the Maybach",
       ru: "Салон Maybach",
@@ -263,7 +263,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-maybach-eqs-680-suv",
     vehicleName: "Mercedes-Maybach EQS 680 SUV",
-    image: "/images/fleet/maybach-eqs/exterior-front.jpg",
+    image: "/images/fleet/maybach-eqs/exterior-front-v2.jpg",
     galleryHeading: {
       en: "Inside the Maybach EQS",
       ru: "Салон Maybach EQS",
@@ -323,7 +323,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         },
       },
       {
-        src: "/images/fleet/maybach-eqs/exterior-rear.jpg",
+        src: "/images/fleet/maybach-eqs/exterior-rear-v2.jpg",
         caption: {
           en: "All-electric Maybach EQS 680 rear stance in Tbilisi",
           ru: "Задняя часть электрического Maybach EQS 680 в Тбилиси",
@@ -486,7 +486,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-s-class",
     vehicleName: "Mercedes-Benz S-Class",
-    image: "/images/fleet/s-class/showcase.jpg",
+    image: "/images/fleet/s-class/showcase-v2.jpg",
     galleryHeading: {
       en: "Inside the S-Class",
       ru: "Салон S-Class",
@@ -533,7 +533,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         },
       },
       {
-        src: "/images/fleet/s-class/showcase.jpg",
+        src: "/images/fleet/s-class/showcase-v2.jpg",
         caption: {
           en: "Black W223 exterior in Tbilisi",
           ru: "Чёрный седан W223 в Тбилиси",
@@ -546,7 +546,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         },
       },
       {
-        src: "/images/fleet/s-class/exterior-rear.jpg",
+        src: "/images/fleet/s-class/exterior-rear-v2.jpg",
         caption: {
           en: "Rear profile on Tbilisi service",
           ru: "Вид сзади на подаче в Тбилиси",
@@ -709,7 +709,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "mercedes-v-class",
     vehicleName: "Mercedes-Benz V-Class",
-    image: "/images/fleet/v-class-2026/showcase.jpg",
+    image: "/images/fleet/v-class-2026/showcase-v2.jpg",
     galleryHeading: {
       en: "Inside the V-Class",
       ru: "Салон V-Class",
@@ -769,7 +769,7 @@ export const FLEET_PAGES: FleetPageSpec[] = [
         },
       },
       {
-        src: "/images/fleet/v-class-2026/exterior-profile.jpg",
+        src: "/images/fleet/v-class-2026/exterior-profile-v2.jpg",
         caption: {
           en: "Black 2026 V 300 d Exclusive in Tbilisi",
           ru: "Чёрный V 300 d Exclusive 2026 в Тбилиси",

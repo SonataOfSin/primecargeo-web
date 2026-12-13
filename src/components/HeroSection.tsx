@@ -109,7 +109,7 @@ export function HeroSection({
         <div className="relative">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[28px] border border-white/12 bg-[var(--color-ink-elevated)] lg:aspect-[1/1.04]">
             <Image
-              src="/images/fleet/s-class/showcase.jpg"
+              src="/images/fleet/s-class/showcase-v2.jpg"
               alt={dict.hero.imageAlt}
               fill
               priority
