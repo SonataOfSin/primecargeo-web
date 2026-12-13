@@ -929,6 +929,225 @@ export const FLEET_PAGES: FleetPageSpec[] = [
       },
     },
   },
+  {
+    slug: "toyota-camry",
+    vehicleName: "Toyota Camry Hybrid AWD",
+    yearLabel: "2026",
+    image: "/images/fleet/toyota-camry/showcase.jpg",
+    gallery: [
+      {
+        src: "/images/fleet/toyota-camry/showcase.jpg",
+        alt: {
+          en: "Black 2026 Toyota Camry SE Hybrid AWD three-quarter exterior view",
+          ru: "Чёрный Toyota Camry SE Hybrid AWD 2026 года — внешний вид",
+          ka: "შავი 2026 წლის Toyota Camry SE Hybrid AWD ექსტერიერი",
+        },
+        caption: {
+          en: "2026 Black Toyota Camry SE Hybrid AWD — Business Sedan",
+          ru: "Toyota Camry SE Hybrid AWD 2026 — бизнес-седан с полным приводом",
+          ka: "2026 წლის შავი Toyota Camry SE Hybrid AWD — ბიზნეს-სედანი",
+        },
+      },
+      {
+        src: "/images/fleet/toyota-camry/exterior-front.jpg",
+        alt: {
+          en: "Black 2026 Toyota Camry SE Hybrid AWD front view with LED headlights",
+          ru: "Toyota Camry SE Hybrid AWD 2026 — вид спереди",
+          ka: "2026 წლის Toyota Camry SE Hybrid AWD წინა ხედი",
+        },
+        caption: {
+          en: "2026 SE front design with LED headlamps",
+          ru: "Обновлённый передний дизайн SE со светодиодной оптикой",
+          ka: "2026 წლის SE წინა დიზაინი და LED ფარები",
+        },
+      },
+      {
+        src: "/images/fleet/toyota-camry/exterior-rear.jpg",
+        alt: {
+          en: "Black 2026 Toyota Camry SE AWD HEV rear view",
+          ru: "Toyota Camry SE AWD HEV 2026 — вид сзади",
+          ka: "2026 წლის Toyota Camry SE AWD HEV უკანა ხედი",
+        },
+        caption: {
+          en: "All-wheel drive Hybrid (HEV) for city and mountain weather",
+          ru: "Полный привод AWD Hybrid для города и горных дорог",
+          ka: "სრული ამძრაობა AWD ჰიბრიდი ქალაქისა და მთის გზებისთვის",
+        },
+      },
+      {
+        src: "/images/fleet/toyota-camry/rear-cabin.jpg",
+        alt: {
+          en: "2026 Toyota Camry light-gray leather rear passenger seats with bottled water",
+          ru: "Задний кожаный салон Toyota Camry 2026 с питьевой водой",
+          ka: "2026 წლის Toyota Camry-ის უკანა ტყავის სალონი სასმელი წყლით",
+        },
+        caption: {
+          en: "Clean rear leather seating with chilled water and Wi-Fi",
+          ru: "Просторный задний салон с питьевой водой и Wi-Fi",
+          ka: "კომფორტული უკანა სალონი სასმელი წყლითა და Wi-Fi-ით",
+        },
+      },
+      {
+        src: "/images/fleet/toyota-camry/cockpit.jpg",
+        alt: {
+          en: "2026 Toyota Camry modern front cockpit and infotainment display",
+          ru: "Передняя панель и мультимедиа Toyota Camry 2026",
+          ka: "2026 წლის Toyota Camry-ის წინა პანელი და ეკრანი",
+        },
+        caption: {
+          en: "2026 digital cockpit and quiet hybrid drivetrain",
+          ru: "Цифровая приборная панель 2026 и тихий гибридный ход",
+          ka: "2026 წლის ციფრული კოკპიტი და მშვიდი ჰიბრიდული სვლა",
+        },
+      },
+    ],
+    passengers: 3,
+    luggage: 3,
+    airportGel: 100,
+    hourlyGel: 70,
+    dayGel: 350,
+    extraHourGel: 35,
+    content: {
+      en: {
+        metaTitle: "Toyota Camry Hybrid AWD Chauffeur Tbilisi | PrimeCarGeo",
+        metaDescription:
+          "Private black 2026 Toyota Camry SE Hybrid AWD with chauffeur in Tbilisi & Georgia. TBS airport transfer 100 GEL, hourly 70 GEL, full day 350 GEL.",
+        imageAlt: "Black 2026 Toyota Camry SE Hybrid AWD exterior",
+        eyebrow: "Business Sedan · 2026 AWD Hybrid · Up to 3 Guests",
+        title: "Toyota Camry Hybrid AWD with private chauffeur in Tbilisi & Georgia.",
+        lede: "Black 2026 Toyota Camry SE Hybrid AWD with a quiet cabin, all-wheel drive traction, and fixed-rate 24/7 dispatch for Tbilisi airport transfers (100 ₾) and full-day charters (350 ₾).",
+        specs: [
+          { label: "Cabin capacity", value: "Up to 3 passengers · 3 suitcases" },
+          { label: "TBS Airport transfer", value: "100 ₾ fixed per vehicle (60-min free wait)" },
+          { label: "Hourly / Full day", value: "70 ₾/h (3h min) · 350 ₾/day (up to 9h)" },
+        ],
+        sections: [
+          {
+            heading: "Fixed-rate TBS airport transfers and daily city travel",
+            body: "At 100 ₾ fixed per vehicle from Tbilisi International Airport (TBS) to any Tbilisi address, the 2026 Toyota Camry Hybrid AWD includes live flight tracking, arrivals-hall meet-and-greet, 60 minutes of complimentary post-landing waiting, chilled water, and Wi-Fi.",
+          },
+          {
+            heading: "All-wheel drive hybrid efficiency for Georgia day trips",
+            body: "The 2026 AWD Hybrid (HEV) drivetrain pairs quiet electric-assisted city driving with confident traction on wet or hilly roads to Mtskheta, Kakheti, Borjomi, or Kazbegi — booked at 350 ₾ for up to 9 hours (+35 ₾/h overtime).",
+          },
+        ],
+        idealForHeading: "Common bookings for the Toyota Camry Hybrid AWD",
+        idealFor: [
+          "Tbilisi International Airport (TBS) fixed-rate pickups (100 ₾)",
+          "Daily business meetings and hotel transfers across Tbilisi (70 ₾/h, 3h min)",
+          "Full-day private excursions to Kakheti, Mtskheta, or Borjomi (350 ₾)",
+          "Solo travelers and couples with up to 3 standard suitcases",
+        ],
+        faqs: [
+          {
+            q: "What is included in the 100 ₾ TBS airport transfer?",
+            a: "The 100 ₾ fixed per-vehicle fare covers airport parking, live flight tracking, 60 minutes of free waiting after landing, meet-and-greet with a name sign, luggage assistance, and drop-off at any Tbilisi address.",
+          },
+          {
+            q: "How many passengers and bags fit in the 2026 Toyota Camry?",
+            a: "Up to 3 passengers with 3 standard suitcases fit comfortably. For 4–7 guests or ski equipment, choose our Mercedes-Benz V-Class.",
+          },
+          {
+            q: "Is the 350 ₾ full-day rate valid for out-of-town trips?",
+            a: "Yes. The 350 ₾ rate covers up to 9 hours of private chauffeur service for Tbilisi or regional day trips, with overtime billed at +35 ₾/h.",
+          },
+        ],
+        ctaLabel: "Reserve Toyota Camry",
+      },
+      ru: {
+        metaTitle: "Аренда Toyota Camry 2026 с водителем Тбилиси | PrimeCarGeo",
+        metaDescription:
+          "Чёрный Toyota Camry SE Hybrid AWD 2026 с личным водителем в Тбилиси и Грузии. Трансфер аэропорт TBS 100 GEL, почасово 70 GEL, полный день 350 GEL.",
+        imageAlt: "Чёрный седан Toyota Camry SE Hybrid AWD 2026 года",
+        eyebrow: "Бизнес-седан · 2026 AWD Hybrid · До 3 гостей",
+        title: "Toyota Camry Hybrid AWD с личным водителем в Тбилиси и Грузии.",
+        lede: "Чёрный Toyota Camry SE Hybrid AWD 2026 года с тихим гибридным салоном, полным приводом и фиксированными тарифами 24/7: аэропорт TBS — 100 ₾, полный день — 350 ₾.",
+        specs: [
+          { label: "Вместимость", value: "До 3 пассажиров · 3 чемодана" },
+          { label: "Аэропорт TBS", value: "100 ₾ за авто (60 мин бесплатного ожидания)" },
+          { label: "Почасово / Полный день", value: "70 ₾/ч (от 3 ч) · 350 ₾/день (до 9 ч)" },
+        ],
+        sections: [
+          {
+            heading: "Фиксированный трансфер из аэропорта TBS и поездки по городу",
+            body: "Фиксированный тариф 100 ₾ за автомобиль из аэропорта Тбилиси (TBS) до любого адреса включает отслеживание рейса, встречу с табличкой в зале прилёта, 60 минут бесплатного ожидания, воду и Wi-Fi.",
+          },
+          {
+            heading: "Полный привод AWD Hybrid для однодневных маршрутов",
+            body: "Гибридная установка с полным приводом AWD 2026 года обеспечивает тихий ход в городе и уверенное сцепление на маршрутах в Мцхету, Кахетию, Боржоми и горы — 350 ₾ за полный день до 9 часов (+35 ₾/ч сверхурочно).",
+          },
+        ],
+        idealForHeading: "Для каких поездок выбирают Toyota Camry Hybrid AWD",
+        idealFor: [
+          "Фиксированный трансфер из аэропорта Тбилиси (TBS) — 100 ₾",
+          "Деловые встречи и поездки по Тбилиси — 70 ₾/ч (от 3 часов)",
+          "Однодневные выезды в Кахетию, Мцхету и Боржоми — 350 ₾/день",
+          "Поездки для 1–3 гостей с 3 стандартными чемоданами",
+        ],
+        faqs: [
+          {
+            q: "Что входит в тариф 100 ₾ из аэропорта TBS?",
+            a: "Парковка у терминала, отслеживание рейса, 60 минут бесплатного ожидания после посадки, встреча с именной табличкой, помощь с багажом и доставка по любому адресу в Тбилиси.",
+          },
+          {
+            q: "Сколько пассажиров и чемоданов помещается в Toyota Camry?",
+            a: "Комфортно размещаются до 3 пассажиров и 3 стандартных чемодана. Для 4–7 гостей рекомендуем Mercedes-Benz V-Class.",
+          },
+          {
+            q: "Действует ли тариф 350 ₾ на поездки за пределы Тбилиси?",
+            a: "Да, 350 ₾ покрывают до 9 часов работы водителя по Тбилиси и однодневным региональным маршрутам, дополнительный час — +35 ₾/ч.",
+          },
+        ],
+        ctaLabel: "Заказать Toyota Camry",
+      },
+      ka: {
+        metaTitle: "Toyota Camry 2026 მძღოლით თბილისში | PrimeCarGeo",
+        metaDescription:
+          "შავი 2026 წლის Toyota Camry SE Hybrid AWD პერსონალური მძღოლით თბილისსა და საქართველოში. TBS აეროპორტის ტრანსფერი 100 ₾, საათობრივი 70 ₾, სრული დღე 350 ₾.",
+        imageAlt: "შავი 2026 წლის Toyota Camry SE Hybrid AWD სედანი",
+        eyebrow: "ბიზნეს-სედანი · 2026 AWD ჰიბრიდი · 3 სტუმრამდე",
+        title: "Toyota Camry Hybrid AWD პერსონალური მძღოლით თბილისსა და საქართველოში.",
+        lede: "2026 წლის შავი Toyota Camry SE Hybrid AWD მშვიდი ჰიბრიდული სალონით, სრული ამძრაობითა და 24/7 ფიქსირებული ტარიფებით: TBS აეროპორტი — 100 ₾, სრული დღე — 350 ₾.",
+        specs: [
+          { label: "ტევადობა", value: "3 მგზავრამდე · 3 ჩემოდანი" },
+          { label: "TBS აეროპორტი", value: "100 ₾ ფიქსირებული (60 წთ უფასო ლოდინი)" },
+          { label: "საათობრივი / სრული დღე", value: "70 ₾/სთ (მინ. 3 სთ) · 350 ₾/დღე (9 სთ)" },
+        ],
+        sections: [
+          {
+            heading: "ფიქსირებული TBS აეროპორტის ტრანსფერი და ქალაქის მგზავრობა",
+            body: "100 ₾ ფიქსირებული ტარიფი თბილისის აეროპორტიდან (TBS) ქალაქის ნებისმიერ მისამართზე მოიცავს რეისის მონიტორინგს, დარბაზში სახელობითი აბრით დახვედრას, 60-წუთიან უფასო ლოდინს, წყალსა და Wi-Fi-ს.",
+          },
+          {
+            heading: "სრული ამძრაობა AWD ჰიბრიდი რეგიონული ტურებისთვის",
+            body: "2026 წლის AWD ჰიბრიდული სისტემა უზრუნველყოფს მშვიდ გადაადგილებას თბილისში და საიმედო მართვას მცხეთის, კახეთის, ბორჯომისა და მთის მარშრუტებზე — 350 ₾ სრული დღე (9 საათამდე), დამატებითი საათი +35 ₾.",
+          },
+        ],
+        idealForHeading: "რისთვის ირჩევენ Toyota Camry Hybrid AWD-ს",
+        idealFor: [
+          "TBS აეროპორტის ფიქსირებული ტრანსფერები — 100 ₾",
+          "საქმიანი შეხვედრები და გადაადგილება თბილისში — 70 ₾/სთ (მინ. 3 სთ)",
+          "ერთდღიანი ტურები კახეთში, მცხეთასა და ბორჯომში — 350 ₾/დღე",
+          "1–3 სტუმარი 3 სტანდარტულ ჩემოდანთან ერთად",
+        ],
+        faqs: [
+          {
+            q: "რა შედის 100 ₾ TBS აეროპორტის ტრანსფერში?",
+            a: "აეროპორტის პარკინგი, რეისის მონიტორინგი, 60-წუთიანი უფასო ლოდინი დაშვების შემდეგ, სახელობითი აბრით დახვედრა, ბარგში დახმარება და მიყვანა თბილისის ნებისმიერ მისამართზე.",
+          },
+          {
+            q: "რამდენი მგზავრი და ჩემოდანი ეტევა Toyota Camry-ში?",
+            a: "კომფორტულად თავსდება 3 მგზავრი და 3 სტანდარტული ჩემოდანი. 4–7 სტუმრისთვის გირჩევთ Mercedes-Benz V-Class-ს.",
+          },
+          {
+            q: "მოქმედებს თუ არა 350 ₾ ტარიფი ქალაქგარეთ ტურებზე?",
+            a: "დიახ, 350 ₾ მოიცავს 9 საათამდე მომსახურებას თბილისში ან რეგიონულ ტურებზე, 9 საათის შემდეგ კი +35 ₾/სთ.",
+          },
+        ],
+        ctaLabel: "Toyota Camry-ის დაჯავშნა",
+      },
+    },
+  },
 ];
 
 export function getFleetPage(slug: string): FleetPageSpec | undefined {

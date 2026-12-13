@@ -69,7 +69,7 @@ ${sections}`;
 - **Georgian Edition:** ${base}/ka
 - **Russian Edition:** ${base}/ru
 - **About & Safety Standards:** ${base}/en/about
-- **Fleet Model Pages:** ${base}/en/fleet/mercedes-maybach-s-class · ${base}/en/fleet/mercedes-maybach-eqs-680-suv · ${base}/en/fleet/mercedes-s-class · ${base}/en/fleet/mercedes-v-class
+- **Fleet Model Pages:** ${base}/en/fleet/mercedes-maybach-s-class · ${base}/en/fleet/mercedes-maybach-eqs-680-suv · ${base}/en/fleet/mercedes-s-class · ${base}/en/fleet/mercedes-v-class · ${base}/en/fleet/toyota-camry
 - **Phone:** ${phones}
 - **WhatsApp:** https://wa.me/${settings.whatsapp_number || SITE_CONFIG.whatsappNumber}
 - **Email:** ${settings.contact_email}

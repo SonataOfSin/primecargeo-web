@@ -193,6 +193,7 @@ export function getDb(): DatabaseSync {
   migrateDefaultVClassDifferentiation(db);
   migrateLegacyFleetCopy(db);
   migrateDefaultAirportTariffs(db);
+  migrateEnsureCamryVehicle(db);
   dbInstance = db;
   return db;
 }
@@ -276,6 +277,39 @@ function migrateDefaultAirportTariffs(db: DatabaseSync) {
     `UPDATE fleet SET airport_gel = 400
      WHERE slug = 'mercedes-benz-v-class-2026'
        AND airport_gel = 350`,
+  ).run();
+}
+
+function migrateEnsureCamryVehicle(db: DatabaseSync) {
+  db.prepare(
+    `INSERT OR IGNORE INTO fleet (
+      slug, name, year, category_en, category_ru, category_ka,
+      passengers, luggage, airport_gel, hourly_gel, day_gel, extra_hour_gel,
+      image_url, description_en, description_ru, description_ka,
+      highlights_en, highlights_ru, highlights_ka, is_active, sort_order
+    ) VALUES (
+      'toyota-camry-hybrid-2026',
+      'Toyota Camry Hybrid AWD',
+      2026,
+      'Business Sedan',
+      'Бизнес-седан',
+      'ბიზნეს-სედანი',
+      3,
+      3,
+      100,
+      70,
+      350,
+      35,
+      '/images/fleet/toyota-camry/showcase.jpg',
+      '2026 black Toyota Camry SE Hybrid AWD for up to 3 guests and 3 suitcases. Quiet hybrid cabin with all-wheel drive for Tbilisi airport transfers, city meetings, and day trips.',
+      'Чёрный Toyota Camry SE Hybrid AWD 2026 года до 3 пассажиров и 3 чемоданов. Тихий гибридный салон и полный привод для трансферов из аэропорта TBS, поездок по Тбилиси и экскурсий.',
+      '2026 წლის შავი Toyota Camry SE Hybrid AWD 3 მგზავრამდე და 3 ჩემოდანზე. მშვიდი ჰიბრიდული სალონი და სრული ამძრაობა TBS აეროპორტის ტრანსფერებისა და დღიური მგზავრობებისთვის.',
+      '["2026 AWD Hybrid (HEV)","Quiet cabin · Wi-Fi & chilled water","TBS airport & all-weather day trips"]',
+      '["Полный привод Hybrid AWD 2026","Тихий салон · Wi-Fi и вода","Аэропорт TBS и поездки по Грузии"]',
+      '["2026 AWD ჰიბრიდი (HEV)","მშვიდი სალონი · Wi-Fi და წყალი","TBS აეროპორტი და დღიური ტურები"]',
+      1,
+      6
+    )`,
   ).run();
 }
 
@@ -453,6 +487,31 @@ function seedFleetIfEmpty(db: DatabaseSync) {
       highlights_ru: ["Электропривод без шума двигателя", "Высокая посадка SUV", "Задний салон Maybach"],
       highlights_ka: ["ელექტრო სვლა ძრავის ხმაურის გარეშე", "მაღალი SUV პოზიცია", "Maybach-ის უკანა სალონი"],
       sort_order: 5,
+    },
+    {
+      slug: "toyota-camry-hybrid-2026",
+      name: "Toyota Camry Hybrid AWD",
+      year: 2026,
+      category_en: "Business Sedan",
+      category_ru: "Бизнес-седан",
+      category_ka: "ბიზნეს-სედანი",
+      passengers: 3,
+      luggage: 3,
+      airport_gel: 100,
+      hourly_gel: 70,
+      day_gel: 350,
+      extra_hour_gel: 35,
+      image_url: "/images/fleet/toyota-camry/showcase.jpg",
+      description_en:
+        "2026 black Toyota Camry SE Hybrid AWD for up to 3 guests and 3 suitcases. Quiet hybrid cabin with all-wheel drive for Tbilisi airport transfers, city meetings, and day trips.",
+      description_ru:
+        "Чёрный Toyota Camry SE Hybrid AWD 2026 года до 3 пассажиров и 3 чемоданов. Тихий гибридный салон и полный привод для трансферов из аэропорта TBS, поездок по Тбилиси и экскурсий.",
+      description_ka:
+        "2026 წლის შავი Toyota Camry SE Hybrid AWD 3 მგზავრამდე და 3 ჩემოდანზე. მშვიდი ჰიბრიდული სალონი და სრული ამძრაობა TBS აეროპორტის ტრანსფერებისა და დღიური მგზავრობებისთვის.",
+      highlights_en: ["2026 AWD Hybrid (HEV)", "Quiet cabin · Wi-Fi & chilled water", "TBS airport & all-weather day trips"],
+      highlights_ru: ["Полный привод Hybrid AWD 2026", "Тихий салон · Wi-Fi и вода", "Аэропорт TBS и поездки по Грузии"],
+      highlights_ka: ["2026 AWD ჰიბრიდი (HEV)", "მშვიდი სალონი · Wi-Fi და წყალი", "TBS აეროპორტი და დღიური ტურები"],
+      sort_order: 6,
     },
   ];
 

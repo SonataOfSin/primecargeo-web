@@ -127,6 +127,15 @@ export function Footer({
               <li>
                 <Link
                   prefetch={false}
+                  href={`/${locale}/fleet/toyota-camry`}
+                  className={linkClass}
+                >
+                  Toyota Camry Hybrid AWD
+                </Link>
+              </li>
+              <li>
+                <Link
+                  prefetch={false}
                   href={`/${locale}#destinations`}
                   className={linkClass}
                 >

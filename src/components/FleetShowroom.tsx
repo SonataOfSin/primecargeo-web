@@ -9,6 +9,7 @@ import type { Locale } from "@/lib/i18n";
 import { useSiteState } from "./SiteStateProvider";
 
 function getFleetPageSlug(dbSlug: string): string {
+  if (dbSlug.includes("camry")) return "toyota-camry";
   if (dbSlug.includes("maybach-eqs")) return "mercedes-maybach-eqs-680-suv";
   if (dbSlug.includes("maybach")) return "mercedes-maybach-s-class";
   if (dbSlug.includes("s-class")) return "mercedes-s-class";

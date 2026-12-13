@@ -34,6 +34,7 @@ export async function GET() {
     `- [Mercedes-Maybach EQS 680 SUV Chauffeur Georgia](${base}/en/fleet/mercedes-maybach-eqs-680-suv): Zero-emission all-electric Maybach SUV for VIP travel.`,
     `- [Mercedes-Benz S-Class Chauffeur Tbilisi](${base}/en/fleet/mercedes-s-class): Executive obsidian black S-Class sedan for diplomatic and boardroom arrivals.`,
     `- [Mercedes-Benz V-Class Chauffeur Georgia](${base}/en/fleet/mercedes-v-class): 2025 & 2026 black 7-seat V-Class luxury vans for families, ski trips, and delegations.`,
+    `- [Toyota Camry Hybrid AWD Chauffeur Tbilisi](${base}/en/fleet/toyota-camry): 2026 black Toyota Camry SE Hybrid AWD business sedan for 100 GEL TBS airport transfers and 350 GEL full-day charters.`,
   ].join("\n");
 
   const markdown = `# ${SITE_CONFIG.brandName}
