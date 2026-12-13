@@ -932,8 +932,12 @@ export const FLEET_PAGES: FleetPageSpec[] = [
   {
     slug: "toyota-camry",
     vehicleName: "Toyota Camry Hybrid AWD",
-    yearLabel: "2026",
     image: "/images/fleet/toyota-camry/showcase.jpg",
+    galleryHeading: {
+      en: "Inside & around the 2026 Camry Hybrid AWD",
+      ru: "Салон и внешний вид Toyota Camry Hybrid AWD 2026",
+      ka: "2026 წლის Toyota Camry Hybrid AWD-ის სალონი და ექსტერიერი",
+    },
     gallery: [
       {
         src: "/images/fleet/toyota-camry/showcase.jpg",
