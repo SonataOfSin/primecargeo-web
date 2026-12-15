@@ -210,19 +210,19 @@ export function Footer({
         <nav
           aria-label={
             locale === "ru"
-              ? "Популярные маршруты трансферов"
+              ? "Популярные маршруты и тарифы"
               : locale === "ka"
-                ? "პოპულარული ტრანსფერების მარშრუტები"
-                : "Direct Transfer Routes"
+                ? "პოპულარული მარშრუტები და ტარიფები"
+                : "Chauffeur Routes & Charters"
           }
           className="border-t border-[var(--color-line-dark)] py-6"
         >
           <p className={headingClass}>
             {locale === "ru"
-              ? "Прямые маршруты по Грузии"
+              ? "Аэропорты, почасовая и дневная аренда"
               : locale === "ka"
-                ? "პირდაპირი მარშრუტები საქართველოში"
-                : "Direct Routes Across Georgia"}
+                ? "აეროპორტები, საათობრივი და დღიური მომსახურება"
+                : "Airports, Hourly & Full-Day Charters"}
           </p>
           <ul className="mt-2.5 flex flex-wrap gap-x-6 gap-y-1">
             {[
@@ -236,26 +236,22 @@ export function Footer({
                       : "Tbilisi Airport (TBS)",
               },
               {
-                href: `/${locale}/routes/tbs-airport-to-gudauri-transfer`,
+                href: `/${locale}/routes/corporate-chauffeur-tbilisi`,
                 label:
                   locale === "ru"
-                    ? "Аэропорт TBS → Гудаури"
+                    ? "Почасовая и корпоративная аренда"
                     : locale === "ka"
-                      ? "TBS აეროპორტი → გუდაური"
-                      : "TBS Airport → Gudauri",
+                      ? "საათობრივი და კორპორაციული დაქირავება"
+                      : "Hourly & Corporate Tbilisi",
               },
               {
-                href: `/${locale}/routes/kutaisi-airport-to-tbilisi-transfer`,
+                href: `/${locale}/routes/kakheti-wine-tour-chauffeur`,
                 label:
                   locale === "ru"
-                    ? "Аэропорт Кутаиси (KUT) → Тбилиси"
+                    ? "Кахетия (полный день)"
                     : locale === "ka"
-                      ? "ქუთაისის აეროპორტი (KUT) → თბილისი"
-                      : "Kutaisi Airport (KUT) → Tbilisi",
-              },
-              {
-                href: `/${locale}/routes/rooms-hotel-kazbegi-transfer`,
-                label: "Rooms Hotel Kazbegi",
+                      ? "კახეთი (სრული დღე)"
+                      : "Kakheti Full-Day",
               },
               {
                 href: `/${locale}/routes/tsinandali-estate-kakheti-transfer`,
@@ -264,6 +260,15 @@ export function Footer({
               {
                 href: `/${locale}/routes/lopota-lake-resort-transfer`,
                 label: "Lopota Lake Resort",
+              },
+              {
+                href: `/${locale}/routes/kutaisi-airport-to-tbilisi-transfer`,
+                label:
+                  locale === "ru"
+                    ? "Аэропорт Кутаиси (KUT)"
+                    : locale === "ka"
+                      ? "ქუთაისის აეროპორტი (KUT)"
+                      : "Kutaisi Airport (KUT)",
               },
             ].map((routeItem) => (
               <li key={routeItem.href}>

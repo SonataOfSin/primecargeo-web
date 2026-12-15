@@ -306,32 +306,32 @@ export function DestinationsSection({
         >
           <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
             {locale === "ru"
-              ? "Прямые трансферы из аэропортов и в отели"
+              ? "Почасовая аренда, аэропорты и загородные маршруты"
               : locale === "ka"
-                ? "პირდაპირი ტრანსფერები აეროპორტებიდან და სასტუმროებში"
-                : "Direct Airport & Resort Hotel Transfers"}
+                ? "საათობრივი და დღიური დაქირავება, აეროპორტები და კახეთი"
+                : "Hourly Hire, Airport Pickups & Full-Day Charters"}
           </p>
           <ul className="mt-4 grid divide-y divide-[var(--color-line)] border-y border-[var(--color-line)] sm:grid-cols-2 sm:divide-y-0">
             {[
               {
-                slug: "tbs-airport-to-gudauri-transfer",
+                slug: "corporate-chauffeur-tbilisi",
                 title: {
-                  en: "Tbilisi Airport (TBS) → Gudauri Ski Resort",
-                  ru: "Аэропорт Тбилиси (TBS) → Гудаури",
-                  ka: "თბილისის აეროპორტი (TBS) → გუდაური",
+                  en: "Hourly & Full-Day Chauffeur Hire in Tbilisi",
+                  ru: "Почасовая и дневная аренда с водителем в Тбилиси",
+                  ka: "საათობრივი და სრული დღის მძღოლის სერვისი თბილისში",
                 },
                 meta: {
-                  en: "135 km · V-Class ski luggage bay",
-                  ru: "135 км · V-Class для лыж и сноубордов",
-                  ka: "135 კმ · V-Class თხილამურების საბარგულით",
+                  en: "3h minimum hourly · 9h full-day charter",
+                  ru: "Минимум 3 часа · полный день до 9 часов",
+                  ka: "მინიმუმ 3 საათი · სრული დღე 9 საათამდე",
                 },
               },
               {
                 slug: "kutaisi-airport-to-tbilisi-transfer",
                 title: {
-                  en: "Kutaisi Airport (KUT) → Tbilisi",
-                  ru: "Аэропорт Кутаиси (KUT) → Тбилиси",
-                  ka: "ქუთაისის აეროპორტი (KUT) → თბილისი",
+                  en: "Kutaisi Airport (KUT) ↔ Tbilisi",
+                  ru: "Аэропорт Кутаиси (KUT) ↔ Тбилиси",
+                  ka: "ქუთაისის აეროპორტი (KUT) ↔ თბილისი",
                 },
                 meta: {
                   en: "250 km via E60 · 60-min free airport wait",
@@ -340,41 +340,28 @@ export function DestinationsSection({
                 },
               },
               {
-                slug: "rooms-hotel-kazbegi-transfer",
-                title: {
-                  en: "Tbilisi / TBS → Rooms Hotel Kazbegi",
-                  ru: "Тбилиси / TBS → Rooms Hotel Kazbegi",
-                  ka: "თბილისი / TBS → Rooms Hotel Kazbegi",
-                },
-                meta: {
-                  en: "155 km · Stepantsminda door-to-door",
-                  ru: "155 км · Степанцминда до ресепшена",
-                  ka: "155 კმ · სტეფანწმინდა, სასტუმროს მიმღებამდე",
-                },
-              },
-              {
                 slug: "tsinandali-estate-kakheti-transfer",
                 title: {
-                  en: "Tbilisi / TBS → Tsinandali Estate",
-                  ru: "Тбилиси / TBS → Tsinandali Estate",
-                  ka: "თბილისი / TBS → Tsinandali Estate (წინანდალი)",
+                  en: "Tsinandali Estate & Kakheti Full-Day Charter",
+                  ru: "Tsinandali Estate и Кахетия (полный день)",
+                  ka: "Tsinandali Estate (წინანდალი) — დღიური ტარიფი",
                 },
                 meta: {
-                  en: "95 km via Gombori · Kakheti wine country",
-                  ru: "95 км через Гомбори · винный регион Кахетия",
-                  ka: "95 კმ გომბორით · კახეთის ღვინის რეგიონი",
+                  en: "95 km via Gombori · Full-day from 350 ₾ / 1,350 ₾ V-Class",
+                  ru: "95 км через Гомбори · Полный день от 350 ₾ / 1 350 ₾ V-Class",
+                  ka: "95 კმ გომბორით · სრული დღე 350 ₾-დან / 1,350 ₾ V-Class",
                 },
               },
               {
                 slug: "lopota-lake-resort-transfer",
                 title: {
-                  en: "Tbilisi / TBS → Lopota Lake Resort & Spa",
-                  ru: "Тбилиси / TBS → Lopota Lake Resort & Spa",
-                  ka: "თბილისი / TBS → Lopota Lake Resort & Spa",
+                  en: "Lopota Lake Resort & Spa Charter",
+                  ru: "Поездка в Lopota Lake Resort & Spa",
+                  ka: "Lopota Lake Resort & Spa — მძღოლის მომსახურება",
                 },
                 meta: {
-                  en: "115 km · Napareuli gated resort drop-off",
-                  ru: "115 км · Напареули, заезд до ресепшена",
+                  en: "115 km · Napareuli gated resort arrival",
+                  ru: "115 км · Напареули, подача до ресепшена",
                   ka: "115 კმ · ნაპარეული, კურორტის მიმღებამდე",
                 },
               },

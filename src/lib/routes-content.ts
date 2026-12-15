@@ -241,8 +241,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
             body: "Arriving on an early morning flight into TBS and heading straight to Gudauri ski slopes or Rooms Hotel Kazbegi? Your chauffeur meets you inside TBS arrivals, loads luggage and ski gear, and takes the Tbilisi bypass onto the Georgian Military Highway, saving up to 45 minutes compared to crossing central Tbilisi.",
           },
           {
-            heading: "One-way drop-offs and multi-day mountain charters",
-            body: "If you are staying overnight at Rooms Hotel Kazbegi, Quadrum Gudauri, or Marco Polo, ask for a one-way resort transfer or a 2-day dedicated chauffeur package. We confirm the full price in writing before pickup, including driver overnight costs when retained.",
+            heading: "Full-day and multi-day chauffeur retention",
+            body: "PrimeCarGeo operates on hourly and full-day chauffeur tariffs rather than standalone mountain shuttle tickets. Trips to Rooms Hotel Kazbegi, Quadrum Gudauri, or Marco Polo run under our 9-hour Full Day tariff (350 ₾ Camry Hybrid AWD, 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach) or a multi-day charter confirmed in writing before pickup, including driver overnight costs when retained.",
           },
         ],
         itineraryHeading: "Recommended Georgian Military Highway Stops",
@@ -259,8 +259,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
             a: "Yes, on all days the Georgian Military Highway is open to passenger vehicles. Our vehicles run winter tires and our dispatch checks Cross Pass snow advisories before departure. Note that the final steep gravel/snow track up to Gergeti Trinity Church is served by local 4x4 taxis from Stepantsminda center when winter conditions require.",
           },
           {
-            q: "How does a one-way transfer to Gudauri compare to a full-day Kazbegi tour?",
-            a: "A one-way drop-off to Gudauri or Stepantsminda is quoted fixed per vehicle (confirmed in writing), whereas a same-day return sightseeing excursion uses the 9-hour Full Day tariff plus exact extra hours if you exceed 9 hours.",
+            q: "How are trips to Gudauri or Kazbegi priced?",
+            a: "We serve Gudauri and Stepantsminda under our published 9-hour Full Day chauffeur tariff (350 ₾ Camry Hybrid AWD, 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach), plus exact extra hours if your schedule exceeds 9 hours.",
           },
           {
             q: "How many passengers and ski bags fit in the Mercedes V-Class?",
@@ -300,8 +300,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
             body: "Если ваш рейс прилетает утром в TBS и вы сразу направляетесь на склон в Гудаури или в отель Rooms Kazbegi, водитель встретит вас в зале прилёта, поможет с лыжными чехлами и поедет по объездной дороге на Военно-Грузинскую трассу, минуя пробки центра.",
           },
           {
-            heading: "Поездка в одну сторону или сопровождение на 2 дня",
-            body: "Если вы остаётесь в горах на несколько ночей, выгоднее заказать фиксированный трансфер в одну сторону либо 2-дневное сопровождение с письменным подтверждением стоимости проживания водителя и полного маршрута.",
+            heading: "Аренда на полный день или сопровождение на несколько суток",
+            body: "PrimeCarGeo работает по почасовым и дневным тарифам аренды с водителем, а не как рейсовый шаттл. Поездки в Гудаури и Казбеги оформляются по тарифу «Полный день» (до 9 часов: 350 ₾ Camry Hybrid AWD, 1 350 ₾ V-Class, 1 500 ₾ S-Class, 2 500 ₾ Maybach) либо как многодневное сопровождение с письменным подтверждением стоимости.",
           },
         ],
         itineraryHeading: "Остановки по Военно-Грузинской дороге",
@@ -318,8 +318,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
             a: "Да, в любые дни, когда Крестовый перевал открыт для легкового транспорта. Машины на зимней резине, а состояние трассы проверяется перед выездом. Подъём от центра Степанцминды к храму Гергети зимой при необходимости организуется на местном внедорожнике.",
           },
           {
-            q: "Что выгоднее при ночёвке в горах — трансфер в одну сторону или полный день?",
-            a: "Если вы остаётесь в Гудаури или Казбеги на ночь, оптимально оформить фиксированный трансфер в одну сторону и отдельный обратный выезд в нужный день.",
+            q: "По какому тарифу рассчитывается выезд в Гудаури или Казбеги?",
+            a: "Поездки в Гудаури и Степанцминду обслуживаются по стандартному тарифу «Полный день» (до 9 часов: 350 ₾ Camry Hybrid AWD, 1 350 ₾ V-Class, 1 500 ₾ S-Class, 2 500 ₾ Maybach) плюс почасовая ставка при превышении 9 часов.",
           },
           {
             q: "Поместятся ли лыжи и сноуборды в Mercedes-Benz V-Class?",
@@ -359,8 +359,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
             body: "დილით ჩამოფრენისთანავე შეგიძლიათ გაემგზავროთ გუდაურის კურორტზე ან სასტუმრო Rooms Kazbegi-ში — მძღოლი TBS-ში დაგხვდებათ და შემოვლითი გზით გაგიყვანთ კავკასიონისკენ ქალაქის საცობების გარეშე.",
           },
           {
-            heading: "ერთმხრივი ტრანსფერი და ორდღიანი მომსახურება",
-            body: "თუ ყაზბეგში ან გუდაურში ღამისთევას გეგმავთ, შეგიძლიათ დაჯავშნოთ ფიქსირებული ერთმხრივი ტრანსფერი ან ორდღიანი პაკეტი მძღოლის წინასწარ შეთანხმებული პირობებით.",
+            heading: "სრული დღის და მრავალდღიანი მომსახურება",
+            body: "PrimeCarGeo მუშაობს საათობრივი და დღიური მძღოლის ტარიფებით და არა ცალკეული შატლებით. ყაზბეგსა და გუდაურში მგზავრობა სრულდება 9-საათიანი «სრული დღის» ტარიფით (350 ₾ Camry Hybrid AWD, 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach) ან მრავალდღიანი დაქირავებით წინასწარ შეთანხმებული პირობებით.",
           },
         ],
         itineraryHeading: "საუკეთესო გაჩერებები სამხედრო გზაზე",
@@ -377,8 +377,8 @@ export const ROUTE_GUIDES: RouteGuide[] = [
             a: "დიახ, ყველა დღეს, როცა ჯვრის უღელტეხილი ღიაა მსუბუქი ავტომობილებისთვის. გერგეთის სამებაზე ასვლა თოვლში შესაძლებელია სტეფანწმინდის ცენტრიდან ადგილობრივი 4x4 ავტომობილით.",
           },
           {
-            q: "რა ჯდება ერთმხრივი ტრანსფერი გუდაურამდე?",
-            a: "ერთმხრივი ტრანსფერის ფასი ფიქსირებულია ავტომობილის კლასის მიხედვით და წერილობით დასტურდება მოთხოვნისთანავე.",
+            q: "რომელი ტარიფით სრულდება მგზავრობა გუდაურსა და ყაზბეგში?",
+            a: "გუდაურსა და სტეფანწმინდაში მგზავრობა სრულდება სტანდარტული 9-საათიანი «სრული დღის» ტარიფით (350 ₾ Camry Hybrid AWD, 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach).",
           },
           {
             q: "რამდენი თხილამური ეტევა V-Class-ში?",

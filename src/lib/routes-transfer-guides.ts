@@ -11,13 +11,13 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
         metaDescription:
           "Direct Tbilisi Airport (TBS) to Gudauri private Mercedes-Benz V-Class transfer. Live flight tracking, 60-min free wait, winter tires & ski space.",
         imageAlt: "Black 2026 Mercedes-Benz V-Class prepared for Tbilisi Airport to Gudauri winter transfer",
-        eyebrow: "Direct Ski Transfer · TBS → Gudauri",
+        eyebrow: "Full-Day Chauffeur Charter · TBS / Tbilisi → Gudauri",
         title: "Direct Tbilisi Airport (TBS) to Gudauri private Mercedes-Benz transfer.",
-        lede: "Land at Tbilisi International Airport (TBS) and drive straight up to Upper or New Gudauri without changing cars in the city. Live flight monitoring, 60 minutes free airport waiting for ski baggage, and winter-equipped black Mercedes-Benz V-Class vans and AWD SUVs.",
+        lede: "PrimeCarGeo operates on hourly and full-day chauffeur tariffs rather than standalone ski-shuttle lines. When your itinerary heads north from Tbilisi International Airport (TBS) or central Tbilisi to Gudauri, your dedicated vehicle and driver serve the trip under our published 9-hour Full-Day tariff.",
         facts: [
           { label: "Distance & drive time", value: "135 km via Bypass & E117 · 2 hr 15 min – 2 hr 40 min" },
-          { label: "Ski & luggage capacity", value: "V-Class: up to 7 pax · 5–6 skiers with ski bags" },
-          { label: "Pricing format", value: "Written fixed one-way quote · 1,350 ₾ V-Class full day" },
+          { label: "Cabin & luggage space", value: "V-Class: up to 7 pax · 5–6 guests with winter gear" },
+          { label: "Full-day tariff (up to 9 h)", value: "350 ₾ Camry · 1,350 ₾ V-Class · 1,500 ₾ S-Class · 2,500 ₾ Maybach" },
         ],
         sections: [
           {
@@ -33,8 +33,8 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             body: "From TBS terminal, your driver takes the Tbilisi Northern Bypass straight onto the E117 Georgian Military Highway toward Jinvali and Gudauri (2,000 to 2,200 m), skipping central city traffic completely. Note that Gudauri sits on the southern slope before the 2,395 m Jvari (Cross) Pass summit, so the resort remains accessible even on days when the higher pass to Stepantsminda is temporarily restricted. All vehicles run dedicated winter tires under Georgia's December 1 to March 1 mountain regulations.",
           },
           {
-            heading: "Written fixed quotes and optional supply stop leaving Tbilisi",
-            body: "One-way transfers between TBS Airport and Gudauri hotels or New Gudauri (Redco) apartments are quoted and confirmed in writing per vehicle before dispatch, with fuel and waiting time included and zero night surcharge. If you arrive on a late flight and need groceries, pharmacy items, or an ATM before climbing into the mountains, tell your driver for a brief 15-minute supermarket stop on the edge of Tbilisi.",
+            heading: "Served under our published 9-hour Full-Day chauffeur tariff",
+            body: "We do not run shared ski shuttles or separate point-to-point mountain packages. Trips between TBS Airport or Tbilisi and Gudauri are booked under our standard Full-Day charter tariff (up to 9 hours): 350 ₾ for the 2026 Toyota Camry Hybrid AWD, 1,350 ₾ for the Mercedes-Benz V-Class, 1,500 ₾ for the S-Class, and 2,500 ₾ for Maybach models, with extra hours beyond 9 hours billed at the published hourly overtime rate. That gives you flexible time for groceries or lunch en route, hotel check-in, or returning to Tbilisi the same evening.",
           },
         ],
         itineraryHeading: "TBS Airport to Gudauri Transfer Flow",
@@ -63,24 +63,24 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             a: "Yes. Every fleet vehicle dispatched to Gudauri is fitted with seasonal winter tires compliant with Georgian mountain road law (December 1 to March 1), with snow chains carried for steep hotel driveways.",
           },
           {
-            q: "How is pricing confirmed and what payment methods do you accept?",
-            a: "One-way TBS to Gudauri fares are confirmed in writing per vehicle in GEL before dispatch (full-day charters up to 9h are 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach, 350 ₾ Camry Hybrid AWD). Pay in GEL, USD, or EUR cash, by card on request, or by corporate invoice.",
+            q: "How is a trip to Gudauri priced and what payment methods do you accept?",
+            a: "We serve Gudauri under our published Full-Day chauffeur tariff (up to 9 hours): 350 ₾ Camry Hybrid AWD, 1,350 ₾ V-Class, 1,500 ₾ S-Class, and 2,500 ₾ Maybach (plus published extra-hour rates beyond 9h), confirmed in writing before dispatch. Pay in GEL, USD, or EUR cash, by card on request, or by corporate invoice.",
           },
         ],
-        ctaLabel: "Request TBS to Gudauri Quote",
+        ctaLabel: "Book Full-Day Chauffeur",
       },
       ru: {
         metaTitle: "Трансфер аэропорт Тбилиси (TBS) — Гудаури V-Class | PrimeCarGeo",
         metaDescription:
           "Прямой трансфер из аэропорта Тбилиси (TBS) в Гудаури на чёрном Mercedes-Benz V-Class. Отслеживание рейса, 60 минут ожидания, лыжи и зимняя резина.",
         imageAlt: "Чёрный Mercedes-Benz V-Class 2026 года для зимнего трансфера из аэропорта Тбилиси в Гудаури",
-        eyebrow: "Горнолыжный трансфер · TBS → Гудаури",
+        eyebrow: "Дневная аренда с водителем · TBS / Тбилиси → Гудаури",
         title: "Прямой трансфер из аэропорта Тбилиси (TBS) в Гудаури на Mercedes-Benz.",
-        lede: "Выезжайте на горнолыжный курорт сразу из зала прилёта аэропорта Тбилиси (TBS) без пересадок в городе. Онлайн-отслеживание рейса, 60 минут бесплатного ожидания негабаритного багажа и удлинённые чёрные Mercedes-Benz V-Class на зимней резине.",
+        lede: "PrimeCarGeo работает по почасовым и дневным тарифам аренды с водителем, а не как регулярный горнолыжный шаттл. Поездка из аэропорта Тбилиси (TBS) или из города в сторону Гудаури оформляется по стандартному тарифу «Полный день» (до 9 часов).",
         facts: [
           { label: "Маршрут и время", value: "135 км по объездной и E117 · 2 ч 15 мин – 2 ч 40 мин" },
-          { label: "Вместимость с лыжами", value: "V-Class: до 7 мест · 5–6 лыжников с чехлами" },
-          { label: "Формат тарифа", value: "Письменный фикс в одну сторону · 1 350 ₾ V-Class/день" },
+          { label: "Вместимость салона", value: "V-Class: до 7 мест · 5–6 гостей с зимним багажом" },
+          { label: "Полный день (до 9 ч)", value: "350 ₾ Camry · 1 350 ₾ V-Class · 1 500 ₾ S-Class · 2 500 ₾ Maybach" },
         ],
         sections: [
           {
@@ -96,8 +96,8 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             body: "Из терминала TBS маршрут сразу выходит на Северную объездную дорогу Тбилиси и Военно-Грузинскую трассу E117 в сторону Жинвали и Гудаури (2 000–2 200 м), минуя городские пробки. Курорт Гудаури расположен на южном склоне до вершины Крестового перевала (2 395 м), поэтому дорога до отелей открыта даже в те дни, когда сам перевал в сторону Степанцминды закрывают для расчистки. Все машины обуты в зимние шины по регламенту МВД Грузии (1 декабря — 1 марта).",
           },
           {
-            heading: "Фиксированная цена до выезда и короткая остановка у супермаркета",
-            body: "Стоимость прямого трансфера TBS — Гудаури (включая Верхний Гудаури и апарт-комплекс New Gudauri / Redco) фиксируется письменно за весь автомобиль до подачи без ночных наценок. При необходимости перед подъёмом в горы водитель сделает короткую 15-минутную остановку у круглосуточного супермаркета или банкомата на выезде из Тбилиси.",
+            heading: "Обслуживание по стандартному тарифу «Полный день» (до 9 часов)",
+            body: "Мы не продаём отдельные горнолыжные пакеты — выезды из аэропорта TBS или Тбилиси в Гудаури выполняются по нашему базовому тарифу «Полный день» (до 9 часов работы): 350 ₾ Toyota Camry Hybrid AWD, 1 350 ₾ Mercedes-Benz V-Class, 1 500 ₾ S-Class и 2 500 ₾ Maybach (часы сверх 9-го оплачиваются по стандартной почасовой ставке). В рамках дня машина остаётся в вашем распоряжении для остановок у супермаркета, обеда или возвращения в Тбилиси.",
           },
         ],
         itineraryHeading: "Этапы поездки из аэропорта TBS в Гудаури",
@@ -126,24 +126,24 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             a: "Да. Все машины на горных рейсах оснащены зимними шинами согласно зимнему регламенту Грузии (с 1 декабря по 1 марта) и комплектом цепей для крутых подъездов к шале.",
           },
           {
-            q: "Как фиксируется цена и какие способы оплаты доступны?",
-            a: "Тариф в одну сторону TBS — Гудаури подтверждается письменно в GEL за весь автомобиль до выезда (аренда на полный день до 9 ч: 1 350 ₾ V-Class, 1 500 ₾ S-Class, 2 500 ₾ Maybach, 350 ₾ Camry Hybrid AWD). Оплата наличными в GEL, USD, EUR, картой по запросу или по счёту.",
+            q: "По какому тарифу рассчитывается поездка в Гудаури и как оплатить?",
+            a: "Поездки в Гудаури обслуживаются по нашему опубликованному тарифу «Полный день» (до 9 часов): 350 ₾ Camry Hybrid AWD, 1 350 ₾ V-Class, 1 500 ₾ S-Class и 2 500 ₾ Maybach за весь автомобиль с письменным подтверждением до выезда. Оплата наличными в GEL, USD, EUR, картой по запросу или по счёту.",
           },
         ],
-        ctaLabel: "Запросить расчёт TBS — Гудаури",
+        ctaLabel: "Забронировать на полный день",
       },
       ka: {
         metaTitle: "ტრანსფერი თბილისის აეროპორტიდან (TBS) გუდაურში | PrimeCarGeo",
         metaDescription:
           "პირდაპირი ტრანსფერი თბილისის აეროპორტიდან (TBS) გუდაურში შავი Mercedes-Benz V-Class-ით. რეისის კონტროლი, 60 წთ უფასო ლოდინი და თხილამურების სივრცე.",
         imageAlt: "2026 წლის შავი Mercedes-Benz V-Class თბილისის აეროპორტიდან გუდაურის ზამთრის ტრანსფერისთვის",
-        eyebrow: "სათხილამურო ტრანსფერი · TBS → გუდაური",
+        eyebrow: "სრული დღის დაქირავება · TBS / თბილისი → გუდაური",
         title: "პირდაპირი ტრანსფერი თბილისის აეროპორტიდან (TBS) გუდაურში Mercedes-Benz-ით.",
-        lede: "გაემგზავრეთ თბილისის საერთაშორისო აეროპორტიდან (TBS) პირდაპირ გუდაურის სასტუმრომდე ქალაქში გადაჯდომის გარეშე. რეისის ლაივ კონტროლი, 60 წუთი უფასო ლოდინი სათხილამურო ბარგისთვის და ზამთრის საბურავებით აღჭურვილი შავი V-Class მინივენები.",
+        lede: "PrimeCarGeo მუშაობს საათობრივი და სრული დღის მძღოლის ტარიფებით და არა ცალკეული სათხილამურო შატლებით. თბილისის აეროპორტიდან (TBS) ან ქალაქიდან გუდაურის მიმართულებით მგზავრობა სრულდება ჩვენი 9-საათიანი «სრული დღის» ტარიფით.",
         facts: [
           { label: "მანძილი და დრო", value: "135 კმ შემოვლითი გზით და E117-ით · 2 სთ 15 წთ – 2 სთ 40 წთ" },
-          { label: "თხილამურები და ბარგი", value: "V-Class: 7 მგზავრამდე · 5–6 მოთხილამურე აღჭურვილობით" },
-          { label: "ტარიფის ფორმატი", value: "წერილობითი ფიქსირებული ფასი · 1,350 ₾ V-Class სრული დღე" },
+          { label: "სალონი და ბარგი", value: "V-Class: 7 მგზავრამდე · 5–6 სტუმარი ზამთრის ბარგით" },
+          { label: "სრული დღე (9 სთ-მდე)", value: "350 ₾ Camry · 1,350 ₾ V-Class · 1,500 ₾ S-Class · 2,500 ₾ Maybach" },
         ],
         sections: [
           {
@@ -159,8 +159,8 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             body: "აეროპორტიდან მძღოლი თბილისის ჩრდილოეთ შემოვლითი გზით პირდაპირ გადის E117 მაგისტრალზე ჟინვალისა და გუდაურის (2,000–2,200 მ) მიმართულებით, ქალაქის საცობების გარეშე. გუდაური მდებარეობს ჯვრის უღელტეხილის (2,395 მ) სამხრეთ კალთაზე უღელტეხილის პიკამდე, ამიტომ კურორტამდე მისასვლელი გზა ღიაა მაშინაც, როცა გუდაური–კობის მონაკვეთი დროებით იკეტება. ყველა ავტომობილი აღჭურვილია სეზონური ზამთრის საბურავებით (1 დეკემბერი – 1 მარტი).",
           },
           {
-            heading: "წინასწარ დადასტურებული ფასი და მოკლე გაჩერება სუპერმარკეტთან",
-            body: "TBS აეროპორტიდან გუდაურის სასტუმროებამდე და New Gudauri (Redco) აპარტამენტებამდე ერთმხრივი ტრანსფერის ღირებულება წერილობით ფიქსირდება მთლიან ავტომობილზე გამგზავრებამდე, ღამის დანამატის გარეშე. სურვილის შემთხვევაში, მთაში ასვლამდე შესაძლებელია 15-წუთიანი გაჩერება 24-საათიან სუპერმარკეტთან ან ბანკომატთან.",
+            heading: "მომსახურება სტანდარტული «სრული დღის» (9 საათამდე) ტარიფით",
+            body: "ჩვენ არ ვყიდით ცალკეულ სათხილამურო პაკეტებს — გუდაურის მიმართულებით მგზავრობა სრულდება ჩვენი გამოქვეყნებული «სრული დღის» (9 საათამდე) ტარიფით: 350 ₾ Camry Hybrid AWD, 1,350 ₾ Mercedes-Benz V-Class, 1,500 ₾ S-Class და 2,500 ₾ Maybach (მე-9 საათის შემდეგ მოქმედებს დამატებითი საათის ტარიფი). დღის განმავლობაში ავტომობილი თქვენს განკარგულებაშია გაჩერებებისა თუ თბილისში დაბრუნებისთვის.",
           },
         ],
         itineraryHeading: "TBS აეროპორტი — გუდაურის მგზავრობის განრიგი",
@@ -189,11 +189,11 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             a: "დიახ. ყველა ავტომობილი აღჭურვილია ზამთრის საბურავებით საქართველოს კანონმდებლობის შესაბამისად (1 დეკემბერი – 1 მარტი) და მოცურების საწინააღმდეგო ჯაჭვებით.",
           },
           {
-            q: "როგორ ფიქსირდება ფასი და როგორ ხდება გადახდა?",
-            a: "TBS–გუდაურის ერთმხრივი ტარიფი წერილობით დასტურდება GEL-ში მთლიან მანქანაზე (სრული დღე 9 სთ-მდე: 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach, 350 ₾ Camry Hybrid AWD). გადახდა ნაღდი ანგარიშსწორებით (GEL/USD/EUR), ბარათით მოთხოვნით ან ინვოისით.",
+            q: "რომელი ტარიფით სრულდება გუდაურში მგზავრობა და როგორ ხდება გადახდა?",
+            a: "გუდაურის მიმართულება სრულდება «სრული დღის» (9 საათამდე) ტარიფით: 350 ₾ Camry Hybrid AWD, 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach მთლიან მანქანაზე, წინასწარი წერილობითი დადასტურებით. გადახდა ნაღდი ანგარიშსწორებით (GEL/USD/EUR), ბარათით მოთხოვნით ან ინვოისით.",
           },
         ],
-        ctaLabel: "მოითხოვეთ TBS — გუდაურის ფასი",
+        ctaLabel: "დაჯავშნეთ სრული დღის ტარიფით",
       },
     },
   },
@@ -403,13 +403,13 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
         metaDescription:
           "Private Mercedes-Benz chauffeur transfer from Tbilisi or TBS Airport to Rooms Hotel Kazbegi in Stepantsminda. Cross Pass ready, fixed written rates.",
         imageAlt: "Greater Caucasus mountains near Stepantsminda and Mount Kazbek above Rooms Hotel Kazbegi",
-        eyebrow: "Mountain Resort Transfer · Stepantsminda",
+        eyebrow: "Full-Day Chauffeur Charter · Stepantsminda",
         title: "Private Mercedes-Benz transfer to Rooms Hotel Kazbegi.",
-        lede: "Door-to-door chauffeur service from any Tbilisi hotel or directly from Tbilisi International Airport (TBS) to the upper driveway of Rooms Hotel Kazbegi in Stepantsminda, with scenic stops along the Georgian Military Highway on your schedule.",
+        lede: "PrimeCarGeo operates primarily on hourly and full-day chauffeur tariffs rather than standalone Kazbegi tour packages. Trips from Tbilisi or TBS Airport to Rooms Hotel Kazbegi in Stepantsminda are served under our published 9-hour Full-Day charter rate.",
         facts: [
           { label: "Distance & drive time", value: "155 km from Tbilisi (170 km TBS) · 3 hr – 3 hr 30 min" },
           { label: "High-mountain pass", value: "Jvari (Cross) Pass · 2,395 m elevation" },
-          { label: "Pricing format", value: "Written fixed one-way quote · 1,350 ₾ V-Class full day" },
+          { label: "Full-day tariff (up to 9 h)", value: "350 ₾ Camry · 1,350 ₾ V-Class · 1,500 ₾ S-Class · 2,500 ₾ Maybach" },
         ],
         sections: [
           {
@@ -425,8 +425,8 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             body: "Reaching Stepantsminda requires crossing the 2,395 m Jvari (Cross) Pass between Gudauri and Kobi. Between December and March, heavy snowfall can trigger temporary Roads Department closures on the Gudauri–Kobi section. Before every dispatch, our coordinator checks live Roads Department bulletins, confirms pass status with you on WhatsApp, and assigns winter-tired AWD vehicles (Maybach EQS 680 SUV, AWD sedans, or winter-equipped V-Class vans).",
           },
           {
-            heading: "Coordinated return pickups from Stepantsminda back to Tbilisi or TBS",
-            body: "Guests staying two or three nights at Rooms Hotel Kazbegi frequently pre-book both their outbound arrival and their return transfer back to Tbilisi or straight to TBS check-in. Both legs are confirmed in writing per vehicle in GEL before departure, with free rescheduling up to 24 hours prior if mountain weather shifts your departure window.",
+            heading: "Full-day and multi-day chauffeur retention for Stepantsminda",
+            body: "We do not market separate point-to-point Kazbegi shuttle tickets; trips north to Rooms Hotel Kazbegi run under our standard Full-Day tariff (up to 9 hours: 350 ₾ Camry Hybrid AWD, 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach, plus published extra-hour rates beyond hour 9). Guests staying multiple nights can book a dedicated full-day charter for their arrival day and another full-day charter for their return to Tbilisi or TBS Airport.",
           },
         ],
         itineraryHeading: "Tbilisi / TBS to Rooms Hotel Kazbegi Route",
@@ -455,24 +455,24 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             a: "Yes. The paved mountain road from Stepantsminda up to Gergeti Trinity Church (2,170 m) can be included either on a full-day charter or by adding a local excursion to your written transfer quote.",
           },
           {
-            q: "How do we pay for outbound and return transfers to Rooms Hotel Kazbegi?",
-            a: "All fares are quoted per vehicle in GEL in writing before dispatch. You can pay in GEL, USD, or EUR cash, by card on request, or via consolidated invoice for corporate and hotel concierge bookings.",
+            q: "How are trips to Rooms Hotel Kazbegi priced and paid?",
+            a: "Trips to Stepantsminda run under our published 9-hour Full-Day chauffeur tariff per vehicle in GEL (350 ₾ Camry Hybrid AWD, 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach, plus standard extra-hour rates if retained longer), confirmed in writing before dispatch. Pay in GEL, USD, or EUR cash, card on request, or corporate invoice.",
           },
         ],
-        ctaLabel: "Book Rooms Hotel Kazbegi Transfer",
+        ctaLabel: "Book Full-Day Chauffeur",
       },
       ru: {
         metaTitle: "Трансфер в Rooms Hotel Kazbegi на Mercedes | PrimeCarGeo",
         metaDescription:
           "Индивидуальный трансфер из Тбилиси или аэропорта TBS в Rooms Hotel Kazbegi (Степанцминда) на чёрном Mercedes-Benz. Контроль Крестового перевала.",
         imageAlt: "Горы Большого Кавказа и Казбек над Степанцминдой у отеля Rooms Hotel Kazbegi",
-        eyebrow: "Горный отель · Степанцминда",
+        eyebrow: "Дневная аренда с водителем · Степанцминда",
         title: "Индивидуальный трансфер в Rooms Hotel Kazbegi на Mercedes-Benz.",
-        lede: "Персональная поездка от вашего отеля в Тбилиси или прямо из зала прилёта аэропорта TBS ко входу Rooms Hotel Kazbegi в Степанцминде с возможностью коротких видовых остановок на Военно-Грузинской дороге.",
+        lede: "Основной формат PrimeCarGeo — почасовая и дневная аренда автомобиля с водителем. Поездки из Тбилиси или аэропорта TBS в Rooms Hotel Kazbegi (Степанцминда) выполняются по опубликованному тарифу «Полный день» (до 9 часов).",
         facts: [
           { label: "Маршрут и время", value: "155 км из Тбилиси (170 км TBS) · 3 ч – 3 ч 30 мин" },
           { label: "Горный перевал", value: "Крестовый перевал · высота 2 395 м" },
-          { label: "Формат тарифа", value: "Письменный фикс в одну сторону · 1 350 ₾ V-Class/день" },
+          { label: "Полный день (до 9 ч)", value: "350 ₾ Camry · 1 350 ₾ V-Class · 1 500 ₾ S-Class · 2 500 ₾ Maybach" },
         ],
         sections: [
           {
@@ -488,8 +488,8 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             body: "Дорога в Степанцминду проходит через Крестовый перевал (2 395 м, участок Гудаури — Коби). С декабря по март при сильных снегопадах Департамент автомобильных дорог Грузии может временно ограничивать движение. Перед каждым выездом диспетчер проверяет официальную сводку перевала, информирует вас в WhatsApp и подаёт автомобиль на зимней резине (полноприводный Maybach EQS 680 SUV, седаны или V-Class).",
           },
           {
-            heading: "Бронирование обратного выезда из Степанцминды в Тбилиси или TBS",
-            body: "Гости, приезжающие в Rooms Hotel Kazbegi на 2–3 ночи, часто сразу бронируют трансфер туда и обратно к вылету из TBS. Оба рейса фиксируются письменно в GEL за весь автомобиль, а при изменении погоды время выезда можно бесплатно скорректировать за 24 часа.",
+            heading: "Обслуживание по дневному тарифу «Полный день» (до 9 часов)",
+            body: "Мы не продаём отдельные горные туры или рейсовые трансферы в Казбеги — выезд в Rooms Hotel Kazbegi оформляется по стандартному дневному тарифу за весь автомобиль (до 9 часов: 350 ₾ Camry Hybrid AWD, 1 350 ₾ V-Class, 1 500 ₾ S-Class, 2 500 ₾ Maybach; свыше 9 часов — по почасовой ставке переработки). При проживании в горах можно забронировать полный день на дату заезда и отдельный день на возвращение в Тбилиси или TBS.",
           },
         ],
         itineraryHeading: "Маршрут Тбилиси / TBS — Rooms Hotel Kazbegi",
@@ -518,24 +518,24 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             a: "Да. Асфальтированный подъём из Степанцминды к Троицкой церкви Гергети (2 170 м) входит в формат «Полный день» либо заранее добавляется к расчёту трансфера в одну сторону.",
           },
           {
-            q: "Как рассчитывается и оплачивается поездка туда и обратно?",
-            a: "Стоимость каждого направления фиксируется письменно в GEL за весь автомобиль до выезда. Оплата принимается наличными (GEL, USD, EUR), картой по запросу или по счёту.",
+            q: "По какому тарифу рассчитывается и оплачивается поездка в Rooms Hotel Kazbegi?",
+            a: "Выезды в Степанцминду выполняются по опубликованному тарифу «Полный день» до 9 часов (350 ₾ Camry Hybrid AWD, 1 350 ₾ V-Class, 1 500 ₾ S-Class, 2 500 ₾ Maybach, плюс почасовая ставка при превышении 9 ч) с письменным подтверждением в GEL до подачи. Оплата наличными (GEL, USD, EUR), картой по запросу или по счёту.",
           },
         ],
-        ctaLabel: "Заказать трансфер в Rooms Kazbegi",
+        ctaLabel: "Забронировать на полный день",
       },
       ka: {
         metaTitle: "ტრანსფერი Rooms Hotel Kazbegi-ში Mercedes-ით | PrimeCarGeo",
         metaDescription:
           "კერძო Mercedes-Benz ტრანსფერი თბილისიდან ან TBS აეროპორტიდან Rooms Hotel Kazbegi-ში (სტეფანწმინდა). ჯვრის უღელტეხილის კონტროლი და ფიქსირებული ფასი.",
         imageAlt: "დიდი კავკასიონი და მყინვარწვერი სტეფანწმინდასთან Rooms Hotel Kazbegi-ს თავზე",
-        eyebrow: "მთის სასტუმროს ტრანსფერი · სტეფანწმინდა",
+        eyebrow: "სრული დღის დაქირავება · სტეფანწმინდა",
         title: "კერძო ტრანსფერი Rooms Hotel Kazbegi-ში Mercedes-Benz-ით.",
-        lede: "კარიდან კარამდე მომსახურება თბილისის ნებისმიერი სასტუმროდან ან პირდაპირ თბილისის აეროპორტიდან (TBS) სტეფანწმინდაში, Rooms Hotel Kazbegi-ს შესასვლელამდე, გზად პანორამული გაჩერებებით თქვენი სურვილის მიხედვით.",
+        lede: "PrimeCarGeo-ს ძირითადი მიმართულებაა საათობრივი და დღიური მძღოლის მომსახურება. თბილისიდან ან TBS აეროპორტიდან Rooms Hotel Kazbegi-ში (სტეფანწმინდა) მგზავრობა სრულდება ჩვენი 9-საათიანი «სრული დღის» ტარიფით.",
         facts: [
           { label: "მანძილი და დრო", value: "155 კმ თბილისიდან (170 კმ TBS) · 3 სთ – 3 სთ 30 წთ" },
           { label: "უღელტეხილი", value: "ჯვრის უღელტეხილი · 2,395 მ ზღვის დონიდან" },
-          { label: "ტარიფის ფორმატი", value: "წერილობითი ფიქსირებული ფასი · 1,350 ₾ V-Class სრული დღე" },
+          { label: "სრული დღე (9 სთ-მდე)", value: "350 ₾ Camry · 1,350 ₾ V-Class · 1,500 ₾ S-Class · 2,500 ₾ Maybach" },
         ],
         sections: [
           {
@@ -551,8 +551,8 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             body: "სტეფანწმინდაში ჩასასვლელად გზა კვეთს ჯვრის უღელტეხილს (2,395 მ, გუდაური–კობის მონაკვეთი). ზამთრის თოვლის დროს ჩვენი დისპეტჩერი ამოწმებს საავტომობილო გზების დეპარტამენტის ოფიციალურ ცნობებს, წინასწარ გატყობინებთ გზის სტატუსს WhatsApp-ზე და გიგზავნით ზამთრის საბურავებით აღჭურვილ ავტომობილს (Maybach EQS 680 SUV, AWD სედანები ან V-Class).",
           },
           {
-            heading: "უკან დასაბრუნებელი ტრანსფერი სტეფანწმინდიდან თბილისში ან აეროპორტში",
-            body: "Rooms Hotel Kazbegi-ს სტუმრებს შეუძლიათ წინასწარ დაჯავშნონ როგორც ჩასვლის, ისე რამდენიმე დღის შემდეგ თბილისში ან პირდაპირ TBS აეროპორტში დასაბრუნებელი ტრანსფერი. ორივე გზის ფასი წერილობით ფიქსირდება GEL-ში, ხოლო 24 საათით ადრე დროის შეცვლა უფასოა.",
+            heading: "მომსახურება «სრული დღის» (9 საათამდე) ტარიფით",
+            body: "ჩვენ არ ვთავაზობთ ცალკეულ ტურისტულ პაკეტებს ყაზბეგში — Rooms Hotel Kazbegi-ში მგზავრობა სრულდება ჩვენი სტანდარტული «სრული დღის» (9 საათამდე) ტარიფით: 350 ₾ Camry Hybrid AWD, 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach (9 საათის გადაჭარბებისას ემატება დამატებითი საათის საფასური). რამდენიმედღიანი დარჩენისას შეგიძლიათ დაჯავშნოთ სრული დღის მომსახურება როგორც ჩასვლის, ისე დაბრუნების დღისთვის.",
           },
         ],
         itineraryHeading: "თბილისი / TBS — Rooms Hotel Kazbegi-ს მარშრუტი",
@@ -581,11 +581,11 @@ export const HIGH_INTENT_TRANSFER_GUIDES: RouteGuide[] = [
             a: "დიახ. სტეფანწმინდიდან გერგეტის სამებამდე (2,170 მ) ასფალტირებული გზით ასვლა შედის «სრული დღის» ტარიფში ან წინასწარ ემატება ერთმხრივი ტრანსფერის შეთავაზებას.",
           },
           {
-            q: "როგორ ხდება ანგარიშსწორება ერთმხრივ და ორმხრივ ტრანსფერზე?",
-            a: "ფასი წერილობით ფიქსირდება GEL-ში მთლიან ავტომობილზე გამგზავრებამდე. გადახდა შესაძლებელია ნაღდი ანგარიშსწორებით (GEL, USD, EUR), ბარათით მოთხოვნით ან კორპორაციული ინვოისით.",
+            q: "რომელი ტარიფით სრულდება მგზავრობა Rooms Hotel Kazbegi-ში და როგორ ხდება გადახდა?",
+            a: "სტეფანწმინდაში მგზავრობა სრულდება 9-საათიანი «სრული დღის» ტარიფით მთლიან ავტომობილზე (350 ₾ Camry Hybrid AWD, 1,350 ₾ V-Class, 1,500 ₾ S-Class, 2,500 ₾ Maybach, წინასწარი წერილობითი დადასტურებით). გადახდა ნაღდი ანგარიშსწორებით (GEL, USD, EUR), ბარათით მოთხოვნით ან ინვოისით.",
           },
         ],
-        ctaLabel: "დაჯავშნეთ Rooms Kazbegi-ს ტრანსფერი",
+        ctaLabel: "დაჯავშნეთ სრული დღის ტარიფით",
       },
     },
   },
