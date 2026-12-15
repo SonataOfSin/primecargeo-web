@@ -1,4 +1,5 @@
 import type { Locale } from "./i18n";
+import { HIGH_INTENT_TRANSFER_GUIDES } from "./routes-transfer-guides";
 
 export interface RouteGuideLocalized {
   metaTitle: string;
@@ -1128,6 +1129,7 @@ export const ROUTE_GUIDES: RouteGuide[] = [
       },
     },
   },
+  ...HIGH_INTENT_TRANSFER_GUIDES,
 ];
 
 export function getRouteGuide(slug: string): RouteGuide | undefined {

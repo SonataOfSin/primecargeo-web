@@ -1,19 +1,13 @@
 import type { MetadataRoute } from "next";
 import { BLOG_ARTICLES } from "@/lib/blog-content";
 import { SITE_CONFIG } from "@/lib/config";
+import { FLEET_PAGES } from "@/lib/fleet-pages";
 import { LOCALES } from "@/lib/i18n";
 import { ROUTE_GUIDES } from "@/lib/routes-content";
 
-const FLEET_SLUGS = [
-  "mercedes-maybach-s-class",
-  "mercedes-maybach-eqs-680-suv",
-  "mercedes-s-class",
-  "mercedes-v-class",
-] as const;
-
-const HOME_LAST_MOD = new Date("2026-12-07T00:00:00Z");
-const FLEET_LAST_MOD = new Date("2026-12-01T00:00:00Z");
-const BLOG_LAST_MOD = new Date("2026-12-07T00:00:00Z");
+const HOME_LAST_MOD = new Date("2026-12-15T00:00:00Z");
+const FLEET_LAST_MOD = new Date("2026-12-13T00:00:00Z");
+const BLOG_LAST_MOD = new Date("2026-12-15T00:00:00Z");
 const ABOUT_LAST_MOD = new Date("2026-12-01T00:00:00Z");
 const LEGAL_LAST_MOD = new Date("2026-11-29T00:00:00Z");
 
@@ -52,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   );
 
-  const fleetEntries: MetadataRoute.Sitemap = FLEET_SLUGS.flatMap((slug) =>
+  const fleetEntries: MetadataRoute.Sitemap = FLEET_PAGES.flatMap(({ slug }) =>
     LOCALES.map((locale) => ({
       url: `${base}/${locale}/fleet/${slug}`,
       lastModified: FLEET_LAST_MOD,

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings } from "@/lib/db";
 import { formatPaymentMethods, getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
+import { buildLegalPageSchema, serializeJsonLd } from "@/lib/schema";
 
 export const revalidate = 3600;
 
@@ -182,8 +183,21 @@ export default async function TermsPage({
             contactLink: "Contact & Dispatch",
           };
 
+  const jsonLd = buildLegalPageSchema({
+    locale,
+    slug: "terms",
+    settings,
+    title: copy.heading,
+    description: copy.sections[0]?.body || copy.heading,
+    breadcrumbLabel: copy.heading,
+  });
+
   return (
     <main className="pcg-shell">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
+      />
       <section className="border-b border-[var(--color-line)] bg-[var(--color-cream)] py-14 sm:py-20">
         <div className="pcg-narrow">
           <Link

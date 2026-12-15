@@ -218,3 +218,15 @@ Please have a native Russian (RU) and native Georgian (KA) speaker proofread the
   2. `/[locale]/blog/georgia-tourism-tbilisi-airport-statistics` (RU: `Статистика туризма Грузии и пассажиропотока аэропорта Тбилиси (TBS) на 2026 год` · KA: `საქართველოს ტურიზმისა და თბილისის აეროპორტის (TBS) ოფიციალური სტატისტიკა (2026)`)
   3. `/[locale]/blog/tbilisi-to-gudauri-winter-road-guide` (RU: `Из аэропорта Тбилиси (TBS) в Гудаури и Казбеги зимой: закон о шинах, перевалы и багаж` · KA: `TBS აეროპორტიდან გუდაურსა და ჯვრის უღელტეხილზე ზამთარში: კანონმდებლობა და ლოგისტიკა`)
   4. `/[locale]/blog/kakheti-private-driver-wine-route-guide` (RU: `Как спланировать винный день в Кахетии с водителем: маршрут, законы и тайминг` · KA: `როგორ დავგეგმოთ ღვინის დღე კახეთში პერსონალური მძღოლით: მარშრუტები და კანონი`)
+
+
+---
+
+## 5. December 15, 2026 — High-Intent Transfer Route Pages (`src/lib/routes-transfer-guides.ts`, `src/components/DestinationsSection.tsx`, `src/components/Footer.tsx`)
+
+Please have a native Russian (RU) and native Georgian (KA) speaker proofread the 5 new trilingual route landing pages and confirm whether you want to publish fixed numerical one-way GEL rates (currently stated as confirmed in writing per vehicle before dispatch, consistent with existing intercity policy):
+1. `/[locale]/routes/tbs-airport-to-gudauri-transfer` — TBS Airport to Gudauri Ski Resort
+2. `/[locale]/routes/kutaisi-airport-to-tbilisi-transfer` — Kutaisi International Airport (KUT) to Tbilisi
+3. `/[locale]/routes/rooms-hotel-kazbegi-transfer` — Tbilisi / TBS to Rooms Hotel Kazbegi (Stepantsminda)
+4. `/[locale]/routes/tsinandali-estate-kakheti-transfer` — Tbilisi / TBS to Tsinandali Estate (Kakheti)
+5. `/[locale]/routes/lopota-lake-resort-transfer` — Tbilisi / TBS to Lopota Lake Resort & Spa (Napareuli)

@@ -22,13 +22,19 @@ function getVerifiedSameAs(settings: SiteSettings): string[] {
     .filter((u) => u.startsWith("http://") || u.startsWith("https://"));
 }
 
+function getAllTelephones(settings: SiteSettings): string[] {
+  const parsed = parsePhoneNumbers(settings.phone_display).map((p) => p.display);
+  return parsed.length > 0 ? parsed : [settings.phone_display];
+}
+
 function getPrimaryTelephone(settings: SiteSettings): string {
-  return parsePhoneNumbers(settings.phone_display)[0]?.display || settings.phone_display;
+  return getAllTelephones(settings)[0] || settings.phone_display;
 }
 
 /** Build the canonical LocalBusiness / AutomotiveBusiness JSON-LD entity (identical on every page). */
 export function buildOrganizationSchema(settings: SiteSettings, vehicles?: FleetVehicle[]) {
-  const telephone = getPrimaryTelephone(settings);
+  const telephones = getAllTelephones(settings);
+  const telephone = telephones[0];
   const sameAs = getVerifiedSameAs(settings);
 
   return {
@@ -37,6 +43,12 @@ export function buildOrganizationSchema(settings: SiteSettings, vehicles?: Fleet
     name: SITE_CONFIG.brandName,
     alternateName: ["PrimeCarGeo", "Prime Car Service Georgia"],
     description: ORG_CANONICAL_DESCRIPTION,
+    knowsAbout: [
+      "Limousine Service",
+      "Private Chauffeur Service",
+      "Airport Transfer Service",
+      "Corporate Ground Transportation",
+    ],
     url: BASE_URL,
     logo: {
       "@type": "ImageObject",
@@ -76,30 +88,29 @@ export function buildOrganizationSchema(settings: SiteSettings, vehicles?: Fleet
       { "@type": "Place", name: "Kutaisi International Airport (KUT)" },
       { "@type": "Place", name: "Batumi International Airport (BUS)" },
     ],
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        contactType: "reservations",
-        telephone,
-        email: settings.contact_email,
-        availableLanguage: ["English", "Georgian", "Russian"],
-        areaServed: "GE",
-        hoursAvailable: {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: [
-            "Monday",
-            "Tuesday",
-            "Wednesday",
-            "Thursday",
-            "Friday",
-            "Saturday",
-            "Sunday",
-          ],
-          opens: "00:00",
-          closes: "23:59",
-        },
+    contactPoint: telephones.map((phone) => ({
+      "@type": "ContactPoint",
+      contactType: "reservations",
+      telephone: phone,
+      email: settings.contact_email,
+      availableLanguage: ["English", "Georgian", "Russian"],
+      areaServed: "GE",
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "00:00",
+        closes: "23:59",
       },
-    ],
+    })),
+    openingHours: "Mo-Su 00:00-24:00",
     openingHoursSpecification: [
       {
         "@type": "OpeningHoursSpecification",
@@ -144,13 +155,35 @@ export function buildPrimaryServiceSchema() {
     "@type": "Service",
     "@id": SERVICE_ID,
     name: "PrimeCarGeo Chauffeur & Airport Transfer Service",
-    serviceType: "Luxury Chauffeur & Limousine Service",
+    serviceType: "LimousineService",
     provider: { "@id": ORG_ID },
     areaServed: { "@type": "Country", name: "Georgia" },
     availableChannel: {
       "@type": "ServiceChannel",
       serviceUrl: `${BASE_URL}/en#book`,
     },
+  };
+}
+
+/** Build a FAQPage entity matching visible page Q&A items. */
+export function buildFaqPageSchema(
+  pageUrl: string,
+  locale: Locale,
+  faqs: Array<{ q: string; a: string }>,
+) {
+  return {
+    "@type": "FAQPage",
+    "@id": `${pageUrl}#faq`,
+    url: pageUrl,
+    inLanguage: locale,
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.a,
+      },
+    })),
   };
 }
 
@@ -252,7 +285,7 @@ export function buildRouteServiceSchema(
         "@type": "Service",
         "@id": `${pageUrl}#service`,
         name: copy.title,
-        serviceType: "Luxury Chauffeur & Limousine Service",
+        serviceType: "LimousineService",
         description: copy.metaDescription,
         url: pageUrl,
         image: `${BASE_URL}${guide.image}`,
@@ -260,12 +293,15 @@ export function buildRouteServiceSchema(
         areaServed: { "@type": "Country", name: "Georgia" },
         offers: vehicles.map((v) => ({
           "@type": "Offer",
-          name: `${v.year} ${v.name}`,
+          name: `${v.year} ${v.name} — TBS Airport Transfer`,
+          description: `TBS Airport: ${v.airport_gel} GEL · Full Day (up to 9h): ${v.day_gel} GEL · Hourly: ${v.hourly_gel} GEL/h (${v.passengers} pax, ${v.luggage} bags)`,
           priceCurrency: "GEL",
           price: v.airport_gel,
           availability: "https://schema.org/InStock",
+          url: `${BASE_URL}/${locale}#book`,
         })),
       },
+      ...(copy.faqs.length > 0 ? [buildFaqPageSchema(pageUrl, locale, copy.faqs)] : []),
       buildBreadcrumbSchema([
         { name: homeLabel, url: `${BASE_URL}/${locale}` },
         { name: routesLabel, url: `${BASE_URL}/${locale}#destinations` },
@@ -285,11 +321,49 @@ export function buildFleetVehicleSchema(opts: {
   settings: SiteSettings;
   vehicleName: string;
   airportGel: number;
+  hourlyGel?: number;
+  dayGel?: number;
+  faqs?: Array<{ q: string; a: string }>;
 }) {
   const pageUrl = `${BASE_URL}/${opts.locale}/fleet/${opts.slug}`;
   const homeLabel = opts.locale === "ru" ? "Главная" : opts.locale === "ka" ? "მთავარი" : "Home";
   const fleetLabel =
     opts.locale === "ru" ? "Автопарк" : opts.locale === "ka" ? "ავტოპარკი" : "Fleet";
+
+  const offers = [
+    {
+      "@type": "Offer",
+      name: `${opts.vehicleName} — TBS Airport Transfer`,
+      priceCurrency: "GEL",
+      price: opts.airportGel,
+      availability: "https://schema.org/InStock",
+      url: pageUrl,
+    },
+    ...(opts.hourlyGel
+      ? [
+          {
+            "@type": "Offer",
+            name: `${opts.vehicleName} — Hourly Chauffeur Hire`,
+            priceCurrency: "GEL",
+            price: opts.hourlyGel,
+            availability: "https://schema.org/InStock",
+            url: pageUrl,
+          },
+        ]
+      : []),
+    ...(opts.dayGel
+      ? [
+          {
+            "@type": "Offer",
+            name: `${opts.vehicleName} — Full-Day Chauffeur Charter (up to 9h)`,
+            priceCurrency: "GEL",
+            price: opts.dayGel,
+            availability: "https://schema.org/InStock",
+            url: pageUrl,
+          },
+        ]
+      : []),
+  ];
 
   return {
     "@context": "https://schema.org",
@@ -307,21 +381,17 @@ export function buildFleetVehicleSchema(opts: {
         "@type": "Service",
         "@id": `${pageUrl}#service`,
         name: opts.vehicleName,
-        serviceType: "Luxury Chauffeur & Limousine Service",
+        serviceType: "LimousineService",
         description: opts.description,
         url: pageUrl,
         image: `${BASE_URL}${opts.image}`,
         provider: { "@id": ORG_ID },
         areaServed: { "@type": "Country", name: "Georgia" },
-        offers: {
-          "@type": "Offer",
-          name: `${opts.vehicleName} — TBS Airport Transfer`,
-          priceCurrency: "GEL",
-          price: opts.airportGel,
-          availability: "https://schema.org/InStock",
-          url: pageUrl,
-        },
+        offers,
       },
+      ...(opts.faqs && opts.faqs.length > 0
+        ? [buildFaqPageSchema(pageUrl, opts.locale, opts.faqs)]
+        : []),
       buildBreadcrumbSchema([
         { name: homeLabel, url: `${BASE_URL}/${opts.locale}` },
         { name: fleetLabel, url: `${BASE_URL}/${opts.locale}#fleet` },
@@ -438,6 +508,8 @@ export function buildBlogArticleSchema(opts: {
   datePublished: string;
   dateModified: string;
   settings: SiteSettings;
+  keywords?: string[];
+  faqs?: Array<{ q: string; a: string }>;
 }) {
   const pageUrl = `${BASE_URL}/${opts.locale}/blog/${opts.slug}`;
   const homeLabel = opts.locale === "ru" ? "Главная" : opts.locale === "ka" ? "მთავარი" : "Home";
@@ -465,14 +537,50 @@ export function buildBlogArticleSchema(opts: {
         datePublished: opts.datePublished,
         dateModified: opts.dateModified,
         inLanguage: opts.locale,
+        ...(opts.keywords && opts.keywords.length > 0 ? { keywords: opts.keywords.join(", ") } : {}),
         author: { "@id": ORG_ID },
         publisher: { "@id": ORG_ID },
         mainEntityOfPage: { "@id": `${pageUrl}#webpage` },
       },
+      ...(opts.faqs && opts.faqs.length > 0
+        ? [buildFaqPageSchema(pageUrl, opts.locale, opts.faqs)]
+        : []),
       buildBreadcrumbSchema([
         { name: homeLabel, url: `${BASE_URL}/${opts.locale}` },
         { name: blogLabel, url: `${BASE_URL}/${opts.locale}/blog` },
         { name: opts.headline, url: pageUrl },
+      ]),
+    ],
+  };
+}
+
+/** Build a connected @graph for localized Legal / Policy pages (Privacy & Terms). */
+export function buildLegalPageSchema(opts: {
+  locale: Locale;
+  slug: "privacy" | "terms";
+  settings: SiteSettings;
+  title: string;
+  description: string;
+  breadcrumbLabel: string;
+}) {
+  const pageUrl = `${BASE_URL}/${opts.locale}/${opts.slug}`;
+  const homeLabel = opts.locale === "ru" ? "Главная" : opts.locale === "ka" ? "მთავარი" : "Home";
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(opts.settings),
+      buildPrimaryServiceSchema(),
+      buildWebsiteSchema(opts.locale),
+      buildWebPageSchema({
+        url: pageUrl,
+        name: opts.title,
+        description: opts.description,
+        locale: opts.locale,
+      }),
+      buildBreadcrumbSchema([
+        { name: homeLabel, url: `${BASE_URL}/${opts.locale}` },
+        { name: opts.breadcrumbLabel, url: pageUrl },
       ]),
     ],
   };

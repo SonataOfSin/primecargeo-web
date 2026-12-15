@@ -5,6 +5,7 @@ const AI_AND_SEARCH_AGENTS = [
   "*",
   "Googlebot",
   "Bingbot",
+  "Yandex",
   "OAI-SearchBot",
   "ChatGPT-User",
   "GPTBot",

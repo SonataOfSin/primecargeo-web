@@ -15,12 +15,16 @@ const cspReportOnly = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  trailingSlash: false,
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 80, 82],
     minimumCacheTTL: 31536000,
   },
   serverExternalPackages: ["nodemailer"],
+  outputFileTracingIncludes: {
+    "/*": ["./content/blog/**/*"],
+  },
   async redirects() {
     return [
       {

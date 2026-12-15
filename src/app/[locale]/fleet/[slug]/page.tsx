@@ -107,6 +107,9 @@ export default async function FleetModelPage({
     settings,
     vehicleName: fleet.vehicleName,
     airportGel: fleet.airportGel,
+    hourlyGel: fleet.hourlyGel,
+    dayGel: fleet.dayGel,
+    faqs: copy.faqs,
   });
 
   const tariffHeading =

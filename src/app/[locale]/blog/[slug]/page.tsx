@@ -36,6 +36,7 @@ export async function generateMetadata({
   return {
     title: copy.metaTitle,
     description: copy.metaDescription,
+    ...(copy.keywords.length > 0 ? { keywords: copy.keywords } : {}),
     alternates: {
       canonical: url,
       languages: {
@@ -43,6 +44,9 @@ export async function generateMetadata({
         ru: `${SITE_CONFIG.siteUrl}/ru/blog/${slug}`,
         ka: `${SITE_CONFIG.siteUrl}/ka/blog/${slug}`,
         "x-default": `${SITE_CONFIG.siteUrl}/en/blog/${slug}`,
+      },
+      types: {
+        "application/rss+xml": `${SITE_CONFIG.siteUrl}/${locale}/rss.xml`,
       },
     },
     openGraph: {
@@ -103,6 +107,8 @@ export default async function BlogArticlePage({
     datePublished: article.datePublished,
     dateModified: article.dateModified,
     settings,
+    keywords: copy.keywords,
+    faqs: copy.faqs,
   });
 
   const backToBlogLabel =
@@ -178,7 +184,7 @@ export default async function BlogArticlePage({
               <span className="font-mono-tabular">{copy.readingTime}</span>
               <span aria-hidden="true">·</span>
               <time dateTime={article.dateModified} className="font-mono-tabular">
-                2026-12
+                {article.dateModified.slice(0, 10)}
               </time>
             </div>
 

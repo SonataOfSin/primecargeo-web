@@ -39,6 +39,9 @@ export async function generateMetadata({
         ka: `${SITE_CONFIG.siteUrl}/ka/blog`,
         "x-default": `${SITE_CONFIG.siteUrl}/en/blog`,
       },
+      types: {
+        "application/rss+xml": `${SITE_CONFIG.siteUrl}/${locale}/rss.xml`,
+      },
     },
     openGraph: {
       type: "website",

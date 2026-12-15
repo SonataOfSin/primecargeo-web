@@ -207,6 +207,74 @@ export function Footer({
           </nav>
         </div>
 
+        <nav
+          aria-label={
+            locale === "ru"
+              ? "Популярные маршруты трансферов"
+              : locale === "ka"
+                ? "პოპულარული ტრანსფერების მარშრუტები"
+                : "Direct Transfer Routes"
+          }
+          className="border-t border-[var(--color-line-dark)] py-6"
+        >
+          <p className={headingClass}>
+            {locale === "ru"
+              ? "Прямые маршруты по Грузии"
+              : locale === "ka"
+                ? "პირდაპირი მარშრუტები საქართველოში"
+                : "Direct Routes Across Georgia"}
+          </p>
+          <ul className="mt-2.5 flex flex-wrap gap-x-6 gap-y-1">
+            {[
+              {
+                href: `/${locale}/routes/tbilisi-airport-transfer`,
+                label:
+                  locale === "ru"
+                    ? "Аэропорт Тбилиси (TBS)"
+                    : locale === "ka"
+                      ? "თბილისის აეროპორტი (TBS)"
+                      : "Tbilisi Airport (TBS)",
+              },
+              {
+                href: `/${locale}/routes/tbs-airport-to-gudauri-transfer`,
+                label:
+                  locale === "ru"
+                    ? "Аэропорт TBS → Гудаури"
+                    : locale === "ka"
+                      ? "TBS აეროპორტი → გუდაური"
+                      : "TBS Airport → Gudauri",
+              },
+              {
+                href: `/${locale}/routes/kutaisi-airport-to-tbilisi-transfer`,
+                label:
+                  locale === "ru"
+                    ? "Аэропорт Кутаиси (KUT) → Тбилиси"
+                    : locale === "ka"
+                      ? "ქუთაისის აეროპორტი (KUT) → თბილისი"
+                      : "Kutaisi Airport (KUT) → Tbilisi",
+              },
+              {
+                href: `/${locale}/routes/rooms-hotel-kazbegi-transfer`,
+                label: "Rooms Hotel Kazbegi",
+              },
+              {
+                href: `/${locale}/routes/tsinandali-estate-kakheti-transfer`,
+                label: "Tsinandali Estate",
+              },
+              {
+                href: `/${locale}/routes/lopota-lake-resort-transfer`,
+                label: "Lopota Lake Resort",
+              },
+            ].map((routeItem) => (
+              <li key={routeItem.href}>
+                <Link prefetch={false} href={routeItem.href} className={linkClass}>
+                  {routeItem.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-[var(--color-line-dark)] py-6 text-xs text-[#7d8b74]">
           <p>
             © {year} <span translate="no">{SITE_CONFIG.brandName}</span>.{" "}

@@ -299,6 +299,114 @@ export function DestinationsSection({
             })}
           </ul>
         </div>
+
+        <div
+          data-reveal=""
+          className="mt-12 border-t border-[var(--color-line)] pt-8"
+        >
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
+            {locale === "ru"
+              ? "Прямые трансферы из аэропортов и в отели"
+              : locale === "ka"
+                ? "პირდაპირი ტრანსფერები აეროპორტებიდან და სასტუმროებში"
+                : "Direct Airport & Resort Hotel Transfers"}
+          </p>
+          <ul className="mt-4 grid divide-y divide-[var(--color-line)] border-y border-[var(--color-line)] sm:grid-cols-2 sm:divide-y-0">
+            {[
+              {
+                slug: "tbs-airport-to-gudauri-transfer",
+                title: {
+                  en: "Tbilisi Airport (TBS) → Gudauri Ski Resort",
+                  ru: "Аэропорт Тбилиси (TBS) → Гудаури",
+                  ka: "თბილისის აეროპორტი (TBS) → გუდაური",
+                },
+                meta: {
+                  en: "135 km · V-Class ski luggage bay",
+                  ru: "135 км · V-Class для лыж и сноубордов",
+                  ka: "135 კმ · V-Class თხილამურების საბარგულით",
+                },
+              },
+              {
+                slug: "kutaisi-airport-to-tbilisi-transfer",
+                title: {
+                  en: "Kutaisi Airport (KUT) → Tbilisi",
+                  ru: "Аэропорт Кутаиси (KUT) → Тбилиси",
+                  ka: "ქუთაისის აეროპორტი (KUT) → თბილისი",
+                },
+                meta: {
+                  en: "250 km via E60 · 60-min free airport wait",
+                  ru: "250 км по E60 · 60 мин ожидания рейса",
+                  ka: "250 კმ E60-ით · 60 წთ უფასო ლოდინი",
+                },
+              },
+              {
+                slug: "rooms-hotel-kazbegi-transfer",
+                title: {
+                  en: "Tbilisi / TBS → Rooms Hotel Kazbegi",
+                  ru: "Тбилиси / TBS → Rooms Hotel Kazbegi",
+                  ka: "თბილისი / TBS → Rooms Hotel Kazbegi",
+                },
+                meta: {
+                  en: "155 km · Stepantsminda door-to-door",
+                  ru: "155 км · Степанцминда до ресепшена",
+                  ka: "155 კმ · სტეფანწმინდა, სასტუმროს მიმღებამდე",
+                },
+              },
+              {
+                slug: "tsinandali-estate-kakheti-transfer",
+                title: {
+                  en: "Tbilisi / TBS → Tsinandali Estate",
+                  ru: "Тбилиси / TBS → Tsinandali Estate",
+                  ka: "თბილისი / TBS → Tsinandali Estate (წინანდალი)",
+                },
+                meta: {
+                  en: "95 km via Gombori · Kakheti wine country",
+                  ru: "95 км через Гомбори · винный регион Кахетия",
+                  ka: "95 კმ გომბორით · კახეთის ღვინის რეგიონი",
+                },
+              },
+              {
+                slug: "lopota-lake-resort-transfer",
+                title: {
+                  en: "Tbilisi / TBS → Lopota Lake Resort & Spa",
+                  ru: "Тбилиси / TBS → Lopota Lake Resort & Spa",
+                  ka: "თბილისი / TBS → Lopota Lake Resort & Spa",
+                },
+                meta: {
+                  en: "115 km · Napareuli gated resort drop-off",
+                  ru: "115 км · Напареули, заезд до ресепшена",
+                  ka: "115 კმ · ნაპარეული, კურორტის მიმღებამდე",
+                },
+              },
+            ].map((item, idx) => (
+              <li
+                key={item.slug}
+                className={`${idx >= 2 ? "sm:border-t sm:border-[var(--color-line)]" : ""} ${
+                  idx % 2 === 0 ? "sm:border-r sm:border-[var(--color-line)] sm:pr-6" : "sm:pl-6"
+                }`}
+              >
+                <Link
+                  prefetch={false}
+                  href={`/${locale}/routes/${item.slug}`}
+                  className="group flex min-h-[56px] items-center justify-between gap-4 py-4 text-left transition-colors duration-150"
+                >
+                  <span className="min-w-0">
+                    <strong className="block text-sm font-bold text-[var(--color-ink-dark)] transition-colors duration-150 group-hover:text-[var(--color-accent-on-light)] sm:text-[15px]">
+                      {item.title[locale]}
+                    </strong>
+                    <small className="block text-xs text-[var(--color-ink-muted-light)]">
+                      {item.meta[locale]}
+                    </small>
+                  </span>
+                  <ArrowRight
+                    className="h-4 w-4 shrink-0 text-[#5e6e54] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent-on-light)]"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );
