@@ -96,19 +96,14 @@ export function Navbar({
   const languageLabel =
     locale === "ru" ? "Язык" : locale === "ka" ? "ენა" : "Language";
   const segmentedGroupBase = solid
-    ? "items-center rounded-full border border-[#ccd5e3] bg-white p-[3px]"
+    ? "items-center rounded-full border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-[3px]"
     : "items-center rounded-full border border-white/22 bg-white/[0.06] p-[3px]";
   const segmentedGroupClass = `inline-flex ${segmentedGroupBase}`;
 
   const segmentedBtnClass = (isActive: boolean) => {
-    if (solid) {
-      return isActive
-        ? "bg-[var(--color-ink)] text-white"
-        : "text-[#4b5b73] hover:text-[var(--color-ink)]";
-    }
     return isActive
-      ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
-      : "text-white/75 hover:text-white";
+      ? "bg-[var(--color-accent)] text-[var(--color-night)]"
+      : "text-[var(--color-ink-secondary-dark)] hover:text-white";
   };
 
   return (
@@ -120,8 +115,8 @@ export function Navbar({
       <header
         className={`fixed inset-x-0 top-0 z-[100] border-b transition-[background-color,color,border-color,box-shadow] duration-300 ease-[var(--ease-out)] ${
           solid
-            ? "border-[rgba(17,23,18,0.08)] bg-[var(--color-paper)] text-[var(--color-ink-dark)] shadow-[0_10px_36px_rgba(17,23,18,0.06)]"
-            : "border-transparent bg-transparent text-white"
+            ? "border-[var(--color-line)] bg-[var(--color-night)]/95 text-[var(--color-ink-light)] shadow-[0_10px_36px_rgba(0,0,0,0.55)] backdrop-blur-md"
+            : "border-transparent bg-transparent text-[var(--color-ink-light)]"
         }`}
       >
         {announcement && (
@@ -322,7 +317,7 @@ export function Navbar({
                 translate="no"
                 role="group"
                 aria-label={languageLabel}
-                className="inline-flex items-center rounded-full border border-[#ccd5e3] bg-white p-[3px]"
+                className="inline-flex items-center rounded-full border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-[3px]"
               >
                 {LOCALES.map((loc) => (
                   <Link
@@ -333,8 +328,8 @@ export function Navbar({
                     onClick={() => setMobileOpen(false)}
                     className={`font-mono-tabular inline-flex min-h-[38px] min-w-[44px] items-center justify-center rounded-full px-3 text-xs font-extrabold uppercase ${
                       locale === loc
-                        ? "bg-[var(--color-ink)] text-white"
-                        : "text-[#4b5b73]"
+                        ? "bg-[var(--color-accent)] text-[var(--color-night)]"
+                        : "text-[var(--color-ink-secondary-dark)]"
                     }`}
                   >
                     {LOCALE_META[loc].short}
@@ -349,7 +344,7 @@ export function Navbar({
               </span>
               <div
                 translate="no"
-                className="inline-flex items-center rounded-full border border-[#ccd5e3] bg-white p-[3px]"
+                className="inline-flex items-center rounded-full border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-[3px]"
               >
                 {CURRENCIES.map((code) => (
                   <button
@@ -359,8 +354,8 @@ export function Navbar({
                     onClick={() => setCurrency(code)}
                     className={`font-mono-tabular min-h-[38px] min-w-[44px] rounded-full px-3 text-xs font-extrabold ${
                       currency === code
-                        ? "bg-[var(--color-ink)] text-white"
-                        : "text-[#4b5b73]"
+                        ? "bg-[var(--color-accent)] text-[var(--color-night)]"
+                        : "text-[var(--color-ink-secondary-dark)]"
                     }`}
                   >
                     {code}

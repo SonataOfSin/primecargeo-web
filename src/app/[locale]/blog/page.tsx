@@ -101,7 +101,7 @@ export default async function BlogIndexPage({
           <div className="pcg-container">
             <Link
               href={`/${locale}`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#425169] transition-colors hover:text-[var(--color-ink-dark)]"
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#b5ada0] transition-colors hover:text-[var(--color-ink-dark)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {dict.privacy.backHome}
@@ -124,7 +124,7 @@ export default async function BlogIndexPage({
                 return (
                   <article
                     key={article.slug}
-                    className="group flex flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-white transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-[#d4af37] hover:shadow-[var(--shadow-soft)]"
+                    className="group flex flex-col justify-between overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-[#c5a059] hover:shadow-[var(--shadow-soft)]"
                   >
                     <div>
                       <Link
@@ -143,7 +143,7 @@ export default async function BlogIndexPage({
                       </Link>
                       <div className="p-6 sm:p-8">
                         <div className="flex items-center justify-between gap-4 text-xs">
-                          <span className="font-extrabold uppercase tracking-[0.08em] text-[#485870]">
+                          <span className="font-extrabold uppercase tracking-[0.08em] text-[#c5a059]">
                             {copy.category}
                           </span>
                           <span className="font-mono-tabular font-semibold text-[var(--color-ink-muted-light)]">

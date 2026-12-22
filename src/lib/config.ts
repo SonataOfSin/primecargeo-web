@@ -26,8 +26,8 @@ export const SITE_CONFIG = {
     addressCountry: "GE",
   },
   geo: {
-    latitude: 41.7151,
-    longitude: 44.8271,
+    latitude: 41.6930929,
+    longitude: 44.8019041,
   },
   showReviews: true,
 } as const;

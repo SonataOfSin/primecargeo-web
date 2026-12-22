@@ -64,14 +64,14 @@ export function FleetGallery({
           </h2>
           <span
             data-gallery-counter="true"
-            className="font-mono-tabular text-xs font-bold text-[#425169]"
+            className="font-mono-tabular text-xs font-bold text-[#b5ada0]"
           >
             {String(activeIndex + 1).padStart(2, "0")} /{" "}
             {String(items.length).padStart(2, "0")}
           </span>
         </div>
 
-        <figure className="grid overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-white lg:grid-cols-12">
+        <figure className="grid overflow-hidden rounded-[24px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] lg:grid-cols-12">
           <div className="relative aspect-[16/10] w-full overflow-hidden bg-[var(--color-cream)] lg:col-span-8">
             <Image
               key={current.src}
@@ -83,12 +83,12 @@ export function FleetGallery({
               quality={82}
               className="object-cover"
             />
-            <span className="font-mono-tabular pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-full bg-[#091220]/90 px-3.5 py-1.5 text-xs font-bold text-white">
+            <span className="font-mono-tabular pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-full bg-[#060607]/90 px-3.5 py-1.5 text-xs font-bold text-white">
               {vehicleName}
             </span>
           </div>
 
-          <figcaption className="flex flex-col justify-between gap-6 border-t border-[var(--color-line)] bg-[#f4f3ee] p-6 sm:p-7 lg:col-span-4 lg:border-t-0 lg:border-l">
+          <figcaption className="flex flex-col justify-between gap-6 border-t border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-6 sm:p-7 lg:col-span-4 lg:border-t-0 lg:border-l">
             <p className="text-sm leading-[1.7] font-medium text-[var(--color-ink-dark)] sm:text-base">
               {current.caption}
             </p>
@@ -130,7 +130,7 @@ export function FleetGallery({
                 className={`relative aspect-[16/10] w-full overflow-hidden rounded-[12px] border bg-[var(--color-cream)] transition-[border-color,opacity] duration-150 ${
                   isSelected
                     ? "border-[var(--color-ink)] ring-1 ring-[var(--color-ink)] opacity-100"
-                    : "border-[var(--color-line)] opacity-70 hover:border-[#8596b2] hover:opacity-100"
+                    : "border-[var(--color-line)] opacity-70 hover:border-[#867e71] hover:opacity-100"
                 }`}
               >
                 <Image

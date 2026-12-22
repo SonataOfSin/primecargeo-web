@@ -152,7 +152,7 @@ export default async function FleetModelPage({
           <div className="pcg-container">
             <Link
               href={`/${locale}/fleet`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#425169] transition-colors hover:text-[var(--color-ink-dark)]"
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#b5ada0] transition-colors hover:text-[var(--color-ink-dark)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {allVehiclesLabel}
@@ -169,11 +169,11 @@ export default async function FleetModelPage({
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-paper)] px-3.5 py-1.5 text-xs font-bold text-[#425169]">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-paper)] px-3.5 py-1.5 text-xs font-bold text-[#b5ada0]">
                     <Users className="h-3.5 w-3.5 text-[var(--color-accent-on-light)]" aria-hidden="true" />
                     {fleet.passengers} {dict.fleet.pax}
                   </span>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-paper)] px-3.5 py-1.5 text-xs font-bold text-[#425169]">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-line)] bg-[var(--color-paper)] px-3.5 py-1.5 text-xs font-bold text-[#b5ada0]">
                     <Briefcase className="h-3.5 w-3.5 text-[var(--color-accent-on-light)]" aria-hidden="true" />
                     {fleet.luggage} {dict.fleet.bags}
                   </span>
@@ -198,7 +198,7 @@ export default async function FleetModelPage({
                 </div>
               </div>
 
-              <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] border border-[var(--color-line)] bg-white lg:col-span-6">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] lg:col-span-6">
                 <Image
                   src={fleet.image}
                   alt={copy.imageAlt}
@@ -208,19 +208,19 @@ export default async function FleetModelPage({
                   quality={82}
                   className="object-cover"
                 />
-                <span className="font-mono-tabular pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-full bg-[#091220]/90 px-3.5 py-1.5 text-xs font-bold text-white">
+                <span className="font-mono-tabular pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-full bg-[#060607]/90 px-3.5 py-1.5 text-xs font-bold text-white">
                   {fleet.vehicleName}
                 </span>
               </div>
             </div>
 
-            <div className="mt-10 grid overflow-hidden rounded-[18px] border border-[var(--color-line)] bg-white sm:grid-cols-3">
+            <div className="mt-10 grid overflow-hidden rounded-[18px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] sm:grid-cols-3">
               {copy.specs.map((spec, idx) => (
                 <div
                   key={spec.label}
                   className={`p-5 ${idx < 2 ? "border-b border-[var(--color-line)] sm:border-r sm:border-b-0" : ""}`}
                 >
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#485870]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#c5a059]">
                     {spec.label}
                   </p>
                   <p className="mt-1.5 text-sm font-semibold text-[var(--color-ink-dark)]">
@@ -250,7 +250,7 @@ export default async function FleetModelPage({
                 <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                   {sec.heading}
                 </h2>
-                <p className="mt-4 text-base leading-[1.8] text-[#2c3a50]">
+                <p className="mt-4 text-base leading-[1.8] text-[#d4ccbe]">
                   {sec.body}
                 </p>
               </article>
@@ -262,7 +262,7 @@ export default async function FleetModelPage({
               </h2>
               <ul className="mt-5 space-y-3">
                 {copy.idealFor.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-base font-medium text-[#2c3a50]">
+                  <li key={item} className="flex items-start gap-3 text-base font-medium text-[#d4ccbe]">
                     <Check className="mt-1 h-4 w-4 shrink-0 text-[var(--color-accent-on-light)]" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
@@ -288,8 +288,8 @@ export default async function FleetModelPage({
           </div>
 
           <aside className="space-y-6 lg:col-span-5">
-            <div className="rounded-[22px] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)] sm:p-8">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#485870]">
+            <div className="rounded-[22px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-6 shadow-[var(--shadow-soft)] sm:p-8">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#c5a059]">
                 {tariffHeading}
               </p>
               <dl className="mt-4 divide-y divide-[var(--color-line)] border-t border-[var(--color-line)] text-sm">
@@ -325,8 +325,8 @@ export default async function FleetModelPage({
               </p>
             </div>
 
-            <div className="rounded-[22px] border border-[var(--color-line)] bg-[#f4f3ee] p-6">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#485870]">
+            <div className="rounded-[22px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-6">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#c5a059]">
                 {routesHeading}
               </p>
               <ul className="mt-4 grid gap-2.5">
@@ -334,7 +334,7 @@ export default async function FleetModelPage({
                   <li key={route.slug}>
                     <Link
                       href={`/${locale}/routes/${route.slug}`}
-                      className="flex min-h-[46px] items-center justify-between gap-3 rounded-[14px] border border-[var(--color-line)] bg-white px-4 py-3 text-sm font-bold text-[var(--color-ink-dark)] transition-[border-color,transform] duration-200 hover:translate-x-1 hover:border-[#d4af37]"
+                      className="flex min-h-[46px] items-center justify-between gap-3 rounded-[14px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] px-4 py-3 text-sm font-bold text-[var(--color-ink-dark)] transition-[border-color,transform] duration-200 hover:translate-x-1 hover:border-[#c5a059]"
                     >
                       <span>{route.content[locale].title}</span>
                       <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -356,7 +356,7 @@ export default async function FleetModelPage({
                 <Link
                   key={other.slug}
                   href={`/${locale}/fleet/${other.slug}`}
-                  className="group rounded-[20px] border border-[var(--color-line)] bg-[var(--color-paper)] p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#d4af37] hover:shadow-[var(--shadow-soft)]"
+                  className="group rounded-[20px] border border-[var(--color-line)] bg-[var(--color-paper)] p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#c5a059] hover:shadow-[var(--shadow-soft)]"
                 >
                   <p className="font-mono-tabular text-xs font-bold text-[var(--color-accent-on-light)]">
                     TBS: <PriceText gel={other.airportGel} /> · {other.passengers} {dict.fleet.pax}

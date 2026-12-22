@@ -61,11 +61,11 @@ export function CorporateSection({
   }
 
   const isKa = locale === "ka";
-  const fieldLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#4b5b73] ${
+  const fieldLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#b5ada0] ${
     isKa ? "tracking-normal" : "tracking-[0.05em]"
   }`;
   const inputClass =
-    "w-full min-w-0 rounded-[12px] border border-[#d3dae6] bg-[#f0eee6] px-3.5 text-base sm:text-sm text-[var(--color-ink-dark)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#64748b] focus:border-[#8a6510] focus:shadow-[0_0_0_3px_rgba(158,182,94,0.2)]";
+    "w-full min-w-0 rounded-[12px] border border-[var(--color-line)] bg-[var(--color-ink-surface)] px-3.5 text-base sm:text-sm text-[var(--color-ink-dark)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#9a9285] focus:border-[#c5a059] focus:shadow-[0_0_0_3px_rgba(158,182,94,0.2)]";
 
   return (
     <section
@@ -121,7 +121,7 @@ export function CorporateSection({
 
         <div
           data-reveal=""
-          className="rounded-[26px] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)] sm:p-9"
+          className="rounded-[26px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-6 shadow-[var(--shadow-soft)] sm:p-9"
         >
           {done ? (
             <div className="py-6 text-center" role="status" aria-live="polite">
@@ -146,7 +146,7 @@ export function CorporateSection({
             <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label htmlFor="corp-company" className={fieldLabelClass}>
-                  {corporate.fields.company} <span className="text-[#a1401f]">*</span>
+                  {corporate.fields.company} <span className="text-[#f59b9b]">*</span>
                 </label>
                 <input
                   id="corp-company"
@@ -162,7 +162,7 @@ export function CorporateSection({
 
               <div>
                 <label htmlFor="corp-contact-name" className={fieldLabelClass}>
-                  {corporate.fields.contactName} <span className="text-[#a1401f]">*</span>
+                  {corporate.fields.contactName} <span className="text-[#f59b9b]">*</span>
                 </label>
                 <input
                   id="corp-contact-name"
@@ -178,7 +178,7 @@ export function CorporateSection({
 
               <div>
                 <label htmlFor="corp-work-email" className={fieldLabelClass}>
-                  {corporate.fields.workEmail} <span className="text-[#a1401f]">*</span>
+                  {corporate.fields.workEmail} <span className="text-[#f59b9b]">*</span>
                 </label>
                 <input
                   id="corp-work-email"
@@ -244,7 +244,7 @@ export function CorporateSection({
                 <p
                   role="alert"
                   aria-live="polite"
-                  className="sm:col-span-2 rounded-[12px] border border-[#c2553a]/40 bg-[#fdf3f0] px-4 py-3 text-sm font-semibold text-[#8c2d17]"
+                  className="sm:col-span-2 rounded-[12px] border border-[#c2553a]/40 bg-[#2a1414] px-4 py-3 text-sm font-semibold text-[#f59b9b]"
                 >
                   {error}
                 </p>

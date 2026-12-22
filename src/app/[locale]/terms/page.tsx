@@ -210,15 +210,15 @@ export default async function TermsPage({
           <h1 className="font-display mt-8 text-3xl font-semibold tracking-[-0.04em] text-[var(--color-ink-dark)] sm:text-5xl">
             {copy.heading}
           </h1>
-          <p className="font-mono-tabular mt-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#52627a]">
+          <p className="font-mono-tabular mt-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#a69e90]">
             {copy.updated}
           </p>
         </div>
       </section>
 
       <div className="pcg-narrow py-12 sm:py-16">
-        <div className="rounded-[18px] border border-[var(--color-line)] bg-[#f4f3ee] p-6 text-sm leading-relaxed text-[#2c3a50]">
-          <p className="font-mono-tabular text-xs font-extrabold uppercase tracking-[0.14em] text-[#485870]">
+        <div className="rounded-[18px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-6 text-sm leading-relaxed text-[#d4ccbe]">
+          <p className="font-mono-tabular text-xs font-extrabold uppercase tracking-[0.14em] text-[#c5a059]">
             {copy.operatorTitle}
           </p>
           <ul className="mt-3 space-y-1.5 text-xs sm:text-sm">
@@ -234,7 +234,7 @@ export default async function TermsPage({
                 {parsePhoneNumbers(settings.phone_display).map((phoneItem, idx) => (
                   <span key={phoneItem.href} className="inline-flex items-center gap-2">
                     {idx > 0 && (
-                      <span className="text-[#8596b2]" aria-hidden="true">
+                      <span className="text-[#867e71]" aria-hidden="true">
                         ·
                       </span>
                     )}
@@ -243,7 +243,7 @@ export default async function TermsPage({
                     </a>
                   </span>
                 ))}
-                <span className="text-[#8596b2]" aria-hidden="true">
+                <span className="text-[#867e71]" aria-hidden="true">
                   ·
                 </span>
                 <a href={`mailto:${settings.contact_email}`} className="font-semibold text-[var(--color-accent-on-light)] hover:underline">
@@ -263,13 +263,13 @@ export default async function TermsPage({
               <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)]">
                 {section.heading}
               </h2>
-              <p className="mt-3 max-w-[68ch] text-base leading-[1.8] text-[#2c3a50]">
+              <p className="mt-3 max-w-[68ch] text-base leading-[1.8] text-[#d4ccbe]">
                 {section.body}
               </p>
             </section>
           ))}
 
-          <section className="border-t border-[var(--color-line)] pt-8 text-xs font-semibold text-[#425169]">
+          <section className="border-t border-[var(--color-line)] pt-8 text-xs font-semibold text-[#b5ada0]">
             <p>
               {copy.seeAlso}{" "}
               <Link href={`/${locale}/privacy`} className="text-[var(--color-accent-on-light)] underline underline-offset-4">

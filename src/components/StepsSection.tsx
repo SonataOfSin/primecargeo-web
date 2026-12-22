@@ -27,7 +27,7 @@ export function StepsSection({
                 {idx + 1}
               </span>
               <h3 className="mt-3 text-[18px] leading-[1.3] font-bold text-white">{step.title}</h3>
-              <p className="mt-2 text-sm leading-[1.7] text-[#a1b1cb]">{step.detail}</p>
+              <p className="mt-2 text-sm leading-[1.7] text-[#a1998b]">{step.detail}</p>
             </li>
           ))}
         </ol>

@@ -1,26 +1,26 @@
 :root {
-  /* Core Palette — Midnight Navy / Warm Alabaster / Champagne Gold Editorial System */
-  --color-night: #091220;
-  --color-ink: #0d1829;
-  --color-ink-elevated: #14233a;
-  --color-ink-surface: #1a2d4a;
-  --color-ink-rgb: 9, 18, 32;
-  --color-ink-elevated-rgb: 20, 35, 58;
-  --color-paper: #faf9f5;
-  --color-cream: #f2f0e8;
-  --color-cream-deep: #e7e4d8;
-  --color-sage: #eef1f6;
-  --color-paper-muted: #f2f0e8;
-  --color-line: #d8dde6;
-  --color-line-dark: rgba(255, 255, 255, 0.12);
+  /* Core Palette — Obsidian Black & Burnished Champagne Gold Editorial System */
+  --color-night: #060607;
+  --color-ink: #0b0b0d;
+  --color-ink-elevated: #121215;
+  --color-ink-surface: #19191e;
+  --color-ink-rgb: 6, 6, 7;
+  --color-ink-elevated-rgb: 18, 18, 21;
+  --color-paper: #0b0b0d;
+  --color-cream: #0f0f12;
+  --color-cream-deep: #141418;
+  --color-sage: #121215;
+  --color-paper-muted: #0f0f12;
+  --color-line: #25221d;
+  --color-line-dark: rgba(197, 160, 89, 0.22);
 
-  /* Single Accent (Champagne Gold on dark; WCAG AA deep gold on light) */
-  --color-accent: #d4af37;
-  --color-accent-hover: #e4c45c;
-  --color-accent-light: #d4af37;
-  --color-accent-dark: #8a6510;
-  --color-accent-on-light: #8a6510;
-  --color-accent-rgb: 212, 175, 55;
+  /* Single Accent (Burnished Champagne Gold across obsidian black surfaces) */
+  --color-accent: #c5a059;
+  --color-accent-hover: #d6b676;
+  --color-accent-light: #dfc082;
+  --color-accent-dark: #9c7a3c;
+  --color-accent-on-light: #c5a059;
+  --color-accent-rgb: 197, 160, 89;
   --color-whatsapp: #1f8f57;
   --color-whatsapp-hover: #187548;
 
@@ -35,13 +35,13 @@
   --color-gold-dark: var(--color-accent-dark);
   --color-gold-on-light: var(--color-accent-on-light);
 
-  /* Text Contrast Tokens */
-  --color-ink-light: #ffffff;
-  --color-ink-secondary-dark: #d0dae8;
-  --color-ink-muted-dark: #97a7bf;
-  --color-ink-dim-dark: #6f829e;
-  --color-ink-dark: #0d1829;
-  --color-ink-muted-light: #49566a;
+  /* Text Contrast Tokens (all surfaces are obsidian black) */
+  --color-ink-light: #f4efe6;
+  --color-ink-secondary-dark: #d4ccbe;
+  --color-ink-muted-dark: #9e9587;
+  --color-ink-dim-dark: #756d61;
+  --color-ink-dark: #f4efe6;
+  --color-ink-muted-light: #a69e90;
 
   /* Semantic Status */
   --color-error: #e05c5c;
@@ -76,10 +76,10 @@
   --radius-btn: 999px;
   --radius-input: 12px;
   --radius-card: 24px;
-  --shadow-soft: 0 18px 60px rgba(9, 18, 32, 0.09);
-  --border-hairline-dark: 1px solid rgba(255, 255, 255, 0.12);
+  --shadow-soft: 0 18px 60px rgba(0, 0, 0, 0.52);
+  --border-hairline-dark: 1px solid rgba(197, 160, 89, 0.22);
   --border-hairline-light: 1px solid var(--color-line);
-  --border-accent: 1px solid rgba(212, 175, 55, 0.48);
+  --border-accent: 1px solid rgba(197, 160, 89, 0.52);
   --border-gold: var(--border-accent);
 
   /* Motion */

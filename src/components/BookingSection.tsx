@@ -357,11 +357,11 @@ export function BookingSection({
   }
 
   const isKa = locale === "ka";
-  const fieldLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#4b5b73] ${
+  const fieldLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#b5ada0] ${
     isKa ? "tracking-normal" : "tracking-[0.05em]"
   }`;
   const inputBaseClass =
-    "w-full min-w-0 rounded-[12px] border bg-[#f0eee6] px-3.5 text-base sm:text-sm text-[var(--color-ink-dark)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#64748b] focus:border-[#8a6510] focus:shadow-[0_0_0_3px_rgba(158,182,94,0.2)]";
+    "w-full min-w-0 rounded-[12px] border bg-[var(--color-ink-surface)] px-3.5 text-base sm:text-sm text-[var(--color-ink-dark)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#9a9285] focus:border-[#c5a059] focus:shadow-[0_0_0_3px_rgba(158,182,94,0.2)]";
 
   return (
     <section
@@ -392,7 +392,7 @@ export function BookingSection({
 
         <div
           data-reveal=""
-          className="rounded-[28px] border border-[var(--color-line)] bg-white p-5 shadow-[var(--shadow-soft)] sm:p-9"
+          className="rounded-[28px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-5 shadow-[var(--shadow-soft)] sm:p-9"
         >
           <datalist id="primecar-locations">
             {LOCATION_SUGGESTIONS.map((loc) => (
@@ -464,17 +464,17 @@ export function BookingSection({
                         onClick={() => canJump && setStep(item.n)}
                         className={`flex w-full flex-col items-start gap-2 rounded-[14px] border p-3 text-left text-xs font-extrabold transition-colors duration-200 sm:flex-row sm:items-center sm:gap-3 sm:px-4 sm:py-3 sm:text-sm ${
                           active
-                            ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white"
+                            ? "border-[var(--color-accent)] bg-[var(--color-accent)] text-[var(--color-night)]"
                             : done
-                              ? "border-[var(--color-line)] bg-[#f4f3ee] text-[var(--color-ink-dark)] hover:border-[#b2c0d6]"
-                              : "border-[var(--color-line)] bg-[#f4f3ee] text-[#58687f]"
+                              ? "border-[var(--color-line)] bg-[var(--color-ink-elevated)] text-[var(--color-ink-dark)] hover:border-[rgba(197,160,89,0.45)]"
+                              : "border-[var(--color-line)] bg-[var(--color-ink-elevated)] text-[#a69e90]"
                         }`}
                       >
                         <span
                           className={`font-mono-tabular grid h-7 w-7 shrink-0 place-items-center rounded-full text-[11px] font-extrabold ${
                             active || done
                               ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
-                              : "bg-[#e5e8f0] text-[#425169]"
+                              : "bg-[var(--color-ink-surface)] text-[#b5ada0]"
                           }`}
                         >
                           {done ? <Check className="h-3.5 w-3.5" aria-hidden="true" /> : `0${item.n}`}
@@ -490,7 +490,7 @@ export function BookingSection({
                 {step === 1 && (
                   <div className="space-y-4">
                     {hasChosenVehicle && selectedVehicle && (
-                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[var(--color-line)] bg-[#f0eee6] px-4 py-2.5 text-xs">
+                      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[12px] border border-[var(--color-line)] bg-[var(--color-ink-surface)] px-4 py-2.5 text-xs">
                         <span className="text-[var(--color-ink-muted-light)]">
                           {booking.summary.vehicle}:{" "}
                           <strong className="font-bold text-[var(--color-ink-dark)]">
@@ -524,14 +524,14 @@ export function BookingSection({
                           </select>
                           <ChevronDown
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#4b5b73]"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#b5ada0]"
                           />
                         </div>
                       </div>
 
                       <div>
                         <label htmlFor="book-pickup" className={fieldLabelClass}>
-                          {booking.fields.from} <span className="text-[#a1401f]">*</span>
+                          {booking.fields.from} <span className="text-[#f59b9b]">*</span>
                         </label>
                         <input
                           id="book-pickup"
@@ -548,14 +548,14 @@ export function BookingSection({
                           }}
                           placeholder={`${booking.fields.fromDefault}…`}
                           className={`h-12 ${inputBaseClass} ${
-                            errorField === "pickup" ? "border-[#c2553a]" : "border-[#d3dae6]"
+                            errorField === "pickup" ? "border-[#c2553a]" : "border-[var(--color-line)]"
                           }`}
                         />
                       </div>
 
                       <div>
                         <label htmlFor="book-dropoff" className={fieldLabelClass}>
-                          {booking.fields.to} <span className="text-[#a1401f]">*</span>
+                          {booking.fields.to} <span className="text-[#f59b9b]">*</span>
                         </label>
                         <input
                           id="book-dropoff"
@@ -572,14 +572,14 @@ export function BookingSection({
                           }}
                           placeholder={`${booking.fields.toDefault}…`}
                           className={`h-12 ${inputBaseClass} ${
-                            errorField === "dropoff" ? "border-[#c2553a]" : "border-[#d3dae6]"
+                            errorField === "dropoff" ? "border-[#c2553a]" : "border-[var(--color-line)]"
                           }`}
                         />
                       </div>
 
                       <div>
                         <label htmlFor="book-datetime" className={fieldLabelClass}>
-                          {booking.fields.date} <span className="text-[#a1401f]">*</span>
+                          {booking.fields.date} <span className="text-[#f59b9b]">*</span>
                         </label>
                         <input
                           id="book-datetime"
@@ -597,7 +597,7 @@ export function BookingSection({
                             }
                           }}
                           className={`h-12 [color-scheme:light] ${inputBaseClass} ${
-                            errorField === "date" ? "border-[#c2553a]" : "border-[#d3dae6]"
+                            errorField === "date" ? "border-[#c2553a]" : "border-[var(--color-line)]"
                           }`}
                         />
                       </div>
@@ -619,8 +619,8 @@ export function BookingSection({
                             key={v.id}
                             className={`relative flex cursor-pointer flex-col gap-1 rounded-[16px] border p-4 transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 ${
                               selected
-                                ? "border-[var(--color-ink)] bg-white shadow-[inset_0_0_0_1px_var(--color-ink)]"
-                                : "border-[#d3dae6] bg-[#f4f3ee] hover:border-[#b2c0d6]"
+                                ? "border-[var(--color-ink)] bg-[var(--color-ink-elevated)] shadow-[inset_0_0_0_1px_var(--color-ink)]"
+                                : "border-[var(--color-line)] bg-[var(--color-ink-elevated)] hover:border-[rgba(197,160,89,0.45)]"
                             }`}
                           >
                             <input
@@ -633,9 +633,9 @@ export function BookingSection({
                                 setPassengers((p) => Math.min(p, v.passengers));
                                 setLuggage((l) => Math.min(l, v.luggage));
                               }}
-                              className="absolute top-3.5 right-3.5 h-4 w-4 accent-[#8a6510]"
+                              className="absolute top-3.5 right-3.5 h-4 w-4 accent-[#c5a059]"
                             />
-                            <span className="font-mono-tabular text-[11px] font-extrabold tracking-[0.08em] text-[#485870]">
+                            <span className="font-mono-tabular text-[11px] font-extrabold tracking-[0.08em] text-[#c5a059]">
                               {v.year}
                             </span>
                             <strong className="pr-5 text-sm leading-snug font-bold text-[var(--color-ink-dark)]">
@@ -663,7 +663,7 @@ export function BookingSection({
                             name="passengers"
                             value={passengers}
                             onChange={(e) => setPassengers(Number(e.target.value))}
-                            className={`custom-select h-12 border-[#d3dae6] pr-9 ${inputBaseClass}`}
+                            className={`custom-select h-12 border-[var(--color-line)] pr-9 ${inputBaseClass}`}
                           >
                             {[1, 2, 3, 4, 5, 6, 7].map((n) => (
                               <option key={n} value={n}>
@@ -673,7 +673,7 @@ export function BookingSection({
                           </select>
                           <ChevronDown
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#4b5b73]"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#b5ada0]"
                           />
                         </div>
                       </div>
@@ -688,7 +688,7 @@ export function BookingSection({
                             name="luggage"
                             value={luggage}
                             onChange={(e) => setLuggage(Number(e.target.value))}
-                            className={`custom-select h-12 border-[#d3dae6] pr-9 ${inputBaseClass}`}
+                            className={`custom-select h-12 border-[var(--color-line)] pr-9 ${inputBaseClass}`}
                           >
                             {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                               <option key={n} value={n}>
@@ -698,7 +698,7 @@ export function BookingSection({
                           </select>
                           <ChevronDown
                             aria-hidden="true"
-                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#4b5b73]"
+                            className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#b5ada0]"
                           />
                         </div>
                       </div>
@@ -714,7 +714,7 @@ export function BookingSection({
                               name="hours"
                               value={hours}
                               onChange={(e) => setHours(Number(e.target.value))}
-                              className={`custom-select h-12 border-[#d3dae6] pr-9 ${inputBaseClass}`}
+                              className={`custom-select h-12 border-[var(--color-line)] pr-9 ${inputBaseClass}`}
                             >
                               {[3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((h) => (
                                 <option key={h} value={h}>
@@ -724,7 +724,7 @@ export function BookingSection({
                             </select>
                             <ChevronDown
                               aria-hidden="true"
-                              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#4b5b73]"
+                              className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-[#b5ada0]"
                             />
                           </div>
                         </div>
@@ -746,13 +746,13 @@ export function BookingSection({
                           value={flightNumber}
                           onChange={(e) => setFlightNumber(e.target.value)}
                           placeholder={booking.fields.flightPh}
-                          className={`h-12 border-[#d3dae6] ${inputBaseClass}`}
+                          className={`h-12 border-[var(--color-line)] ${inputBaseClass}`}
                         />
                       </div>
 
                       <label
                         htmlFor="book-meetgreet"
-                        className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[12px] border border-[#d3dae6] bg-[#f0eee6] px-3.5 py-2.5 text-[13px] font-semibold text-[var(--color-ink-dark)]"
+                        className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[12px] border border-[var(--color-line)] bg-[var(--color-ink-surface)] px-3.5 py-2.5 text-[13px] font-semibold text-[var(--color-ink-dark)]"
                       >
                         <input
                           id="book-meetgreet"
@@ -760,7 +760,7 @@ export function BookingSection({
                           type="checkbox"
                           checked={meetAndGreet}
                           onChange={(e) => setMeetAndGreet(e.target.checked)}
-                          className="h-4 w-4 shrink-0 accent-[#8a6510]"
+                          className="h-4 w-4 shrink-0 accent-[#c5a059]"
                         />
                         <span>{booking.fields.meetGreet}</span>
                       </label>
@@ -788,7 +788,7 @@ export function BookingSection({
                       <div className="sm:col-span-2">
                         <label
                           htmlFor="book-for-guest"
-                          className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[12px] border border-[#d3dae6] bg-[#f0eee6] px-4 py-2.5 text-xs font-semibold text-[var(--color-ink-dark)]"
+                          className="flex min-h-[48px] cursor-pointer items-center gap-3 rounded-[12px] border border-[var(--color-line)] bg-[var(--color-ink-surface)] px-4 py-2.5 text-xs font-semibold text-[var(--color-ink-dark)]"
                         >
                           <input
                             id="book-for-guest"
@@ -796,7 +796,7 @@ export function BookingSection({
                             type="checkbox"
                             checked={bookingForGuest}
                             onChange={(e) => setBookingForGuest(e.target.checked)}
-                            className="h-4 w-4 shrink-0 accent-[#8a6510]"
+                            className="h-4 w-4 shrink-0 accent-[#c5a059]"
                           />
                           <span>{eaLabel}</span>
                         </label>
@@ -814,14 +814,14 @@ export function BookingSection({
                             autoComplete="off"
                             value={guestName}
                             onChange={(e) => setGuestName(e.target.value)}
-                            className={`h-12 border-[#d3dae6] ${inputBaseClass}`}
+                            className={`h-12 border-[var(--color-line)] ${inputBaseClass}`}
                           />
                         </div>
                       )}
 
                       <div>
                         <label htmlFor="book-fullname" className={fieldLabelClass}>
-                          {booking.fields.fullName} <span className="text-[#a1401f]">*</span>
+                          {booking.fields.fullName} <span className="text-[#f59b9b]">*</span>
                         </label>
                         <input
                           id="book-fullname"
@@ -837,14 +837,14 @@ export function BookingSection({
                             if (errorField === "fullName") setErrorField("");
                           }}
                           className={`h-12 ${inputBaseClass} ${
-                            errorField === "fullName" ? "border-[#c2553a]" : "border-[#d3dae6]"
+                            errorField === "fullName" ? "border-[#c2553a]" : "border-[var(--color-line)]"
                           }`}
                         />
                       </div>
 
                       <div>
                         <label htmlFor="book-phone" className={fieldLabelClass}>
-                          {booking.fields.phone} <span className="text-[#a1401f]">*</span>
+                          {booking.fields.phone} <span className="text-[#f59b9b]">*</span>
                         </label>
                         <input
                           id="book-phone"
@@ -862,7 +862,7 @@ export function BookingSection({
                           }}
                           placeholder="+995 …"
                           className={`h-12 ${inputBaseClass} ${
-                            errorField === "phone" ? "border-[#c2553a]" : "border-[#d3dae6]"
+                            errorField === "phone" ? "border-[#c2553a]" : "border-[var(--color-line)]"
                           }`}
                         />
                       </div>
@@ -886,7 +886,7 @@ export function BookingSection({
                             if (errorField === "email") setErrorField("");
                           }}
                           className={`h-12 ${inputBaseClass} ${
-                            errorField === "email" ? "border-[#c2553a]" : "border-[#d3dae6]"
+                            errorField === "email" ? "border-[#c2553a]" : "border-[var(--color-line)]"
                           }`}
                         />
                       </div>
@@ -903,7 +903,7 @@ export function BookingSection({
                           value={notes}
                           onChange={(e) => setNotes(e.target.value)}
                           placeholder={booking.fields.notesPh}
-                          className={`min-h-[96px] border-[#d3dae6] py-3 ${inputBaseClass}`}
+                          className={`min-h-[96px] border-[var(--color-line)] py-3 ${inputBaseClass}`}
                         />
                       </div>
 
@@ -981,7 +981,7 @@ export function BookingSection({
                       </h3>
                       <dl className="divide-y divide-[var(--color-line-dark)]">
                         <div className="py-2.5">
-                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8c9eb9]">
+                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8e8679]">
                             {booking.summary.route}
                           </dt>
                           <dd className="mt-1 text-[13px] font-semibold text-white">
@@ -989,7 +989,7 @@ export function BookingSection({
                           </dd>
                         </div>
                         <div className="py-2.5">
-                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8c9eb9]">
+                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8e8679]">
                             {booking.summary.when}
                           </dt>
                           <dd className="font-mono-tabular mt-1 text-[13px] font-semibold text-white">
@@ -997,7 +997,7 @@ export function BookingSection({
                           </dd>
                         </div>
                         <div className="py-2.5">
-                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8c9eb9]">
+                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8e8679]">
                             {booking.summary.vehicle}
                           </dt>
                           <dd className="mt-1 text-[13px] font-semibold text-white">
@@ -1005,7 +1005,7 @@ export function BookingSection({
                           </dd>
                         </div>
                         <div className="py-2.5">
-                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8c9eb9]">
+                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8e8679]">
                             {booking.summary.party}
                           </dt>
                           <dd className="font-mono-tabular mt-1 text-[13px] font-semibold text-white">
@@ -1013,7 +1013,7 @@ export function BookingSection({
                           </dd>
                         </div>
                         <div className="pt-2.5">
-                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8c9eb9]">
+                          <dt className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#8e8679]">
                             {booking.summary.estimatedRate}
                           </dt>
                           <dd className="font-mono-tabular mt-1 text-sm font-bold text-[var(--color-accent)]">
@@ -1030,7 +1030,7 @@ export function BookingSection({
                     id="booking-form-error"
                     role="alert"
                     aria-live="polite"
-                    className="mt-4 rounded-[12px] border border-[#c2553a]/40 bg-[#fdf3f0] px-4 py-3 text-sm font-semibold text-[#8c2d17]"
+                    className="mt-4 rounded-[12px] border border-[#c2553a]/40 bg-[#2a1414] px-4 py-3 text-sm font-semibold text-[#f59b9b]"
                   >
                     {error}
                   </p>
@@ -1040,7 +1040,7 @@ export function BookingSection({
                   <p
                     role="status"
                     aria-live="polite"
-                    className="mt-4 rounded-[12px] border border-[var(--color-line)] bg-[#f0eee6] px-4 py-3 text-sm font-semibold text-[var(--color-ink-dark)]"
+                    className="mt-4 rounded-[12px] border border-[var(--color-line)] bg-[var(--color-ink-surface)] px-4 py-3 text-sm font-semibold text-[var(--color-ink-dark)]"
                   >
                     {toast}
                   </p>

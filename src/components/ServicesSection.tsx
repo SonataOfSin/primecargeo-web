@@ -110,7 +110,7 @@ export function ServicesSection({
                     quality={80}
                     className="object-cover object-center transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]"
                   />
-                  <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 rounded-full bg-[#091220]/90 px-2.5 py-1 text-[11px] font-extrabold tracking-[0.08em] text-white">
+                  <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 rounded-full bg-[#060607]/90 px-2.5 py-1 text-[11px] font-extrabold tracking-[0.08em] text-white">
                     0{idx + 1}
                   </span>
                 </div>

@@ -30,10 +30,10 @@ export function renderBrandedEmailHtml(opts: {
     .map(
       (r) => `
       <tr>
-        <td style="padding:12px 0;border-bottom:1px solid #223552;color:#97a7bf;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;width:36%;vertical-align:top;">
+        <td style="padding:12px 0;border-bottom:1px solid #25221d;color:#9e9587;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;width:36%;vertical-align:top;">
           ${escapeHtml(r.label)}
         </td>
-        <td style="padding:12px 0;border-bottom:1px solid #223552;color:#ffffff;font-size:14px;line-height:1.5;vertical-align:top;">
+        <td style="padding:12px 0;border-bottom:1px solid #25221d;color:#f4efe6;font-size:14px;line-height:1.5;vertical-align:top;">
           ${escapeHtml(r.value)}
         </td>
       </tr>`,
@@ -42,7 +42,7 @@ export function renderBrandedEmailHtml(opts: {
 
   const ctaHtml = opts.cta
     ? `<div style="margin-top:28px;">
-        <a href="${escapeHtml(opts.cta.href)}" style="display:inline-block;border-radius:999px;background:#d4af37;color:#091220;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:14px 26px;">
+        <a href="${escapeHtml(opts.cta.href)}" style="display:inline-block;border-radius:999px;background:#c5a059;color:#060607;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:14px 26px;">
           ${escapeHtml(opts.cta.label)}
         </a>
       </div>`
@@ -50,42 +50,42 @@ export function renderBrandedEmailHtml(opts: {
 
   return `<!doctype html>
 <html lang="en">
-<body style="margin:0;padding:0;background:#091220;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#ffffff;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#091220;padding:36px 16px;">
+<body style="margin:0;padding:0;background:#060607;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#f4efe6;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#060607;padding:36px 16px;">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#14233a;border:1px solid #223552;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background:#121215;border:1px solid #25221d;">
           <tr>
-            <td style="padding:28px 32px;border-bottom:1px solid #223552;">
-              <span style="font-family:Georgia,'Times New Roman',serif;font-size:24px;letter-spacing:0.02em;color:#ffffff;">
-                PrimeCar<span style="color:#d4af37;">Geo</span>
+            <td style="padding:28px 32px;border-bottom:1px solid #25221d;">
+              <span style="font-family:Georgia,'Times New Roman',serif;font-size:24px;letter-spacing:0.02em;color:#f4efe6;">
+                PrimeCar<span style="color:#c5a059;">Geo</span>
               </span>
-              <span style="float:right;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#97a7bf;padding-top:8px;">
+              <span style="float:right;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#9e9587;padding-top:8px;">
                 Tbilisi · Georgia
               </span>
             </td>
           </tr>
           <tr>
             <td style="padding:32px;">
-              <p style="margin:0 0 8px 0;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#d4af37;">
+              <p style="margin:0 0 8px 0;font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:#c5a059;">
                 ${escapeHtml(opts.eyebrow)}
               </p>
-              <h1 style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:400;line-height:1.2;color:#ffffff;">
+              <h1 style="margin:0 0 14px 0;font-family:Georgia,'Times New Roman',serif;font-size:28px;font-weight:400;line-height:1.2;color:#f4efe6;">
                 ${escapeHtml(opts.heading)}
               </h1>
               ${
                 opts.intro
-                  ? `<p style="margin:0 0 24px 0;font-size:14px;line-height:1.65;color:#d0dae8;">${escapeHtml(opts.intro)}</p>`
+                  ? `<p style="margin:0 0 24px 0;font-size:14px;line-height:1.65;color:#d4ccbe;">${escapeHtml(opts.intro)}</p>`
                   : ""
               }
-              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-top:1px solid #223552;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-top:1px solid #25221d;">
                 ${rowsHtml}
               </table>
               ${ctaHtml}
             </td>
           </tr>
           <tr>
-            <td style="padding:20px 32px;border-top:1px solid #223552;background:#091220;font-size:12px;color:#97a7bf;line-height:1.5;">
+            <td style="padding:20px 32px;border-top:1px solid #25221d;background:#060607;font-size:12px;color:#9e9587;line-height:1.5;">
               ${escapeHtml(
                 opts.footerNote ||
                   "PrimeCarGeo Private Chauffeur · Confirmed in writing prior to dispatch · 24/7 Concierge",

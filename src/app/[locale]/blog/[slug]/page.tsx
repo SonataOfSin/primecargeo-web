@@ -172,13 +172,13 @@ export default async function BlogArticlePage({
           <div className="mx-auto w-[min(1160px,calc(100%-40px))] sm:w-[min(1160px,calc(100%-80px))]">
             <Link
               href={`/${locale}/blog`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#425169] transition-colors hover:text-[var(--color-ink-dark)]"
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#b5ada0] transition-colors hover:text-[var(--color-ink-dark)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {backToBlogLabel}
             </Link>
 
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-extrabold uppercase tracking-[0.12em] text-[#485870]">
+            <div className="mt-4 flex flex-wrap items-center gap-3 text-xs font-extrabold uppercase tracking-[0.12em] text-[#c5a059]">
               <span>{copy.category}</span>
               <span aria-hidden="true">·</span>
               <span className="font-mono-tabular">{copy.readingTime}</span>
@@ -192,7 +192,7 @@ export default async function BlogArticlePage({
               {copy.headline}
             </h1>
 
-            <div className="mt-8 rounded-[18px] border border-[var(--color-line)] bg-[#f4f3ee] p-6 sm:p-7">
+            <div className="mt-8 rounded-[18px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-6 sm:p-7">
               <p className="pcg-eyebrow">{quickSummaryLabel}</p>
               <p className="mt-3 max-w-[72ch] text-base leading-[1.75] text-[var(--color-ink-dark)] sm:text-lg">
                 {copy.answerFirst}
@@ -215,13 +215,13 @@ export default async function BlogArticlePage({
           </div>
 
           {copy.table && (
-            <div className="mt-10 overflow-x-auto rounded-[18px] border border-[var(--color-line)] bg-white">
+            <div className="mt-10 overflow-x-auto rounded-[18px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)]">
               <table className="w-full min-w-[620px] border-collapse text-left text-sm">
-                <caption className="border-b border-[var(--color-line)] bg-[#f0eee6] px-6 py-4 text-left text-xs font-extrabold uppercase tracking-[0.08em] text-[#425169]">
+                <caption className="border-b border-[var(--color-line)] bg-[var(--color-ink-surface)] px-6 py-4 text-left text-xs font-extrabold uppercase tracking-[0.08em] text-[#b5ada0]">
                   {copy.table.caption}
                 </caption>
                 <thead>
-                  <tr className="border-b border-[var(--color-line)] bg-[#f0eee6] text-xs font-extrabold text-[#425169]">
+                  <tr className="border-b border-[var(--color-line)] bg-[var(--color-ink-surface)] text-xs font-extrabold text-[#b5ada0]">
                     {copy.table.headers.map((h) => (
                       <th key={h} scope="col" className="px-6 py-3.5">
                         {h}
@@ -231,14 +231,14 @@ export default async function BlogArticlePage({
                 </thead>
                 <tbody className="divide-y divide-[var(--color-line)]">
                   {copy.table.rows.map((row) => (
-                    <tr key={row[0]} className="hover:bg-[#faf9f5]">
+                    <tr key={row[0]} className="hover:bg-[var(--color-ink-elevated)]">
                       {row.map((cell, cIdx) => (
                         <td
                           key={`${row[0]}-${cIdx}`}
                           className={`px-6 py-4 align-top leading-relaxed ${
                             cIdx === 0
                               ? "font-bold text-[var(--color-ink-dark)]"
-                              : "text-[#2c3a50]"
+                              : "text-[#d4ccbe]"
                           }`}
                         >
                           {cell}
@@ -262,7 +262,7 @@ export default async function BlogArticlePage({
                     {sec.paragraphs.map((p) => (
                       <p
                         key={p.slice(0, 36)}
-                        className="text-base leading-[1.8] text-[#2c3a50]"
+                        className="text-base leading-[1.8] text-[#d4ccbe]"
                       >
                         {p}
                       </p>
@@ -290,8 +290,8 @@ export default async function BlogArticlePage({
               </section>
 
               {copy.sources && copy.sources.length > 0 && (
-                <section className="rounded-[18px] border border-[var(--color-line)] bg-[#f4f3ee] p-6">
-                  <h2 className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#485870]">
+                <section className="rounded-[18px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-6">
+                  <h2 className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#c5a059]">
                     {sourcesHeading}
                   </h2>
                   <ul className="mt-3 space-y-2 text-xs leading-relaxed text-[var(--color-ink-muted-light)]">
@@ -322,8 +322,8 @@ export default async function BlogArticlePage({
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="sticky top-28 rounded-[22px] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)]">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#485870]">
+              <div className="sticky top-28 rounded-[22px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-6 shadow-[var(--shadow-soft)]">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#c5a059]">
                   {relatedServiceHeading}
                 </p>
                 <ul className="mt-4 space-y-2.5">
@@ -331,7 +331,7 @@ export default async function BlogArticlePage({
                     <li key={pl.href}>
                       <Link
                         href={`/${locale}${pl.href}`}
-                        className="flex min-h-[46px] items-center justify-between gap-3 rounded-[14px] border border-[var(--color-line)] bg-[#f4f3ee] px-4 py-3 text-sm font-bold text-[var(--color-ink-dark)] transition-[border-color,transform] duration-200 hover:translate-x-1 hover:border-[#d4af37]"
+                        className="flex min-h-[46px] items-center justify-between gap-3 rounded-[14px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] px-4 py-3 text-sm font-bold text-[var(--color-ink-dark)] transition-[border-color,transform] duration-200 hover:translate-x-1 hover:border-[#c5a059]"
                       >
                         <span>{pl.label}</span>
                         <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -356,10 +356,10 @@ export default async function BlogArticlePage({
                   <Link
                     key={rel.slug}
                     href={`/${locale}/blog/${rel.slug}`}
-                    className="group flex flex-col justify-between rounded-[20px] border border-[var(--color-line)] bg-[var(--color-paper)] p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#d4af37] hover:shadow-[var(--shadow-soft)]"
+                    className="group flex flex-col justify-between rounded-[20px] border border-[var(--color-line)] bg-[var(--color-paper)] p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#c5a059] hover:shadow-[var(--shadow-soft)]"
                   >
                     <div>
-                      <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#485870]">
+                      <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#c5a059]">
                         {relCopy.category}
                       </p>
                       <h3 className="font-display mt-2 text-xl font-bold text-[var(--color-ink-dark)]">

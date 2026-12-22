@@ -78,11 +78,11 @@ export function ContactSection({
       ? "text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"
       : "text-[32px] leading-[1.08] tracking-[-0.045em] sm:text-[46px]"
   }`;
-  const darkLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#a7b7cf] ${
+  const darkLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#a8a093] ${
     isKa ? "tracking-normal" : "tracking-[0.05em]"
   }`;
   const darkInputClass =
-    "w-full min-w-0 rounded-[12px] border border-white/14 bg-white/[0.05] px-3.5 text-base sm:text-sm text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#6f829e] [color-scheme:dark] focus:border-[var(--color-accent)]";
+    "w-full min-w-0 rounded-[12px] border border-white/14 bg-white/[0.05] px-3.5 text-base sm:text-sm text-white outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#756d61] [color-scheme:dark] focus:border-[var(--color-accent)]";
 
   return (
     <section
@@ -100,7 +100,7 @@ export function ContactSection({
 
           <dl className="my-8 grid gap-5">
             <div>
-              <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8c9eb9]">
+              <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8e8679]">
                 {contact.label247}
               </dt>
               <dd className="mt-1.5 flex flex-wrap gap-x-5 gap-y-1 text-[18px] font-bold tracking-[-0.02em] sm:text-[19px]">
@@ -117,7 +117,7 @@ export function ContactSection({
             </div>
 
             <div>
-              <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8c9eb9]">
+              <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8e8679]">
                 {contact.labelEmail}
               </dt>
               <dd className="mt-1.5 text-[18px] font-bold tracking-[-0.02em] sm:text-[19px]">
@@ -131,7 +131,7 @@ export function ContactSection({
             </div>
 
             <div>
-              <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8c9eb9]">
+              <dt className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#8e8679]">
                 {contact.labelBased}
               </dt>
               <dd className="mt-1.5 text-[18px] font-bold tracking-[-0.02em] text-white/90 sm:text-[19px]">
@@ -228,7 +228,7 @@ export function ContactSection({
               aria-live="polite"
               className={`sm:col-span-2 rounded-[12px] border px-4 py-3 text-sm font-medium ${
                 statusMsg.ok
-                  ? "border-[var(--color-accent)]/40 bg-white/[0.04] text-[#dde5f2]"
+                  ? "border-[var(--color-accent)]/40 bg-white/[0.04] text-[#e4ddd0]"
                   : "border-[var(--color-error)]/60 bg-[var(--color-error-bg)] text-[var(--color-error-text)]"
               }`}
             >

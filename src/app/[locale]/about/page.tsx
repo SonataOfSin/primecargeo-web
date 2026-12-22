@@ -181,7 +181,7 @@ export default async function AboutPage({
           <div className="pcg-container">
             <Link
               href={`/${locale}`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#425169] transition-colors hover:text-[var(--color-ink-dark)]"
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#b5ada0] transition-colors hover:text-[var(--color-ink-dark)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {dict.privacy.backHome}
@@ -208,7 +208,7 @@ export default async function AboutPage({
                       {pillar.heading}
                     </h2>
                   </div>
-                  <p className="text-sm leading-[1.75] text-[#2c3a50] md:col-span-7 sm:text-base">
+                  <p className="text-sm leading-[1.75] text-[#d4ccbe] md:col-span-7 sm:text-base">
                     {pillar.body}
                   </p>
                 </li>
@@ -227,7 +227,7 @@ export default async function AboutPage({
                 <Link
                   key={item.slug}
                   href={`/${locale}/fleet/${item.slug}`}
-                  className="group overflow-hidden rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper)] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-[#d4af37] hover:shadow-[var(--shadow-soft)]"
+                  className="group overflow-hidden rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper)] transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-1 hover:border-[#c5a059] hover:shadow-[var(--shadow-soft)]"
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-[var(--color-cream)]">
                     <Image
@@ -255,13 +255,13 @@ export default async function AboutPage({
 
         <section className="py-16">
           <div className="pcg-container">
-            <div className="rounded-[24px] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)] sm:p-10">
+            <div className="rounded-[24px] border border-[var(--color-line)] bg-[var(--color-ink-elevated)] p-6 shadow-[var(--shadow-soft)] sm:p-10">
               <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                 {copy.legalHeading}
               </h2>
-              <div className="mt-6 grid gap-6 text-sm text-[#2c3a50] sm:grid-cols-3">
+              <div className="mt-6 grid gap-6 text-sm text-[#d4ccbe] sm:grid-cols-3">
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#485870]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#c5a059]">
                     {addressHeading}
                   </p>
                   <p className="mt-2 font-semibold text-[var(--color-ink-dark)]">
@@ -270,7 +270,7 @@ export default async function AboutPage({
                   </p>
                 </div>
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#485870]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#c5a059]">
                     {dict.contact.label247}
                   </p>
                   <div className="mt-1 space-y-1">
@@ -286,7 +286,7 @@ export default async function AboutPage({
                   </div>
                 </div>
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#485870]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#c5a059]">
                     {dict.contact.labelEmail}
                   </p>
                   <a

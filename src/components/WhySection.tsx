@@ -52,7 +52,7 @@ export function WhySection({
               <h3 className="mt-4 text-[20px] leading-[1.3] font-bold tracking-[-0.03em] text-white">
                 {item.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-[1.75] text-[#a1b1cb]">
+              <p className="mt-2.5 text-sm leading-[1.75] text-[#a1998b]">
                 {item.description}
               </p>
             </article>
@@ -62,7 +62,7 @@ export function WhySection({
         {/* 4-step dispatch timeline */}
         <h3
           data-reveal=""
-          className={`mt-16 mb-7 text-[11px] font-extrabold text-[#b7c5da] ${
+          className={`mt-16 mb-7 text-[11px] font-extrabold text-[#bfb7a9] ${
             isKa ? "tracking-[0.06em]" : "uppercase tracking-[0.18em]"
           }`}
         >
@@ -82,7 +82,7 @@ export function WhySection({
               <h4 className="mt-6 text-[18px] leading-[1.3] font-bold tracking-[-0.03em] text-white">
                 {s.title}
               </h4>
-              <p className="mt-2 text-[13px] leading-[1.75] text-[#a1b1cb]">
+              <p className="mt-2 text-[13px] leading-[1.75] text-[#a1998b]">
                 {s.detail}
               </p>
             </li>

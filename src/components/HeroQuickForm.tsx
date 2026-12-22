@@ -50,10 +50,10 @@ export function HeroQuickForm({
         aria-label={formAriaLabel}
       >
         <label className="flex min-w-0 items-center gap-3 border-b border-[var(--color-line)] px-3.5 py-2.5 sm:border-r sm:border-b-0">
-          <MapPin className="h-[18px] w-[18px] shrink-0 text-[#596980]" aria-hidden="true" />
+          <MapPin className="h-[18px] w-[18px] shrink-0 text-[#a69e90]" aria-hidden="true" />
           <span className="flex min-w-0 w-full flex-col">
             <span
-              className={`text-[10px] font-extrabold text-[#52627a] ${
+              className={`text-[10px] font-extrabold text-[#a69e90] ${
                 isKa ? "tracking-normal" : "uppercase tracking-[0.12em]"
               }`}
             >
@@ -72,10 +72,10 @@ export function HeroQuickForm({
         </label>
 
         <label className="flex min-w-0 items-center gap-3 border-b border-[var(--color-line)] px-3.5 py-2.5 sm:border-b-0">
-          <Route className="h-[18px] w-[18px] shrink-0 text-[#596980]" aria-hidden="true" />
+          <Route className="h-[18px] w-[18px] shrink-0 text-[#a69e90]" aria-hidden="true" />
           <span className="flex min-w-0 w-full flex-col">
             <span
-              className={`text-[10px] font-extrabold text-[#52627a] ${
+              className={`text-[10px] font-extrabold text-[#a69e90] ${
                 isKa ? "tracking-normal" : "uppercase tracking-[0.12em]"
               }`}
             >

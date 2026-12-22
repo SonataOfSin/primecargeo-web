@@ -1,6 +1,7 @@
 import { parsePhoneNumbers, SITE_CONFIG } from "./config";
 import type { FleetVehicle, SiteSettings } from "./db";
 import type { Dictionary, Locale } from "./i18n";
+import { GOOGLE_REVIEWS_URL } from "./reviews";
 import type { RouteGuide } from "./routes-content";
 import type { ServicePage } from "./service-pages";
 
@@ -49,8 +50,10 @@ export function buildOrganizationSchema(settings: SiteSettings, vehicles?: Fleet
       "Private Chauffeur Service",
       "Airport Transfer Service",
       "Corporate Ground Transportation",
+      "Delegation & VIP Ground Services",
     ],
     url: BASE_URL,
+    hasMap: GOOGLE_REVIEWS_URL,
     logo: {
       "@type": "ImageObject",
       url: `${BASE_URL}/images/primecargeo-logo.jpg`,

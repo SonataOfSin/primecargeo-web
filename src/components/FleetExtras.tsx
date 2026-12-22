@@ -14,7 +14,7 @@ export function FleetExtras({
         </h2>
         <dl className="mt-7 grid grid-cols-1 gap-x-10 gap-y-6 md:grid-cols-3">
           {items.map((item) => (
-            <div key={item.title} className="border-t border-[#c3cde0] pt-4">
+            <div key={item.title} className="border-t border-[var(--color-line)] pt-4">
               <dt className="text-[16px] leading-snug font-bold">{item.title}</dt>
               <dd className="mt-2 text-sm leading-[1.7] text-[var(--color-ink-muted-light)]">
                 {item.description}
