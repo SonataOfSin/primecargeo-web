@@ -61,7 +61,7 @@ export function ServicePageView({
                 </a>
               </div>
             </div>
-            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[28px] bg-[var(--color-line)] lg:aspect-[4/3]">
+            <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[14px] border border-[rgba(197,160,89,0.28)] bg-[var(--color-ink-elevated)] shadow-[0_32px_80px_rgba(0,0,0,0.6)] lg:aspect-[4/3]">
               <Image
                 src={page.image}
                 alt={copy.imageAlt}
@@ -69,9 +69,13 @@ export function ServicePageView({
                 priority
                 fetchPriority="high"
                 sizes="(max-width: 1024px) 100vw, 48vw"
-                quality={82}
+                quality={84}
                 className="object-cover"
                 style={{ objectPosition: page.imagePosition }}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10"
               />
             </div>
           </div>
@@ -125,9 +129,9 @@ export function ServicePageView({
 
         <StepsSection locale={locale} title={copy.stepsTitle} steps={copy.steps} />
 
-        <section className="bg-[var(--color-cream-deep)] py-14 text-[var(--color-ink-dark)] sm:py-16">
+        <section className="border-t border-[rgba(197,160,89,0.28)] bg-[var(--color-cream-deep)] py-14 text-[var(--color-ink-dark)] sm:py-16">
           <div className="pcg-container grid grid-cols-1 gap-x-16 gap-y-4 lg:grid-cols-[0.8fr_1.2fr]">
-            <h2 className="font-display text-[24px] leading-tight font-semibold sm:text-[28px]">
+            <h2 className="font-display text-[24px] leading-tight font-semibold text-[var(--color-accent-light)] sm:text-[28px]">
               {copy.note.title}
             </h2>
             <div>

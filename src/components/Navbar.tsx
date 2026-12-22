@@ -156,14 +156,16 @@ export function Navbar({
                 href={item.href}
                 prefetch={false}
                 aria-current={item.active ? "page" : undefined}
-                className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap text-[13px] font-bold transition-opacity duration-200 ${
-                  item.active ? "opacity-100" : "opacity-80 hover:opacity-100"
+                className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap text-[13px] font-bold transition-colors duration-200 ${
+                  item.active
+                    ? "text-[var(--color-accent-light)]"
+                    : "text-[var(--color-ink-secondary-dark)] hover:text-[var(--color-ink-light)]"
                 }`}
               >
                 <span>{item.short ?? item.label}</span>
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 bottom-2 h-px bg-current transition-transform duration-300 ease-[var(--ease-out)] ${
+                  className={`absolute inset-x-0 bottom-2 h-px bg-[var(--color-accent)] transition-transform duration-300 ease-[var(--ease-out)] ${
                     item.active ? "origin-left scale-x-100" : "origin-right scale-x-0"
                   }`}
                 />

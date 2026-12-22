@@ -83,18 +83,18 @@ export function ReviewsSection({ locale = "en" }: { locale?: Locale }) {
           </div>
         </div>
 
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-3">
+        <ul className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {GOOGLE_REVIEWS.map((rev) => (
             <li
               key={rev.author}
               data-reveal=""
-              className="flex flex-col rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper)] p-7"
+              className="flex flex-col rounded-[14px] border border-[rgba(197,160,89,0.24)] bg-[var(--color-night)] p-7 transition-colors duration-200 hover:border-[rgba(197,160,89,0.52)] sm:p-8"
             >
-              <div className="mb-4 flex items-center gap-1" aria-label={`${rev.rating} / 5`}>
+              <div className="mb-5 flex items-center gap-1" aria-label={`${rev.rating} / 5`}>
                 {Array.from({ length: rev.rating }).map((_, i) => (
                   <Star
                     key={i}
-                    className="h-3.5 w-3.5 fill-[var(--color-accent-on-light)] text-[var(--color-accent-on-light)]"
+                    className="h-3.5 w-3.5 fill-[var(--color-accent)] text-[var(--color-accent)]"
                     aria-hidden="true"
                   />
                 ))}
@@ -103,16 +103,18 @@ export function ReviewsSection({ locale = "en" }: { locale?: Locale }) {
               <blockquote
                 className={
                   rev.text.length > 160
-                    ? "text-[15px] leading-[1.7] text-[#16161a]"
-                    : "font-serif-editorial text-[21px] leading-[1.42] text-[#16161a]"
+                    ? "text-[15px] leading-[1.75] text-[var(--color-ink-secondary-dark)]"
+                    : "font-serif-editorial text-[22px] leading-[1.42] text-[var(--color-ink-light)]"
                 }
               >
                 {rev.text}
               </blockquote>
 
-              <div className="mt-auto pt-6">
-                <p className="text-sm font-bold text-[var(--color-ink-dark)]">{rev.author}</p>
-                <p className="mt-0.5 text-xs font-semibold text-[#a69e90]">{copy.source}</p>
+              <div className="mt-auto border-t border-[var(--color-line)] pt-5">
+                <p className="text-sm font-bold text-[var(--color-ink-light)]">{rev.author}</p>
+                <p className="mt-0.5 text-xs font-semibold text-[var(--color-ink-muted-dark)]">
+                  {copy.source}
+                </p>
               </div>
             </li>
           ))}
