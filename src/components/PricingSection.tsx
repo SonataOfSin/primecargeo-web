@@ -86,7 +86,7 @@ export function PricingSection({
             <div className="flex flex-wrap items-center gap-3">
               <div
                 translate="no"
-                className="inline-flex items-center rounded-full border border-[#d3d9ca] bg-white p-[3px]"
+                className="inline-flex items-center rounded-full border border-[#ccd5e3] bg-white p-[3px]"
                 role="group"
                 aria-label={currencyLabel}
               >
@@ -99,7 +99,7 @@ export function PricingSection({
                     className={`font-mono-tabular min-h-[36px] min-w-[44px] rounded-full px-3 text-[11px] font-extrabold transition-colors duration-200 ${
                       currency === code
                         ? "bg-[var(--color-ink)] text-white"
-                        : "text-[#5f6959] hover:text-[var(--color-ink)]"
+                        : "text-[#4b5b73] hover:text-[var(--color-ink)]"
                     }`}
                   >
                     {code}
@@ -107,7 +107,7 @@ export function PricingSection({
                 ))}
               </div>
               {currency !== "GEL" && (
-                <small className="text-xs text-[#66715f]">
+                <small className="text-xs text-[#52627a]">
                   {rates.isLive
                     ? `${liveRatePrefix} · ${rates.updatedAt}`
                     : fallbackRateNote}
@@ -124,7 +124,7 @@ export function PricingSection({
         >
           <table className="w-full border-collapse text-left text-sm">
             <thead>
-              <tr className="border-b border-[var(--color-line)] bg-[#f5f6ef] text-[11px] font-extrabold tracking-[0.06em] text-[#55604e]">
+              <tr className="border-b border-[var(--color-line)] bg-[#f0eee6] text-[11px] font-extrabold tracking-[0.06em] text-[#425169]">
                 <th scope="col" className="px-5 py-4 whitespace-nowrap">
                   {columns.vehicle}
                 </th>
@@ -153,12 +153,12 @@ export function PricingSection({
             </thead>
             <tbody className="divide-y divide-[var(--color-line)]">
               {vehicles.map((v) => (
-                <tr key={v.id} className="transition-colors duration-150 hover:bg-[#fafbf5]">
+                <tr key={v.id} className="transition-colors duration-150 hover:bg-[#faf9f5]">
                   <th scope="row" className="px-5 py-4.5 text-left font-bold text-[var(--color-ink-dark)]">
                     <span className="block text-[15px] tracking-[-0.02em]">
                       {v.year} {v.name}
                     </span>
-                    <small className="mt-0.5 block text-[11px] font-bold tracking-[0.04em] text-[#5e6e54]">
+                    <small className="mt-0.5 block text-[11px] font-bold tracking-[0.04em] text-[#485870]">
                       {v.category}
                     </small>
                   </th>
@@ -205,7 +205,7 @@ export function PricingSection({
               <p className="text-[17px] font-bold tracking-[-0.02em] text-[var(--color-ink-dark)]">
                 {v.year} {v.name}
               </p>
-              <p className="font-mono-tabular mt-0.5 mb-3 text-xs font-semibold text-[#5e6e54]">
+              <p className="font-mono-tabular mt-0.5 mb-3 text-xs font-semibold text-[#485870]">
                 {v.category} · {v.passengers} {paxLabel}, {v.luggage} {bagsLabel}
               </p>
               <dl className="divide-y divide-[var(--color-line)] border-t border-[var(--color-line)] text-sm">

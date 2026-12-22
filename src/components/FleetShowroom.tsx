@@ -152,7 +152,7 @@ export function FleetShowroom({
                 >
                   <span
                     className={`font-mono-tabular row-span-2 text-[11px] font-extrabold tracking-[0.1em] ${
-                      isSelected ? "text-[var(--color-accent)]" : "text-[#7f8d74]"
+                      isSelected ? "text-[var(--color-accent)]" : "text-[#7789a6]"
                     }`}
                   >
                     0{idx + 1}
@@ -160,7 +160,7 @@ export function FleetShowroom({
                   <strong className="text-[15px] leading-snug font-bold tracking-[-0.02em] text-white">
                     {vehicle.name}
                   </strong>
-                  <small className="text-xs text-[#96a38c]">
+                  <small className="text-xs text-[#8fa1be]">
                     {vehicle.year} · {vehicle.passengers} {paxLabel}, {vehicle.luggage} {bagsLabel}
                   </small>
                 </button>
@@ -175,7 +175,7 @@ export function FleetShowroom({
             aria-labelledby={`fleet-tab-${active.id}`}
             className="pcg-fade-up overflow-hidden rounded-[24px] border border-[var(--color-line-dark)] bg-[var(--color-ink-elevated)]"
           >
-            <div className="relative aspect-[4/3] overflow-hidden bg-[#273028] sm:aspect-[16/8.6]">
+            <div className="relative aspect-[4/3] overflow-hidden bg-[#182740] sm:aspect-[16/8.6]">
               <Image
                 src={active.image_url}
                 alt={
@@ -200,13 +200,13 @@ export function FleetShowroom({
               <h3 className="font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-[28px]">
                 {active.name}
               </h3>
-              <p className="mt-2.5 max-w-[64ch] text-sm leading-[1.75] text-[#a9b5a1]">
+              <p className="mt-2.5 max-w-[64ch] text-sm leading-[1.75] text-[#a1b1cb]">
                 {active.description}
               </p>
 
               <dl className="mt-6 grid grid-cols-1 gap-px overflow-hidden rounded-[14px] border border-[var(--color-line-dark)] bg-[var(--color-line-dark)] sm:grid-cols-3">
                 <div className="bg-[var(--color-ink-surface)] px-4 py-3.5">
-                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8d9a83]">
+                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8596b2]">
                     {partyLabel}
                   </dt>
                   <dd className="font-mono-tabular mt-1 text-base font-bold text-white">
@@ -214,7 +214,7 @@ export function FleetShowroom({
                   </dd>
                 </div>
                 <div className="bg-[var(--color-ink-surface)] px-4 py-3.5">
-                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8d9a83]">
+                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8596b2]">
                     {airportLabel}
                   </dt>
                   <dd className="font-mono-tabular mt-1 text-base font-bold text-[var(--color-accent)]">
@@ -222,7 +222,7 @@ export function FleetShowroom({
                   </dd>
                 </div>
                 <div className="bg-[var(--color-ink-surface)] px-4 py-3.5">
-                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8d9a83]">
+                  <dt className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-[#8596b2]">
                     {dayLabel} ({dayHoursLabel})
                   </dt>
                   <dd className="font-mono-tabular mt-1 text-base font-bold text-white">
@@ -234,7 +234,7 @@ export function FleetShowroom({
               {active.highlights.length > 0 && (
                 <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
                   {active.highlights.map((item) => (
-                    <li key={item} className="flex items-center gap-2 text-[13px] text-[#cfd8c8]">
+                    <li key={item} className="flex items-center gap-2 text-[13px] text-[#d0dae8]">
                       <Check className="h-4 w-4 shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
@@ -255,7 +255,7 @@ export function FleetShowroom({
                   <Link
                     prefetch={false}
                     href={`/${locale}/fleet/${detailsSlug}`}
-                    className="pcg-link-arrow text-[#d5ddcf] hover:text-white"
+                    className="pcg-link-arrow text-[#d2dce9] hover:text-white"
                   >
                     <span>{detailsLabel}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -263,7 +263,7 @@ export function FleetShowroom({
                 )}
                 <a
                   href="#pricing"
-                  className="pcg-link-arrow text-[#d5ddcf] hover:text-white"
+                  className="pcg-link-arrow text-[#d2dce9] hover:text-white"
                 >
                   <span>{seeAllRatesLabel}</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -171,7 +171,7 @@ export function DestinationsSection({
             {activeDest && (
               <div
                 data-dest-stage="true"
-                className="relative min-h-[300px] overflow-hidden rounded-[26px] bg-[#cdd3c5] sm:min-h-[380px] lg:min-h-[520px]"
+                className="relative min-h-[300px] overflow-hidden rounded-[26px] bg-[#c5cfe0] sm:min-h-[380px] lg:min-h-[520px]"
               >
                 {items.map((dest, idx) => {
                   const isCurrent = idx === activeIdx;
@@ -218,7 +218,7 @@ export function DestinationsSection({
                       {activeDest.name}
                     </strong>
                   </div>
-                  <span className="font-mono-tabular shrink-0 rounded-full border border-white/25 bg-[#0e150f]/92 px-3.5 py-2 text-[13px] font-extrabold whitespace-nowrap text-white">
+                  <span className="font-mono-tabular shrink-0 rounded-full border border-white/25 bg-[#091220]/92 px-3.5 py-2 text-[13px] font-extrabold whitespace-nowrap text-white">
                     {formatStartFare(routeLinkMap[activeDest.id]?.fromGel)}
                   </span>
                 </div>
@@ -238,7 +238,7 @@ export function DestinationsSection({
                     onClick={() => selectDestination(idx)}
                     className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-4 py-5 text-left transition-colors duration-150"
                   >
-                    <span className="font-mono-tabular text-[11px] font-extrabold tracking-[0.1em] text-[#7c896c]">
+                    <span className="font-mono-tabular text-[11px] font-extrabold tracking-[0.1em] text-[#7385a3]">
                       0{idx + 1}
                     </span>
                     <span className="min-w-0">
@@ -304,7 +304,7 @@ export function DestinationsSection({
           data-reveal=""
           className="mt-12 border-t border-[var(--color-line)] pt-8"
         >
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#485870]">
             {locale === "ru"
               ? "Почасовая аренда, аэропорты и загородные маршруты"
               : locale === "ka"
@@ -386,7 +386,7 @@ export function DestinationsSection({
                     </small>
                   </span>
                   <ArrowRight
-                    className="h-4 w-4 shrink-0 text-[#5e6e54] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent-on-light)]"
+                    className="h-4 w-4 shrink-0 text-[#485870] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-[var(--color-accent-on-light)]"
                     aria-hidden="true"
                   />
                 </Link>

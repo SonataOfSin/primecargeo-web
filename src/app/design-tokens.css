@@ -1,26 +1,26 @@
 :root {
-  /* Core Palette — Dark Pine / Warm Paper / Lime Editorial System */
-  --color-night: #0e150f;
-  --color-ink: #111712;
-  --color-ink-elevated: #1a231c;
-  --color-ink-surface: #1e2820;
-  --color-ink-rgb: 14, 21, 15;
-  --color-ink-elevated-rgb: 26, 35, 28;
-  --color-paper: #fbfbf7;
-  --color-cream: #f2f3eb;
-  --color-cream-deep: #e8ebdf;
-  --color-sage: #f0f2e9;
-  --color-paper-muted: #f2f3eb;
-  --color-line: #dde1d5;
-  --color-line-dark: rgba(255, 255, 255, 0.11);
+  /* Core Palette — Midnight Navy / Warm Alabaster / Champagne Gold Editorial System */
+  --color-night: #091220;
+  --color-ink: #0d1829;
+  --color-ink-elevated: #14233a;
+  --color-ink-surface: #1a2d4a;
+  --color-ink-rgb: 9, 18, 32;
+  --color-ink-elevated-rgb: 20, 35, 58;
+  --color-paper: #faf9f5;
+  --color-cream: #f2f0e8;
+  --color-cream-deep: #e7e4d8;
+  --color-sage: #eef1f6;
+  --color-paper-muted: #f2f0e8;
+  --color-line: #d8dde6;
+  --color-line-dark: rgba(255, 255, 255, 0.12);
 
-  /* Single Accent (Lime on dark; WCAG AA deep olive on light) */
-  --color-accent: #d8ef7b;
-  --color-accent-hover: #e2f79b;
-  --color-accent-light: #d8ef7b;
-  --color-accent-dark: #4d6620;
-  --color-accent-on-light: #4d6620;
-  --color-accent-rgb: 216, 239, 123;
+  /* Single Accent (Champagne Gold on dark; WCAG AA deep gold on light) */
+  --color-accent: #d4af37;
+  --color-accent-hover: #e4c45c;
+  --color-accent-light: #d4af37;
+  --color-accent-dark: #8a6510;
+  --color-accent-on-light: #8a6510;
+  --color-accent-rgb: 212, 175, 55;
   --color-whatsapp: #1f8f57;
   --color-whatsapp-hover: #187548;
 
@@ -37,11 +37,11 @@
 
   /* Text Contrast Tokens */
   --color-ink-light: #ffffff;
-  --color-ink-secondary-dark: #cfd8c8;
-  --color-ink-muted-dark: #9da996;
-  --color-ink-dim-dark: #7d8b74;
-  --color-ink-dark: #111712;
-  --color-ink-muted-light: #525a50;
+  --color-ink-secondary-dark: #d0dae8;
+  --color-ink-muted-dark: #97a7bf;
+  --color-ink-dim-dark: #6f829e;
+  --color-ink-dark: #0d1829;
+  --color-ink-muted-light: #49566a;
 
   /* Semantic Status */
   --color-error: #e05c5c;
@@ -76,10 +76,10 @@
   --radius-btn: 999px;
   --radius-input: 12px;
   --radius-card: 24px;
-  --shadow-soft: 0 18px 60px rgba(17, 23, 18, 0.08);
-  --border-hairline-dark: 1px solid rgba(255, 255, 255, 0.11);
+  --shadow-soft: 0 18px 60px rgba(9, 18, 32, 0.09);
+  --border-hairline-dark: 1px solid rgba(255, 255, 255, 0.12);
   --border-hairline-light: 1px solid var(--color-line);
-  --border-accent: 1px solid rgba(216, 239, 123, 0.45);
+  --border-accent: 1px solid rgba(212, 175, 55, 0.48);
   --border-gold: var(--border-accent);
 
   /* Motion */

@@ -114,10 +114,10 @@ export function AirportSection({
                     <strong className="block text-[15px] font-bold tracking-[-0.02em] text-white">
                       {ap.name}
                     </strong>
-                    <small className="font-mono-tabular block text-xs text-[#a9b5a1]">
+                    <small className="font-mono-tabular block text-xs text-[#a1b1cb]">
                       {ap.transferTime}
                     </small>
-                    <p className="mt-1.5 text-[13px] leading-[1.6] text-[#cdd6c6]">
+                    <p className="mt-1.5 text-[13px] leading-[1.6] text-[#ccd7e7]">
                       <AirportPricingSummary
                         template={ap.pricingSummary}
                         minGel={lowestAirportGel}

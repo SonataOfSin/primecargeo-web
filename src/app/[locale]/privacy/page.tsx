@@ -138,15 +138,15 @@ export default async function PrivacyPage({
           <h1 className="font-display mt-8 text-3xl font-semibold tracking-[-0.04em] text-[var(--color-ink-dark)] sm:text-5xl">
             {dict.privacy.title}
           </h1>
-          <p className="font-mono-tabular mt-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#66715f]">
+          <p className="font-mono-tabular mt-3 text-xs font-extrabold uppercase tracking-[0.14em] text-[#52627a]">
             {dict.privacy.updated}
           </p>
         </div>
       </section>
 
       <div className="pcg-narrow py-12 sm:py-16">
-        <div className="rounded-[18px] border border-[var(--color-line)] bg-[#f7f8f2] p-6 text-sm leading-relaxed text-[#3f483b]">
-          <p className="font-mono-tabular text-xs font-extrabold uppercase tracking-[0.14em] text-[#5e6e54]">
+        <div className="rounded-[18px] border border-[var(--color-line)] bg-[#f4f3ee] p-6 text-sm leading-relaxed text-[#2c3a50]">
+          <p className="font-mono-tabular text-xs font-extrabold uppercase tracking-[0.14em] text-[#485870]">
             {extra.controllerHeading}
           </p>
           <ul className="mt-3 space-y-1.5 text-xs sm:text-sm">
@@ -165,7 +165,7 @@ export default async function PrivacyPage({
                 {parsePhoneNumbers(settings.phone_display).map((phoneItem, idx) => (
                   <span key={phoneItem.href} className="inline-flex items-center gap-2">
                     {idx > 0 && (
-                      <span className="text-[#8d9a83]" aria-hidden="true">
+                      <span className="text-[#8596b2]" aria-hidden="true">
                         ·
                       </span>
                     )}
@@ -185,7 +185,7 @@ export default async function PrivacyPage({
               <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)]">
                 {section.heading}
               </h2>
-              <p className="mt-3 max-w-[68ch] text-base leading-[1.8] text-[#3f483b]">
+              <p className="mt-3 max-w-[68ch] text-base leading-[1.8] text-[#2c3a50]">
                 {section.body}
               </p>
             </section>
@@ -195,12 +195,12 @@ export default async function PrivacyPage({
             <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)]">
               {extra.sec5Heading}
             </h2>
-            <p className="mt-3 max-w-[68ch] text-base leading-[1.8] text-[#3f483b]">
+            <p className="mt-3 max-w-[68ch] text-base leading-[1.8] text-[#2c3a50]">
               {extra.sec5Body}
             </p>
           </section>
 
-          <section className="border-t border-[var(--color-line)] pt-8 text-xs font-semibold text-[#55604e]">
+          <section className="border-t border-[var(--color-line)] pt-8 text-xs font-semibold text-[#425169]">
             <p>
               {extra.seeAlso}{" "}
               <Link href={`/${locale}/terms`} className="text-[var(--color-accent-on-light)] underline underline-offset-4">

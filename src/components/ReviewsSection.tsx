@@ -103,8 +103,8 @@ export function ReviewsSection({ locale = "en" }: { locale?: Locale }) {
               <blockquote
                 className={
                   rev.text.length > 160
-                    ? "text-[15px] leading-[1.7] text-[#263024]"
-                    : "font-serif-editorial text-[21px] leading-[1.42] text-[#263024]"
+                    ? "text-[15px] leading-[1.7] text-[#16253c]"
+                    : "font-serif-editorial text-[21px] leading-[1.42] text-[#16253c]"
                 }
               >
                 {rev.text}
@@ -112,7 +112,7 @@ export function ReviewsSection({ locale = "en" }: { locale?: Locale }) {
 
               <div className="mt-auto pt-6">
                 <p className="text-sm font-bold text-[var(--color-ink-dark)]">{rev.author}</p>
-                <p className="mt-0.5 text-xs font-semibold text-[#66715f]">{copy.source}</p>
+                <p className="mt-0.5 text-xs font-semibold text-[#52627a]">{copy.source}</p>
               </div>
             </li>
           ))}

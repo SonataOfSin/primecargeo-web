@@ -100,7 +100,7 @@ export function ServicesSection({
                 data-reveal=""
                 className="group relative flex flex-col rounded-[24px] border border-[var(--color-line)] bg-[var(--color-paper)] p-3.5 pb-6 transition-[transform,box-shadow] duration-300 ease-[var(--ease-out)] hover:-translate-y-1.5 hover:shadow-[var(--shadow-soft)]"
               >
-                <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#dde1d5]">
+                <div className="relative mb-5 aspect-[4/3] w-full overflow-hidden rounded-[16px] bg-[#d8dde6]">
                   <Image
                     src={photo.src}
                     alt={photo.alt[locale]}
@@ -110,7 +110,7 @@ export function ServicesSection({
                     quality={80}
                     className="object-cover object-center transition-transform duration-700 ease-[var(--ease-out)] group-hover:scale-[1.04]"
                   />
-                  <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 rounded-full bg-[#0e150f]/90 px-2.5 py-1 text-[11px] font-extrabold tracking-[0.08em] text-white">
+                  <span className="font-mono-tabular pointer-events-none absolute top-3 left-3 rounded-full bg-[#091220]/90 px-2.5 py-1 text-[11px] font-extrabold tracking-[0.08em] text-white">
                     0{idx + 1}
                   </span>
                 </div>

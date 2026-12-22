@@ -148,7 +148,7 @@ export default async function ContactPage({
 
             <div className="mt-6 flex flex-col justify-between gap-4 rounded-[20px] border border-[var(--color-line)] bg-white p-6 text-sm text-[var(--color-ink-muted-light)] sm:flex-row sm:items-center">
               <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
+                <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#485870]">
                   {notice.eyebrow}
                 </p>
                 <p className="mt-2 max-w-[70ch] leading-relaxed text-[var(--color-ink-dark)]">

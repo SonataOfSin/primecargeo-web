@@ -7,13 +7,13 @@ export function FaqAccordion({ items }: { items: Array<{ q: string; a: string }>
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <div data-reveal="" className="border-t border-[#d2d9c8]">
+    <div data-reveal="" className="border-t border-[#cbd4e2]">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
         const panelId = `faq-panel-${idx}`;
         const btnId = `faq-btn-${idx}`;
         return (
-          <article key={item.q} className="border-b border-[#d2d9c8]">
+          <article key={item.q} className="border-b border-[#cbd4e2]">
             <h3>
               <button
                 id={btnId}
@@ -28,7 +28,7 @@ export function FaqAccordion({ items }: { items: Array<{ q: string; a: string }>
                   className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border transition-colors duration-200 ${
                     isOpen
                       ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white"
-                      : "border-[#cbd3bf] text-[var(--color-ink-dark)]"
+                      : "border-[#c3cde0] text-[var(--color-ink-dark)]"
                   }`}
                 >
                   {isOpen ? (

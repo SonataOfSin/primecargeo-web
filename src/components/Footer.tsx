@@ -34,12 +34,12 @@ export function Footer({
         ? "კონტაქტი და დისპეტჩერი"
         : "Contact & Dispatch";
 
-  const headingClass = `text-[11px] font-extrabold text-[#dbe3d4] ${
+  const headingClass = `text-[11px] font-extrabold text-[#d8e1f0] ${
     isKa ? "tracking-normal" : "uppercase tracking-[0.14em]"
   }`;
 
   const linkClass =
-    "inline-flex min-h-[36px] items-center text-[13px] text-[#94a18b] transition-colors duration-200 hover:text-[var(--color-accent)]";
+    "inline-flex min-h-[36px] items-center text-[13px] text-[#8d9fbb] transition-colors duration-200 hover:text-[var(--color-accent)]";
 
   return (
     <footer className="border-t border-[var(--color-line-dark)] bg-[var(--color-night)] pb-24 text-white md:pb-8">
@@ -59,7 +59,7 @@ export function Footer({
               </span>
             </Link>
 
-            <p className="mt-5 max-w-[320px] text-[13px] leading-[1.75] text-[#8f9d86]">
+            <p className="mt-5 max-w-[320px] text-[13px] leading-[1.75] text-[#889ab5]">
               {dict.footer.tagline}
             </p>
 
@@ -71,7 +71,7 @@ export function Footer({
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[36px] items-center rounded-full border border-[var(--color-line-dark)] px-3.5 text-xs font-bold text-[#b5c0ab] transition-colors duration-200 hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)]"
+                    className="inline-flex min-h-[36px] items-center rounded-full border border-[var(--color-line-dark)] px-3.5 text-xs font-bold text-[#aebdd4] transition-colors duration-200 hover:bg-[var(--color-accent)] hover:text-[var(--color-ink)]"
                   >
                     {s.name}
                   </a>
@@ -191,7 +191,7 @@ export function Footer({
                   {settings.contact_email}
                 </a>
               </li>
-              <li className="pt-1 text-[13px] text-[#94a18b]">{dict.footer.based}</li>
+              <li className="pt-1 text-[13px] text-[#8d9fbb]">{dict.footer.based}</li>
             </ul>
           </div>
 
@@ -295,7 +295,7 @@ export function Footer({
           </ul>
         </nav>
 
-        <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-[var(--color-line-dark)] py-6 text-xs text-[#7d8b74]">
+        <div className="flex flex-wrap justify-between gap-x-6 gap-y-2 border-t border-[var(--color-line-dark)] py-6 text-xs text-[#6f829e]">
           <p>
             © {year} <span translate="no">{SITE_CONFIG.brandName}</span>.{" "}
             {dict.footer.rights}

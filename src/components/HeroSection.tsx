@@ -120,7 +120,7 @@ export function HeroSection({
             />
           </div>
 
-          <div className="absolute top-4 left-4 flex items-center gap-3 rounded-[16px] border border-white/18 bg-[#0e150f]/95 px-4 py-3 lg:top-6 lg:-left-5">
+          <div className="absolute top-4 left-4 flex items-center gap-3 rounded-[16px] border border-white/18 bg-[#091220]/95 px-4 py-3 lg:top-6 lg:-left-5">
             <Plane className="h-[18px] w-[18px] shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
             <div>
               <strong className="font-mono-tabular block text-[16px] leading-tight font-bold tracking-[-0.02em] text-white">
@@ -133,7 +133,7 @@ export function HeroSection({
             </div>
           </div>
 
-          <div className="absolute right-4 bottom-4 flex items-center gap-3 rounded-[16px] border border-white/18 bg-[#0e150f]/95 px-4 py-3 lg:-right-3 lg:bottom-8">
+          <div className="absolute right-4 bottom-4 flex items-center gap-3 rounded-[16px] border border-white/18 bg-[#091220]/95 px-4 py-3 lg:-right-3 lg:bottom-8">
             <Clock className="h-[18px] w-[18px] shrink-0 text-[var(--color-accent)]" aria-hidden="true" />
             <div>
               <strong className="font-mono-tabular block text-[16px] leading-tight font-bold tracking-[-0.02em] text-white">

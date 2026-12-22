@@ -61,11 +61,11 @@ export function CorporateSection({
   }
 
   const isKa = locale === "ka";
-  const fieldLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#5f6a57] ${
+  const fieldLabelClass = `mb-1.5 block text-[11px] font-extrabold text-[#4b5b73] ${
     isKa ? "tracking-normal" : "tracking-[0.05em]"
   }`;
   const inputClass =
-    "w-full min-w-0 rounded-[12px] border border-[#d9dfd0] bg-[#f5f6ef] px-3.5 text-base sm:text-sm text-[var(--color-ink-dark)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#7a8275] focus:border-[#4d6620] focus:shadow-[0_0_0_3px_rgba(158,182,94,0.2)]";
+    "w-full min-w-0 rounded-[12px] border border-[#d3dae6] bg-[#f0eee6] px-3.5 text-base sm:text-sm text-[var(--color-ink-dark)] outline-none transition-[border-color,box-shadow] duration-200 placeholder:text-[#64748b] focus:border-[#8a6510] focus:shadow-[0_0_0_3px_rgba(158,182,94,0.2)]";
 
   return (
     <section

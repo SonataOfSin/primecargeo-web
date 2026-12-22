@@ -96,7 +96,7 @@ export function Navbar({
   const languageLabel =
     locale === "ru" ? "Язык" : locale === "ka" ? "ენა" : "Language";
   const segmentedGroupBase = solid
-    ? "items-center rounded-full border border-[#d3d9ca] bg-white p-[3px]"
+    ? "items-center rounded-full border border-[#ccd5e3] bg-white p-[3px]"
     : "items-center rounded-full border border-white/22 bg-white/[0.06] p-[3px]";
   const segmentedGroupClass = `inline-flex ${segmentedGroupBase}`;
 
@@ -104,7 +104,7 @@ export function Navbar({
     if (solid) {
       return isActive
         ? "bg-[var(--color-ink)] text-white"
-        : "text-[#5f6959] hover:text-[var(--color-ink)]";
+        : "text-[#4b5b73] hover:text-[var(--color-ink)]";
     }
     return isActive
       ? "bg-[var(--color-accent)] text-[var(--color-ink)]"
@@ -322,7 +322,7 @@ export function Navbar({
                 translate="no"
                 role="group"
                 aria-label={languageLabel}
-                className="inline-flex items-center rounded-full border border-[#d3d9ca] bg-white p-[3px]"
+                className="inline-flex items-center rounded-full border border-[#ccd5e3] bg-white p-[3px]"
               >
                 {LOCALES.map((loc) => (
                   <Link
@@ -334,7 +334,7 @@ export function Navbar({
                     className={`font-mono-tabular inline-flex min-h-[38px] min-w-[44px] items-center justify-center rounded-full px-3 text-xs font-extrabold uppercase ${
                       locale === loc
                         ? "bg-[var(--color-ink)] text-white"
-                        : "text-[#5f6959]"
+                        : "text-[#4b5b73]"
                     }`}
                   >
                     {LOCALE_META[loc].short}
@@ -349,7 +349,7 @@ export function Navbar({
               </span>
               <div
                 translate="no"
-                className="inline-flex items-center rounded-full border border-[#d3d9ca] bg-white p-[3px]"
+                className="inline-flex items-center rounded-full border border-[#ccd5e3] bg-white p-[3px]"
               >
                 {CURRENCIES.map((code) => (
                   <button
@@ -360,7 +360,7 @@ export function Navbar({
                     className={`font-mono-tabular min-h-[38px] min-w-[44px] rounded-full px-3 text-xs font-extrabold ${
                       currency === code
                         ? "bg-[var(--color-ink)] text-white"
-                        : "text-[#5f6959]"
+                        : "text-[#4b5b73]"
                     }`}
                   >
                     {code}

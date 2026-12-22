@@ -135,7 +135,7 @@ export default async function RouteGuidePage({
           <div className="pcg-container">
             <Link
               href={`/${locale}/fleet#destinations`}
-              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#55604e] transition-colors hover:text-[var(--color-ink-dark)]"
+              className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#425169] transition-colors hover:text-[var(--color-ink-dark)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               {allRoutesLabel}
@@ -155,7 +155,7 @@ export default async function RouteGuidePage({
                   key={fact.label}
                   className={`p-5 ${idx < 2 ? "border-b border-[var(--color-line)] sm:border-r sm:border-b-0" : ""}`}
                 >
-                  <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#5e6e54]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.1em] text-[#485870]">
                     {fact.label}
                   </p>
                   <p className="mt-1.5 text-sm font-semibold text-[var(--color-ink-dark)]">
@@ -204,7 +204,7 @@ export default async function RouteGuidePage({
                 <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-[var(--color-ink-dark)] sm:text-3xl">
                   {sec.heading}
                 </h2>
-                <p className="mt-4 text-base leading-[1.8] text-[#3f483b]">
+                <p className="mt-4 text-base leading-[1.8] text-[#2c3a50]">
                   {sec.body}
                 </p>
               </article>
@@ -268,7 +268,7 @@ export default async function RouteGuidePage({
 
           <aside className="lg:col-span-5">
             <div className="sticky top-28 rounded-[22px] border border-[var(--color-line)] bg-white p-6 shadow-[var(--shadow-soft)] sm:p-8">
-              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#5e6e54]">
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[#485870]">
                 {dict.pricing.eyebrow}
               </p>
               <div className="mt-4 divide-y divide-[var(--color-line)] border-t border-[var(--color-line)]">
@@ -284,11 +284,11 @@ export default async function RouteGuidePage({
                           </p>
                           <p className="text-xs text-[var(--color-ink-muted-light)]">{category}</p>
                         </div>
-                        <span className="font-mono-tabular shrink-0 text-xs font-semibold text-[#55604e]">
+                        <span className="font-mono-tabular shrink-0 text-xs font-semibold text-[#425169]">
                           {v.passengers} {dict.fleet.pax} · {v.luggage} {dict.fleet.bags}
                         </span>
                       </div>
-                      <p className="font-mono-tabular mt-1.5 text-xs font-semibold text-[#3f483b]">
+                      <p className="font-mono-tabular mt-1.5 text-xs font-semibold text-[#2c3a50]">
                         TBS: <span className="text-[var(--color-accent-on-light)]"><PriceText gel={v.airport_gel} /></span> · {dict.fleet.dayLabel}:{" "}
                         <PriceText gel={v.day_gel} /> · +<PriceText gel={v.extra_hour_gel} />/{hourUnit}
                       </p>
@@ -315,10 +315,10 @@ export default async function RouteGuidePage({
                   <Link
                     key={art.slug}
                     href={`/${locale}/blog/${art.slug}`}
-                    className="group flex flex-col justify-between rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper)] p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#9ab65a] hover:shadow-[var(--shadow-soft)]"
+                    className="group flex flex-col justify-between rounded-[22px] border border-[var(--color-line)] bg-[var(--color-paper)] p-6 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#d4af37] hover:shadow-[var(--shadow-soft)]"
                   >
                     <div>
-                      <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#5e6e54]">
+                      <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#485870]">
                         {artCopy.category}
                       </p>
                       <h3 className="font-display mt-2 text-xl font-bold text-[var(--color-ink-dark)]">
@@ -354,7 +354,7 @@ export default async function RouteGuidePage({
                       className="group flex min-h-[56px] flex-wrap items-center justify-between gap-4 py-5 transition-colors"
                     >
                       <div>
-                        <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#5e6e54]">
+                        <p className="text-xs font-extrabold uppercase tracking-[0.08em] text-[#485870]">
                           {relCopy.eyebrow}
                         </p>
                         <h3 className="font-display mt-1 text-xl font-bold text-[var(--color-ink-dark)] group-hover:text-[var(--color-accent-on-light)]">
