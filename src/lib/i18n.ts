@@ -18,6 +18,12 @@ export interface Dictionary {
     description: string;
   };
   nav: {
+    delegations: string;
+    delegationsShort: string;
+    fleetAirports: string;
+    aviation: string;
+    aviationShort: string;
+    wellness: string;
     fleet: string;
     airport: string;
     destinations: string;
@@ -290,11 +296,17 @@ export interface Dictionary {
 
 const en: Dictionary = {
   meta: {
-    title: "Mercedes-Benz Chauffeur Tbilisi & Georgia | PrimeCarGeo",
+    title: "Delegation, Summit & VIP Services in Georgia | PrimeCarGeo",
     description:
-      "Private black Mercedes-Benz chauffeur service in Tbilisi & Georgia. Fixed-rate TBS airport transfers, Maybach, S-Class & V-Class. Book 24/7.",
+      "Transport and logistics for delegations, summits and VIP visits in Georgia: motorcades, airport transfers, hotels, jets and helicopters. Tbilisi, 24/7.",
   },
   nav: {
+    delegations: "Delegations & Summits",
+    delegationsShort: "Delegations",
+    fleetAirports: "Fleet & Airports",
+    aviation: "Jets & Helicopters",
+    aviationShort: "Aviation",
+    wellness: "Wellness",
     fleet: "Fleet",
     airport: "Airport",
     destinations: "Destinations",
@@ -730,11 +742,17 @@ const en: Dictionary = {
 
 const ru: Dictionary = {
   meta: {
-    title: "Аренда Mercedes-Benz с водителем в Тбилиси | PrimeCarGeo",
+    title: "Делегации, саммиты и VIP-визиты в Грузии | PrimeCarGeo",
     description:
-      "Чёрные Mercedes-Benz с личным водителем в Тбилиси и Грузии. Фиксированные трансферы аэропорт TBS, Maybach, S-Class и V-Class. Заказ 24/7.",
+      "Транспорт и логистика для делегаций, саммитов и VIP-визитов в Грузии: кортежи, трансферы, отели, самолёты и вертолёты. Тбилиси, 24/7.",
   },
   nav: {
+    delegations: "Делегации и саммиты",
+    delegationsShort: "Делегации",
+    fleetAirports: "Автопарк и аэропорты",
+    aviation: "Самолёты и вертолёты",
+    aviationShort: "Авиация",
+    wellness: "Велнес",
     fleet: "Автопарк",
     airport: "Аэропорт",
     destinations: "Направления",
@@ -1170,11 +1188,17 @@ const ru: Dictionary = {
 
 const ka: Dictionary = {
   meta: {
-    title: "Mercedes-Benz მძღოლის სერვისი თბილისში | PrimeCarGeo",
+    title: "დელეგაციები, სამიტები და VIP ვიზიტები საქართველოში | PrimeCarGeo",
     description:
-      "შავი Mercedes-Benz ავტომობილები პერსონალური მძღოლით თბილისსა და საქართველოში. ფიქსირებული ტრანსფერი TBS აეროპორტიდან, Maybach, S-Class, V-Class 24/7.",
+      "ტრანსპორტი და ლოგისტიკა დელეგაციების, სამიტებისა და VIP ვიზიტებისთვის: კორტეჟი, ტრანსფერი, სასტუმრო, თვითმფრინავი და ვერტმფრენი. თბილისი, 24/7.",
   },
   nav: {
+    delegations: "დელეგაციები და სამიტები",
+    delegationsShort: "დელეგაციები",
+    fleetAirports: "ავტოპარკი და აეროპორტი",
+    aviation: "თვითმფრინავი და ვერტმფრენი",
+    aviationShort: "ავიაცია",
+    wellness: "ველნესი",
     fleet: "ავტოპარკი",
     airport: "აეროპორტი",
     destinations: "მიმართულებები",

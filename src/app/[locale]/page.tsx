@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { PrimeCarSite } from "@/components/PrimeCarSite";
+import { HomeSite } from "@/components/HomeSite";
 import { SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
 import { getDictionary, isValidLocale, LOCALE_META, LOCALES } from "@/lib/i18n";
@@ -93,7 +93,7 @@ export default async function LocalePage({
           __html: serializeJsonLd(homeGraph),
         }}
       />
-      <PrimeCarSite locale={locale} dict={dict} initialVehicles={vehicles} settings={settings} />
+      <HomeSite locale={locale} dict={dict} vehicles={vehicles} settings={settings} />
     </>
   );
 }

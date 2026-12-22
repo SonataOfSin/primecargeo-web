@@ -1,6 +1,12 @@
 import { NextResponse } from "next/server";
 import { getAdminSession } from "@/lib/auth";
-import { deleteFleetVehicle, updateFleetVehicle } from "@/lib/db";
+import {
+  deleteFleetVehicle,
+  getFleetById,
+  getMissingForShowroom,
+  updateFleetVehicle,
+  type FleetVehicle,
+} from "@/lib/db";
 
 export async function PATCH(request: Request, context: { params: Promise<{ id: string }> }) {
   const session = await getAdminSession();
@@ -15,7 +21,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
   }
 
   const body = (await request.json()) as Record<string, unknown>;
-  const updated = updateFleetVehicle(numId, {
+  const patch: Partial<Omit<FleetVehicle, "id" | "created_at">> = {
     ...(body.name !== undefined ? { name: String(body.name).trim() } : {}),
     ...(body.year !== undefined ? { year: Number(body.year) } : {}),
     ...(body.category_en !== undefined ? { category_en: String(body.category_en).trim() } : {}),
@@ -33,7 +39,25 @@ export async function PATCH(request: Request, context: { params: Promise<{ id: s
     ...(body.description_ka !== undefined ? { description_ka: String(body.description_ka).trim() } : {}),
     ...(body.is_active !== undefined ? { is_active: Boolean(body.is_active) } : {}),
     ...(body.sort_order !== undefined ? { sort_order: Number(body.sort_order) } : {}),
-  });
+  };
+
+  const existing = getFleetById(numId);
+  if (!existing) {
+    return NextResponse.json({ error: "Vehicle not found" }, { status: 404 });
+  }
+
+  // Only block the switch from hidden to visible, so vehicles already on the site stay editable.
+  if (patch.is_active && !existing.is_active) {
+    const missing = getMissingForShowroom({ ...existing, ...patch });
+    if (missing.length > 0) {
+      return NextResponse.json(
+        { error: `${existing.name} cannot be shown yet. Missing: ${missing.join(", ")}.` },
+        { status: 400 },
+      );
+    }
+  }
+
+  const updated = updateFleetVehicle(numId, patch);
 
   if (!updated) {
     return NextResponse.json({ error: "Vehicle not found" }, { status: 404 });

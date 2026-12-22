@@ -194,6 +194,7 @@ export function getDb(): DatabaseSync {
   migrateLegacyFleetCopy(db);
   migrateDefaultAirportTariffs(db);
   migrateEnsureCamryVehicle(db);
+  migrateAddSprinterDraft(db);
   dbInstance = db;
   return db;
 }
@@ -311,6 +312,54 @@ function migrateEnsureCamryVehicle(db: DatabaseSync) {
       6
     )`,
   ).run();
+}
+
+/**
+ * Adds the Sprinter once as a hidden draft. Year, seats, fares and photo are left empty on purpose:
+ * the owner fills them in the admin panel before showing it (see `getMissingForShowroom`).
+ */
+function migrateAddSprinterDraft(db: DatabaseSync) {
+  const flag = "migration_sprinter_draft";
+  // Several build workers can open the database at once; only the one that sets the flag inserts.
+  const claimed = db
+    .prepare("INSERT OR IGNORE INTO site_settings (key, value) VALUES (?, '1')")
+    .run(flag);
+  if (claimed.changes === 0) return;
+
+  db.prepare(
+    `INSERT OR IGNORE INTO fleet (
+      slug, name, year, category_en, category_ru, category_ka,
+      passengers, luggage, airport_gel, hourly_gel, day_gel, extra_hour_gel,
+      image_url, description_en, description_ru, description_ka, is_active, sort_order
+    ) VALUES (
+      'mercedes-benz-sprinter',
+      'Mercedes-Benz Sprinter',
+      0,
+      'Group minibus',
+      'Микроавтобус для групп',
+      'მიკროავტობუსი ჯგუფებისთვის',
+      0, 0, 0, 0, 0, 0,
+      '',
+      'Mercedes-Benz Sprinter with a driver for larger groups, delegations and events.',
+      'Mercedes-Benz Sprinter с водителем для больших групп, делегаций и мероприятий.',
+      'Mercedes-Benz Sprinter მძღოლით დიდი ჯგუფებისთვის, დელეგაციებისა და ღონისძიებებისთვის.',
+      0,
+      7
+    )`,
+  ).run();
+}
+
+/** Details a vehicle still needs before it can be shown to visitors. */
+export function getMissingForShowroom(v: Omit<FleetVehicle, "id" | "created_at">): string[] {
+  const missing: string[] = [];
+  if (!(v.year > 0)) missing.push("year");
+  if (!(v.passengers > 0)) missing.push("guests");
+  if (!(v.airport_gel > 0)) missing.push("airport fare");
+  if (!(v.hourly_gel > 0)) missing.push("hourly fare");
+  if (!(v.day_gel > 0)) missing.push("full-day fare");
+  if (!(v.extra_hour_gel > 0)) missing.push("extra-hour fare");
+  if (!v.image_url) missing.push("photo");
+  return missing;
 }
 
 function migrateDefaultVClassDifferentiation(db: DatabaseSync) {

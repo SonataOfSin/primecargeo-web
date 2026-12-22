@@ -39,7 +39,8 @@ export function Navbar({
   const solid = isInnerPage || headerSolid || mobileOpen;
 
   const logoHref = isInnerPage ? `/${locale}` : "#top";
-  const bookHref = isInnerPage ? `/${locale}#book` : "#book";
+  const hasOwnBookingForm = !isInnerPage || localeHrefPrefix === "/fleet";
+  const bookHref = hasOwnBookingForm ? "#book" : `/${locale}#book`;
   const whatsappHref = `https://wa.me/${SITE_CONFIG.whatsappNumber}`;
 
   const skipText =
@@ -49,36 +50,40 @@ export function Navbar({
         ? "ძირითად შინაარსზე გადასვლა"
         : "Skip to main content";
 
-  const links = [
+  /* `short` replaces `label` in the desktop bar, where the full names do not fit. */
+  const links: Array<{ href: string; label: string; short?: string; active: boolean }> = [
     {
-      href: `/${locale}#fleet`,
-      label: navLabels.fleet,
-      active: !isInnerPage && activeSection === "fleet",
+      href: `/${locale}/delegations`,
+      label: navLabels.delegations,
+      short: navLabels.delegationsShort,
+      active: localeHrefPrefix === "/delegations",
     },
     {
-      href: `/${locale}#pricing`,
+      href: `/${locale}/fleet`,
+      label: navLabels.fleetAirports,
+      short: navLabels.fleet,
+      active: localeHrefPrefix.startsWith("/fleet"),
+    },
+    {
+      href: `/${locale}/aviation`,
+      label: navLabels.aviation,
+      short: navLabels.aviationShort,
+      active: localeHrefPrefix === "/aviation",
+    },
+    {
+      href: `/${locale}/wellness`,
+      label: navLabels.wellness,
+      active: localeHrefPrefix === "/wellness",
+    },
+    {
+      href: `/${locale}/fleet#pricing`,
       label: navLabels.pricing,
-      active: !isInnerPage && activeSection === "pricing",
-    },
-    {
-      href: `/${locale}#destinations`,
-      label: navLabels.destinations,
-      active: !isInnerPage && activeSection === "destinations",
-    },
-    {
-      href: `/${locale}#corporate`,
-      label: navLabels.corporate,
-      active: !isInnerPage && activeSection === "corporate",
+      active: false,
     },
     {
       href: `/${locale}/blog`,
       label: navLabels.guides,
       active: localeHrefPrefix.startsWith("/blog"),
-    },
-    {
-      href: `/${locale}/about`,
-      label: navLabels.about,
-      active: localeHrefPrefix === "/about",
     },
     {
       href: `/${locale}/contact`,
@@ -160,7 +165,7 @@ export function Navbar({
                   item.active ? "opacity-100" : "opacity-80 hover:opacity-100"
                 }`}
               >
-                <span>{item.label}</span>
+                <span>{item.short ?? item.label}</span>
                 <span
                   aria-hidden="true"
                   className={`absolute inset-x-0 bottom-2 h-px bg-current transition-transform duration-300 ease-[var(--ease-out)] ${

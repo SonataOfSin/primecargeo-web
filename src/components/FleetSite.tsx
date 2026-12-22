@@ -1,33 +1,34 @@
 import { SITE_CONFIG } from "@/lib/config";
 import type { FleetVehicle, SiteSettings } from "@/lib/db";
+import { FLEET_PAGE_CONTENT } from "@/lib/home-content";
 import { formatPaymentMethods, type Dictionary, type Locale } from "@/lib/i18n";
+import { toBookingVehicles } from "@/lib/vehicle-view";
 import { AirportSection } from "./AirportSection";
-import { BookingSection, type BookingVehicleOption } from "./BookingSection";
+import { BookingSection } from "./BookingSection";
 import { DestinationsSection } from "./DestinationsSection";
 import { FaqSection } from "./FaqSection";
+import { FleetExtras } from "./FleetExtras";
 import { FleetShowroom, type LocalizedFleetItem } from "./FleetShowroom";
 import { Footer } from "./Footer";
 import { HeroSection } from "./HeroSection";
 import {
   LazyContactSection,
-  LazyCorporateSection,
   LazyFloatingActions,
 } from "./LazyBelowFold";
 import { Navbar } from "./Navbar";
 import { PricingSection, type PricingVehicleSummary } from "./PricingSection";
 import { ProofStrip } from "./ProofStrip";
-import { ReviewsSection } from "./ReviewsSection";
 import { ServicesSection } from "./ServicesSection";
 import { WhySection } from "./WhySection";
 
-interface PrimeCarSiteProps {
+interface FleetSiteProps {
   locale: Locale;
   dict: Dictionary;
   initialVehicles: FleetVehicle[];
   settings: SiteSettings;
 }
 
-export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeCarSiteProps) {
+export function FleetSite({ locale, dict, initialVehicles, settings }: FleetSiteProps) {
   const lowestAirportGel = initialVehicles.length
     ? Math.min(...initialVehicles.map((v) => v.airport_gel))
     : 350;
@@ -56,17 +57,7 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
     image_url: v.image_url,
   }));
 
-  const bookingVehicles: BookingVehicleOption[] = initialVehicles.map((v) => ({
-    id: v.id,
-    name: v.name,
-    year: v.year,
-    passengers: v.passengers,
-    luggage: v.luggage,
-    airport_gel: v.airport_gel,
-    hourly_gel: v.hourly_gel,
-    day_gel: v.day_gel,
-    extra_hour_gel: v.extra_hour_gel,
-  }));
+  const bookingVehicles = toBookingVehicles(initialVehicles);
 
   const pricingVehicles: PricingVehicleSummary[] = initialVehicles.map((v) => ({
     id: v.id,
@@ -153,6 +144,7 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
         locale={locale}
         navLabels={dict.nav}
         announcement={settings.announcement_enabled ? settings.announcement_text : undefined}
+        localeHrefPrefix="/fleet"
       />
 
       <main id="main-content" tabIndex={-1}>
@@ -197,6 +189,11 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
           requestVehicleLabel={dict.fleet.requestVehicle}
           seeAllRatesLabel={dict.fleet.seeAllRates}
           vehicles={localizedFleet}
+        />
+
+        <FleetExtras
+          title={FLEET_PAGE_CONTENT[locale].extrasTitle}
+          items={FLEET_PAGE_CONTENT[locale].extras}
         />
 
         <PricingSection
@@ -259,13 +256,6 @@ export function PrimeCarSite({ locale, dict, initialVehicles, settings }: PrimeC
           protocolSteps={dict.why.protocolSteps}
         />
 
-        <LazyCorporateSection
-          locale={locale}
-          corporate={dict.corporate}
-          newRequestLabel={dict.booking.buttons.newRequest}
-        />
-
-        <ReviewsSection locale={locale} />
 
         <FaqSection
           locale={locale}

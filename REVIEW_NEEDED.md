@@ -230,3 +230,27 @@ Please have a native Russian (RU) and native Georgian (KA) speaker proofread the
 3. `/[locale]/routes/rooms-hotel-kazbegi-transfer` — Tbilisi / TBS to Rooms Hotel Kazbegi (Stepantsminda)
 4. `/[locale]/routes/tsinandali-estate-kakheti-transfer` — Tbilisi / TBS to Tsinandali Estate (Kakheti)
 5. `/[locale]/routes/lopota-lake-resort-transfer` — Tbilisi / TBS to Lopota Lake Resort & Spa (Napareuli)
+
+
+---
+
+## 6. December 22, 2026: Delegations, Aviation, Wellness and New Homepage (`src/lib/service-pages.ts`, `src/lib/home-content.ts`, `src/lib/i18n.ts`)
+
+**Proofreading.** A native Russian (RU) and a native Georgian (KA) speaker should check `/`, `/delegations`, `/aviation`, `/wellness`, the "also available on request" block on `/fleet`, and the new menu labels.
+
+**Owner to confirm that PrimeCarGeo can deliver each of these:**
+- NDA on request
+- Interpreters in English, Russian and Georgian, other languages on request
+- Sprinter and coaches on request
+- VIP lounge and fast-track requests at Tbilisi, Batumi and Kutaisi airports
+- One invoice after the visit and a written summary on request
+- Business and first class tickets
+- Heli-skiing in Gudauri and Svaneti, usually January to April
+- Helicopter from Tbilisi to Gudauri "usually well under an hour"
+- Biolí named as an example wellness resort (no partnership is claimed)
+
+**Terms of Service, section 4.** It says PrimeCarGeo is "not a travel agency, tour operator, or insurance underwriter". The new pages offer to arrange hotels, tickets and charter flights. The legal text was not changed; have a lawyer check it.
+
+**Sprinter.** Added as a hidden draft with no year, seats, luggage, fares or photo. Fill these in the admin panel, then set it to active.
+
+**Search.** The old homepage title, H1 and sections moved to `/[locale]/fleet`. Watch chauffeur rankings in Search Console after release.

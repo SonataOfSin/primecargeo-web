@@ -4,8 +4,9 @@ import { SITE_CONFIG } from "@/lib/config";
 import { FLEET_PAGES } from "@/lib/fleet-pages";
 import { LOCALES } from "@/lib/i18n";
 import { ROUTE_GUIDES } from "@/lib/routes-content";
+import { SERVICE_PAGES } from "@/lib/service-pages";
 
-const HOME_LAST_MOD = new Date("2026-12-15T00:00:00Z");
+const HOME_LAST_MOD = new Date("2026-12-22T00:00:00Z");
 const FLEET_LAST_MOD = new Date("2026-12-13T00:00:00Z");
 const BLOG_LAST_MOD = new Date("2026-12-15T00:00:00Z");
 const ABOUT_LAST_MOD = new Date("2026-12-01T00:00:00Z");
@@ -28,6 +29,30 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     },
   }));
+
+  const servicePaths = [
+    { path: "fleet", lastModified: HOME_LAST_MOD },
+    ...SERVICE_PAGES.map((page) => ({
+      path: page.slug,
+      lastModified: new Date(page.lastModified),
+    })),
+  ];
+  const serviceEntries: MetadataRoute.Sitemap = servicePaths.flatMap(({ path, lastModified }) =>
+    LOCALES.map((locale) => ({
+      url: `${base}/${locale}/${path}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.9,
+      alternates: {
+        languages: {
+          en: `${base}/en/${path}`,
+          ru: `${base}/ru/${path}`,
+          ka: `${base}/ka/${path}`,
+          "x-default": `${base}/en/${path}`,
+        },
+      },
+    })),
+  );
 
   const routeEntries: MetadataRoute.Sitemap = ROUTE_GUIDES.flatMap((guide) =>
     LOCALES.map((locale) => ({
@@ -130,6 +155,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...homeEntries,
+    ...serviceEntries,
     ...routeEntries,
     ...fleetEntries,
     ...blogIndexEntries,

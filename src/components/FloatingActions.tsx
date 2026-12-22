@@ -21,7 +21,7 @@ export function FloatingActions({
 
   useEffect(() => {
     const targets = [
-      document.getElementById("book"),
+      document.getElementById(bookHref.split("#")[1] || "book"),
       document.querySelector("footer"),
     ].filter((el): el is HTMLElement => Boolean(el));
 
@@ -46,7 +46,7 @@ export function FloatingActions({
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [bookHref]);
 
   const visible = pastHero && !hiddenBySection;
   const waHref = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(quickAskText)}`;

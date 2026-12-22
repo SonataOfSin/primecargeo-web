@@ -3,6 +3,7 @@ import { BLOG_ARTICLES } from "@/lib/blog-content";
 import { parsePhoneNumbers, SITE_CONFIG } from "@/lib/config";
 import { getSiteSettings, listFleet } from "@/lib/db";
 import { ROUTE_GUIDES } from "@/lib/routes-content";
+import { SERVICE_PAGES } from "@/lib/service-pages";
 
 export const revalidate = 3600;
 
@@ -37,6 +38,13 @@ export async function GET() {
     `- [Toyota Camry Hybrid AWD Chauffeur Tbilisi](${base}/en/fleet/toyota-camry): 2026 black Toyota Camry SE Hybrid AWD business sedan for 100 GEL TBS airport transfers and 350 GEL full-day charters.`,
   ].join("\n");
 
+  const serviceLinks = [
+    `- [Fleet, airport transfers and fares](${base}/en/fleet): Cars with drivers at published GEL fares.`,
+    ...SERVICE_PAGES.map(
+      ({ slug, content }) => `- [${content.en.title}](${base}/en/${slug}): ${content.en.metaDescription}`,
+    ),
+  ].join("\n");
+
   const markdown = `# ${SITE_CONFIG.brandName}
 
 > Private black Mercedes-Benz chauffeur service in Tbilisi and nationwide across Georgia — 24/7 fixed-rate airport transfers (TBS, KUT, BUS), hourly executive hire, corporate delegations, and private Caucasus tours.
@@ -57,6 +65,10 @@ export async function GET() {
 | Vehicle | Class | Capacity | TBS Airport Transfer | Hourly Hire | Full Day |
 | --- | --- | --- | --- | --- | --- |
 ${fleetRows}
+
+## Services
+Delegation, aviation and wellness services are priced per request. PrimeCarGeo does not operate aircraft.
+${serviceLinks}
 
 ## Dedicated Fleet Model Pages
 ${fleetPageLinks}

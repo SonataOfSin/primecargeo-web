@@ -208,11 +208,17 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
   }
 
   async function toggleVehicleActive(v: FleetVehicle) {
-    await fetch(`/api/fleet/${v.id}`, {
+    setFleetMessage("");
+    const res = await fetch(`/api/fleet/${v.id}`, {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ is_active: !v.is_active }),
     });
+    if (!res.ok) {
+      const d = (await res.json()) as { error?: string };
+      setFleetMessage(d.error || "Could not update vehicle.");
+      return;
+    }
     await fetchData();
   }
 
@@ -846,7 +852,13 @@ export function AdminClient({ initialAuthenticated }: { initialAuthenticated: bo
               {data.fleet.map((v) => (
                 <div key={v.id} className="flex flex-col border border-white/15 bg-[var(--color-ink-elevated)]">
                   <div className="relative aspect-[16/9] bg-[var(--color-ink)]">
-                    <img src={v.image_url} alt={v.name} className="h-full w-full object-cover" />
+                    {v.image_url ? (
+                      <img src={v.image_url} alt={v.name} className="h-full w-full object-cover" />
+                    ) : (
+                      <span className="grid h-full place-items-center text-xs text-[var(--color-ink-muted-dark)]">
+                        No photo yet
+                      </span>
+                    )}
                     <span
                       className={`absolute top-3 left-3 px-2.5 py-1 text-[10px] font-medium uppercase tracking-widest ${
                         v.is_active ? "bg-[var(--color-accent)] text-[var(--color-ink)]" : "bg-[var(--color-ink)]/90 text-[var(--color-ink-muted-dark)]"

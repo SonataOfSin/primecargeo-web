@@ -2,6 +2,7 @@ import { parsePhoneNumbers, SITE_CONFIG } from "./config";
 import type { FleetVehicle, SiteSettings } from "./db";
 import type { Dictionary, Locale } from "./i18n";
 import type { RouteGuide } from "./routes-content";
+import type { ServicePage } from "./service-pages";
 
 const BASE_URL = SITE_CONFIG.siteUrl;
 export const ORG_ID = `${BASE_URL}/#organization`;
@@ -141,7 +142,7 @@ export function buildOrganizationSchema(settings: SiteSettings, vehicles?: Fleet
               priceCurrency: "GEL",
               price: v.airport_gel,
               availability: "https://schema.org/InStock",
-              url: `${BASE_URL}/en#fleet`,
+              url: `${BASE_URL}/en/fleet`,
             })),
           },
         }
@@ -257,6 +258,67 @@ export function buildHomeGraph(
   };
 }
 
+/** Build a connected @graph for the cars and fares page (/fleet). */
+export function buildFleetIndexGraph(
+  locale: Locale,
+  settings: SiteSettings,
+  vehicles: FleetVehicle[],
+  title: string,
+  description: string,
+  breadcrumbLabel: string,
+) {
+  const pageUrl = `${BASE_URL}/${locale}/fleet`;
+  const homeLabel = locale === "ru" ? "Главная" : locale === "ka" ? "მთავარი" : "Home";
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(settings, vehicles),
+      buildPrimaryServiceSchema(),
+      buildWebsiteSchema(locale),
+      buildWebPageSchema({ url: pageUrl, name: title, description, locale }),
+      buildBreadcrumbSchema([
+        { name: homeLabel, url: `${BASE_URL}/${locale}` },
+        { name: breadcrumbLabel, url: pageUrl },
+      ]),
+    ],
+  };
+}
+
+/** Build a connected @graph for quote-based service pages. These have no published price, so no Offer. */
+export function buildServicePageSchema(locale: Locale, page: ServicePage, settings: SiteSettings) {
+  const copy = page.content[locale];
+  const pageUrl = `${BASE_URL}/${locale}/${page.slug}`;
+  const homeLabel = locale === "ru" ? "Главная" : locale === "ka" ? "მთავარი" : "Home";
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildOrganizationSchema(settings),
+      buildWebsiteSchema(locale),
+      buildWebPageSchema({
+        url: pageUrl,
+        name: copy.metaTitle,
+        description: copy.metaDescription,
+        locale,
+      }),
+      {
+        "@type": "Service",
+        "@id": `${pageUrl}#service`,
+        name: copy.title,
+        description: copy.metaDescription,
+        url: pageUrl,
+        image: `${BASE_URL}${page.image}`,
+        provider: { "@id": ORG_ID },
+        areaServed: { "@type": "Country", name: "Georgia" },
+      },
+      buildFaqPageSchema(pageUrl, locale, copy.faqs),
+      buildBreadcrumbSchema([
+        { name: homeLabel, url: `${BASE_URL}/${locale}` },
+        { name: copy.topic, url: pageUrl },
+      ]),
+    ],
+  };
+}
+
 /** Build a connected @graph for localized route guide pages. */
 export function buildRouteServiceSchema(
   locale: Locale,
@@ -304,7 +366,7 @@ export function buildRouteServiceSchema(
       ...(copy.faqs.length > 0 ? [buildFaqPageSchema(pageUrl, locale, copy.faqs)] : []),
       buildBreadcrumbSchema([
         { name: homeLabel, url: `${BASE_URL}/${locale}` },
-        { name: routesLabel, url: `${BASE_URL}/${locale}#destinations` },
+        { name: routesLabel, url: `${BASE_URL}/${locale}/fleet#destinations` },
         { name: copy.title, url: pageUrl },
       ]),
     ],
@@ -394,7 +456,7 @@ export function buildFleetVehicleSchema(opts: {
         : []),
       buildBreadcrumbSchema([
         { name: homeLabel, url: `${BASE_URL}/${opts.locale}` },
-        { name: fleetLabel, url: `${BASE_URL}/${opts.locale}#fleet` },
+        { name: fleetLabel, url: `${BASE_URL}/${opts.locale}/fleet` },
         { name: opts.vehicleName, url: pageUrl },
       ]),
     ],

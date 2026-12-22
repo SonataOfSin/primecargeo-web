@@ -151,7 +151,7 @@ export default async function FleetModelPage({
         <section className="border-b border-[var(--color-line)] bg-[var(--color-cream)] pt-[112px] pb-12 sm:pt-[140px] sm:pb-16">
           <div className="pcg-container">
             <Link
-              href={`/${locale}#fleet`}
+              href={`/${locale}/fleet`}
               className="inline-flex min-h-[44px] items-center gap-2 text-xs font-extrabold text-[#55604e] transition-colors hover:text-[var(--color-ink-dark)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />

@@ -12,6 +12,8 @@ export function ContactSection({
   contactEmail,
   whatsappNumber = SITE_CONFIG.whatsappNumber,
   whatsappLabel = "WhatsApp Concierge",
+  whatsappText,
+  topic,
   headingAs = "h2",
 }: {
   locale: Locale;
@@ -20,6 +22,9 @@ export function ContactSection({
   contactEmail: string;
   whatsappNumber?: string;
   whatsappLabel?: string;
+  whatsappText?: string;
+  /** Sent with the message so dispatch knows which service page it came from. */
+  topic?: string;
   headingAs?: "h1" | "h2";
 }) {
   const [fullName, setFullName] = useState("");
@@ -37,7 +42,13 @@ export function ContactSection({
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fullName, email, phone, journey, locale }),
+        body: JSON.stringify({
+          fullName,
+          email,
+          phone,
+          journey: topic ? `${topic}: ${journey}` : journey,
+          locale,
+        }),
       });
       if (!res.ok) {
         const d = (await res.json()) as { error?: string };
@@ -59,7 +70,9 @@ export function ContactSection({
   }
 
   const isKa = locale === "ka";
-  const waHref = `https://wa.me/${whatsappNumber}`;
+  const waHref = `https://wa.me/${whatsappNumber}${
+    whatsappText ? `?text=${encodeURIComponent(whatsappText)}` : ""
+  }`;
   const headingClass = `font-display mt-4 font-semibold text-white ${
     isKa
       ? "text-[30px] leading-[1.2] tracking-normal sm:text-[38px]"

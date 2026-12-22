@@ -33,6 +33,8 @@ export function LazyContactSection(props: {
   contactEmail: string;
   whatsappNumber?: string;
   whatsappLabel?: string;
+  whatsappText?: string;
+  topic?: string;
 }) {
   return <DynamicContact {...props} />;
 }

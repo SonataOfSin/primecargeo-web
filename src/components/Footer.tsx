@@ -84,8 +84,23 @@ export function Footer({
             <h2 className={headingClass}>{dict.footer.explore}</h2>
             <ul className="mt-3.5 space-y-1">
               <li>
-                <Link prefetch={false} href={`/${locale}#fleet`} className={linkClass}>
-                  {dict.nav.fleet}
+                <Link prefetch={false} href={`/${locale}/delegations`} className={linkClass}>
+                  {dict.nav.delegations}
+                </Link>
+              </li>
+              <li>
+                <Link prefetch={false} href={`/${locale}/aviation`} className={linkClass}>
+                  {dict.nav.aviation}
+                </Link>
+              </li>
+              <li>
+                <Link prefetch={false} href={`/${locale}/wellness`} className={linkClass}>
+                  {dict.nav.wellness}
+                </Link>
+              </li>
+              <li>
+                <Link prefetch={false} href={`/${locale}/fleet`} className={linkClass}>
+                  {dict.nav.fleetAirports}
                 </Link>
               </li>
               <li>
@@ -136,14 +151,14 @@ export function Footer({
               <li>
                 <Link
                   prefetch={false}
-                  href={`/${locale}#destinations`}
+                  href={`/${locale}/fleet#destinations`}
                   className={linkClass}
                 >
                   {dict.nav.destinations}
                 </Link>
               </li>
               <li>
-                <Link prefetch={false} href={`/${locale}#pricing`} className={linkClass}>
+                <Link prefetch={false} href={`/${locale}/fleet#pricing`} className={linkClass}>
                   {dict.nav.pricing}
                 </Link>
               </li>

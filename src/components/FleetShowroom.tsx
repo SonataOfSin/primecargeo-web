@@ -8,12 +8,14 @@ import { formatMoney } from "@/lib/currency";
 import type { Locale } from "@/lib/i18n";
 import { useSiteState } from "./SiteStateProvider";
 
-function getFleetPageSlug(dbSlug: string): string {
+/** Detail page for a vehicle, or null when it has none yet (for example the Sprinter). */
+function getFleetPageSlug(dbSlug: string): string | null {
   if (dbSlug.includes("camry")) return "toyota-camry";
   if (dbSlug.includes("maybach-eqs")) return "mercedes-maybach-eqs-680-suv";
   if (dbSlug.includes("maybach")) return "mercedes-maybach-s-class";
   if (dbSlug.includes("s-class")) return "mercedes-s-class";
-  return "mercedes-v-class";
+  if (dbSlug.includes("v-class")) return "mercedes-v-class";
+  return null;
 }
 
 export interface LocalizedFleetItem {
@@ -92,6 +94,8 @@ export function FleetShowroom({
     setActiveIndex(next);
     tabRefs.current[next]?.focus();
   };
+
+  const detailsSlug = getFleetPageSlug(active.slug);
 
   return (
     <section id="fleet" className="pcg-section bg-[var(--color-ink)] text-white">
@@ -247,14 +251,16 @@ export function FleetShowroom({
                   <span>{requestVehicleLabel}</span>
                   <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                 </button>
-                <Link
-                  prefetch={false}
-                  href={`/${locale}/fleet/${getFleetPageSlug(active.slug)}`}
-                  className="pcg-link-arrow text-[#d5ddcf] hover:text-white"
-                >
-                  <span>{detailsLabel}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </Link>
+                {detailsSlug && (
+                  <Link
+                    prefetch={false}
+                    href={`/${locale}/fleet/${detailsSlug}`}
+                    className="pcg-link-arrow text-[#d5ddcf] hover:text-white"
+                  >
+                    <span>{detailsLabel}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                )}
                 <a
                   href="#pricing"
                   className="pcg-link-arrow text-[#d5ddcf] hover:text-white"
